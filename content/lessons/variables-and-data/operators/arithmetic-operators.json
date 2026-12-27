@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "slug": "arithmetic-operators",
+  "title": "পাঠ ১ · Arithmetic Operators: //, %, **",
+  "subtitle": "ভাগফল, ভাগশেষ, ঘাত — Chapter 2-এর arithmetic জ্ঞানকে आगे বাড়ানো",
+  "estimatedMinutes": 22,
+  "prerequisites": [
+    "Chapter 2 · ভ্যারিয়েবল ও ডেটা (বিশেষ করে পাঠ ৪ · সংখ্যা ও সহজ ডেটা নিয়ে কাজ)"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Chapter 2-এ আপনি ইতিমধ্যেই +, -, *, / দিয়ে হিসাব করেছেন এবং বন্ধনী দিয়ে হিসাবের ক্রমও ঠিক করেছেন। তাই এই পাঠে আমরা সেগুলো আবার 처음 থেকে শিখব না। বরং arithmetic operator-এর বাকি দরকারি তিনটি শিখব: //, % এবং **।"
+    },
+    {
+      "type": "paragraph",
+      "text": "বাস্তব সমস্যায় শুধু ভাগ করলেই হয় না — কখনো দরকার পূর্ণ ভাগফল, কখনো দরকার ভাগশেষ, আবার কখনো দরকার কোনো সংখ্যার ঘাত (power)। এই তিনটি operator সেই কাজগুলো সহজ করে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠে যা নতুন",
+      "text": "// দেয় পূর্ণসংখ্যা ভাগফল (floor division), % দেয় ভাগশেষ (remainder), আর ** দিয়ে ঘাত/power হিসাব করা হয়। সাথে / আর //-এর পার্থক্যটা পরিষ্কারভাবে দেখব।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এই অধ্যায় (Operators) শেষে আপনি পারবেন:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "//, %, ** ব্যবহার করে বাস্তব হিসাব করতে।",
+            "/ এবং //-এর পার্থক্য বুঝে সঠিকটি বেছে নিতে।",
+            "comparison operator দিয়ে দুইটি মান তুলনা করে True/False ফল পেতে।",
+            "and, or, not দিয়ে সহজ logical expression বুঝতে।",
+            "+=, -= এর মতো assignment operator দিয়ে variable আপডেট লিখতে।",
+            "operator precedence বুঝে বন্ধনী দিয়ে স্পষ্ট expression লিখতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি operator-এর ফল আগে নিজে অনুমান করুন, তারপর কোড চালিয়ে মিলিয়ে দেখুন। ছোট ভুল অনুমানই এখানে সবচেয়ে ভালো শেখায়।"
+        }
+      ]
+    },
+    {
+      "id": "review-quick",
+      "title": "দ্রুত সংযোগ: Chapter 2-এর arithmetic",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আগের অধ্যায়ের চারটি arithmetic operator মনে আছে তো? একটি ছোট উদাহরণে দেখে নিই:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "review_arithmetic.py",
+          "code": "a = 10\nb = 3\n\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)",
+          "expectedOutput": "13\n7\n30\n3.3333333333333335",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে / দিয়েছে দশমিক ফল। কিন্তু অনেক সময় আমাদের দরকার পড়ে শুধু পূর্ণ ভাগফলটা — যেমন 10 টাকা 3 জনে ভাগ করলে প্রত্যেকে পূর্ণ কত টাকা পাবে? এই প্রশ্নের উত্তর দেয় //।"
+        }
+      ]
+    },
+    {
+      "id": "floor-division",
+      "title": "// — Floor Division (পূর্ণ ভাগফল)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Floor division operator // ভাগ করে দশমিক অংশ বাদ দিয়ে পূর্ণ ভাগফল দেয়। একে floor division বলে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "floor_division.py",
+          "code": "total_taka = 10\npeople = 3\n\neach_gets = total_taka // people\nprint(each_gets)\nprint(type(each_gets))",
+          "expectedOutput": "3\n<class 'int'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "10 কে 3 দিয়ে ভাগ করলে দশমিকে আসে 3.333..., কিন্তু // দিয়েছে 3। অর্থাৎ প্রত্যেকে পূর্ণ 3 টাকা পাবে। যেহেতু দুই পাশেই int ছিল, ফলও int এসেছে।"
+        },
+        {
+          "type": "trace",
+          "title": "/ বনাম //",
+          "columns": ["Expression", "ফল", "ধরন/ব্যাখ্যা"],
+          "rows": [
+            ["10 / 3", "3.3333333333333335", "float — সাধারণ ভাগ"],
+            ["10 // 3", "3", "int — পূর্ণ ভাগফল"],
+            ["10 / 2", "5.0", "float — / সবসময় float দেয়"],
+            ["10 // 2", "5", "int — পূর্ণ ভাগফল"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোনটা দরকার ভাবুন",
+          "text": "দশমিক সঠিকতা দরকার হলে / ব্যবহার করুন। পূর্ণ সংখ্যা ভাগফল দরকার হলে // ব্যবহার করুন। ভুল operator নিলে হিসাবের অর্থ বদলে যাবে।"
+        },
+        {
+          "type": "quiz",
+          "question": "print(17 // 5) এর আউটপুট কী?",
+          "options": [
+            "3.4",
+            "3",
+            "2",
+            "4"
+          ],
+          "correctIndex": 1,
+          "explanation": "// পূর্ণ ভাগফল দেয়। 17-এর মধ্যে 5 যায় 3 বার (3*5=15), বাকি 2 থাকে। তাই ফল 3।"
+        }
+      ]
+    },
+    {
+      "id": "modulus",
+      "title": "% — Modulus (ভাগশেষ)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Modulus operator % ভাগশেষ (remainder) দেয়। উপরের উদাহরণেই: 10 টাকা 3 জনে পূর্ণ 3 টাকা করে দিলে মোট 9 টাকা গেল, বাকি থাকে 1 টাকা। এই 1-টাই হলো remainder।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "remainder.py",
+          "code": "total_taka = 10\npeople = 3\n\neach_gets = total_taka // people\nremaining = total_taka % people\n\nprint(\"প্রত্যেকে পাবে:\", each_gets)\nprint(\"বাকি থাকবে:\", remaining)",
+          "expectedOutput": "প্রত্যেকে পাবে: 3\nবাকি থাকবে: 1",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "% খুব কাজে লাগে যখন জানতে চাই কোনো সংখ্যা অন্য সংখ্যা দিয়ে নিঃশেষে ভাগ যায় কি না। নিঃশেষে ভাগ গেলে remainder হয় 0।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "divisible.py",
+          "code": "number = 12\n\nprint(number % 3)\nprint(number % 5)",
+          "expectedOutput": "0\n2",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "12 % 3 হলো 0, মানে 12 কে 3 দিয়ে নিঃশেষে ভাগ করা যায়। 12 % 5 হলো 2, মানে 5 দিয়ে ভাগ করলে 2 বাকি থাকে। পরে comparison operator শিখলে আমরা এই ফল দিয়ে জোড়/বিজোড় বা বিভাজ্যতা পরীক্ষা করব।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "মনে রাখার সহজ উপায়",
+          "text": "// জিজ্ঞেস করে ‘কতবার যাবে?’ আর % জিজ্ঞেস করে ‘কত বাকি থাকবে?’ — একই ভাগের দুইটি দরকারি তথ্য।"
+        },
+        {
+          "type": "quiz",
+          "question": "print(20 % 6) এর আউটপুট কী?",
+          "options": [
+            "3",
+            "2",
+            "6",
+            "0"
+          ],
+          "correctIndex": 1,
+          "explanation": "6 তিনবার গেলে 18 হয়, 20-18 = 2 বাকি থাকে। তাই 20 % 6 এর ফল 2।"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "** — Exponent (ঘাত/Power)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Exponent operator ** দিয়ে ঘাত হিসাব করা হয়। যেমন 2 এর ঘাত 3 মানে 2 * 2 * 2 = 8। Python-এ এটি লিখি 2 ** 3।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "power.py",
+          "code": "print(2 ** 3)\nprint(5 ** 2)\nprint(10 ** 3)",
+          "expectedOutput": "8\n25\n1000",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "গণিতে ^ অনেক সময় ঘাত বোঝাতে দেখা যায়, কিন্তু Python-এ ঘাত হলো **। ^ Python-এ অন্য একটি operator (bitwise) — যেটি এই কোর্সের beginners-এর জন্য দরকার নেই।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "area_square.py",
+          "code": "side = 4\narea = side ** 2\n\nprint(\"বর্গের ক্ষেত্রফল:\", area)",
+          "expectedOutput": "বর্গের ক্ষেত্রফল: 16",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সাধারণ ভুল: ^ ব্যবহার",
+          "text": "ঘাতের জন্য 2 ^ 3 লিখবেন না; Python-এ সঠিক হলো 2 ** 3। ^ লিখলে Python error দেবে না কিন্তু ভুল ফল দেবে, তাই এই ভুলটা ধরতে একটু বেশি সতর্ক থাকতে হয়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের অনুশীলনগুলো Chapter 2-এর variable/arithmetic জ্ঞান এবং এই পাঠের নতুন operator ব্যবহার করে করুন।"
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · ভাগফল ও ভাগশেষ",
+          "description": "একটি variable minutes = 135 ধরুন। এটিকে ঘণ্টা ও মিনিটে ভাগ করুন (1 ঘণ্টা = 60 মিনিট)। পূর্ণ ঘণ্টার জন্য // এবং বাকি মিনিটের জন্য % ব্যবহার করুন।",
+          "difficulty": "basic",
+          "starterCode": "minutes = 135\n\nhours = minutes // 60\nremaining_minutes = minutes % 60\n\nprint(\"ঘণ্টা:\", hours)\nprint(\"মিনিট:\", remaining_minutes)",
+          "hints": [
+            "// দিয়ে দেখুন 60 কতবার যায়, % দিয়ে দেখুন কত বাকি থাকে।",
+            "135 মিনিট = 2 ঘণ্টা 15 মিনিট হওয়া উচিত।"
+          ],
+          "checklist": [
+            "// ব্যবহার করে ঘণ্টা বের করেছি",
+            "% ব্যবহার করে বাকি মিনিট বের করেছি",
+            "আউটপুট 2 ঘণ্টা 15 মিনিট দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · জোড়/বিজোড়ের সংকেত",
+          "description": "number = 17 নিয়ে number % 2 বের করে প্রিন্ট করুন। তারপর number পরিবর্তন করে 24 করুন এবং আবার ফল দেখুন। (remainder 0 মানে জোড়, 1 মানে বিজোড় — এটি মনে রাখুন।)",
+          "difficulty": "basic",
+          "starterCode": "number = 17\nremainder = number % 2\nprint(\"সংখ্যা:\", number)\nprint(\"2 দিয়ে ভাগশেষ:\", remainder)",
+          "hints": [
+            "বিজোড় সংখ্যাকে 2 দিয়ে ভাগ করলে remainder 1 থাকে।",
+            "জোড় সংখ্যাকে 2 দিয়ে ভাগ করলে remainder 0 থাকে।"
+          ],
+          "checklist": [
+            "17-এর জন্য remainder 1 পেয়েছি",
+            "24 দিয়ে বদলে remainder 0 পেয়েছি",
+            "% operator ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · ঘাত দিয়ে হিসাব",
+          "description": "একটি সংখ্যার বর্গ (square) এবং ঘন (cube) বের করুন। number = 5 হলে বর্গ 25 এবং ঘন 125 হওয়া উচিত।",
+          "difficulty": "basic",
+          "starterCode": "number = 5\n\nsquare = number ** 2\ncube = number ** 3\n\nprint(\"বর্গ:\", square)\nprint(\"ঘন:\", cube)",
+          "hints": [
+            "বর্গ মানে power 2, ঘন মানে power 3।",
+            "** ব্যবহার করুন, ^ নয়।"
+          ],
+          "checklist": [
+            "** দিয়ে বর্গ বের করেছি",
+            "** দিয়ে ঘন বের করেছি",
+            "ফল 25 এবং 125 এসেছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "// হলো floor division — এটি ভাগের পূর্ণ ভাগফল দেয়।",
+    "% হলো modulus — এটি ভাগশেষ (remainder) দেয়; নিঃশেষে ভাগ গেলে ফল 0 হয়।",
+    "** হলো exponent operator — ঘাত/power হিসাব করে; ^ ঘাত নয়।",
+    "/ সবসময় float দেয়, আর // পূর্ণ ভাগফল দেয় — সমস্যার ধরন দেখে সঠিকটি বেছে নিন।"
+  ],
+  "tasks": [
+    "মিনিটকে ঘণ্টা-মিনিটে রূপান্তর করার প্রোগ্রামটি নিজে টাইপ করে চালান",
+    "একটি সংখ্যা নিয়ে //, %, ** তিনটি operator-এর ফল আলাদা লাইনে দেখান",
+    "ইচ্ছাকৃতভাবে 2 ^ 3 লিখে দেখুন ফল 8 হয় কি না (হবে না) — তারপর ** দিয়ে ঠিক করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "নিচের কোনটি 7 এর বর্গ বের করার সঠিক Python কোড?",
+      "options": [
+        "7 ^ 2",
+        "7 * * 2",
+        "7 ** 2",
+        "7 // 2"
+      ],
+      "correctIndex": 2,
+      "explanation": "Python-এ ঘাতের operator হলো **। তাই 7 ** 2 এর ফল 49। ^ Python-এ ঘাত নয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "25 % 4 এর ফল কী?",
+      "options": [
+        "6",
+        "1",
+        "4",
+        "6.25"
+      ],
+      "correctIndex": 1,
+      "explanation": "4 ছয়বার গেলে 24 হয়, 25-24 = 1 বাকি থাকে। তাই 25 % 4 হলো 1।"
+    }
+  ],
+  "status": "published"
+}

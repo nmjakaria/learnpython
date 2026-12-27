@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "slug": "logical-and-assignment",
+  "title": "পাঠ ৩ · Logical ও Assignment Operators",
+  "subtitle": "and, or, not দিয়ে যুক্তি এবং += দিয়ে ছোট করে variable আপডেট",
+  "estimatedMinutes": 24,
+  "prerequisites": [
+    "পাঠ ২ · Comparison Operators"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Comparison operator দিয়ে আমরা একটি শর্ত পরীক্ষা করতে পারি, যেমন age >= 18। কিন্তু বাস্তব জীবনে একাধিক শর্ত একসাথে লাগে: বয়স 18 বা তার বেশি এবং সাথে ID আছে কি না? এই ধরনের যুক্তি (logic) লেখার জন্য Python-এ আছে logical operator।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠের দ্বিতীয় অংশে দেখব assignment operator-এর ছোট রূপগুলো। Chapter 2-এ আমরা score = score + 5 লিখেছিলাম; Python-এ এটা আরও ছোট করে score += 5 লেখা যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের দুইটি অংশ",
+      "text": "Logical operators (and, or, not) একাধিক True/False মান মিলিয়ে ফল দেয়। Assignment operators (+=, -=, *=, /=, %=) variable আপডেটের ছোট লেখা।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "logical-basics",
+      "title": "and, or, not — তিনটি logical operator",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python-এ তিনটি logical operator আছে: and, or, not। এরা Boolean মান নিয়ে কাজ করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "logical_basic.py",
+          "code": "print(True and True)\nprint(True and False)\nprint(True or False)\nprint(False or False)\nprint(not True)\nprint(not False)",
+          "expectedOutput": "True\nFalse\nTrue\nFalse\nFalse\nTrue",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "Logical operator-এর নিয়ম",
+          "columns": ["Operator", "কখন True", "উদাহরণ", "ফল"],
+          "rows": [
+            ["and", "দুই পাশই True হলে", "True and True", "True"],
+            ["or", "যেকোনো এক পাশ True হলেই", "True or False", "True"],
+            ["not", "মানটি উল্টে দেয়", "not True", "False"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "and মানে ‘দুটোই হতে হবে’। or মানে ‘একটা হলেই হবে’। not মানে ‘উল্টোটা’। এখন comparison-এর সাথে মিশিয়ে দেখি।"
+        }
+      ]
+    },
+    {
+      "id": "logical-with-comparison",
+      "title": "Comparison-এর সাথে logical operator",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "logical_compare.py",
+          "code": "age = 20\nhas_id = True\n\nprint(age >= 18 and has_id)\nprint(age >= 18 and False)\nprint(age < 18 or has_id)\nprint(not has_id)",
+          "expectedOutput": "True\nFalse\nTrue\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম লাইনে দুটো শর্তই True: age >= 18 সত্য, has_id-ও True। তাই and-এর ফল True। দ্বিতীয়টায় দ্বিতীয় অংশ False, তাই and হয়েছে False। তৃতীয়টায় age < 18 মিথ্যা কিন্তু has_id True — or-এ একটিই যথেষ্ট, তাই True।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "range_check.py",
+          "code": "marks = 75\n\nprint(marks >= 0 and marks <= 100)\nprint(marks >= 80 and marks <= 100)",
+          "expectedOutput": "True\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এই pattern-টি খুব কাজে লাগে: কোনো মান একটি সীমার মধ্যে আছে কিনা দেখা। 75 কি 0 থেকে 100-এর মধ্যে? হ্যাঁ। 75 কি 80 থেকে 100-এর মধ্যে? না।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সাধারণ ভুল",
+          "text": "`marks >= 0 and <= 100` লেখা যাবে না — Python বুঝবে না বাম পাশে কী তুলনা হবে। প্রতিটি তুলনা সম্পূর্ণ লিখতে হবে: `marks >= 0 and marks <= 100`।"
+        },
+        {
+          "type": "quiz",
+          "question": "age = 16 এবং has_permission = True হলে, age >= 18 or has_permission এর ফল কী?",
+          "options": [
+            "True",
+            "False",
+            "Error",
+            "None"
+          ],
+          "correctIndex": 0,
+          "explanation": "age >= 18 মিথ্যা, কিন্তু has_permission True। or মানে যেকোনো একটি True হলেই পুরো ফল True।"
+        }
+      ]
+    },
+    {
+      "id": "assignment-operators",
+      "title": "Assignment operators: +=, -=, *=, /=, %=",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chapter 2-এ আমরা লিখেছিলাম score = score + 5। এটি ঠিক আছে, কিন্তু Python-এ ছোট করে score += 5 লেখা যায়। দুটো একই কাজ করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "augmented.py",
+          "code": "score = 10\nscore += 5\nprint(score)\n\nscore -= 3\nprint(score)\n\nscore *= 2\nprint(score)",
+          "expectedOutput": "15\n12\n24",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "ছোট লেখা ও পূর্ণ লেখা",
+          "columns": ["ছোট লেখা", "পূর্ণ অর্থ", "কী হয়"],
+          "rows": [
+            ["score += 5", "score = score + 5", "5 যোগ হয়"],
+            ["score -= 3", "score = score - 3", "3 বিয়োগ হয়"],
+            ["score *= 2", "score = score * 2", "2 দিয়ে গুণ হয়"],
+            ["score /= 2", "score = score / 2", "2 দিয়ে ভাগ হয়"],
+            ["score %= 2", "score = score % 2", "ভাগশেষ রাখা হয়"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণে /= ও %= দেখানো হলো:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "more_augmented.py",
+          "code": "total = 20\ntotal /= 4\nprint(total)\n\nnumber = 17\nnumber %= 5\nprint(number)",
+          "expectedOutput": "5.0\n2",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "total /= 4 মানে total = total / 4। যেহেতু / ব্যবহার হয়েছে, ফল float হয়েছে (5.0)। number %= 5 মানে number = number % 5, তাই ভাগশেষ 2 এসেছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কোনটা লিখবেন?",
+          "text": "দুটোই সঠিক। নতুন অবস্থায় পূর্ণ লেখা (score = score + 5) বেশি পরিষ্কার হতে পারে। একটু অভ্যস্ত হলে += ছোট ও পরিচ্ছন্ন লাগে।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · logical ফল বের করুন",
+          "description": "নিচের variableগুলো দিয়ে তিনটি logical expression প্রিন্ট করুন: (a) age কমপক্ষে 18 এবং has_ticket True, (b) age 18-এর কম অথবা has_ticket True, (c) has_ticket নয়।",
+          "difficulty": "basic",
+          "starterCode": "age = 17\nhas_ticket = True\n\nprint(age >= 18 and has_ticket)\nprint(age < 18 or has_ticket)\nprint(not has_ticket)",
+          "hints": [
+            "and-এ দুই পাশই True হতে হবে।",
+            "not True হবে False।"
+          ],
+          "checklist": [
+            "and, or, not তিনটিই ব্যবহার করেছি",
+            "ফলগুলো অনুমান করে মিলিয়েছি",
+            "age বা has_ticket বদলে ফল কীভাবে বদলায় দেখেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · স্কোর আপডেট",
+          "description": "score = 50 থেকে শুরু করুন। তারপর += দিয়ে 10 যোগ করুন, -= দিয়ে 5 কমান, *= দিয়ে 2 গুণ করুন। প্রতিটি ধাপের পর score প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "score = 50\nprint(score)\n\nscore += 10\nprint(score)\n\nscore -= 5\nprint(score)\n\nscore *= 2\nprint(score)",
+          "hints": [
+            "প্রতিটি লাইন আগের score-এর উপর কাজ করবে।",
+            "শেষ ফল 110 হওয়া উচিত (50 -> 60 -> 55 -> 110)।"
+          ],
+          "checklist": [
+            "+=, -=, *= ব্যবহার করেছি",
+            "প্রতিটি ধাপের পর প্রিন্ট করেছি",
+            "শেষ ফল 110 পেয়েছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · সীমার মধ্যে আছে কিনা",
+          "description": "temperature = 32 দিন। এটি 30 থেকে 40-এর মধ্যে (দুই প্রান্তসহ) আছে কিনা একটি comparison + and expression দিয়ে প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "temperature = 32\n\nis_in_range = temperature >= 30 and temperature <= 40\nprint(is_in_range)",
+          "hints": [
+            "দুটি তুলনা দরকার: একবার >= 30, একবার <= 40।",
+            "দুটি তুলনা and দিয়ে জুড়ুন।"
+          ],
+          "checklist": [
+            "দুটি comparison ব্যবহার করেছি",
+            "and দিয়ে যুক্ত করেছি",
+            "temperature বদলে ফল পরীক্ষা করেছি"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "and দুটো শর্তই True হলে True দেয়; or যেকোনো একটি True হলে True দেয়; not ফল উল্টে দেয়।",
+    "Comparison-এর সাথে logical operator ব্যবহার করে একাধিক শর্ত একসাথে পরীক্ষা করা যায়।",
+    "প্রতিটি comparison সম্পূর্ণ লিখতে হয়: marks >= 0 and marks <= 100।",
+    "+=, -=, *=, /=, %= হলো assignment operator-এর ছোট রূপ; এগুলো variable আপডেট করে।"
+  ],
+  "tasks": [
+    "and, or, not দিয়ে নিজের তিনটি expression লিখে ফল দেখান",
+    "একটি score variable-এ +=, -=, *= ব্যবহার করে আপডেট করুন",
+    "একটি সংখ্যা নির্দিষ্ট range-এর মধ্যে আছে কিনা expression লিখে দেখুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "not (5 > 3) এর ফল কী?",
+      "options": [
+        "True",
+        "False",
+        "5",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "5 > 3 হলো True। not True মানে উল্টো, তাই ফল False।"
+    },
+    {
+      "type": "quiz",
+      "question": "x = 10; x *= 3; print(x) এর আউটপুট কী?",
+      "options": [
+        "13",
+        "30",
+        "10",
+        "3"
+      ],
+      "correctIndex": 1,
+      "explanation": "x *= 3 মানে x = x * 3। 10 * 3 = 30, তাই x এখন 30।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোন expression-টি সঠিকভাবে পরীক্ষা করে যে n, 1 থেকে 10-এর মধ্যে?",
+      "options": [
+        "n >= 1 and <= 10",
+        "n >= 1 and n <= 10",
+        "n >= 1 or n <= 10",
+        "1 >= n <= 10"
+      ],
+      "correctIndex": 1,
+      "explanation": "প্রতিটি পাশ সম্পূর্ণ comparison হতে হবে: n >= 1 এবং n <= 10। দুইটি শর্তই সত্য হতে হবে বলে and ব্যবহার করা হয়েছে। প্রথম option-এ ডান পাশে n নেই, তাই ভুল।"
+    }
+  ],
+  "status": "published"
+}

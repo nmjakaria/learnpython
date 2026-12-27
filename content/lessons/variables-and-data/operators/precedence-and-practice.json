@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "slug": "precedence-and-practice",
+  "title": "পাঠ ৪ · Precedence, Expression পড়া ও একীভূত অনুশীলন",
+  "subtitle": "কোন operator আগে কাজ করে, বন্ধনীর শক্তি, এবং Chapter 3-এর সব ধারণা একসাথে",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ৩ · Logical ও Assignment Operators"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "আপনি এখন arithmetic, comparison, logical এবং assignment operator চেনেন। কিন্তু একটি expression-এ যখন একাধিক operator থাকে, Python কোনটা আগে করবে? Chapter 2-এ আমরা দেখেছিলাম গুণ/ভাগ আগে হয়; এখন পুরো ছবিটা পরিষ্কার করব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে precedence (অগ্রাধিকার) বুঝব, বন্ধনী দিয়ে expression স্পষ্ট করব, সাধারণ ভুল দেখব, এবং Chapter 3-এর সব ধারণা দিয়ে ছোট বাস্তব সমস্যা সমাধান করব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "সহজ নিয়ম",
+      "text": "জটিল expression মুখস্থ করার চেয়ে বন্ধনী () ব্যবহার করা ভালো। বন্ধনী কোডের অর্থ পরিষ্কার করে এবং ভুল কমায়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "precedence",
+      "title": "Operator precedence: কে আগে কাজ করে",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python নির্দিষ্ট অগ্রাধিকার (precedence) অনুসারে operator চালায়। Chapter 2 থেকে আপনি জানেন * এবং / আগে হয়, + এবং - পরে। এর সাথে নতুন operator যোগ করলে সাধারণ ক্রমটা এমন দাঁড়ায়:"
+        },
+        {
+          "type": "trace",
+          "title": "এই অধ্যায়ে শেখা operator-এর অগ্রাধিকার (উপর = আগে)",
+          "columns": ["অগ্রাধিকার", "Operator", "উদাহরণ"],
+          "rows": [
+            ["১ (সবচেয়ে আগে)", "() বন্ধনী", "(2 + 3) * 4"],
+            ["২", "** ঘাত", "2 ** 3 * 2"],
+            ["৩", "*, /, //, %", "10 + 6 % 4"],
+            ["৪", "+, -", "10 - 3 + 2"],
+            ["৫", "==, !=, >, <, >=, <=", "5 + 2 == 7"],
+            ["৬", "not", "not True"],
+            ["৭", "and", "True and False or True"],
+            ["৮", "or", "True or False"]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "precedence_demo.py",
+          "code": "print(2 + 3 * 4)\nprint((2 + 3) * 4)\nprint(2 ** 3 * 2)\nprint(10 + 6 % 4)",
+          "expectedOutput": "14\n20\n16\n12",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম লাইনে 3*4 আগে হয়েছে। দ্বিতীয়তে বন্ধনী আগে। তৃতীয়তে ** আগে: 2**3 = 8, তারপর 8*2 = 16। চতুর্থতে % আগে: 6%4 = 2, তারপর 10+2 = 12।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Parentheses ব্যবহার করুন",
+          "text": "এক লাইনে অনেক operator থাকলে পাঠকের বুঝতে কষ্ট হয়। আপনি কী আগে চাইছেন বন্ধনী দিয়ে বলে দিন। সঠিক হলেও অস্পষ্ট expression এড়ানো ভালো অভ্যাস।"
+        }
+      ]
+    },
+    {
+      "id": "reading-expressions",
+      "title": "Expression পড়ার অনুশীলন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি mixed expression পড়ার সময় ধাপে ধাপে ভাঙুন। নিচের উদাহরণটি দেখুন:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "mixed_expression.py",
+          "code": "result = 10 + 2 * 3 == 16\nprint(result)",
+          "expectedOutput": "True",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "ধাপে ধাপে মূল্যায়ন",
+          "columns": ["ধাপ", "Expression", "কারণ"],
+          "rows": [
+            ["১", "2 * 3 = 6", "* এর অগ্রাধিকার বেশি"],
+            ["২", "10 + 6 = 16", "তারপর +"],
+            ["৩", "16 == 16 = True", "সবশেষে comparison"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "আরেকটি উদাহরণ যেখানে logical operator আছে:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "mixed_logical.py",
+          "code": "age = 20\nscore = 75\n\nresult = age >= 18 and score >= 60\nprint(result)",
+          "expectedOutput": "True",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে প্রথমে দুটি comparison আলাদা করে হিসাব হয়: age >= 18 হলো True, score >= 60 হলো True। তারপর and দুটো True মিলিয়ে True দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল ও সমাধান",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "= এবং == গুলিয়ে ফেলা: মান দিতে =, তুলনা করতে ==।",
+            "/ এবং // গুলিয়ে ফেলা: / সবসময় float দেয়, // পূর্ণ ভাগফল দেয়।",
+            "% কে ভাগফল ভাবা: % দেয় ভাগশেষ, ভাগফল নয়।",
+            "** এর বদলে ^ লেখা: Python-এ ঘাত হলো **।",
+            "and/or-এ অসম্পূর্ণ comparison: `x > 0 and < 10` ভুল; `x > 0 and x < 10` সঠিক।",
+            "বন্ধনী না দিয়ে জটিল expression লেখা: ফল technically সঠিক হতে পারে, কিন্তু পড়া কঠিন হয় এবং ভুল হওয়ার ঝুঁকি বাড়ে।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "mistake_fix.py",
+          "code": "number = 9\n\n# ভুল চিন্তা এড়িয়ে সঠিক পরীক্ষা\nremainder = number % 2\nprint(\"ভাগশেষ:\", remainder)\nprint(\"জোড় কি না:\", remainder == 0)\nprint(\"বিজোড় কি না:\", remainder != 0)",
+          "expectedOutput": "ভাগশেষ: 1\nজোড় কি না: False\nবিজোড় কি না: True",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে % দিয়ে ভাগশেষ বের করে তারপর == দিয়ে তুলনা করা হয়েছে। একটি operator-এর ফল আরেকটি operator-এ ব্যবহার — এভাবেই ছোট ছোট অংশ মিলিয়ে বড় সমাধান তৈরি হয়।"
+        }
+      ]
+    },
+    {
+      "id": "integrated-practice",
+      "title": "একীভূত অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · Expression-এর ফল বলুন",
+          "description": "নিচের কোড চালানোর আগে ফল অনুমান করুন। তারপর চালিয়ে দেখুন।",
+          "difficulty": "basic",
+          "starterCode": "print(5 + 2 * 3)\nprint((5 + 2) * 3)\nprint(20 // 3)\nprint(20 % 3)\nprint(2 ** 4)",
+          "hints": [
+            "প্রথম লাইনে গুণ আগে হবে।",
+            "// ভাগফল, % ভাগশেষ, ** ঘাত।"
+          ],
+          "checklist": [
+            "পাঁচটি লাইনের ফল আগেই অনুমান করেছি",
+            "ভুল অনুমান হলে কারণ বুঝেছি",
+            "precedence নিয়ম মিলিয়েছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · সেকেন্ডকে মিনিট-সেকেন্ডে",
+          "description": "total_seconds = 200 হলে কত মিনিট ও কত সেকেন্ড হয় বের করুন। তারপর মিনিট 1-এর বেশি এবং সেকেন্ড 0-এর বেশি কি না তা comparison দিয়ে দেখান।",
+          "difficulty": "basic",
+          "starterCode": "total_seconds = 200\n\nminutes = total_seconds // 60\nseconds = total_seconds % 60\n\nprint(\"মিনিট:\", minutes)\nprint(\"সেকেন্ড:\", seconds)\nprint(minutes > 1)\nprint(seconds > 0)",
+          "hints": [
+            "200 সেকেন্ড = 3 মিনিট 20 সেকেন্ড।",
+            "// ও % একসাথে ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "মিনিট ও সেকেন্ড সঠিক পেয়েছি",
+            "comparison দুটি কাজ করছে",
+            "operator precedence নিয়ে কোনো ভুল হয়নি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · নম্বর আপডেট",
+          "description": "price = 500 থেকে শুরু করুন। 10% ছাড় মানে price থেকে price-এর 10 ভাগের 1 বাদ দিতে হবে। discount এবং final_price বের করুন। (শুধু arithmetic ব্যবহার করুন।)",
+          "difficulty": "basic",
+          "starterCode": "price = 500\ndiscount = price * 10 / 100\nfinal_price = price - discount\n\nprint(\"ছাড়:\", discount)\nprint(\"চূড়ান্ত দাম:\", final_price)",
+          "hints": [
+            "10% মানে 10/100 অংশ।",
+            "500 এর 10% হলো 50, তাই চূড়ান্ত দাম 450.0 হবে (/ ব্যবহারে float আসতে পারে)।"
+          ],
+          "checklist": [
+            "discount সঠিকভাবে বের করেছি",
+            "final_price সঠিক",
+            "হিসাবের ক্রম বুঝেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · Mini Score Calculator",
+          "description": "দুটি পরীক্ষার নম্বর নিয়ে মোট, গড়, পাশ করেছে কিনা (গড় >= 40), এবং দুটি নম্বরই 33 বা তার বেশি কিনা — এই ফলগুলো বের করুন। কোনো if/loop ব্যবহার করবেন না, শুধু operator ব্যবহার করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "mark1 = 55\nmark2 = 45\n\n# মোট ও গড়\ntotal = mark1 + mark2\naverage = total / 2\n\n# comparison/logical ফল\nis_average_pass = average >= 40\nboth_above_33 = mark1 >= 33 and mark2 >= 33\n\nprint(\"মোট:\", total)\nprint(\"গড়:\", average)\nprint(\"গড়ে পাস:\", is_average_pass)\nprint(\"দুটিতেই 33+:\", both_above_33)",
+          "hints": [
+            "গড় বের করতে বন্ধনী দিন: (mark1 + mark2) / 2।",
+            "and ব্যবহার করুন কারণ দুটো শর্তই সত্য হতে হবে।",
+            "mark2 বদলে 20 করে দেখুন both_above_33 কী হয়।"
+          ],
+          "checklist": [
+            "মোট ও গড় সঠিক",
+            "average >= 40 ব্যবহার করেছি",
+            "and দিয়ে দুটি আলাদা comparison জুড়েছি",
+            "কোনো if/loop ব্যবহার করিনি",
+            "মান বদলে ফল পরীক্ষা করেছি"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "অধ্যায় শেষ: এরপর কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আপনি Chapter 3 শেষ করলেন। এখন আপনি Python-এর গুরুত্বপূর্ণ operatorগুলো চিনেন: arithmetic (//, %, ** সহ), comparison, logical, assignment, এবং precedence।"
+        },
+        {
+          "type": "paragraph",
+          "text": "এই অধ্যায়ে আপনি True/False ফল বের করতে শিখেছেন। পরের অধ্যায়ে শর্ত (Conditions) শিখবেন — যেখানে এই True/False ব্যবহার করে প্রোগ্রাম সিদ্ধান্ত নেবে: কোন পরিস্থিতিতে কোন কাজ করবে। সেটিই হবে এই কোর্সের পরবর্তী ধাপ।"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Python operator precedence মেনে expression হিসাব করে; বন্ধনী () দিলে আপনার নির্ধারিত ক্রমেই কাজ হয়।",
+    "** তারপর *, /, //, % তারপর +, - তারপর comparison তারপর not/and/or — এই ক্রম মনে রাখলে সাহায্য হয়।",
+    "একই সমস্যায় // ও % একসাথে কাজে লাগে (ভাগফল ও ভাগশেষ), আর comparison + logical দিয়ে সিদ্ধান্তের ভিত্তি তৈরি হয়।",
+    "জটিল expression ভেঙে ছোট variable-এ রাখলে কোড পড়া ও debug করা সহজ হয়।"
+  ],
+  "tasks": [
+    "একটি expression লিখুন যেখানে +, *, ** তিনটাই আছে এবং বন্ধনী দিয়ে ফল বদলান",
+    "দুটি নম্বর দিয়ে গড়, pass/fail Boolean, এবং both-above-threshold Boolean বের করুন",
+    "Chapter 3-এর quiz গুলো আবার নিজে উত্তর করার চেষ্টা করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "print(2 ** 3 * 2) এর আউটপুট কী?",
+      "options": [
+        "64",
+        "16",
+        "12",
+        "256"
+      ],
+      "correctIndex": 1,
+      "explanation": "** এর অগ্রাধিকার *-এর চেয়ে বেশি। তাই আগে 2 ** 3 = 8, তারপর 8 * 2 = 16। (2 ** (3*2) হলে 64 হতো, কিন্তু Python সেটি করে না।)"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোনটি 15 সংখ্যাটি 2 দিয়ে বিজোড় কিনা দেখার সঠিক উপায়?",
+      "options": [
+        "15 // 2 == 1",
+        "15 % 2 != 0",
+        "15 / 2 == 7",
+        "15 ** 2 != 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "বিজোড় সংখ্যাকে 2 দিয়ে ভাগ করলে remainder 0 হয় না। 15 % 2 এর ফল 1, আর 1 != 0 সত্য। তাই এটি সঠিক পরীক্ষা।"
+    },
+    {
+      "type": "quiz",
+      "question": "score = 10; score += 5; score *= 2 — শেষে score কত?",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "17"
+      ],
+      "correctIndex": 2,
+      "explanation": "প্রথমে score = 10। তারপর score += 5 হলে score = 15। তারপর score *= 2 হলে score = 30। assignment operator আগের মানের উপর কাজ করে।"
+    }
+  ],
+  "status": "published"
+}

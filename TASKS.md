@@ -2,7 +2,7 @@
 
 > Legend: `[x]` completed · `[~]` in progress / partial · `[ ]` not started
 >
-> **Current phase:** Phase 0–2 completed; **Phase 3 in progress (Chapter 2 completed; Chapters 3+ not started)**. Do not start the next chapter/phase without explicit approval (`AGENTS.md`).
+> **Current phase:** Phase 0–2 completed; **Phase 3 in progress (Chapters 2–3 completed; Chapter 4+ not started)**. Do not start the next chapter/phase without explicit approval (`AGENTS.md`).
 
 ---
 
@@ -66,12 +66,14 @@
 
 ## Phase 3 — Curriculum Expansion `[~]`
 
-- [ ] **STOP at boundary** until explicit approval from project owner. (Chapter 2 done; next chapter requires explicit approval.)
+- [ ] **STOP at boundary** until explicit approval from project owner. (Chapters 2–3 done; next chapter requires explicit approval.)
 - [x] Author Chapter 2 (`variables-and-data/variables` — "অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা") using `docs/chapter-template.md`: 5 published lessons, 16 exercises (including 1 challenge), 23 quizzes with explanations, 28 verified Python code blocks with `expectedOutput` + 16 syntactically valid Python starter snippets.
 - [x] Replace `variables-intro.json` placeholder with real published lessons; update `content/curriculum.json` and `lib/content/index.ts`.
-- [ ] Continue chapters in `docs/curriculum.md` order: Operators → Conditions → Loops → Lists/Tuples/Dicts → Strings → Functions → Recursion & Algorithmic Thinking → File I/O → Debugging & Error Handling.
+- [x] Author Chapter 3 (`variables-and-data/operators` — "অধ্যায় ৩ · অপারেটর") using `docs/chapter-template.md`: 4 published lessons, 13 exercises (including 1 challenge), 14 quizzes with explanations, 19 verified Python code blocks with `expectedOutput` + 13 syntactically valid Python starter snippets.
+- [ ] Continue chapters in `docs/curriculum.md` order: Conditions → Loops → Lists/Tuples/Dicts → Strings → Functions → Recursion & Algorithmic Thinking → File I/O → Debugging & Error Handling.
 - [x] Chapter 2 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified, integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
-- [x] Chapter 1 (`foundation/getting-started`) unchanged and still builds/renders.
+- [x] Chapter 3 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch2 last -> Ch3 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
+- [x] Chapter 1 (`foundation/getting-started`) and Chapter 2 (`variables-and-data/variables`) unchanged and still build/render.
 
 ## Phase 4 — Interactive Python Runtime `[ ]`
 

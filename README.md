@@ -14,9 +14,10 @@ A Bengali-language, beginner-friendly Python learning platform built with Next.j
 | Phase 3 — Curriculum Expansion | 🚧 In progress |
 | Chapter 1 — শুরুর পথ (`foundation/getting-started`) | ✅ Complete |
 | Chapter 2 — ভ্যারিয়েবল ও ডেটা (`variables-and-data/variables`) | ✅ Complete |
-| Chapter 3+ | ⛔ Not yet implemented |
+| Chapter 3 — অপারেটর (`variables-and-data/operators`) | ✅ Complete |
+| Chapter 4+ | ⛔ Not yet implemented |
 
-**Current learning content:** 2 completed chapters, 8 published lessons, 22 exercises (including challenges), 35 quizzes with explanations, and 39 verified Python code examples (plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
+**Current learning content:** 3 completed chapters, 12 published lessons, 35 exercises (including challenges), 49 quizzes with explanations, and 58 verified Python code examples (plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
 
 Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, remaining chapters, and the final capstone project are **not implemented yet**.
 
@@ -26,6 +27,7 @@ Planned platform features such as interactive Python execution, auto-grading, ri
 |---|---|---:|---|---|
 | অধ্যায় ১ · শুরুর পথ | মডিউল ১ · ভিত্তি (Foundation) | 3 | Programming কী/কেন, Python কেন, setup/`python --version`/`.py` run, `print()`, string, comment, common beginner mistakes | ✅ Published |
 | অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | Variable, assignment, naming rules, `int`/`float`/`str`/`bool`, `type()`, `input()`, type conversion, basic arithmetic, common mistakes, integrated practice | ✅ Published |
+| অধ্যায় ৩ · অপারেটর | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 4 | Arithmetic (`//`, `%`, `**`), comparison (`==`, `!=`, `>`, `<`, `>=`, `<=`), logical (`and`, `or`, `not`), assignment (`+=` etc.), precedence, expression reading | ✅ Published |
 
 ## What the platform includes today
 

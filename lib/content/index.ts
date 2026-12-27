@@ -7,6 +7,10 @@ import basicDataTypesLesson from "@/content/lessons/variables-and-data/variables
 import inputAndConversionLesson from "@/content/lessons/variables-and-data/variables/input-and-conversion.json";
 import workingWithNumbersLesson from "@/content/lessons/variables-and-data/variables/working-with-numbers.json";
 import commonMistakesAndPracticeLesson from "@/content/lessons/variables-and-data/variables/common-mistakes-and-practice.json";
+import arithmeticOperatorsLesson from "@/content/lessons/variables-and-data/operators/arithmetic-operators.json";
+import comparisonOperatorsLesson from "@/content/lessons/variables-and-data/operators/comparison-operators.json";
+import logicalAndAssignmentLesson from "@/content/lessons/variables-and-data/operators/logical-and-assignment.json";
+import precedenceAndPracticeLesson from "@/content/lessons/variables-and-data/operators/precedence-and-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -48,6 +52,14 @@ const LESSONS: Record<string, LessonDocument> = {
     workingWithNumbersLesson as LessonDocument,
   "variables-and-data/variables/common-mistakes-and-practice":
     commonMistakesAndPracticeLesson as LessonDocument,
+  "variables-and-data/operators/arithmetic-operators":
+    arithmeticOperatorsLesson as LessonDocument,
+  "variables-and-data/operators/comparison-operators":
+    comparisonOperatorsLesson as LessonDocument,
+  "variables-and-data/operators/logical-and-assignment":
+    logicalAndAssignmentLesson as LessonDocument,
+  "variables-and-data/operators/precedence-and-practice":
+    precedenceAndPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

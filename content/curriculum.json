@@ -91,6 +91,42 @@
               "status": "published"
             }
           ]
+        },
+        {
+          "slug": "operators",
+          "title": "অধ্যায় ৩ · অপারেটর",
+          "description": "Arithmetic, comparison, logical ও assignment operator, precedence এবং expression পড়ার দক্ষতা।",
+          "order": 2,
+          "lessons": [
+            {
+              "slug": "arithmetic-operators",
+              "title": "পাঠ ১ · Arithmetic Operators: //, %, **",
+              "order": 1,
+              "estimatedMinutes": 22,
+              "status": "published"
+            },
+            {
+              "slug": "comparison-operators",
+              "title": "পাঠ ২ · Comparison Operators",
+              "order": 2,
+              "estimatedMinutes": 22,
+              "status": "published"
+            },
+            {
+              "slug": "logical-and-assignment",
+              "title": "পাঠ ৩ · Logical ও Assignment Operators",
+              "order": 3,
+              "estimatedMinutes": 24,
+              "status": "published"
+            },
+            {
+              "slug": "precedence-and-practice",
+              "title": "পাঠ ৪ · Precedence, Expression পড়া ও একীভূত অনুশীলন",
+              "order": 4,
+              "estimatedMinutes": 26,
+              "status": "published"
+            }
+          ]
         }
       ]
     }

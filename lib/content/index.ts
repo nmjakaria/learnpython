@@ -11,6 +11,10 @@ import arithmeticOperatorsLesson from "@/content/lessons/variables-and-data/oper
 import comparisonOperatorsLesson from "@/content/lessons/variables-and-data/operators/comparison-operators.json";
 import logicalAndAssignmentLesson from "@/content/lessons/variables-and-data/operators/logical-and-assignment.json";
 import precedenceAndPracticeLesson from "@/content/lessons/variables-and-data/operators/precedence-and-practice.json";
+import ifAndIndentationLesson from "@/content/lessons/variables-and-data/conditions/if-and-indentation.json";
+import elseAndElifLesson from "@/content/lessons/variables-and-data/conditions/else-and-elif.json";
+import logicalAndNestedLesson from "@/content/lessons/variables-and-data/conditions/logical-and-nested.json";
+import conditionsPracticeLesson from "@/content/lessons/variables-and-data/conditions/conditions-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -60,6 +64,14 @@ const LESSONS: Record<string, LessonDocument> = {
     logicalAndAssignmentLesson as LessonDocument,
   "variables-and-data/operators/precedence-and-practice":
     precedenceAndPracticeLesson as LessonDocument,
+  "variables-and-data/conditions/if-and-indentation":
+    ifAndIndentationLesson as LessonDocument,
+  "variables-and-data/conditions/else-and-elif":
+    elseAndElifLesson as LessonDocument,
+  "variables-and-data/conditions/logical-and-nested":
+    logicalAndNestedLesson as LessonDocument,
+  "variables-and-data/conditions/conditions-practice":
+    conditionsPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "slug": "logical-and-nested",
+  "title": "পাঠ ৩ · একাধিক শর্ত ও Nested Conditions",
+  "subtitle": "and, or, not দিয়ে condition জোড়া এবং সহজ nested if",
+  "estimatedMinutes": 24,
+  "prerequisites": [
+    "পাঠ ২ · else এবং elif"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "বাস্তব সিদ্ধান্তে অনেক সময় একাধিক শর্ত একসাথে লাগে: বয়স 18 বা বেশি এবং সাথে ID থাকলে প্রবেশ allowed। আবার কখনো প্রথম শর্ত সত্য হলে ভেতরে আরেকটি শর্ত দেখতে হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে Chapter 3-এর logical operator (and, or, not) if-এর condition-এ ব্যবহার করব, এবং simple nested if দেখব। লক্ষ্য থাকবে কোড যেন পড়তে সহজ থাকে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "মনে রাখুন",
+      "text": "একাধিক condition জোড়ার জন্য and/or/not ব্যবহার করুন। nested if তখনই ব্যবহার করুন যখন একটি সিদ্ধান্তের ভেতরে আরেকটি সিদ্ধান্ত সত্যিই দরকার।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "and-or-not",
+      "title": "and, or, not ব্যবহার করে condition",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chapter 3-এ আমরা and, or, not শিখেছি। এখন সেগুলো if-এর ভিতরে ব্যবহার করি।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "and_condition.py",
+          "code": "age = 22\nhas_id = True\n\nif age >= 18 and has_id:\n    print(\"Entry allowed\")\nelse:\n    print(\"Entry not allowed\")",
+          "expectedOutput": "Entry allowed",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে দুটো শর্তই True হতে হবে: age >= 18 এবং has_id True। দুটোই সত্য, তাই Entry allowed প্রিন্ট হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "or_condition.py",
+          "code": "day = \"Saturday\"\n\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"Weekend\")\nelse:\n    print(\"Weekday\")",
+          "expectedOutput": "Weekend",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "or মানে যেকোনো একটি True হলেই যথেষ্ট। day Saturday হওয়ায় পুরো condition True হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "not_condition.py",
+          "code": "is_raining = False\n\nif not is_raining:\n    print(\"Go outside\")\nelse:\n    print(\"Stay home\")",
+          "expectedOutput": "Go outside",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "not False মানে True। তাই not is_raining True হয়েছে এবং Go outside প্রিন্ট হয়েছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সাধারণ ভুল",
+          "text": "অপূর্ণ condition লিখবেন না: `if age >= 18 and has_id == True` লেখা যায়, কিন্তু `has_id` নিজেই Boolean হলে শুধু `and has_id` লিখলেই পরিষ্কার। আবার `if day == \"Saturday\" or \"Sunday\"` ভুল — প্রতিটি তুলনা সম্পূর্ণ লিখতে হবে।"
+        }
+      ]
+    },
+    {
+      "id": "nested-if",
+      "title": "Simple nested if",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nested if মানে একটি if block-এর ভেতরে আরেকটি if। যখন বাইরের শর্ত সত্য হলেই শুধু ভিতরের শর্তটা দেখার দরকার, তখন এটি কাজে লাগে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "nested_if.py",
+          "code": "age = 20\nhas_ticket = True\n\nif age >= 18:\n    if has_ticket:\n        print(\"Entry allowed\")\n    else:\n        print(\"Ticket required\")\nelse:\n    print(\"Too young\")",
+          "expectedOutput": "Entry allowed",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "Nested decision tracing",
+          "columns": [
+            "ধাপ",
+            "Condition",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "১",
+              "age >= 18 (20 >= 18)",
+              "True — ভিতরে ঢুকবে"
+            ],
+            [
+              "২",
+              "has_ticket",
+              "True"
+            ],
+            [
+              "৩",
+              "print(\"Entry allowed\")",
+              "এই লাইন চলবে"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "বাইরের if আগে age দেখল। age ঠিক থাকায় ভেতরের if তারপর ticket দেখল। যদি age 16 হতো, তাহলে ভেতরের ticket পরীক্ষা করার দরকারই পড়ত না।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "পড়ার যোগ্য রাখুন",
+          "text": "Nested if দরকারি, কিন্তু খুব বেশি স্তর (level) হলে কোড পড়া কঠিন হয়। যেখানে একটি and দিয়ে সহজে লেখা যায়, সেখানে অপ্রয়োজনীয় nesting না করাই ভালো।"
+        }
+      ]
+    },
+    {
+      "id": "nested-vs-and",
+      "title": "Nested if নাকি and?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একই সমস্যার দুইটি সমাধান হতে পারে। নিচের দুটি উদাহরণ একই ফল দেয়, কিন্তু দ্বিতীয়টি ছোট।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "nested_vs_and.py",
+          "code": "age = 20\nhas_id = True\n\n# and দিয়ে সহজ সমাধান\nif age >= 18 and has_id:\n    print(\"Allowed\")",
+          "expectedOutput": "Allowed",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "যদি শুধু ‘দুটোই সত্য হলে এক কাজ’ করতে চান, and সহজ। কিন্তু যদি বাইরের শর্ত মিথ্যা হলে এক বার্তা এবং ভিতরের শর্ত মিথ্যা হলে অন্য বার্তা দেখাতে চান, তখন nested if বেশি পরিষ্কার হতে পারে।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · প্রবেশের অনুমতি",
+          "description": "age = 19 এবং has_id = False দিন। দুটোই ঠিক থাকলে 'Allowed', না হলে 'Not allowed' প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "age = 19\nhas_id = False\n\nif age >= 18 and has_id:\n    print(\"Allowed\")\nelse:\n    print(\"Not allowed\")",
+          "hints": [
+            "and ব্যবহার করুন কারণ দুটো শর্তই দরকার।",
+            "has_id True করে ফল বদল দেখুন।"
+          ],
+          "checklist": [
+            "and ব্যবহার করেছি",
+            "False হলে Not allowed দেখাচ্ছে",
+            "True করে পরীক্ষা করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · ছুটির দিন",
+          "description": "day = \"Sunday\" হলে Weekend, না হলে Weekday প্রিন্ট করুন। or ব্যবহার করুন।",
+          "difficulty": "basic",
+          "starterCode": "day = \"Sunday\"\n\nif day == \"Saturday\" or day == \"Sunday\":\n    print(\"Weekend\")\nelse:\n    print(\"Weekday\")",
+          "hints": [
+            "দুটি comparison সম্পূর্ণ লিখুন: day == \"Saturday\" or day == \"Sunday\"।",
+            "day বদলে \"Monday\" করে দেখুন।"
+          ],
+          "checklist": [
+            "or ব্যবহার করেছি",
+            "দুটি তুলনাই সম্পূর্ণ লিখেছি",
+            "Weekend/Weekday সঠিক দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Nested decision",
+          "description": "username সঠিক হলে তারপর password চেক করুন। username = \"admin\", password = \"1234\" হলে Login successful দেখান। username ভুল হলে 'Wrong username', password ভুল হলে 'Wrong password' দেখান।",
+          "difficulty": "intermediate",
+          "starterCode": "username = \"admin\"\npassword = \"1234\"\n\nif username == \"admin\":\n    if password == \"1234\":\n        print(\"Login successful\")\n    else:\n        print(\"Wrong password\")\nelse:\n    print(\"Wrong username\")",
+          "hints": [
+            "আগে username চেক করুন, তারপর ভেতরে password চেক করুন।",
+            "password বদলে ভুল মান দিয়ে পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "nested if ব্যবহার করেছি",
+            "তিনটি পরিস্থিতিই পরীক্ষা করেছি",
+            "indentation সঠিক আছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "and, or, not দিয়ে if-এর condition আরও শক্তিশালী করা যায়।",
+    "or ব্যবহার করলে প্রতিটি comparison সম্পূর্ণ লিখতে হয়।",
+    "Nested if তখন দরকার যখন একটি শর্ত সত্য হলেই দ্বিতীয় শর্ত যাচাই করা যৌক্তিক।",
+    "সহজ ক্ষেত্রে and পরিষ্কার; ভিন্ন ভিন্ন বার্তা দরকার হলে nested if বেশি স্পষ্ট হতে পারে।"
+  ],
+  "tasks": [
+    "বয়স ও ID নিয়ে and condition লিখুন",
+    "Saturday/Sunday দিয়ে or condition লিখুন",
+    "একটি nested if উদাহরণ বানান যেখানে বাইরের ও ভিতরের False-এর বার্তা আলাদা"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "কোন condition-টি সঠিক?",
+      "options": [
+        "if day == \"Sat\" or \"Sun\":",
+        "if day == \"Sat\" or day == \"Sun\":",
+        "if day == \"Sat\" and or \"Sun\":",
+        "if day = \"Sat\" or day = \"Sun\":"
+      ],
+      "correctIndex": 1,
+      "explanation": "or-এর দুই পাশেই সম্পূর্ণ comparison থাকতে হবে। প্রথম option-এ \"Sun\" নিজে comparison নয়, তৃতীয়টি ভুল syntax, চতুর্থটিতে assignment (=) ব্যবহার করা হয়েছে।"
+    },
+    {
+      "type": "quiz",
+      "question": "Nested if সাধারণত কখন বেশি উপযোগী?",
+      "options": [
+        "যখন সব condition একই লাইনে লেখা যায় না বলে",
+        "যখন বাইরের শর্ত সত্য হলেই ভিতরের শর্ত পরীক্ষা দরকার এবং ভিন্ন বার্তা দেখাতে হবে",
+        "যখন প্রোগ্রাম দ্রুত চালাতে হবে",
+        "যখন else ব্যবহার করা যাবে না"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nested if তখন সাহায্য করে যখন সিদ্ধান্ত স্তর অনুযায়ী হয় এবং প্রতিটি স্তরে আলাদা ফল দেখাতে হয়। শুধু দুইটি condition একসাথে True চেক করতে and প্রায়ই সহজ।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোনটি True হবে যদি age = 20 এবং has_id = False হয়?",
+      "options": [
+        "age >= 18 and has_id",
+        "age >= 18 or has_id",
+        "age < 18 and has_id",
+        "not age >= 18"
+      ],
+      "correctIndex": 1,
+      "explanation": "age >= 18 True কিন্তু has_id False। and হলে False হয়, কিন্তু or হলে একটি True থাকায় পুরো ফল True হয়।"
+    }
+  ],
+  "status": "published"
+}

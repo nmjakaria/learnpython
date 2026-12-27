@@ -127,6 +127,42 @@
               "status": "published"
             }
           ]
+        },
+        {
+          "slug": "conditions",
+          "title": "অধ্যায় ৪ · শর্ত (Conditions)",
+          "description": "if, else, elif, indentation, logical condition, nested decision এবং সাধারণ ভুল।",
+          "order": 3,
+          "lessons": [
+            {
+              "slug": "if-and-indentation",
+              "title": "পাঠ ১ · if এবং Indentation",
+              "order": 1,
+              "estimatedMinutes": 22,
+              "status": "published"
+            },
+            {
+              "slug": "else-and-elif",
+              "title": "পাঠ ২ · else এবং elif",
+              "order": 2,
+              "estimatedMinutes": 24,
+              "status": "published"
+            },
+            {
+              "slug": "logical-and-nested",
+              "title": "পাঠ ৩ · একাধিক শর্ত ও Nested Conditions",
+              "order": 3,
+              "estimatedMinutes": 24,
+              "status": "published"
+            },
+            {
+              "slug": "conditions-practice",
+              "title": "পাঠ ৪ · সাধারণ ভুল ও Conditions অনুশীলন",
+              "order": 4,
+              "estimatedMinutes": 28,
+              "status": "published"
+            }
+          ]
         }
       ]
     }

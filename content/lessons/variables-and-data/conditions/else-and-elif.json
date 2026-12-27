@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "slug": "else-and-elif",
+  "title": "পাঠ ২ · else এবং elif",
+  "subtitle": "দুই দিকের সিদ্ধান্ত, একাধিক শর্ত, এবং প্রথম matching branch-এর নিয়ম",
+  "estimatedMinutes": 24,
+  "prerequisites": [
+    "পাঠ ১ · if এবং Indentation"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "if দিয়ে আমরা ‘condition সত্য হলে করো’ শিখেছি। কিন্তু অনেক সময় জানতে চাই: সত্য হলে এক কাজ, না হলে অন্য কাজ। আবার কখনো দুইয়ের বেশি সম্ভাবনা থাকে — যেমন নম্বর অনুযায়ী ভিন্ন গ্রেড।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা else এবং elif শিখব। else দেয় ‘না হলে’ পথ, আর elif দেয় একাধিক condition পরীক্ষা করার সুযোগ।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "মনে রাখুন",
+      "text": "Python উপরের condition থেকে নিচের দিকে পরীক্ষা করে। যে branch-এর condition প্রথম True হয়, শুধু সেটিই চলে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "else",
+      "title": "else: না হলে অন্য কাজ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "if-এর condition False হলে আমরা বিকল্প কাজ করতে চাই। তখন else ব্যবহার করি।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "if_else.py",
+          "code": "age = 16\n\nif age >= 18:\n    print(\"Adult\")\nelse:\n    print(\"Minor\")",
+          "expectedOutput": "Minor",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "age 16 হওয়ায় age >= 18 False। তাই if block স্কিপ হয়েছে এবং else block চলেছে। else-এর নিজের কোনো condition থাকে না — if False হলেই else চলে।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "খেয়াল করুন",
+          "text": "else সবসময় কোনো if-এর সাথে যুক্ত থাকে। একা else লেখা যায় না। else-এর পরেও colon (:) দিতে হয়।"
+        }
+      ]
+    },
+    {
+      "id": "elif",
+      "title": "elif: একাধিক সম্ভাবনা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "দুইয়ের বেশি অবস্থা থাকলে elif (else if-এর সংক্ষিপ্ত রূপ) ব্যবহার করা হয়। Python উপরে থেকে নিচে condition পরীক্ষা করে এবং প্রথম True branch চালায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "grade.py",
+          "code": "score = 75\n\nif score >= 80:\n    print(\"Grade: A\")\nelif score >= 70:\n    print(\"Grade: B\")\nelif score >= 60:\n    print(\"Grade: C\")\nelse:\n    print(\"Needs improvement\")",
+          "expectedOutput": "Grade: B",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "কীভাবে সিদ্ধান্ত হলো",
+          "columns": [
+            "Condition",
+            "পরীক্ষা",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "score >= 80",
+              "75 >= 80",
+              "False — পরেরটায় যাও"
+            ],
+            [
+              "score >= 70",
+              "75 >= 70",
+              "True — এই block চলবে"
+            ],
+            [
+              "score >= 60",
+              "পরীক্ষা হয়নি",
+              "আগেই match পাওয়া গেছে"
+            ],
+            [
+              "else",
+              "প্রয়োজন নেই",
+              "আগেই match পাওয়া গেছে"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "75 প্রথম condition-এ মেলেনি, কিন্তু দ্বিতীয়টায় মিলে গেছে। তাই Grade: B প্রিন্ট হয়েছে এবং নিচের আর কোনো branch পরীক্ষা হয়নি।"
+        }
+      ]
+    },
+    {
+      "id": "order-matters",
+      "title": "Condition-এর ক্রম কেন গুরুত্বপূর্ণ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "যেহেতু Python প্রথম True branch-ই চালায়, তাই বড়/সাধারণ condition আগে দিলে ভুল ফল আসতে পারে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "wrong_order.py",
+          "code": "score = 95\n\nif score >= 60:\n    print(\"Grade: C\")\nelif score >= 80:\n    print(\"Grade: A\")\nelse:\n    print(\"Needs improvement\")",
+          "expectedOutput": "Grade: C",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে 95 অবশ্যই A-এর যোগ্য, কিন্তু প্রথম condition score >= 60-ই True হয়ে গেছে। তাই Python C প্রিন্ট করে থেমে গেছে। সমাধান হলো নির্দিষ্ট/বড় condition আগে রাখা।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "right_order.py",
+          "code": "score = 95\n\nif score >= 80:\n    print(\"Grade: A\")\nelif score >= 60:\n    print(\"Grade: C\")\nelse:\n    print(\"Needs improvement\")",
+          "expectedOutput": "Grade: A",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সাধারণ ভুল: unreachable branch",
+          "text": "যদি আগের condition পরেরটাকে ঢেকে দেয়, তাহলে পরের branch কখনো চলবে না। condition সাজানোর সময় ‘কোনটা আগে ধরলে অন্যটা হারিয়ে যাবে?’ এটা ভাবুন।"
+        }
+      ]
+    },
+    {
+      "id": "practical-examples",
+      "title": "বাস্তব উদাহরণ",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "temperature.py",
+          "code": "temperature = 32\n\nif temperature >= 35:\n    print(\"Very hot\")\nelif temperature >= 25:\n    print(\"Warm\")\nelse:\n    print(\"Cool\")",
+          "expectedOutput": "Warm",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "temperature 32, তাই প্রথম condition False কিন্তু দ্বিতীয়টি True। এইভাবে সহজ নিয়মেও বাস্তব পরিস্থিতির বিভাগ করা যায়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · পাস না ফেল",
+          "description": "marks = 38 হলে Pass/Fail নির্ণয় করুন। 40 বা বেশি হলে Pass, না হলে Fail।",
+          "difficulty": "basic",
+          "starterCode": "marks = 38\n\nif marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+          "hints": [
+            "দুইটি সম্ভাবনা আছে, তাই if-else যথেষ্ট।",
+            "marks 40 করেও পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "if-else ব্যবহার করেছি",
+            "38 দিলে Fail দেখাচ্ছে",
+            "40 দিলে Pass দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · সংখ্যার ধরন",
+          "description": "number = -3 হলে এটি positive, negative নাকি zero তা প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "number = -3\n\nif number > 0:\n    print(\"Positive\")\nelif number < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")",
+          "hints": [
+            "তিনটি অবস্থা: > 0, < 0, আর বাকি মানে 0।",
+            "number পরিবর্তন করে তিনটি অবস্থা পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "if/elif/else ব্যবহার করেছি",
+            "তিনটি মান দিয়ে পরীক্ষা করেছি",
+            "ফল সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · গ্রেড ঠিক করুন",
+          "description": "নিচের কোডে condition-এর ক্রম ভুল। score = 85 দিলে A দেখানো উচিত, কিন্তু C দেখাচ্ছে। ক্রম ঠিক করুন।",
+          "difficulty": "basic",
+          "starterCode": "score = 85\n\nif score >= 60:\n    print(\"C\")\nelif score >= 80:\n    print(\"A\")\nelse:\n    print(\"F\")",
+          "hints": [
+            "বড়/shorespecific condition আগে রাখতে হবে।",
+            "score >= 80 আগে লিখুন।"
+          ],
+          "checklist": [
+            "A condition আগে রেখেছি",
+            "85 দিলে A দেখাচ্ছে",
+            "65 দিলে C দেখাচ্ছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "else ব্যবহার হয় if-এর condition False হলে বিকল্প কাজ চালাতে।",
+    "elif দিয়ে একাধিক condition ধারাবাহিকভাবে পরীক্ষা করা যায়।",
+    "Python উপরে থেকে নিচে দেখে এবং প্রথম True branch-ই চালায়।",
+    "condition-এর ক্রম ভুল হলে সঠিক branch unreachable হয়ে যেতে পারে।"
+  ],
+  "tasks": [
+    "একটি বয়স দিয়ে Adult/Minor প্রোগ্রাম লিখুন",
+    "তাপমাত্রা বা নম্বর দিয়ে 3-স্তরের elif প্রোগ্রাম লিখুন",
+    "ভুল ক্রমের একটি উদাহরণ নিজে বানিয়ে তারপর ঠিক করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "একটি if/elif/else চেইনে কয়টি branch সর্বোচ্চ চলতে পারে?",
+      "options": [
+        "সবগুলো True branch",
+        "শুধু ১টি",
+        "কমপক্ষে ২টি",
+        "কোনোটিই না"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python উপরে থেকে নিচে প্রথম True branch পেলেই সেটি চালায় এবং বাকি branch বাদ দেয়। তাই একবারে সর্বোচ্চ ১টি branch চলে।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nscore = 85\nif score >= 60:\n    print(\"C\")\nelif score >= 80:\n    print(\"A\")",
+      "options": [
+        "A",
+        "C",
+        "A এবং C",
+        "কিছুই না"
+      ],
+      "correctIndex": 1,
+      "explanation": "score >= 60 প্রথমেই True হয়ে যায়, তাই Python C প্রিন্ট করে থেমে যায়। score >= 80 যদিও সত্য, সেটি আর পরীক্ষা হয় না।"
+    },
+    {
+      "type": "quiz",
+      "question": "elif কী কাজে লাগে?",
+      "options": [
+        "একই condition বারবার লিখতে",
+        "একাধিক condition ধারাবাহিকভাবে পরীক্ষা করতে",
+        "শুধু শেষের else বদলাতে",
+        "loop তৈরি করতে"
+      ],
+      "correctIndex": 1,
+      "explanation": "elif দিয়ে একাধিক সম্ভাবনা একের পর এক পরীক্ষা করা যায়। Python উপর থেকে নিচে প্রথম True condition-এর branch চালায়।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nn = 0\nif n > 0:\n    print(\"Positive\")\nelif n == 0:\n    print(\"Zero\")\nelse:\n    print(\"Negative\")",
+      "options": [
+        "Positive",
+        "Zero",
+        "Negative",
+        "Positive\nZero"
+      ],
+      "correctIndex": 1,
+      "explanation": "n এর মান 0। প্রথম condition n > 0 False, দ্বিতীয় condition n == 0 True। তাই Zero প্রিন্ট হয় এবং else চালায় না।"
+    }
+  ],
+  "status": "published"
+}

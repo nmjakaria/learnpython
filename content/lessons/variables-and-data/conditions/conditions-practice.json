@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "slug": "conditions-practice",
+  "title": "পাঠ ৪ · সাধারণ ভুল ও Conditions অনুশীলন",
+  "subtitle": "ভুল চেনা, condition tracing, এবং Chapters 2–4 মিলিয়ে বাস্তব সিদ্ধান্তমূলক সমস্যা",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ৩ · একাধিক শর্ত ও Nested Conditions"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Condition লেখা শেখা এক জিনিস, আর ভুল condition ধরতে পারা আরেক জিনিস। এই পাঠে আমরা conditional code-এর সাধারণ ভুলগুলো দেখব, তারপর Chapters 2–4-এর জ্ঞান মিলিয়ে বাস্তব ছোট সমস্যা সমাধান করব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "সব উদাহরণে আমরা variable, arithmetic, comparison, logical operator এবং if/elif/else ব্যবহার করব। কোনো loop, list বা function লাগবে না।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের লক্ষ্য",
+      "text": "ভুল চিনতে পারা, condition-এর ফল আগে থেকে অনুমান করা, এবং পরিষ্কার decision-making প্রোগ্রাম লেখা।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Colon ভুলে যাওয়া: `if age >= 18` এর পরে `:` দিতে হবে।",
+            "Indentation ভুল: if-এর block-এর লাইনগুলো একইভাবে indented হতে হবে।",
+            "`=` এবং `==` গুলানো: condition-এ তুলনার জন্য `==` ব্যবহার করুন।",
+            "ভুল ক্রম: বড় range আগে ধরলে ছোট range-এর branch unreachable হয়ে যায়।",
+            "`and`/`or` গুলানো: and মানে দুটোই লাগবে, or মানে যেকোনো একটি যথেষ্ট।",
+            "String-number তুলনা ভুল: `\"18\"` এবং `18` এক নয়; input নিলে সংখ্যা বানাতে হবে।",
+            "অপ্রয়োজনীয় nesting: সহজ and দিয়ে লেখা গেলে বেশি nested if পড়া কঠিন করে।",
+            "সব if-এ else লাগবেই এমন ভাবা: দরকার না হলে else না দিলেও কোড ঠিক থাকে।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "mistake_order.py",
+          "code": "marks = 92\n\n# ভুল ক্রম\nif marks >= 40:\n    print(\"Pass\")\nelif marks >= 80:\n    print(\"Excellent\")",
+          "expectedOutput": "Pass",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "92 দেখেই Excellent দেখানো উচিত ছিল, কিন্তু প্রথম condition marks >= 40 True হয়ে গেছে। সঠিক হলে marks >= 80 আগে পরীক্ষা করতে হবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fixed_order.py",
+          "code": "marks = 92\n\nif marks >= 80:\n    print(\"Excellent\")\nelif marks >= 40:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")",
+          "expectedOutput": "Excellent",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "একটি সহজ পরীক্ষা",
+          "text": "একাধিক condition লিখলে এমন একটি মান দিয়ে চিন্তা করুন যেটা একাধিক condition-ই পূরণ করে। দেখুন আপনি কোন branch চাইছেন, সেটি আগে আছে কিনা।"
+        }
+      ]
+    },
+    {
+      "id": "trace-practice",
+      "title": "Condition trace করুন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "কোড পড়ার সময় condition-এর ফল নিজে থেকে লিখে নিলে ভুল কমে। নিচের উদাহরণটি দেখুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "trace_example.py",
+          "code": "number = 0\n\nif number > 0:\n    print(\"Positive\")\nelif number < 0:\n    print(\"Negative\")\nelse:\n    print(\"Zero\")",
+          "expectedOutput": "Zero",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "Trace",
+          "columns": ["Condition", "মান", "ফল"],
+          "rows": [
+            ["number > 0", "0 > 0", "False"],
+            ["number < 0", "0 < 0", "False"],
+            ["else", "বাকি সব অবস্থা", "Zero প্রিন্ট"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "একীভূত অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · ভোট দেওয়ার যোগ্যতা",
+          "description": "age = 17 হলে ভোট দেওয়া যাবে কিনা প্রিন্ট করুন। 18 বা বেশি হলে 'Can vote', না হলে 'Cannot vote'।",
+          "difficulty": "basic",
+          "starterCode": "age = 17\n\nif age >= 18:\n    print(\"Can vote\")\nelse:\n    print(\"Cannot vote\")",
+          "hints": [
+            ">= 18 ব্যবহার করুন।",
+            "17 এবং 18 দুই মানেই পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "সঠিক comparison ব্যবহার করেছি",
+            "দুইটি ক্ষেত্রে পরীক্ষা করেছি",
+            "ফল সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · দুই সংখ্যার তুলনা",
+          "description": "a = 15 এবং b = 20 হলে কোনটি বড় বা তারা সমান তা প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "a = 15\nb = 20\n\nif a > b:\n    print(\"a is bigger\")\nelif b > a:\n    print(\"b is bigger\")\nelse:\n    print(\"Both are equal\")",
+          "hints": [
+            "তিনটি অবস্থা: a বড়, b বড়, অথবা সমান।",
+            "a ও b বদলে তিনটি অবস্থা পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "তিনটি branch ব্যবহার করেছি",
+            "সমান হওয়ার অবস্থাও ধরেছি",
+            "আউটপুট সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Range check",
+          "description": "marks = 72 হলে এটি 0 থেকে 100-এর মধ্যে আছে কিনা দেখুন। range-এর মধ্যে হলে 'Valid marks', না হলে 'Invalid marks'।",
+          "difficulty": "basic",
+          "starterCode": "marks = 72\n\nif marks >= 0 and marks <= 100:\n    print(\"Valid marks\")\nelse:\n    print(\"Invalid marks\")",
+          "hints": [
+            "and ব্যবহার করুন: marks >= 0 and marks <= 100।",
+            "marks -5 বা 120 দিয়ে ভুল মানও পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "দুটি comparison and দিয়ে জুড়েছি",
+            "valid/invalid দুই case পরীক্ষা করেছি",
+            "ফল সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Discount rule",
+          "description": "price = 1200 হলে discount বের করুন। price 1000 বা বেশি হলে 10% discount, না হলে 0 discount। তারপর final price প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "price = 1200\n\nif price >= 1000:\n    discount = price * 10 / 100\nelse:\n    discount = 0\n\nfinal_price = price - discount\nprint(\"Discount:\", discount)\nprint(\"Final price:\", final_price)",
+          "hints": [
+            "discount variable দুটো branch-এই সেট করুন।",
+            "price 800 দিয়ে পরীক্ষা করলে discount 0 হওয়া উচিত।"
+          ],
+          "checklist": [
+            "if/else ব্যবহার করেছি",
+            "discount সঠিকভাবে হিসাব করেছি",
+            "final price প্রিন্ট করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · Result summary",
+          "description": "একজন শিক্ষার্থীর নাম, marks এবং attendance (শতাংশ) দেওয়া আছে। marks >= 40 এবং attendance >= 75 হলে 'Passed', না হলে 'Failed' দেখান। সাথে একটি কারণও দেখান: marks কম হলে 'Low marks', attendance কম হলে 'Low attendance', দুটোই ঠিক থাকলে 'All requirements met'। nested if বা and ব্যবহার করতে পারেন।",
+          "difficulty": "intermediate",
+          "starterCode": "name = \"Mina\"\nmarks = 55\nattendance = 60\n\nif marks >= 40 and attendance >= 75:\n    print(name, \": Passed\")\n    print(\"Reason: All requirements met\")\nelse:\n    print(name, \": Failed\")\n    if marks < 40:\n        print(\"Reason: Low marks\")\n    if attendance < 75:\n        print(\"Reason: Low attendance\")",
+          "hints": [
+            "প্রথমে pass/fail নির্ধারণ করুন।",
+            "fail হলে কোন শর্ত কমেছে তা আলাদা if দিয়ে দেখাতে পারেন।",
+            "marks বা attendance বদলে বিভিন্ন ফল দেখুন।"
+          ],
+          "checklist": [
+            "pass/fail সঠিকভাবে নির্ধারিত",
+            "কারণ দেখানো হয়েছে",
+            "একাধিক case পরীক্ষা করেছি",
+            "শুধু Chapters 1-4 এর ধারণা ব্যবহার করেছি"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "অধ্যায় শেষ: এরপর কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আপনি Chapter 4 শেষ করলেন। এখন আপনি Python-এ সিদ্ধান্ত নিতে পারেন: if, else, elif, logical condition এবং simple nested condition ব্যবহার করে।"
+        },
+        {
+          "type": "paragraph",
+          "text": "পরের অধ্যায়ে আপনি loops শিখবেন — যেখানে একই কাজ বারবার করানো যায়। condition আর loop একসাথে হলে প্রোগ্রাম অনেক বেশি শক্তিশালী হয়। সেটিই হবে পরবর্তী ধাপ।"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "if/elif/else দিয়ে প্রোগ্রামে সিদ্ধান্ত নেওয়া যায়; Python প্রথম True branch চালায়।",
+    "Indentation এবং colon condition block-এর জন্য অপরিহার্য।",
+    "and/or/not দিয়ে একাধিক শর্ত জোড়া যায়, কিন্তু প্রতিটি তুলনা সম্পূর্ণ লিখতে হয়।",
+    "Nested if দরকারি হতে পারে, তবে অপ্রয়োজনীয় nesting এড়িয়ে কোড পরিষ্কার রাখা ভালো।",
+    "Condition-এর ক্রম, = বনাম ==, এবং data type mismatch — এই ভুলগুলো সবচেয়ে সাধারণ।"
+  ],
+  "tasks": [
+    "একটি grade calculator লিখুন (A/B/C/Fail) সঠিক ক্রমে",
+    "একটি range-check প্রোগ্রাম লিখুন যেখানে and ব্যবহার হবে",
+    "একটি nested if উদাহরণ লিখুন এবং একই সমস্যা and দিয়ে সমাধান করে তুলনা করুন",
+    "এই অধ্যায়ের সব quiz নিজে থেকে আবার সমাধান করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "কোনটি ভুলের কারণে Python condition block বুঝতে পারবে না?",
+      "options": [
+        "condition-এর পরে colon না দেওয়া",
+        "print() ব্যবহার করা",
+        "variable নাম snake_case রাখা",
+        "comment লেখা"
+      ],
+      "correctIndex": 0,
+      "explanation": "if/elif/else-এর পরে colon (:) দরকার। colon না দিলে Python block শুরু কোথায় তা বুঝবে না এবং syntax error হবে।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nx = 10\nif x > 5:\n    print(\"A\")\nif x > 8:\n    print(\"B\")",
+      "options": [
+        "A",
+        "B",
+        "A\nB",
+        "কিছুই না"
+      ],
+      "correctIndex": 2,
+      "explanation": "এখানে দুটি আলাদা if আছে, elif chain নয়। x > 5 True, তাই A প্রিন্ট হয়। তারপর দ্বিতীয় if-ও পরীক্ষা হয়; x > 8 True, তাই B-ও প্রিন্ট হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "কোন শর্তটি সঠিকভাবে পরীক্ষা করে যে age 18 থেকে 30-এর মধ্যে (18 ও 30 সহ)?",
+      "options": [
+        "age >= 18 and <= 30",
+        "age >= 18 and age <= 30",
+        "age >= 18 or age <= 30",
+        "age == 18 and 30"
+      ],
+      "correctIndex": 1,
+      "explanation": "দুটি তুলনাই সম্পূর্ণ লিখতে হবে এবং দুটোই সত্য হতে হবে: age >= 18 and age <= 30। or দিলে প্রায় সব মানই True হয়ে যাবে।"
+    },
+    {
+      "type": "quiz",
+      "question": "if ছাড়া একা else লেখা যাবে কি?",
+      "options": [
+        "হ্যাঁ, যাবে",
+        "না, else অবশ্যই কোনো if-এর সাথে থাকতে হবে",
+        "শুধু loop-এর ভেতরে যাবে",
+        "শুধু function-এর ভেতরে যাবে"
+      ],
+      "correctIndex": 1,
+      "explanation": "else হলো if-এর বিকল্প পথ। কোনো if না থাকলে else-এর অর্থ থাকে না, তাই Python syntax error দেবে।"
+    }
+  ],
+  "status": "published"
+}

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "slug": "if-and-indentation",
+  "title": "পাঠ ১ · if এবং Indentation",
+  "subtitle": "প্রোগ্রামকে সিদ্ধান্ত নিতে শেখানো — condition, block, এবং Python indentation",
+  "estimatedMinutes": 22,
+  "prerequisites": [
+    "Chapter 3 · অপারেটর (comparison ও logical operator)"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত আমাদের প্রোগ্রাম উপর থেকে নিচে সব লাইন একের পর এক চালিয়েছে। কিন্তু বাস্তব জীবনে সব সময় একই কাজ করা হয় না: বয়স 18 বা বেশি হলে ভোট দেওয়া যাবে, না হলে যাবে না; নম্বর 40 বা বেশি হলে পাস, না হলে ফেল।"
+    },
+    {
+      "type": "paragraph",
+      "text": "প্রোগ্রামিংয়ে এই সিদ্ধান্ত নেওয়াকে বলে conditional logic। Python-এ এর সবচেয়ে সহজ রূপ হলো if statement। এই পাঠে আমরা শিখব কীভাবে একটি condition সত্য হলে নির্দিষ্ট কোড চালানো যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "if একটি condition পরীক্ষা করে। condition যদি True হয়, তাহলে if-এর ভেতরের code block চলে। Python-এ block বোঝাতে indentation (শুরুর ফাঁকা জায়গা) ব্যবহার করা হয়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "if দিয়ে condition সত্য হলে কোড চালাতে।",
+            "indentation কেন জরুরি এবং Python block কীভাবে চেনে।",
+            "else দিয়ে দুই দিকের সিদ্ধান্ত নিতে।",
+            "elif দিয়ে একাধিক সম্ভাবনা পরীক্ষা করতে।",
+            "and, or, not দিয়ে একাধিক condition জুড়তে।",
+            "simple nested condition পড়তে ও লিখতে।",
+            "common mistake এড়িয়ে পরিষ্কার conditional code লিখতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Chapter 3-এর সাথে সম্পর্ক",
+          "text": "Chapter 3-এ আপনি comparison করে True/False পেয়েছেন। Chapter 4-এ সেই True/False ব্যবহার করে প্রোগ্রাম সিদ্ধান্ত নেবে।"
+        }
+      ]
+    },
+    {
+      "id": "basic-if",
+      "title": "if statement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণটি দেখুন। এখানে age 20, তাই age >= 18 condition-টি True। ফলে if-এর ভেতরের print() লাইনটি চলেছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "if_basic.py",
+          "code": "age = 20\n\nif age >= 18:\n    print(\"Adult\")\n\nprint(\"Program finished\")",
+          "expectedOutput": "Adult\nProgram finished",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে তিনটি গুরুত্বপূর্ণ অংশ আছে: if কীওয়ার্ড, condition (age >= 18), এবং condition-এর পরে colon (:)। এর পরের লাইনে 4টি space দিয়ে print(\"Adult\") লেখা হয়েছে — এটিই indentation। indented লাইনটি if-এর block-এর অংশ।"
+        },
+        {
+          "type": "trace",
+          "title": "লাইন ধরে কী হলো",
+          "columns": [
+            "লাইন",
+            "কী পরীক্ষা/কাজ",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "age = 20",
+              "age-এ 20 রাখা হলো",
+              "age = 20"
+            ],
+            [
+              "if age >= 18:",
+              "20 >= 18?",
+              "True"
+            ],
+            [
+              "    print(\"Adult\")",
+              "condition True, তাই block চালাল",
+              "Adult দেখালো"
+            ],
+            [
+              "print(\"Program finished\")",
+              "if block-এর বাইরে, সবসময় চলবে",
+              "Program finished দেখালো"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "এখন যদি age বদলে 16 করি, তাহলে condition False হবে এবং if-এর ভেতরের লাইনটি স্কিপ হবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "if_false.py",
+          "code": "age = 16\n\nif age >= 18:\n    print(\"Adult\")\n\nprint(\"Program finished\")",
+          "expectedOutput": "Program finished",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "লক্ষ্য করুন",
+          "text": "condition False হলেও প্রোগ্রাম থেমে যায় না। শুধু if-এর block স্কিপ হয়, তারপর পরের সাধারণ লাইনগুলো চালু থাকে।"
+        }
+      ]
+    },
+    {
+      "id": "indentation",
+      "title": "Indentation: Python কীভাবে block চেনে",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "অনেক ভাষায় block বোঝাতে আলাদা চিহ্ন ব্যবহার হয়, কিন্তু Python-এ indentation-ই block-এর সীমানা। একই if-এর অধীনে থাকা লাইনগুলো একই পরিমাণ জায়গা (সাধারণত 4 space) দিয়ে শুরু করতে হবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "block_two_lines.py",
+          "code": "score = 85\n\nif score >= 40:\n    print(\"Pass\")\n    print(\"Congratulations\")\n\nprint(\"Done\")",
+          "expectedOutput": "Pass\nCongratulations\nDone",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে দুটি লাইনই if-এর block-এর ভিতরে, কারণ দুটোই একইভাবে indented। তাই condition True হলে দুটোই চলবে। শেষের print(\"Done\") indented নয়, তাই এটি if-এর বাইরে।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Indentation ভুল হলে",
+          "text": "if-এর পরে colon দেওয়ার পর পরের লাইন indented না হলে Python কোড বুঝতে পারবে না। আবার অকারণে extra space দিলে সেটাও ভুল। শুরুতে 4 space ব্যবহার করার অভ্যাস করুন।"
+        },
+        {
+          "type": "quiz",
+          "question": "Python-এ if block-এর ভেতরের কোড চেনা যায় কীভাবে?",
+          "options": [
+            "কোডের শেষে semicolon দিয়ে",
+            "লাইনগুলো indentation (শুরুর ফাঁকা জায়গা) দিয়ে",
+            "curly braces {} দিয়ে",
+            "print() লিখলে"
+          ],
+          "correctIndex": 1,
+          "explanation": "Python-এ indentation দিয়েই block নির্ধারণ হয়। if-এর অধীনে থাকা লাইনগুলো একই পরিমাণ space দিয়ে indented থাকতে হয়।"
+        }
+      ]
+    },
+    {
+      "id": "condition-expression",
+      "title": "Condition হিসেবে comparison ব্যবহার",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "if-এর condition জায়গায় Chapter 3-এর comparison expression বসে। comparison-এর ফল True বা False হয়, আর if সেই ফল দেখেই সিদ্ধান্ত নেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "compare_condition.py",
+          "code": "number = 7\n\nif number % 2 == 0:\n    print(\"Even\")\n\nif number % 2 != 0:\n    print(\"Odd\")",
+          "expectedOutput": "Odd",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে number % 2 এর ফল 1। প্রথম if পরীক্ষা করে 1 == 0 কিনা — এটা False, তাই Even প্রিন্ট হয়নি। দ্বিতীয় if পরীক্ষা করে 1 != 0 কিনা — এটা True, তাই Odd প্রিন্ট হয়েছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "ছোট টিপ",
+          "text": "condition লেখার সময় == ব্যবহার করুন, = নয়। = মান দেয়, == তুলনা করে। এই ভুলটা conditional code-এ খুব সাধারণ।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · পজিটিভ সংখ্যা",
+          "description": "number = 5 হলে 'Positive number' প্রিন্ট করুন। number বদলে -2 করলে যেন কিছু না প্রিন্ট হয় (শুধু if ব্যবহার করুন)।",
+          "difficulty": "basic",
+          "starterCode": "number = 5\n\nif number > 0:\n    print(\"Positive number\")",
+          "hints": [
+            "condition হবে number > 0।",
+            "number -2 করলে condition False হবে, তাই block চলবে না।"
+          ],
+          "checklist": [
+            "if ব্যবহার করেছি",
+            "condition সঠিক",
+            "number বদলে পরীক্ষা করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · পাস নম্বর",
+          "description": "marks = 45 এবং pass_mark = 40 দিন। marks পাস মার্কের সমান বা বেশি হলে 'Pass' প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "marks = 45\npass_mark = 40\n\nif marks >= pass_mark:\n    print(\"Pass\")",
+          "hints": [
+            "সমান বা বেশি বোঝাতে >= ব্যবহার করুন।",
+            "marks 35 করে পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            ">= ব্যবহার করেছি",
+            "সঠিক condition লিখেছি",
+            "ভিন্ন marks দিয়ে পরীক্ষা করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · জোড় সংখ্যা চেনা",
+          "description": "number = 12 হলে এটি জোড় কিনা পরীক্ষা করে 'Even number' প্রিন্ট করুন। (% operator ব্যবহার করুন)",
+          "difficulty": "basic",
+          "starterCode": "number = 12\n\nif number % 2 == 0:\n    print(\"Even number\")",
+          "hints": [
+            "জোড় সংখ্যাকে 2 দিয়ে ভাগ করলে remainder 0 হয়।",
+            "condition: number % 2 == 0"
+          ],
+          "checklist": [
+            "% ব্যবহার করেছি",
+            "== দিয়ে তুলনা করেছি",
+            "12 দিলে Even number দেখাচ্ছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "if condition True হলে তার indented block চলে; False হলে block স্কিপ হয়।",
+    "Python-এ block চেনা যায় indentation দিয়ে; সাধারণত 4 space ব্যবহার করা হয়।",
+    "condition-এ comparison operator ব্যবহার করে True/False ফল পাওয়া যায়।",
+    "block-এর বাইরে থাকা কোড স্বাভাবিকভাবে চলতেই থাকে।"
+  ],
+  "tasks": [
+    "একটি বয়স variable নিয়ে 18 বা বেশি হলে একটি বার্তা প্রিন্ট করুন",
+    "একটি সংখ্যা জোড় কিনা if দিয়ে পরীক্ষা করুন",
+    "if block-এ দুইটি print লাইন লিখে দেখুন দুটোই চলে কিনা"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nage = 15\nif age >= 18:\n    print(\"Adult\")\nprint(\"End\")",
+      "options": [
+        "Adult\nEnd",
+        "End",
+        "Adult",
+        "কোনো আউটপুট নেই"
+      ],
+      "correctIndex": 1,
+      "explanation": "age 15, তাই age >= 18 False। if block স্কিপ হবে, কিন্তু block-এর বাইরের print(\"End\") চলবে।"
+    },
+    {
+      "type": "quiz",
+      "question": "if statement-এর শেষে কোন চিহ্ন দিতে হয়?",
+      "options": [
+        "; (semicolon)",
+        ": (colon)",
+        ". (dot)",
+        "{}"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python-এ if condition-এর পরে colon (:) দিতে হয়। তারপর পরের লাইনে indented block লেখা হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nnumber = 10\nif number % 2 == 0:\n    print(\"Even\")",
+      "options": [
+        "Even",
+        "Odd",
+        "10",
+        "কোনো আউটপুট নেই"
+      ],
+      "correctIndex": 0,
+      "explanation": "10 % 2 এর ফল 0, তাই number % 2 == 0 হলো True। ফলে if block চলে এবং Even প্রিন্ট হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "if condition False হলে এবং কোনো else না থাকলে কী হয়?",
+      "options": [
+        "প্রোগ্রাম error দেয়",
+        "if block স্কিপ হয়, পরের কোড চালু থাকে",
+        "প্রোগ্রাম বন্ধ হয়ে যায়",
+        "স্বয়ংক্রিয়ভাবে else চলে"
+      ],
+      "correctIndex": 1,
+      "explanation": "else না থাকলে শুধু if block স্কিপ হয়। প্রোগ্রাম থেমে যায় না; if-এর পরে থাকা সাধারণ লাইনগুলো চলতে থাকে।"
+    }
+  ],
+  "status": "published"
+}

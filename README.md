@@ -15,9 +15,10 @@ A Bengali-language, beginner-friendly Python learning platform built with Next.j
 | Chapter 1 — শুরুর পথ (`foundation/getting-started`) | ✅ Complete |
 | Chapter 2 — ভ্যারিয়েবল ও ডেটা (`variables-and-data/variables`) | ✅ Complete |
 | Chapter 3 — অপারেটর (`variables-and-data/operators`) | ✅ Complete |
-| Chapter 4+ | ⛔ Not yet implemented |
+| Chapter 4 — শর্ত (Conditions) (`variables-and-data/conditions`) | ✅ Complete |
+| Chapter 5+ | ⛔ Not yet implemented |
 
-**Current learning content:** 3 completed chapters, 12 published lessons, 35 exercises (including challenges), 49 quizzes with explanations, and 58 verified Python code examples (plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
+**Current learning content:** 4 completed chapters, 16 published lessons, 49 exercises (including challenges), 65 quizzes with explanations, and 75 verified Python code examples (plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
 
 Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, remaining chapters, and the final capstone project are **not implemented yet**.
 
@@ -28,6 +29,7 @@ Planned platform features such as interactive Python execution, auto-grading, ri
 | অধ্যায় ১ · শুরুর পথ | মডিউল ১ · ভিত্তি (Foundation) | 3 | Programming কী/কেন, Python কেন, setup/`python --version`/`.py` run, `print()`, string, comment, common beginner mistakes | ✅ Published |
 | অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | Variable, assignment, naming rules, `int`/`float`/`str`/`bool`, `type()`, `input()`, type conversion, basic arithmetic, common mistakes, integrated practice | ✅ Published |
 | অধ্যায় ৩ · অপারেটর | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 4 | Arithmetic (`//`, `%`, `**`), comparison (`==`, `!=`, `>`, `<`, `>=`, `<=`), logical (`and`, `or`, `not`), assignment (`+=` etc.), precedence, expression reading | ✅ Published |
+| অধ্যায় ৪ · শর্ত (Conditions) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 4 | `if`, `else`, `elif`, indentation/code blocks, condition tracing, `and`/`or`/`not` in decisions, simple nested conditions, common mistakes | ✅ Published |
 
 ## What the platform includes today
 

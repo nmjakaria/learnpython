@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "slug": "input-and-conversion",
+  "title": "পাঠ ৩ · input() ও Type Conversion",
+  "subtitle": "ব্যবহারকারীর কাছ থেকে ইনপুট নেওয়া এবং int(), float(), str() দিয়ে রূপান্তর",
+  "estimatedMinutes": 25,
+  "prerequisites": [
+    "পাঠ ২ · Python-এর মৌলিক Data Type"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত আমরা নিজেরাই কোডে মান লিখে দিয়েছি: age = 15। কিন্তু একটা প্রোগ্রামে ব্যবহারকারীর নাম বা বয়স লিখে দেওয়ার সুবিধা থাকলে সেটা অনেক বেশি কাজে লাগবে — যেমন পরের দিনের Student Management System-এ ছাত্রের তথ্য নেওয়ার সময়। এজন্য Python-এ আছে input()।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে সবচেয়ে গুরুত্বপূর্ণ নিয়মটি হলো: input() যাই লিখে দিন না কেন, সেটি সবসময় string (str) হিসেবেই ফেরত আসে। তাই সংখ্যা নিয়ে হিসাব করতে চাইলে স্ট্রিংটিকে int() বা float() দিয়ে রূপান্তর করতে হবে — একে Type Conversion বলে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "মনে রাখুন",
+      "text": "input() → সবসময় str। হিসাবের আগে int() বা float() দিয়ে বদলাতে হবে। লেখার সাথে সংখ্যা জোড়া লাগাতে হলে str() দিয়ে লেখায় বদলানো যায়, কিংবা সহজ f-string ব্যবহার করুন।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "input-basics",
+      "title": "input() দিয়ে তথ্য নেওয়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "input() ডাকলে প্রোগ্রাম একটু থেমে ব্যবহারকারীর টাইপ করার অপেক্ষায় থাকে। Enter চাপার পর যা লেখা হয়েছে, সেটি নির্দিষ্ট variable-এ রাখা যায়। নিচের উদাহরণে প্রথমে print() দিয়ে প্রশ্নটি দেখানো হয়েছে, তারপর input() দিয়ে উত্তর নেওয়া হয়েছে:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "greet_input.py",
+          "code": "print(\"তোমার নাম কী?\")\nname = input()\n\nprint(\"স্বাগতম,\", name)\nprint(type(name))",
+          "expectedOutput": "তোমার নাম কী?\nস্বাগতম, রহিম\n<class 'str'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এই প্রোগ্রামটি চালানোর সময় প্রথম লাইনে 'তোমার নাম কী?' দেখাবে। আপনি রহিম টাইপ করে Enter চাপলে পরের দুই লাইনে 'স্বাগতম, রহিম' ও <class 'str'> আসবে। এখানে ইনপুটটি কোটেশন ছাড়াই দেওয়া হলেও Python সেটিকে string হিসেবেই রাখে।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "প্রম্পট দিতে চাইলে",
+          "text": "প্রশ্নটা একই লাইনে দেখাতে চাইলে input()-এর বন্ধনীতে লেখা দিতে পারেন: name = input(\"তোমার নাম কী? \")। বন্ধনীর ভেতরের এই লেখাটাকে prompt বলে। তবে প্রম্পটের শেষে নতুন লাইন থাকে না, তাই টাইপ করা উত্তরটিও সেই লাইনেই দেখা যায়। নিচের উদাহরণগুলোতে আউটপুট পরিষ্কারভাবে যাচাই করার জন্য আগে print() দিয়ে প্রশ্ন দেখানো হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "REPL-এ prompt (পর্দায় যা দেখা যায়)",
+          "code": ">>> name = input(\"তোমার নাম কী? \")\nতোমার নাম কী? রহিম\n>>> print(name)\nরহিম"
+        }
+      ]
+    },
+    {
+      "id": "input-always-string",
+      "title": "সংখ্যা লিখলেও input() দেয় string",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নতুনদের সবচেয়ে বড় বিস্ময় এটিই: বয়স জিজ্ঞেস করে 15 টাইপ করলেও Python সেটিকে সংখ্যা হিসেবে নেয় না, নেয় '১' ও '৫' অক্ষর দিয়ে বানানো একটা লেখা হিসেবে। নিচের প্রোগ্রামে 15 টাইপ করে চালিয়ে দেখুন:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "age_is_text.py",
+          "code": "print(\"বয়স লিখুন:\")\nage_text = input()\n\nprint(\"লেখা মান:\", age_text)\nprint(\"ধরন:\", type(age_text))",
+          "expectedOutput": "বয়স লিখুন:\nলেখা মান: 15\nধরন: <class 'str'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এই কারণেই age_text + 1 লিখলে হিসাব হবে না। string-এর সাথে int সরাসরি যোগ করা যায় না; Python TypeError দেখাবে। তাই আগে স্ট্রিংটিকে সংখ্যায় বদলাতে হবে।"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "ভুল উদাহরণ (চালাবেন না)",
+          "code": "print(\"বয়স লিখুন:\")\nage = input()\nprint(age + 1)\n\nTypeError: can only concatenate str (not \"int\") to str"
+        },
+        {
+          "type": "quiz",
+          "question": "বয়স হিসেবে 15 টাইপ দিলে input()-এর ফলাফলের ধরন কী হবে?",
+          "options": [
+            "int",
+            "float",
+            "str",
+            "টাইপ করা সংখ্যার উপর নির্ভর করবে"
+          ],
+          "correctIndex": 2,
+          "explanation": "input() সবসময় string ফেরত দেয়, এমনকি ব্যবহারকারী শুধু অঙ্ক লিখলেও। তাই 15 টাইপ করলে পাবা '15' নামের একটা str; সংখ্যা করতে হলে int() দিয়ে রূপান্তর করতে হবে।"
+        }
+      ]
+    },
+    {
+      "id": "conversion-functions",
+      "title": "রূপান্তর: int(), float() ও str()",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Type Conversion মানে এক ধরনের মানকে অন্য ধরনে বদলানো। Python-এর তিনটি সহজ built-in function এখনই জানলে চলবে: int() লেখা বা দশমিক সংখ্যাকে পূর্ণসংখ্যা করে, float() লেখা বা পূর্ণসংখ্যাকে দশমিক সংখ্যা করে, আর str() যেকোনো মানকে লেখায় বদলায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "int_conversion.py",
+          "code": "print(\"বয়স লিখুন:\")\nage_text = input()\nage = int(age_text)\n\nprint(\"আগামী বছর বয়স হবে:\", age + 1)\nprint(\"ধরন:\", type(age))",
+          "expectedOutput": "বয়স লিখুন:\nআগামী বছর বয়স হবে: 16\nধরন: <class 'int'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে 15 টাইপ করা হয়েছে। age_text-এ ছিল \"15\" (str); int(age_text) করার পর age-তে রাখা হলো 15 (int)। তাই age + 1 = 16 হিসাব করা গেল।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "float_conversion.py",
+          "code": "print(\"উচ্চতা (মিটারে) লিখুন:\")\nheight = float(input())\n\nprint(\"উচ্চতা:\", height)\nprint(\"ধরন:\", type(height))",
+          "expectedOutput": "উচ্চতা (মিটারে) লিখুন:\nউচ্চতা: 1.65\nধরন: <class 'float'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "দশমিক মান নিতে হলে int-এর বদলে float() ব্যবহার করুন। 1.65 টাইপ করলে height হবে একটা float। শুধু ইনপুট নয়, সরাসরি মানের উপরও এই রূপান্তর কাজ করে: int(12.9) দিলে 12 পাবেন (দশমিক অংশ কেটে যায়), আর float(12) দিলে 12.0 পাবেন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "str_conversion.py",
+          "code": "roll = 12\nlabel = \"রোল নম্বর: \" + str(roll)\n\nprint(label)\nprint(type(label))",
+          "expectedOutput": "রোল নম্বর: 12\n<class 'str'>",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "কোন function কী করে",
+          "columns": ["লেখা", "ফলাফল", "ধরন"],
+          "rows": [
+            ["int(\"15\")", "15", "int"],
+            ["int(\"12.9\")", "12 (দশমিক কাটা যায়)", "int"],
+            ["float(\"1.65\")", "1.65", "float"],
+            ["float(\"12\")", "12.0", "float"],
+            ["str(12)", "\"12\"", "str"],
+            ["str(12.5)", "\"12.5\"", "str"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সব লেখা সংখ্যায় বদলানো যায় না",
+          "text": "int(\"রহিম\") বা int(\"12.5\") লিখলে ValueError আসবে, কারণ 'রহিম' কোনো সংখ্যা নয় এবং \"12.5\"-এ দশমিক আছে (এর জন্য float(\"12.5\") ব্যবহার করুন)। এখন মনে রাখলেই হবে: রূপান্তরের সময় মানটি যেন ওই ধরনের সাথে মেলে।"
+        },
+        {
+          "type": "quiz",
+          "question": "int(\"10\") + 5-এর ফলাফল কী?",
+          "options": [
+            "\"105\"",
+            "15",
+            "\"10\" + 5",
+            "TypeError"
+          ],
+          "correctIndex": 1,
+          "explanation": "int(\"10\") স্ট্রিং \"10\"-কে পূর্ণসংখ্যা 10-এ বদলে দেয়। তাই 10 + 5 = 15। int() না দিলে \"10\" + 5 লিখলে TypeError আসতো।"
+        }
+      ]
+    },
+    {
+      "id": "f-strings",
+      "title": "সহজ ফরম্যাটিং: f-string",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "লেখা আর variable-এর মান এক লাইনে সুন্দরভাবে দেখাতে f-string বেশ কাজে লাগে। কোটেশনের আগে f লিখে ভেতরে {variable} লিখলে Python সেই জায়গায় variable-এর মান বসিয়ে দেয়। কমা ব্যবহার করার চেয়ে এটি পড়তে অনেক সহজ।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fstring_greet.py",
+          "code": "print(\"নাম লিখুন:\")\nname = input()\nprint(\"বয়স লিখুন:\")\nage = int(input())\n\nprint(f\"{name} এর বয়স {age} বছর\")",
+          "expectedOutput": "নাম লিখুন:\nবয়স লিখুন:\nরহিম এর বয়স 15 বছর",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এই প্রোগ্রামে রহিম এবং 15 টাইপ করা হয়েছে। f\"...\"-এর ভেতরে {name} ও {age} লেখার কারণে বাক্যের মাঝে মান দুটি বসে গেছে; আলাদা করে str() লিখতে হয়নি। f-string-এ { }-এর ভেতরে সহজ হিসাবও লেখা যায়, যেমন {age + 1}।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কোনটা বেছে নেবেন",
+          "text": "ছোট এক-দুটি তথ্য দেখাতে print(\"নাম:\", name) ঠিক আছে। নাম, বয়স, হিসাব — একাধিক তথ্য একটা বাক্যে গুছিয়ে দেখাতে f-string ব্যবহার করুন: print(f\"{name}: {age}\")।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের কাজগুলো input(), type(), int(), float(), str() ও f-string দিয়েই করা যাবে। ইনপুট দেওয়ার সম প্রোগ্রামে লেখা প্রশ্নের উত্তর টাইপ করুন।"
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · দশমিক ইনপুট নিন",
+          "description": "ব্যবহারকারীর ওজন (যেমন 52.5) ইনপুট নিয়ে float-এ রূপান্তর করুন এবং মান ও ধরন দুটোই দেখান।",
+          "difficulty": "basic",
+          "starterCode": "print(\"ওজন (কিলোগ্রামে) লিখুন:\")\nweight_text = input()\n\n# এখানে weight কে float-এ রূপান্তর করুন\n\nprint(\"ওজন:\", weight)\nprint(\"ধরন:\", type(weight))",
+          "hints": [
+            "float(weight_text) লিখে ফলাফল weight নামক variable-এ রাখুন।",
+            "52.5 টাইপ করলে শেষ লাইনে <class 'float'> আসা উচিত।"
+          ],
+          "checklist": [
+            "ইনপুটটি float() দিয়ে রূপান্তর করেছি",
+            "মানটি সঠিকভাবে প্রিন্ট হয়েছে",
+            "ধরন <class 'float'> দেখা যাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · পরিচয়-পত্র তৈরি করুন",
+          "description": "নাম (লেখা) ও বয়স (পূর্ণসংখ্যা) ইনপুট নিয়ে f-string দিয়ে 'নাম এর বয়স X বছর' লিখুন এবং বয়সের ধরনও দেখান।",
+          "difficulty": "basic",
+          "starterCode": "print(\"নাম লিখুন:\")\nname = input()\nprint(\"বয়স লিখুন:\")\nage = ...\n\nprint(f\"...\")",
+          "hints": [
+            "বয়সের ইনপুটের চারপাশে int(...) লিখুন, যাতে age একটা int হয়।",
+            "print(f\"{name} এর বয়স {age} বছর\")-এর মতো f-string লিখুন।"
+          ],
+          "checklist": [
+            "বয়স int-এ রূপান্তর করেছি",
+            "f-string ব্যবহার করে এক লাইনে বাক্য তৈরি করেছি",
+            "type(age) দিয়ে <class 'int'> যাচাই করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · ভুল ঠিক করুন",
+          "description": "নিচের প্রোগ্রামে বয়সকে সংখ্যায় না বদলেই + 1 করা হয়েছে, ফলে TypeError আসবে। শুধু প্রয়োজনীয় রূপান্তর যোগ করে প্রোগ্রামটি ঠিক করুন (15 টাইপ করলে 16 আসা উচিত)।",
+          "difficulty": "basic",
+          "starterCode": "print(\"বয়স লিখুন:\")\nage = input()\nnext_age = age + 1\nprint(\"আগামী বছর:\", next_age)",
+          "hints": [
+            "input()-এর ফল সবসময় str; তাই int(input()) লিখে সরাসরি সংখ্যা নিন।",
+            "অথবা age = int(age) যোগ করুন, তারপর age + 1 চলবে।"
+          ],
+          "checklist": [
+            "প্রোগ্রামটি TypeError ছাড়াই চলে",
+            "15 টাইপ করলে আউটপুটে 16 দেখা যায়",
+            "next_age-এর ধরন <class 'int'>"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "input() ব্যবহারকারীর দেওয়া তথ্য নেয় এবং সবসময় string (str) হিসেবেই ফেরত দেয়।",
+    "সংখ্যা নিয়ে হিসাব করতে হলে int() বা float() দিয়ে ইনপুটকে রূপান্তর করতে হবে; নইলে str + int-এ TypeError আসে।",
+    "str() দিয়ে সংখ্যাকে লেখায় বদলানো যায়, আবার f\"নাম: {name}\" লিখে সরাসরি variable-এর মান বসানো যায়।",
+    "int(\"12.5\") বা int(\"রহিম\")-এর মতো অমিল রূপান্তরে ValueError আসে।",
+    "input(\"প্রশ্ন: \") লিখলে প্রম্পট দেখা যায়; প্রম্পটের পরে নতুন লাইন থাকে না।"
+  ],
+  "tasks": [
+    "নিজের নাম, বয়স ও উচ্চতা ইনপুট নিয়ে একটা f-string পরিচয়-পত্র তৈরি করুন",
+    "একই ইনপুটের আগে ও পরে type() দেখে str → int/float রূপান্তর নিজে যাচাই করুন",
+    "অনুশীলন ১–৩ সম্পূর্ণ করুন এবং ইচ্ছাকৃতভাবে একটি TypeError দেখে নিন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "নিচের প্রোগ্রামে 20 টাইপ দিলে কী হবে?\nage = input()\nprint(age + 5)",
+      "options": [
+        "25 প্রিন্ট হবে",
+        "\"20\" প্রিন্ট হবে",
+        "TypeError আসবে",
+        "NameError আসবে"
+      ],
+      "correctIndex": 2,
+      "explanation": "input() সবসময় str দেয়, তাই age-তে \"20\" থাকে। string-এর সাথে int 5 সরাসরি যোগ করা যায় না, তাই TypeError আসে। age = int(input()) লিখলে 25 পেতেন।"
+    },
+    {
+      "type": "quiz",
+      "question": "f\"রোল: {roll}\" লেখার উদ্দেশ্য কী?",
+      "options": [
+        "শুধু 'রোল: roll' লেখাটি দেখানো",
+        "roll variable-এর মানটিকে বাক্যের ভেতরে বসিয়ে দেখানো",
+        "roll কে int-এ রূপান্তর করা",
+        "নতুন variable তৈরি করা"
+      ],
+      "correctIndex": 1,
+      "explanation": "কোটেশনের আগে f দিলে সেটি f-string হয়। এর ভেতরে {roll} লিখলে Python সেই জায়গায় roll-এর মান বসিয়ে দেয়, তাই আলাদা করে str() বা কমার প্রয়োজন হয় না।"
+    }
+  ],
+  "status": "published"
+}

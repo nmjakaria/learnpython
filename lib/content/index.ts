@@ -2,7 +2,11 @@ import curriculumJson from "@/content/curriculum.json";
 import welcomeLesson from "@/content/lessons/foundation/getting-started/welcome.json";
 import firstProgramLesson from "@/content/lessons/foundation/getting-started/first-program.json";
 import helloPythonLesson from "@/content/lessons/foundation/getting-started/hello-python.json";
-import variablesIntroLesson from "@/content/lessons/variables-and-data/variables/variables-intro.json";
+import variablesAndAssignmentLesson from "@/content/lessons/variables-and-data/variables/variables-and-assignment.json";
+import basicDataTypesLesson from "@/content/lessons/variables-and-data/variables/basic-data-types.json";
+import inputAndConversionLesson from "@/content/lessons/variables-and-data/variables/input-and-conversion.json";
+import workingWithNumbersLesson from "@/content/lessons/variables-and-data/variables/working-with-numbers.json";
+import commonMistakesAndPracticeLesson from "@/content/lessons/variables-and-data/variables/common-mistakes-and-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -34,8 +38,16 @@ const LESSONS: Record<string, LessonDocument> = {
   "foundation/getting-started/first-program":
     firstProgramLesson as LessonDocument,
   "foundation/getting-started/hello-python": helloPythonLesson as LessonDocument,
-  "variables-and-data/variables/variables-intro":
-    variablesIntroLesson as LessonDocument,
+  "variables-and-data/variables/variables-and-assignment":
+    variablesAndAssignmentLesson as LessonDocument,
+  "variables-and-data/variables/basic-data-types":
+    basicDataTypesLesson as LessonDocument,
+  "variables-and-data/variables/input-and-conversion":
+    inputAndConversionLesson as LessonDocument,
+  "variables-and-data/variables/working-with-numbers":
+    workingWithNumbersLesson as LessonDocument,
+  "variables-and-data/variables/common-mistakes-and-practice":
+    commonMistakesAndPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

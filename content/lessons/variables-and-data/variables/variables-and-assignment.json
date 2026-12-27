@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "slug": "variables-and-assignment",
+  "title": "পাঠ ১ · ভ্যারিয়েবল ও Assignment",
+  "subtitle": "তথ্য সংরক্ষণের নাম, = দিয়ে মান দেওয়া, নামের নিয়ম ও সাধারণ ভুল",
+  "estimatedMinutes": 20,
+  "prerequisites": [
+    "পাঠ ৩ · প্রথম Python প্রোগ্রাম: print()"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "ATM-এ আপনার ব্যালেন্স কোথাও মনে রাখা থাকে, ফেসবুকে Like-এর সংখ্যা কোথাও গণনা হয়, আর খেলার সময় স্কোর বেড়ে বেড়ে যায়। এই সব তথ্য কম্পিউটারকে মনে রাখতে দিতে হয়। আগের অধ্যায়ে আমরা শুধু print() দিয়ে পর্দায় লেখা দেখিয়েছি; আজ থেকে তথ্য নাম দিয়ে সংরক্ষণ করে পরে আবার ব্যবহার করতে শিখব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে পাঁচটি পাঠ আছে: ভ্যারিয়েবল ও assignment, Python-এর মৌলিক data type, input() ও type conversion, সংখ্যা নিয়ে কাজ, আর শেষে সাধারণ ভুল ও একীভূত অনুশীলন। প্রতিটি পাঠে ছোট উদাহরণ, ধাপে ধাপে ব্যাখ্যা ও নিজে হাতে লেখার কাজ থাকবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "আজকের মূল ধারণা",
+      "text": "Variable মানে একটা নামকরা ঘর, যেখানে একটা মান (value) রাখা যায়। Python-এ = চিহ্ন দিয়ে সেই ঘরে মান দেওয়া হয়; একে assignment বলে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "পাঁচটি পাঠ শেষে আপনি নিচের কাজগুলো করতে পারবেন:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "ভ্যারিয়েবল তৈরি করে নাম দিয়ে মান সংরক্ষণ ও পুনরায় ব্যবহার করতে পারবেন।",
+            "assignment (=) কীভাবে কাজ করে এবং মান কীভাবে বদলানো যায় বুঝবেন।",
+            "int, float, str, bool — চারটি মৌলিক data type চিনতে ও type() দিয়ে যাচাই করতে পারবেন।",
+            "input() দিয়ে ইনপুট নেবেন এবং int(), float(), str() দিয়ে প্রয়োজনমতো রূপান্তর করবেন।",
+            "সংখ্যা ও string নিয়ে সহজ হিসাব করবেন, সাধারণ ভুল ধরবেন এবং ছোট সম্পূর্ণ প্রোগ্রাম লিখবেন।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি উদাহরণ নিজের কোড এডিটরে টাইপ করে চালান, তারপর ভ্যারিয়েবলের নাম বা মান একটু বদলে আবার চালুন। মান কীভাবে বদলায় নিজের চোখে দেখলেই assignment-এর ধারণা পরিষ্কার হবে।"
+        }
+      ]
+    },
+    {
+      "id": "what-is-variable",
+      "title": "ভ্যারিয়েবল মানে কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "বাড়িতে ডাকনাম দিয়ে যেমন কাউকে ডাকি, প্রোগ্রামেও তথ্যের একটা নাম দেওয়া যায়। যেমন রহিমের বয়স ১৫ মনে রাখতে লিখব name = \"রহিম\" এবং age = 15। এখানে name ও age হলো variable, আর \"রহিম\" ও 15 হলো সেই variable-এর value।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ২.১ · ভ্যারিয়েবল একটা নামকরা ঘরের মতো",
+          "content": "  age  ┌─────────┐\n  ───▶ │   15    │\n       └─────────┘\n         name ─┐\n               ▼\n       ┌───────────────┐\n       │   \"রহিম\"      │\n       └───────────────┘\n\nনাম দিয়ে ঘরটি ডাকা হয়; ভেতরের মানটি বদলানো যায়।"
+        },
+        {
+          "type": "paragraph",
+          "text": "ভ্যারিয়েবলের কাজ হলো তথ্য মনে রাখা, যাতে পরে সেটা আবার print() করতে কিংবা হিসাবে ব্যবহার করতে পারি। নিচের প্রোগ্রামে দুটি ভ্যারিয়েবল তৈরি করে সেগুলোর মান দেখানো হয়েছে:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "first_variables.py",
+          "code": "name = \"রহিম\"\nage = 15\n\nprint(name)\nprint(age)",
+          "expectedOutput": "রহিম\n15",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম লাইনে Python \"রহিম\" মানটিকে name নামক ঘরে রেখেছে। দ্বিতীয় লাইনে 15 মানটিকে age-তে রেখেছে। তারপর print(name) লিখার সময় কোটেশন দেওয়া হয়নি — কারণ আমরা 'name' শব্দটা দেখাতে চাইনি, name-এর ভেতরে থাকা মানটা দেখাতে চেয়েছি।"
+        },
+        {
+          "type": "trace",
+          "title": "লাইন ধরে ব্যাখ্যা",
+          "columns": ["ধাপ", "কোড", "কী ঘটে"],
+          "rows": [
+            ["১", "name = \"রহিম\"", "name নামক variable তৈরি হয় এবং তার ভেতরে \"রহিম\" রাখা হয়"],
+            ["২", "age = 15", "age নামক variable তৈরি হয় এবং তার ভেতরে 15 রাখা হয়"],
+            ["৩", "print(name)", "name-এর মান \"রহিম\" পর্দায় আসে"],
+            ["৪", "print(age)", "age-এর মান 15 পরের লাইনে আসে"]
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "name = \"আয়েশা\" লেখার পর print(name) চালালে কী দেখা যাবে?",
+          "options": [
+            "name",
+            "\"আয়েশা\" (কোটেশনসহ)",
+            "আয়েশা",
+            "কোনো আউটপুট আসবে না"
+          ],
+          "correctIndex": 2,
+          "explanation": "print()-এর ভেতরে কোটেশন ছাড়া name লিখলে Python সেই variable-এর ভেতরের মানটি দেখায়। কোটেশন দিলে 'name' শব্দটা নিজেই প্রিন্ট হতো; কোটেশন variable-এর মানের সাথে যোগ হয় না।"
+        }
+      ]
+    },
+    {
+      "id": "assignment",
+      "title": "Assignment: = দিয়ে মান দেওয়া ও বদলানো",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python-এ = কে Assignment operator বলে। এটির মানে 'বাম পাশের নামের ভেতরে ডান পাশের ফলাফলটি রাখো'। গুরুত্বপূর্ণ কথা হলো: আগে ডান পাশটি হিসাব করা হয়, তারপর সেই ফলাফল বাম পাশের variable-এ রাখা হয়। তাই গণিতে যেমন 'x = x + 1' অসম্ভব মনে হতে পারে, Python-এ এটা একদম স্বাভাবিক।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "reassign.py",
+          "code": "city = \"ঢাকা\"\nprint(city)\n\ncity = \"চট্টগ্রাম\"\nprint(city)",
+          "expectedOutput": "ঢাকা\nচট্টগ্রাম",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "একই variable-এ নতুন মান দিলে পুরনো মানটি বদলে যায়; আলাদা করে মুছতে হয় না। একে reassignment বলে। এখন দেখি নিজের পুরনো মান ব্যবহার করে মান বাড়ানো:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "update_score.py",
+          "code": "score = 10\nscore = score + 5\nprint(score)",
+          "expectedOutput": "15",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "score = score + 5 কীভাবে কাজ করে",
+          "columns": ["ধাপ", "যা করা হয়", "ফলাফল"],
+          "rows": [
+            ["১", "score = 10", "score-এর মান এখন 10"],
+            ["২", "ডান পাশ দেখা হয়: score + 5", "10 + 5 = 15"],
+            ["৩", "বাম পাশে রাখা হয়: score = 15", "score-এর মান এখন 15"],
+            ["৪", "print(score)", "পর্দায় 15 আসে"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "= আর == এক নয়",
+          "text": "একটিমাত্র = মান দেওয়ার কাজ করে (assignment)। দুিটি == দিয়ে পরে দুটি মান তুলনা করা শিখব (comparison)। এখন শুধু মনে রাখুন: 'বয়স ১৫ দাও' লিখতে হবে age = 15, age == 15 নয়।"
+        },
+        {
+          "type": "quiz",
+          "question": "নিচের কোডটি চালালে কী প্রিন্ট হবে?\nx = 5\nx = x + 2\nprint(x)",
+          "options": [
+            "5",
+            "2",
+            "7",
+            "x + 2"
+          ],
+          "correctIndex": 2,
+          "explanation": "আগে x = 5 রাখা হয়। তারপর ডান পাশের x + 2 অর্থাৎ 5 + 2 = 7 হিসাব করে সেই 7 আবার x-এ রাখা হয়। তাই print(x)-এ 7 আসে।"
+        }
+      ]
+    },
+    {
+      "id": "naming-rules",
+      "title": "ভ্যারিয়েবলের নাম: নিয়ম ও ভালো অভ্যাস",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ভ্যারিয়েবলের নাম যত স্পষ্ট হবে, কোড তত সহজে পড়া যাবে। age লেখার বদলে student_age লিখলে পরে কোড দেখে বোঝা যাবে এটা কার বয়স। তবে নাম দেওয়ার সময় Python-এর কয়েকটি নিয়ম মানতে হয়:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "নামে ইংরেজি অক্ষর (a-z, A-Z), সংখ্যা (0-9) ও underscore (_) ব্যবহার করা যায়।",
+            "নামটি সংখ্যা দিয়ে শুরু হতে পারবে না; যেমন 2age ভুল, age2 সঠিক।",
+            "নামের মাঝে ফাঁকা ঘর বা -, @, !-এর মতো চিহ্ন থাকতে পারবে না; তার বদলে underscore ব্যবহার করুন।",
+            "Python বড় ও ছোট অক্ষর আলাদা করে দেখে (case-sensitive): roll ও Roll দুটি আলাদা variable।",
+            "if, for, while, True, False-এর মতো সংরক্ষিত শব্দ (keyword) নাম হিসেবে ব্যবহার করা যাবে না।",
+            "print, input-এর মতো built-in function-এর নাম নিজের variable হিসেবে নেওয়া উচিত নয়, নইলে সেই টুলটি আর ডাকা যাবে না।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "নামকরণের সুন্দর অভ্যাস: snake_case",
+          "text": "কয়েকটি ইংরেজি শব্দ জুড়ে ছোট হাতে লিখে মাঝে underscore দিন: student_name, total_marks, unit_price। একে snake_case বলে। বাংলা নামও Python বুঝতে পারে, তবে কোর্সজুড়ে স্পষ্ট ইংরেজি নাম ব্যবহার করলে সবাই সহজে পড়তে পারবেন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "naming.py",
+          "code": "student_name = \"আয়েশা\"\nstudent_age = 14\n\nprint(student_name, student_age)",
+          "expectedOutput": "আয়েশা 14",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণটিতে case-sensitivity-এর কারণে দুটি আলাদা variable তৈরি হয়েছে। দুটির নাম প্রায় একই হলেও Python এগুলোকে আলাদা ধরে:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "case_sensitive.py",
+          "code": "roll = 12\nRoll = 20\nprint(roll, Roll)",
+          "expectedOutput": "12 20",
+          "editable": true
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "এড়িয়ে চলুন (ভুল নাম)",
+          "code": "2age = 15      # সংখ্যা দিয়ে শুরু: SyntaxError\nmy age = 15    # ফাঁকা ঘর: SyntaxError\nmy-age = 15    # হাইফেন: SyntaxError\nif = 15        # keyword: SyntaxError\nprint = 15     # built-in function নষ্ট করে দেয়"
+        },
+        {
+          "type": "quiz",
+          "question": "নিচের কোন নামটি Python-এ সঠিক এবং ভালো অভ্যাস অনুযায়ী?",
+          "options": [
+            "2student",
+            "student name",
+            "student_name",
+            "for"
+          ],
+          "correctIndex": 2,
+          "explanation": "student_name সংখ্যা দিয়ে শুরু হয়নি, মাঝে ফাঁকা ঘর নেই, underscore ব্যবহার করেছে এবং কোনো keyword নয় — তাই সঠিক ও স্পষ্ট। 2student সংখ্যা দিয়ে শুরু, 'student name'-এ ফাঁকা ঘর আর for একটি keyword।"
+        }
+      ]
+    },
+    {
+      "id": "quoted-vs-variable",
+      "title": "print(\"age\") আর print(age) আলাদা কেন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "কোটেশন Python-কে জানায় 'এটা একটা লেখা, ঠিক যেমন আছে তেমনি দেখাও'। কোটেশন না থাকলে Python সেটিকে নাম ভেবে variable খোঁজে। এই ছোট্ট পার্থক্যটি বুঝতে পারলে অনেক ভুল আগেই ধরা যাবে:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "quote_or_not.py",
+          "code": "age = 15\n\nprint(\"age\")\nprint(age)",
+          "expectedOutput": "age\n15",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "NameError কেন আসে",
+          "text": "যদি কোনো variable তৈরি করেই print(age) লিখেন, অথবা নামের বানান ভুল হয় (যেমনAge লিখে age ডাকা), তবে Python NameError দেখায়: name 'age' is not defined। মানে সেই নামের variable এখনো তৈরি হয়নি বা নামটি মেলেনি।"
+        },
+        {
+          "type": "quiz",
+          "question": "city = \"ঢাকা\" লেখার পর print(\"city\") চালালে কী আসবে?",
+          "options": [
+            "ঢাকা",
+            "city",
+            "NameError",
+            "কিছুই আসবে না"
+          ],
+          "correctIndex": 1,
+          "explanation": "কোটেশনের ভেতরে city লিখলে সেটি একটা সাধারণ string, variable নয়। তাই 'city' শব্দটাই প্রিন্ট হবে। city-এর ভেতরের মান 'ঢাকা' দেখাতে হলে কোটেশন সরিয়ে print(city) লিখতে হতো।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এই পাঠে শেখা variable, assignment, নামকরণ ও print() দিয়েই নিচের কাজগুলো করা যাবে।"
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · মান বদলে দেখুন",
+          "description": "নিচের variable-গুলোর মান নিজের তথ্য দিয়ে বদলান এবং সবগুলো আলাদা লাইনে print করুন। একটা variable-এ নতুন মান দিয়ে তার আগের ও পরের মানও দেখান।",
+          "difficulty": "basic",
+          "starterCode": "student_name = \"...\"\nstudent_age = ...\nschool = \"...\"\n\nprint(student_name)\nprint(student_age)\nprint(school)\n\n# student_age-এর মান ১ বাড়িয়ে আবার print করুন",
+          "hints": [
+            "নাম ও স্কুলের মান কোটেশনের ভেতরে লিখুন; বয়সের মান কোটেশন ছাড়া সংখ্যা হিসেবে লিখুন।",
+            "বয়স ১ বাড়াতে student_age = student_age + 1 লিখে তারপর print(student_age) করুন।"
+          ],
+          "checklist": [
+            "তিনটি variable-এর নাম snake_case-এ লিখেছি",
+            "প্রতিটি variable-এর মান নিজের তথ্য দিয়ে বদলেছি",
+            "একটা variable-এর আগের ও পরের মান আলাদা লাইনে দেখেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · বইয়ের পরিচয়-পত্র",
+          "description": "একটা বইয়ের নাম, লেখক ও পৃষ্ঠার সংখ্যা — তিনটি variable তৈরি করে প্রতিটি আলাদা লাইনে print করুন। কোডের শুরুতে একটা # মন্তব্য লিখুন।",
+          "difficulty": "basic",
+          "starterCode": "# বইয়ের তথ্য\ntitle = \"...\"\nauthor = \"...\"\npages = ...\n\nprint(title)\nprint(author)\nprint(pages)",
+          "hints": [
+            "পৃষ্ঠার সংখ্যা কোটেশন ছাড়া লিখুন, যাতে সেটি সংখ্যা হিসেবে মনে রাখা যায়।",
+            "কোটেশনসহ লেখা variable-এর নাম নয়, সাধারণ লেখা — তাই print(title) লিখলে বইয়ের নাম আসবে।"
+          ],
+          "checklist": [
+            "তিনটি variable তৈরি করেছি",
+            "নামগুলোতে ফাঁকা ঘর বা সংখ্যা দিয়ে শুরু করিনি",
+            "আউটপুটে তিনটি আলাদা লাইন এসেছে",
+            "কমপক্ষে একটা # মন্তব্য আছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Variable হলো নামকরা ঘর, যেখানে value রাখা হয়; নাম দিয়ে সেই value আবার ব্যবহার করা যায়।",
+    "= হলো assignment: আগে ডান পাশটি হিসাব হয়, তারপর সেই ফলাফল বাম পাশের variable-এ রাখা হয়।",
+    "একই variable-এ নতুন মান দিলে পুরনো মান বদলে যায়; score = score + 5-এর মতো নিজের পুরনো মান ব্যবহার করে মান বাড়ানো যায়।",
+    "নামে অক্ষর, সংখ্যা ও underscore ব্যবহার করা যায়; সংখ্যা দিয়ে শুরু করা যাবে না, ফাঁকা ঘর থাকবে না, আর Python বড়-ছোট অক্ষর আলাদা করে দেখে।",
+    "print(\"age\") লিখলে 'age' শব্দটি আসে; print(age) লিখলে variable-এর ভেতরের মান আসে। ভ্যারিয়েবল না থাকলে NameError দেখা যায়।"
+  ],
+  "tasks": [
+    "নিজের নাম, বয়স ও পছন্দের বিষয় নিয়ে তিনটি variable তৈরি করে চালান",
+    "একটি variable-এর মান দুইবার বদলে আগে ও পরের আউটপুট তুলনা করে দেখুন",
+    "পাঠের সব উদাহরণ নিজে টাইপ করে প্রত্যাশিত আউটপুটের সাথে মিলিয়ে দেখুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "x = 8 লেখার পর x = x + 4 চালালে x-এর মান কত হবে?",
+      "options": [
+        "8",
+        "4",
+        "12",
+        "Error আসবে"
+      ],
+      "correctIndex": 2,
+      "explanation": "ডান পাশের x + 4 আগে হিসাব হয়: 8 + 4 = 12। তারপর সেই 12 আবার x-এ রাখা হয়। তাই x-এর সর্বশেষ মান 12।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডটি চালালে কী হবে?\nroll = 10\nprint(Roll)",
+      "options": [
+        "10 প্রিন্ট হবে",
+        "Roll প্রিন্ট হবে",
+        "NameError আসবে, কারণ Python case-sensitive",
+        "SyntaxError আসবে"
+      ],
+      "correctIndex": 2,
+      "explanation": "roll ও Roll Python-এ দুটি আলাদা নাম। শুধু roll তৈরি করা হয়েছে, Roll তৈরি হয়নি; তাই print(Roll) চালালে NameError: name 'Roll' is not defined আসে।"
+    }
+  ],
+  "status": "published"
+}

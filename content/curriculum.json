@@ -51,16 +51,44 @@
       "chapters": [
         {
           "slug": "variables",
-          "title": "অধ্যায় ১ · ভ্যারিয়েবল",
-          "description": "তথ্য সংরক্ষণের ভিত্তি।",
+          "title": "অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা",
+          "description": "ভ্যারিয়েবল, assignment, মৌলিক data type, input(), type conversion, সহজ হিসাব ও সাধারণ ভুল।",
           "order": 1,
           "lessons": [
             {
-              "slug": "variables-intro",
-              "title": "পাঠ ১ · ভ্যারিয়েবল কী",
+              "slug": "variables-and-assignment",
+              "title": "পাঠ ১ · ভ্যারিয়েবল ও Assignment",
               "order": 1,
-              "estimatedMinutes": 15,
-              "status": "placeholder"
+              "estimatedMinutes": 20,
+              "status": "published"
+            },
+            {
+              "slug": "basic-data-types",
+              "title": "পাঠ ২ · Python-এর মৌলিক Data Type",
+              "order": 2,
+              "estimatedMinutes": 22,
+              "status": "published"
+            },
+            {
+              "slug": "input-and-conversion",
+              "title": "পাঠ ৩ · input() ও Type Conversion",
+              "order": 3,
+              "estimatedMinutes": 25,
+              "status": "published"
+            },
+            {
+              "slug": "working-with-numbers",
+              "title": "পাঠ ৪ · সংখ্যা ও সহজ ডেটা নিয়ে কাজ",
+              "order": 4,
+              "estimatedMinutes": 22,
+              "status": "published"
+            },
+            {
+              "slug": "common-mistakes-and-practice",
+              "title": "পাঠ ৫ · সাধারণ ভুল ও একীভূত অনুশীলন",
+              "order": 5,
+              "estimatedMinutes": 28,
+              "status": "published"
             }
           ]
         }

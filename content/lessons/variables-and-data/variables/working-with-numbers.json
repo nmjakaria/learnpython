@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "slug": "working-with-numbers",
+  "title": "পাঠ ৪ · সংখ্যা ও সহজ ডেটা নিয়ে কাজ",
+  "subtitle": "int/float দিয়ে হিসাব, + - * /, বন্ধনীর ক্রম, এবং f-string দিয়ে ফল দেখানো",
+  "estimatedMinutes": 22,
+  "prerequisites": [
+    "পাঠ ৩ · input() ও Type Conversion"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এখন আপনার কাছে variable আছে, ধরন আছে, ইনপুট নেওয়া ও রূপান্তরও জানা আছে। এই পাঠে আমরা সংখ্যাকে কাজে লাগাব — যোগ, বিয়োগ, গুণ, ভাগ করে ছোট ছোট বাস্তব হিসাব করব। লক্ষ্যটা হলো: আগে ডেটা নেওয়া, তারপর হিসাব করা, শেষে ফল সুন্দরভাবে দেখানো।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই অধ্যায়ে আমরা শুধু মৌলিক arithmetic রাখব। Python-এ আরও অপারেটর আছে (যেমন //, %, **), সেগুলো পরের 'অপারেটর' অধ্যায়ে আলাদা করে শিখব। আজকের হিসাবগুলো +, -, *, / এবং বন্ধনী দিয়েই করা যাবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "একটা নিয়ম মনে রাখুন",
+      "text": "হিসাব করার আগে নিশ্চিত হন মানগুলো সংখ্যা (int বা float)। input() থেকে পাওয়া মান str থাকে, তাই int() বা float() দিয়ে রূপান্তর না করলে হিসাব ভুল হবে বা error আসবে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "basic-arithmetic",
+      "title": "মৌলিক হিসাব: +, -, *, /",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python-এ যোগের জন্য +, বিয়োগের জন্য -, গুণের জন্য *, আর ভাগের জন্য / ব্যবহার করা হয়। গুণের চিহ্ন x নয়, *; ভাগের চিহ্ন ÷ নয়, /।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "basic_math.py",
+          "code": "a = 12\nb = 3\n\nprint(a + b)\nprint(a - b)\nprint(a * b)\nprint(a / b)",
+          "expectedOutput": "15\n9\n36\n4.0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "শেষ লাইনে লক্ষ্য করুন: 12 / 3-এর ফল 4 হলেও Python দেখিয়েছে 4.0। অর্থাৎ / দিয়ে ভাগ করলে ফল float হয়। এটি স্বাভাবিক; দশমিক হিসাবের জন্যই এমনটা হয়।"
+        },
+        {
+          "type": "trace",
+          "title": "প্রতিটি অপারেশনের অর্থ",
+          "columns": ["কোড", "অর্থ", "ফল"],
+          "rows": [
+            ["a + b", "12 এর সাথে 3 যোগ", "15"],
+            ["a - b", "12 থেকে 3 বিয়োগ", "9"],
+            ["a * b", "12 কে 3 দিয়ে গুণ", "36"],
+            ["a / b", "12 কে 3 দিয়ে ভাগ", "4.0 (float)"]
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "print(10 / 2) চালালে কী আউটপুট আসবে?",
+          "options": [
+            "5",
+            "5.0",
+            "2",
+            "Error"
+          ],
+          "correctIndex": 1,
+          "explanation": "Python-এ / অপারেটর দিয়ে ভাগ করলে ফল সবসময় float হয়, এমনকি ভাগফল পূর্ণসংখ্যা হলেও। তাই 10 / 2-এর ফল 5.0।"
+        }
+      ]
+    },
+    {
+      "id": "order-and-parentheses",
+      "title": "হিসাবের ক্রম ও বন্ধনী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এক লাইনে একাধিক হিসাব থাকলে Python সাধারণ গণিতের নিয়ম মানে: আগে গুণ ও ভাগ, তারপর যোগ ও বিয়োগ। আপনি কোনটা আগে করতে চান তা স্পষ্ট করতে বন্ধনী () ব্যবহার করুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "order.py",
+          "code": "result1 = 10 + 2 * 3\nresult2 = (10 + 2) * 3\n\nprint(result1)\nprint(result2)",
+          "expectedOutput": "16\n36",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম লাইনে 2 * 3 আগে হয়েছে, তারপর 10 যোগ হয়েছে: 10 + 6 = 16। দ্বিতীয় লাইনে বন্ধনীর কারণে 10 + 2 আগে হয়েছে, তারপর 12 * 3 = 36। একই সংখ্যায় ভিন্ন বন্ধনীতে ভিন্ন ফল — তাই জটিল হিসাবে বন্ধনী ব্যবহার করাই নিরাপদ।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "পরিষ্কার কোড লিখুন",
+          "text": "গণিতের নিয়ম মনে না থাকলেও সমস্যা নেই — আপনি যা আগে করতে চান সেটিকে বন্ধনীতে রাখুন। এতে কোড পড়তেও সহজ হয়।"
+        }
+      ]
+    },
+    {
+      "id": "real-calculations",
+      "title": "বাস্তব উদাহরণ: ভ্যারিয়েবল দিয়ে হিসাব",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এবার কিছু পরিচিত পরিস্থিতি প্রোগ্রামে লিখি। প্রথম উদাহরণে একটি পণ্যের দাম ও পরিমাণ থেকে মোট দাম বের করা হয়েছে:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "total_price.py",
+          "code": "price = 120\nquantity = 3\ntotal = price * quantity\n\nprint(\"মোট দাম:\", total)",
+          "expectedOutput": "মোট দাম: 360",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "দ্বিতীয় উদাহরণে দুইটি সংখ্যার গড় (average) বের করা হয়েছে। গড় মানে মোট যোগফলকে সংখ্যার পরিমাণ দিয়ে ভাগ করা। এখানে বন্ধনী জরুরি, নইলে শুধু শেষ সংখ্যাটি ভাগ হবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "average.py",
+          "code": "mark1 = 80\nmark2 = 90\ntotal = mark1 + mark2\naverage = total / 2\n\nprint(\"মোট:\", total)\nprint(\"গড়:\", average)",
+          "expectedOutput": "মোট: 170\nগড়: 85.0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখন input() ব্যবহার করে ব্যবহারকারীর কাছ থেকে সংখ্যা নিয়ে হিসাব করি। মনে রাখবেন: ইনপুটকে আগে int() বা float() করতে হবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "next_year.py",
+          "code": "print(\"তোমার বয়স কত?\")\nage = int(input())\nnext_age = age + 1\n\nprint(f\"আগামী বছর তোমার বয়স হবে {next_age}\")",
+          "expectedOutput": "তোমার বয়স কত?\nআগামী বছর তোমার বয়স হবে 16",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "ভুল ধরন = ভুল ফল",
+          "text": "age = input() লিখে 15 দিলে age হবে \"15\" (str)। তখন age + 1 করলে TypeError আসবে। কিন্তু age = int(input()) লিখলে age হবে 15 (int), এবং age + 1 = 16 হবে।"
+        }
+      ]
+    },
+    {
+      "id": "string-and-number",
+      "title": "string আর সংখ্যাকে আলাদা রাখুন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "সংখ্যা দিয়ে যোগ-বিয়োগ করা যায়, কিন্তু string-এর সাথে সংখ্যা সরাসরি মেশানো যায় না। আবার string-এর উপর + ব্যবহার করলে সংখ্যার মতো যোগ নয়, লেখা জোড়া লাগে — এটাও অনেক সময় বিভ্রান্ত করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "join_text.py",
+          "code": "first = \"Hello\"\nsecond = \"Python\"\nprint(first + \" \" + second)",
+          "expectedOutput": "Hello Python",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে + দুটি string জোড়া লেগেছে। কিন্তু \"10\" + \"5\" করলে 15 হবে না, হবে \"105\" — কারণ দুটোই লেখা। আর \"10\" + 5 দিলে TypeError আসবে। তাই হিসাবের সময় সংখ্যা-ধরন এবং দেখানোর সময় লেখা-ধরন স্পষ্টভাবে আলাদা রাখুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "string_number_mix.py",
+          "code": "text_sum = \"10\" + \"5\"\nnumber_sum = 10 + 5\n\nprint(text_sum)\nprint(number_sum)\nprint(type(text_sum))\nprint(type(number_sum))",
+          "expectedOutput": "105\n15\n<class 'str'>\n<class 'int'>",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "deep-dive",
+          "title": "কেন এমন হয়?",
+          "text": "Python একই চিহ্ন + কে দুই জায়গায় ব্যবহার করে: সংখ্যা হলে গাণিতিক যোগ, string হলে লেখা জোড়া লাগানো। কোনটা হবে তা নির্ভর করে মানের ধরনের উপর। তাই type() জানা এত জরুরি।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের অনুশীলনগুলো variable, type conversion, + - * / এবং f-string দিয়ে করা যাবে।"
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · দুই সংখ্যার যোগফল",
+          "description": "দুটি পূর্ণসংখ্যা ইনপুট নিয়ে তাদের যোগফল দেখান। ইনপুট হিসেবে 12 ও 8 দিলে আউটপুটে 20 আসতে হবে।",
+          "difficulty": "basic",
+          "starterCode": "print(\"প্রথম সংখ্যা:\")\na = int(input())\nprint(\"দ্বিতীয় সংখ্যা:\")\nb = int(input())\n\n# এখানে যোগফল বের করে দেখান",
+          "hints": [
+            "দুটি ইনপুটই int() দিয়ে সংখ্যা বানান, তারপর total = a + b লিখুন।",
+            "ফল দেখাতে print(\"যোগফল:\", total) বা f-string ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "দুটি ইনপুটই int-এ রূপান্তর করেছি",
+            "যোগফল সঠিকভাবে বের হয়েছে",
+            "12 ও 8 দিলে 20 দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · আয়তক্ষেত্রের ক্ষেত্রফল",
+          "description": "দৈর্ঘ্য ও প্রস্থ (পূর্ণসংখ্যা) ইনপুট নিয়ে ক্ষেত্রফল বের করুন। ক্ষেত্রফল = দৈর্ঘ্য * প্রস্থ।",
+          "difficulty": "basic",
+          "starterCode": "print(\"দৈর্ঘ্য:\")\nlength = int(input())\nprint(\"প্রস্থ:\")\nwidth = int(input())\n\n# ক্ষেত্রফল বের করুন\narea = ...\nprint(\"ক্ষেত্রফল:\", area)",
+          "hints": [
+            "গুণের জন্য * ব্যবহার করুন: area = length * width।",
+            "length 5 ও width 4 দিলে ক্ষেত্রফল 20 হওয়া উচিত।"
+          ],
+          "checklist": [
+            "দৈর্ঘ্য ও প্রস্থ ইনপুট নিয়েছি",
+            "* দিয়ে গুণ করেছি",
+            "ক্ষেত্রফল সঠিকভাবে দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · গড় বের করুন",
+          "description": "তিনটি সংখ্যার গড় বের করুন। গড় = (মোট যোগফল) / 3। বন্ধনী ব্যবহার করতে ভুলবেন না।",
+          "difficulty": "basic",
+          "starterCode": "a = 70\nb = 80\nc = 90\n\naverage = ...\nprint(\"গড়:\", average)",
+          "hints": [
+            "বন্ধনী দিন: average = (a + b + c) / 3।",
+            "বন্ধনী না দিলে শুধু c / 3 হবে, পুরো যোগফল ভাগ হবে না।"
+          ],
+          "checklist": [
+            "তিনটি সংখ্যা যোগ করেছি",
+            "বন্ধনী ব্যবহার করে মোট যোগফলকে 3 দিয়ে ভাগ করেছি",
+            "আউটপুট 80.0 দেখাচ্ছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Python-এ মৌলিক হিসাবের জন্য +, -, *, / ব্যবহার করা হয়; / দিয়ে ভাগ করলে ফল float হয়।",
+    "একাধিক অপারেশন থাকলে গুণ/ভাগ আগে হয়; বন্ধনী () দিয়ে ক্রম স্পষ্ট করা ভালো।",
+    "বাস্তব হিসাবে variable-এ মান রেখে হিসাব করলে কোড পড়তে ও বদলাতে সহজ হয়।",
+    "input() থেকে পাওয়া মান হিসাবের আগে int() বা float() করতে হবে, নইলে TypeError আসবে।",
+    "string-এর + জোড়া লাগায়, সংখ্যার + যোগ করে; \"10\" + \"5\" = \"105\" কিন্তু 10 + 5 = 15।"
+  ],
+  "tasks": [
+    "দুইটি সংখ্যা ইনপুট নিয়ে যোগ, বিয়োগ, গুণ ও ভাগের ফল আলাদা লাইনে দেখান",
+    "একটি পণ্যের দাম ও পরিমাণ ইনপুট নিয়ে মোট দাম বের করুন",
+    "বন্ধনী দিয়ে ও বন্ধনী ছাড়া একই হিসাব চালিয়ে ফলের পার্থক্য দেখুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nprint(2 + 3 * 4)",
+      "options": [
+        "20",
+        "14",
+        "24",
+        "9"
+      ],
+      "correctIndex": 1,
+      "explanation": "গুণ আগে হয়: 3 * 4 = 12, তারপর 2 + 12 = 14। 20 পেতে চাইলে বন্ধনী দিতে হবে: (2 + 3) * 4।"
+    },
+    {
+      "type": "quiz",
+      "question": "price = input() দিয়ে 100 টাইপ করার পর total = price * 2 চালালে কী সমস্যা হবে?",
+      "options": [
+        "total হবে 200",
+        "total হবে 100100",
+        "TypeError বা অপ্রত্যাশিত ফল আসবে, কারণ price এখন str",
+        "price স্বয়ংক্রিয়ভাবে int হয়ে যাবে"
+      ],
+      "correctIndex": 1,
+      "explanation": "input() string দেয়, তাই price হবে \"100\"। Python-এ string * 2 করলে stringটি দুইবার জোড়া লাগে: \"100100\"। সংখ্যার মতো 200 পেতে চাইলে price = int(input()) লিখতে হবে।"
+    }
+  ],
+  "status": "published"
+}

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "slug": "basic-data-types",
+  "title": "পাঠ ২ · Python-এর মৌলিক Data Type",
+  "subtitle": "int, float, str, bool এবং type() দিয়ে ডেটার ধরন চেনা",
+  "estimatedMinutes": 22,
+  "prerequisites": [
+    "পাঠ ১ · ভ্যারিয়েবল ও Assignment"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "একই ১০ সংখ্যাটি দুইভাবে লেখা যায়: 10 নিচ্ছে যোগ-বিয়োগের জন্য, আর \"10\" লিখলে সেটা হয়ে যায় একটা লেখা। মান দেখতে একই হলেও Python এগুলোকে দুই আলাদা ধরনের ফুলের মতো আলাদা করে দেখে। আজ আমরা এই ধরনগুলো চিনব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "কোনো মানের ধরনকে Data Type বলে। Python-এ শুরুকারীর জন্য চারটি মৌলিক ধরন জেনে নিলেই চলবে: পূর্ণসংখ্যা (int), দশমিক সংখ্যা (float), লেখা (str), আর সত্য/মিথ্যা (bool)। সাথে শিখব built-in function type(), যা যেকোনো মানের ধরন বলে দেয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "কেন ধরন জানা জরুরি",
+      "text": "ধরন জানলে বোঝা যায় ওই মান দিয়ে কী কাজ করা যাবে। সংখ্যা যোগ করা যায়, দুটি লেখা জোড়া লাগানো যায়, কিন্তু সংখ্যা আর লেখা সরাসরি যোগ করা যায় না। পরের পাঠে input() থেকে আসা লেখাকে সংখ্যায় বদলানোর সময় এই জ্ঞানটি কাজে লাগবে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "type-function",
+      "title": "ডেটার ধরন দেখুন: type()",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "print() যেমন পর্দায় লেখা দেখায়, তেমনি type() একটা built-in function যা কোনো মানের ভেতরে কী ধরন আছে তা বলে দেয়। বন্ধনীর ভেতরে variable-এর নাম বা সরাসরি মান দিলেই ফলাফল দেখা যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "check_type.py",
+          "code": "age = 15\n\nprint(age)\nprint(type(age))",
+          "expectedOutput": "15\n<class 'int'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে <class 'int'> মানে 'এই মানটি int class-এর, অর্থাৎ পূর্ণসংখ্যা'। class শব্দটির গভীর ব্যাখ্যা এখন দরকার নেই; শুধু মনে রাখুন যে <class '...'>-এর ভেতরের নামটিই হলো মানের data type।"
+        }
+      ]
+    },
+    {
+      "id": "int-and-float",
+      "title": "int ও float: পূর্ণসংখ্যা এবং দশমিক সংখ্যা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "int মানে integer, অর্থাৎ দশমিক অংশ ছাড়া পূর্ণসংখ্যা: 15, 0, -7। float মানে দশমিক সংখ্যা: 26.5, 1.65, 0.25। দশমিক বিন্দু (.) থাকলেই Python সেটিকে float হিসেবে বোঝে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "numbers.py",
+          "code": "students = 40\ntemperature = 26.5\n\nprint(students, type(students))\nprint(temperature, type(temperature))",
+          "expectedOutput": "40 <class 'int'>\n26.5 <class 'float'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "একটা সাধারণ প্রশ্ন আসতে পারে: 40.0-এর দশমিক অংশ তো শূন্য, তবে এটি int না float? উত্তর float — কারণ লেখায় দশমিক বিন্দু আছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "int_vs_float.py",
+          "code": "print(40, type(40))\nprint(40.0, type(40.0))",
+          "expectedOutput": "40 <class 'int'>\n40.0 <class 'float'>",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "পরের অধ্যায়ে আরও অপারেটর",
+          "text": "এই অধ্যায়ে সংখ্যা নিয়ে শুধু সহজ +, -, *, / হিসাব করব। ভাগের বিশেষ চিহ্ন //, %, ** এবং মান বাড়ানোর সংক্ষিপ্ত লেখা পরের অপারেটর অধ্যায়ে শিখব।"
+        },
+        {
+          "type": "quiz",
+          "question": "type(40.0) কী ফল দেবে?",
+          "options": [
+            "<class 'int'>",
+            "<class 'float'>",
+            "<class 'str'>",
+            "Error আসবে"
+          ],
+          "correctIndex": 1,
+          "explanation": "দশমিক বিন্দু থাকায় 40.0 একটা float, যদিও তার দশমিক অংশ 0। তাই type(40.0) -> <class 'float'>।int লিখলে (<class 'int'>) দশমিক বিন্দু থাকবে না।"
+        }
+      ]
+    },
+    {
+      "id": "str-type",
+      "title": "str: অক্ষর, সংখ্যা ও চিহ্নের লেখা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "String বা str মানে কোটেশনের ভেতরে লেখা যেকোনো তথ্য: নাম, ঠিকানা, বাংলা বাক্য, এমনকি সংখ্যার লেখাও। আগের অধ্যায়ে print(\"Hello, World!\") লিখে আমরা ইতিমধ্যেই string ব্যবহার করেছি।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "strings.py",
+          "code": "phone = \"01712345678\"\ncity = \"ঢাকা\"\n\nprint(phone, type(phone))\nprint(city, type(city))",
+          "expectedOutput": "01712345678 <class 'str'>\nঢাকা <class 'str'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "ফোন নম্বরের শুরুতে 0 থাকায় একে string হিসেবে রাখা ভালো: int হিসেবে রাখলে শুরুর 0 বাদ যেতে পারে, কিন্তু string-এ অক্ষর ঠিক যেমন আছে তেমনিই থাকে। একইভাবে \"10\" আর 10 এক নয় — প্রথমটি লেখা (str), দ্বিতীয়টি সংখ্যা (int)।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "ten_vs_ten.py",
+          "code": "text_ten = \"10\"\nnumber_ten = 10\n\nprint(text_ten, type(text_ten))\nprint(number_ten, type(number_ten))",
+          "expectedOutput": "10 <class 'str'>\n10 <class 'int'>",
+          "editable": true
+        },
+        {
+          "type": "quiz",
+          "question": "\"10\" এবং 10 সম্পর্কে কোন কথাটি সঠিক?",
+          "options": [
+            "দুটোই int, শুধু লেখার পার্থক্য",
+            "দুটোই str",
+            "\"10\" হলো str, আর 10 হলো int",
+            "\"10\" হলো int, আর 10 হলো str"
+          ],
+          "correctIndex": 2,
+          "explanation": "কোটেশনের ভেতরের \"10\" একটা string (লেখা), কিন্তু কোটেশন ছাড়া 10 একটা পূর্ণসংখ্যা (int)। দেখতে একই হলেও এদের ধরন আলাদা, তাই এদের নিয়ে কাজ করার নিয়মও আলাদা।"
+        }
+      ]
+    },
+    {
+      "id": "bool-type",
+      "title": "bool: সত্য না মিথ্যা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "কোনো অবস্থা সত্য না মিথ্যা তা বোঝাতে bool (Boolean) ধরন ব্যবহার করা হয়। এর সম্ভাব্য মান মাত্র দুটি: True আর False। এদের প্রথম অক্ষর বড় হাতের হতে হবে; ছোট হাতের true বা false লিখলে Python চিনবে না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "booleans.py",
+          "code": "is_student = True\nhas_ticket = False\n\nprint(is_student, type(is_student))\nprint(has_ticket, type(has_ticket))",
+          "expectedOutput": "True <class 'bool'>\nFalse <class 'bool'>",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "True লেখা আর \"True\" লেখা এক নয়",
+          "text": "True হলো bool ধরনের মান, কিন্তু \"True\" হলো str ধরনের লেখা। একইভাবে true লিখলে NameError আসবে, কারণ Python-এ সঠিক নাম True। পরের অধ্যায়গুলোতে শর্ত যাচাই করার সময় তুলনার ফল হিসেবে bool পাব — এখন শুধু এই মান দুটো চিনে নিলেই হবে।"
+        },
+        {
+          "type": "quiz",
+          "question": "is_open = true লিখে চালালে কী ঘটবে?",
+          "options": [
+            "is_open-এ False রাখা হবে",
+            "is_open-এ True রাখা হবে",
+            "NameError আসবে, কারণ সঠিক লেখা True",
+            "kোনো error আসবে না, কিন্তু কিছু প্রিন্ট হবে না"
+          ],
+          "correctIndex": 2,
+          "explanation": "Python case-sensitive, তাই bool মানের নাম True বা False — প্রথম অক্ষর অবশ্যই বড় হাতের। true একটা অচেনা নাম হওয়ায় NameError আসে।"
+        }
+      ]
+    },
+    {
+      "id": "inspecting-data",
+      "title": "চারটি ধরন একসাথে যাচাই করুন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন পর্যন্ত শেখা চারটি ধরন একটা ছোট প্রোগ্রামে জোড়া লাগাই। প্রতিটি variable-এর পাশে print(type(...)) দিয়ে ধরনটিও দেখাচ্ছি, যাতে মান আর ধরন স্পষ্টভাবে মিলিয়ে নেওয়া যায়:"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "four_types.py",
+          "code": "name = \"রহিম\"\nage = 15\nheight = 1.65\nis_active = True\n\nprint(name, type(name))\nprint(age, type(age))\nprint(height, type(height))\nprint(is_active, type(is_active))",
+          "expectedOutput": "রহিম <class 'str'>\n15 <class 'int'>\n1.65 <class 'float'>\nTrue <class 'bool'>",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "মান ও ধরনের তালিকা",
+          "columns": ["Variable", "মান", "Data type", "কেন"],
+          "rows": [
+            ["name", "\"রহিম\"", "str", "কোটেশনের ভেতরে লেখা"],
+            ["age", "15", "int", "দশমিক ছাড়া পূর্ণসংখ্যা"],
+            ["height", "1.65", "float", "দশমিক বিন্দু আছে"],
+            ["is_active", "True", "bool", "সত্য/মিথ্যা নির্দেশক মান"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "সন্দেহ হলে type() ডাকুন",
+          "text": "কোনো মান নিয়ে ভুল হচ্ছে কি না বোঝা যাচ্ছে না? তখন print(type(সেই_মান)) যোগ করে চালিয়ে দেখুন। এটি debug করার সবচেয়ে সহজ প্রথম ধাপ।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের কাজগুলো variable, assignment, print() ও type() দিয়েই করা যাবে।"
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · ধরন চিনুন ও যাচাই করুন",
+          "description": "প্রতিটি variable-এর ধরন আগে নিজে বলুন, তারপর type() ব্যবহার করে চালিয়ে উত্তর মিলিয়ে নিন।",
+          "difficulty": "basic",
+          "starterCode": "roll = 12\naverage = 88.5\nsubject = \"গণিত\"\nis_passed = True\n\nprint(roll, type(roll))\nprint(average, type(average))\nprint(subject, type(subject))\nprint(is_passed, type(is_passed))",
+          "hints": [
+            "দশমিক বিন্দু থাকলে float, কোটেশন থাকলে str, True/False হলে bool, বাকি পূর্ণসংখ্যা হলে int।",
+            "চালানোর পর <class '...'> অংশটির সাথে আপনার অনুমান মিলিয়ে দেখুন।"
+          ],
+          "checklist": [
+            "চারটি ধরন নিজে অনুমান করেছি",
+            "type() দিয়ে চারটি মান যাচাই করেছি",
+            "কোথাও ভুল ধারণা ছিলে সেটি ঠিক করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · নিজের তথ্যের ধরন",
+          "description": "নিজের নাম (str), বয়স (int), উচ্চতা বা ওজন (float) এবং ছাত্র কি না (bool) — চারটি variable তৈরি করে মান ও ধরন আলাদা লাইনে দেখান।",
+          "difficulty": "basic",
+          "starterCode": "name = \"...\"\nage = ...\nweight = ...\nis_student = ...\n\nprint(name, type(name))\nprint(age, type(age))\nprint(weight, type(weight))\nprint(is_student, type(is_student))",
+          "hints": [
+            "ওজন বা উচ্চতা দশমিকসহ লিখুন, যেমন 52.5, যাতে সেটি float হয়।",
+            "ছাত্র হলে is_student = True লিখুন; ছোট হাতের true লিখবেন না।"
+          ],
+          "checklist": [
+            "চারটি আলাদা data type ব্যবহার করেছি",
+            "প্রতিটি variable-এর মান ও ধরন দেখানো হয়েছে",
+            "True বা False বড় হাতের অক্ষরে লিখেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · ছোট ভুল ঠিক করুন",
+          "description": "নিচের প্রোগ্রামটিতে দুটি ভুল আছে: একটির কারণে NameError আসবে, আরেকটিতে রোল নম্বরটি লেখা (str) হিসেবে রাখা হয়েছে অথচ int হওয়া উচিত। দুটি ভুল ঠিক করে চালান।",
+          "difficulty": "basic",
+          "starterCode": "roll = \"12\"\nis_active = true\n\nprint(roll, type(roll))\nprint(is_active, type(is_active))",
+          "hints": [
+            "roll-এর কোটেশন সরিয়ে 12 লিখলে সেটি int হবে।",
+            "true-এর বদলে True লিখুন — Python-এ bool মানের প্রথম অক্ষর বড় হাতের।"
+          ],
+          "checklist": [
+            "প্রোগ্রামটি কোনো error ছাড়াই চলে",
+            "roll-এর ধরন <class 'int'> দেখায়",
+            "is_active-এর মান True এবং ধরন <class 'bool'> দেখায়"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "প্রতিটি মানের একটা data type আছে; type() দিয়ে যেকোনো মানের ধরন দেখা যায়।",
+    "int হলো দশমিক ছাড়া পূর্ণসংখ্যা, float হলো দশমিক সংখ্যা — 40 ও 40.0 এক নয়।",
+    "str হলো কোটেশনের ভেতরের লেখা: \"10\" হলো str, কিন্তু 10 হলো int।",
+    "bool-এর মান শুধু True বা False; প্রথম অক্ষর বড় হাতের লিখতে হয়, true লিখলে NameError আসে।",
+    "মান ও ধরন আলাদা করে বোঝা পরের পাঠের input() ও type conversion-এর ভিত্তি।"
+  ],
+  "tasks": [
+    "চারটি data type নিয়ে নিজের একটা ছোট প্রোগ্রাম লিখে প্রতিটির ধরন print করুন",
+    "\"10\" ও 10-এর ধরনের পার্থক্য নিজের ভাষায় একবার ব্যাখ্যা করুন",
+    "অনুশীলন ১–৩ সম্পূর্ণ করে চেকলিস্ট যাচাই করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "নিচের কোনটি একটা int মান?",
+      "options": [
+        "\"15\"",
+        "15",
+        "15.0",
+        "True"
+      ],
+      "correctIndex": 1,
+      "explanation": "কোটেশন ছাড়া 15 একটা পূর্ণসংখ্যা (int)। \"15\" হলো str, 15.0 হলো float (দশমিক বিন্দু আছে), আর True হলো bool।"
+    },
+    {
+      "type": "quiz",
+      "question": "print(type(\"True\")) চালালে কী আসবে?",
+      "options": [
+        "<class 'bool'>",
+        "<class 'int'>",
+        "<class 'str'>",
+        "NameError"
+      ],
+      "correctIndex": 2,
+      "explanation": "কোটেশনের ভেতরে True লিখলে সেটি bool নয়, সাধারণ লেখা (str) হয়। তাই type()-এর ফল <class 'str'>। bool পেতে কোটেশন সরিয়ে True লিখতে হতো।"
+    }
+  ],
+  "status": "published"
+}

@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "slug": "common-mistakes-and-practice",
+  "title": "পাঠ ৫ · সাধারণ ভুল ও একীভূত অনুশীলন",
+  "subtitle": "NameError, TypeError, ValueError চেনা এবং variable, type, input, arithmetic একসাথে ব্যবহার",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ৪ · সংখ্যা ও সহজ ডেটা নিয়ে কাজ"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "নতুন কিছু শেখার পর সবচেয়ে বড় দক্ষতা হলো নিজের ভুল নিজে ধরা। এই অধ্যায়ে আপনি variable, data type, input(), type conversion ও সাধারণ arithmetic শিখেছেন। এখন সেই জ্ঞান একসাথে ব্যবহার করে কিছু বাস্তব ছোট প্রোগ্রাম লিখব এবং সাধারণ ভুলগুলো চেনার অনুশীলন করব।"
+    },
+    {
+      "type": "paragraph",
+      "text": "ভুল হলে লজ্জা পাওয়ার কিছু নেই। Python-এর error message আসলে একটা সহায়ক ইঙ্গিত — কোন ফাইলে, কোন লাইনে, কোন ধরনের সমস্যা হয়েছে তা বলছে। শেষ লাইনের error নামটা পড়লে অনেক সময় সমাধানও বুঝে যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের লক্ষ্য",
+      "text": "ভুল চেনা, error message পড়া, এবং এই অধ্যায়ের সব ধারণা একসাথে মিশিয়ে ছোট কিন্তু সম্পূর্ণ প্রোগ্রাম লেখা।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "common-errors",
+      "title": "সবচেয়ে সাধারণ ভুলগুলো",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের ভুলগুলো প্রায় সব শিক্ষার্থীর প্রথম সপ্তাহে হয়। প্রতিটির কারণ ও সমাধান দেখে নিন:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "NameError: variable বানানোর আগে বা ভুল বানানে ব্যবহার করলে আসে। যেমন age বানিয়ে print(Age) লেখা, অথবা city = Dhaka লিখে কোটেশন বাদ দেওয়া।",
+            "TypeError: ভুল ধরনের মান একসাথে ব্যবহার করলে আসে। যেমন input() থেকে পাওয়া \"15\"-এর সাথে 1 যোগ করা, বা সংখ্যা ও string সরাসরি + করা।",
+            "ValueError: রূপান্তর অসম্ভব হলে আসে। যেমন int(\"রহিম\") বা int(\"12.5\")।",
+            "SyntaxError: Python-এর লেখার নিয়ম ভাঙলে আসে। যেমন 2name = 5 (সংখ্যা দিয়ে নাম শুরু), my age = 10 (নামে ফাঁকা ঘর), বা কোটেশন/বন্ধনী না মেলানো।",
+            "ভুল ধারণা: print(\"age\") লিখলে variable-এর মান নয়, age শব্দটাই আসবে। মান দেখাতে print(age) লিখতে হয়।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "Error পড়ার উদাহরণ",
+          "code": "Traceback (most recent call last):\n  File \"main.py\", line 2, in <module>\n    print(Age)\nNameError: name 'Age' is not defined. Did you mean: 'age'?"
+        },
+        {
+          "type": "paragraph",
+          "text": "এই বার্তায় দেখা যাচ্ছে ফাইলের নাম (main.py), লাইন নম্বর (line 2), ভুল লাইনটি (print(Age)) এবং সমস্যা (Age নামটি চেনা নয়)। শেষের পরামর্শটিও কাজে লাগে: Did you mean: 'age'?"
+        },
+        {
+          "type": "trace",
+          "title": "দ্রুত সমাধান চার্ট",
+          "columns": ["Error", "সাধারণ কারণ", "প্রথম কী দেখবেন"],
+          "rows": [
+            ["NameError", "বানান ভুল বা variable তৈরি হয়নি", "নাম ঠিক আছে কি না, কোটেশন লাগবে কি না"],
+            ["TypeError", "str + int বা ভুল ধরনের হিসাব", "type() দিয়ে দুই পাশের ধরন দেখুন"],
+            ["ValueError", "int()/float()-এ ভুল লেখা দিয়েছেন", "ইনপুটটি সংখ্যায় বদলানোর যোগ্য কি না"],
+            ["SyntaxError", "নাম/কোটেশন/বন্ধনীর নিয়ম ভাঙা", "error দেখানো লাইন ও তার আগের লাইন"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debugging-practice",
+      "title": "ভুল ধরুন ও ঠিক করুন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণগুলোতে ইচ্ছাকৃত ভুল আছে। চোখ দিয়ে দেখার চেষ্টা করুন কোন লাইন সমস্যা করছে, তারপর কীভাবে ঠিক করবেন ভাবুন।"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "ভুল কোড ১",
+          "code": "name = \"রহিম\"\nprint(Name)\n\n# সমস্যা: NameError (নামের বানান মেলেনি)"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "ভুল কোড ২",
+          "code": "age = input(\"বয়স: \")\nprint(age + 1)\n\n# সমস্যা: TypeError (input() string দেয়)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "ঠিক করা সংস্করণ",
+          "code": "name = \"রহিম\"\nprint(name)\n\nage = int(input())\nprint(age + 1)",
+          "expectedOutput": "রহিম\n16",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "উপরের ঠিক করা প্রোগ্রামে বয়স হিসেবে 15 টাইপ করলে 16 দেখা যাবে। প্রথম ভুলটা ছিল case mismatch, দ্বিতীয়টা ছিল type conversion বাদ দেওয়া।"
+        },
+        {
+          "type": "quiz",
+          "question": "নিচের কোডের সমস্যা কী?\nprice = input()\ntotal = price * 2",
+          "options": [
+            "কোনো সমস্যা নেই, total হবে সংখ্যার দ্বিগুণ",
+            "price str, তাই * 2 string দুবার জোড়া লাগাবে বা অপ্রত্যাশিত ফল দেবে; int()/float() দরকার",
+            "SyntaxError আসবে",
+            "input() ব্যবহার করা যাবে না"
+          ],
+          "correctIndex": 1,
+          "explanation": "input() সবসময় string দেয়। Python-এ \"100\" * 2 করলে \"100100\" হয়, যা গাণিতিক দ্বিগুণ নয়। 200 পেতে চাইলে price = int(input()) বা float(input()) লিখতে হবে।"
+        }
+      ]
+    },
+    {
+      "id": "integrated-example",
+      "title": "সবকিছু একসাথে: ছোট প্রোফাইল প্রোগ্রাম",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এবার একটি ছোট প্রোগ্রাম দেখি যেখানে variable, string, int, float, input, conversion, arithmetic এবং f-string সব একসাথে আছে। আগে কোড পড়ুন, তারপর লাইনের ব্যাখ্যা দেখুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "profile.py",
+          "code": "# ছোট প্রোফাইল প্রোগ্রাম\nprint(\"নাম লিখুন:\")\nname = input()\nprint(\"বয়স লিখুন:\")\nage = int(input())\nprint(\"উচ্চতা (মিটারে) লিখুন:\")\nheight = float(input())\n\nnext_age = age + 1\n\nprint(f\"নাম: {name}\")\nprint(f\"বর্তমান বয়স: {age}\")\nprint(f\"আগামী বছর বয়স: {next_age}\")\nprint(f\"উচ্চতা: {height} মিটার\")\nprint(type(name))\nprint(type(age))\nprint(type(height))",
+          "expectedOutput": "নাম লিখুন:\nবয়স লিখুন:\nউচ্চতা (মিটারে) লিখুন:\nনাম: রহিম\nবর্তমান বয়স: 15\nআগামী বছর বয়স: 16\nউচ্চতা: 1.65 মিটার\n<class 'str'>\n<class 'int'>\n<class 'float'>",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "প্রোগ্রামের ধাপ",
+          "columns": ["ধাপ", "কী হচ্ছে", "ধরন/ফল"],
+          "rows": [
+            ["১", "name = input()", "str (যেমন \"রহিম\")"],
+            ["২", "age = int(input())", "str → int (যেমন 15)"],
+            ["৩", "height = float(input())", "str → float (যেমন 1.65)"],
+            ["৪", "next_age = age + 1", "int হিসাব: 16"],
+            ["৫", "f-string দিয়ে প্রিন্ট", "মানগুলো বাক্যে বসে"],
+            ["৬", "type() দিয়ে যাচাই", "str, int, float নিশ্চিত"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "নিজে চালানোর সময়",
+          "text": "প্রোগ্রাম চালালে প্রশ্নগুলো একের পর এক আসবে। নাম, বয়স ও উচ্চতা টাইপ করে Enter চাপুন। আপনার দেওয়া মান অনুযায়ী আউটপুট বদলাবে — এটাই ইনপুট-ভিত্তিক প্রোগ্রামের স্বাভাবিক আচরণ।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন নিজে লিখুন। সব কাজ এই অধ্যায়ে শেখা ধারণা দিয়েই করা যাবে।"
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · দুই সংখ্যার যোগফল (ইনপুটসহ)",
+          "description": "দুটি পূর্ণসংখ্যা ইনপুট নিয়ে যোগফল দেখান। 7 ও 8 দিলে যোগফল 15 আসতে হবে।",
+          "difficulty": "basic",
+          "starterCode": "print(\"প্রথম সংখ্যা:\")\na = int(input())\nprint(\"দ্বিতীয় সংখ্যা:\")\nb = int(input())\n\ntotal = a + b\nprint(\"যোগফল:\", total)",
+          "hints": [
+            "দুটি ইনপুটই int() দিয়ে নিতে হবে, নইলে string জোড়া লাগবে।",
+            "নিজে 7 ও 8 দিয়ে চালিয়ে 15 আসছে কি না দেখুন।"
+          ],
+          "checklist": [
+            "দুটি ইনপুট নিয়েছি",
+            "int() ব্যবহার করেছি",
+            "যোগফল সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · কেন ভুল হচ্ছে?",
+          "description": "নিচের কোড চালালে ভুল ফল আসে (10 ও 5 দিলে 105 আসে)। কারণ ব্যাখ্যা করে কোডটি ঠিক করুন যাতে 15 আসে।",
+          "difficulty": "basic",
+          "starterCode": "print(\"প্রথম সংখ্যা:\")\na = input()\nprint(\"দ্বিতীয় সংখ্যা:\")\nb = input()\n\nprint(a + b)",
+          "hints": [
+            "input() string দেয়, তাই \"10\" + \"5\" হয়েছে \"105\"।",
+            "a = int(input()) এবং b = int(input()) লিখে ঠিক করুন।"
+          ],
+          "checklist": [
+            "সমস্যার কারণ বুঝেছি (string concatenation)",
+            "int() যোগ করে ঠিক করেছি",
+            "10 ও 5 দিলে 15 পাচ্ছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · পণ্যের মোট দাম",
+          "description": "একটি পণ্যের নাম (string), দাম (int বা float) এবং পরিমাণ (int) ইনপুট নিয়ে মোট দাম দেখান। f-string ব্যবহার করুন।",
+          "difficulty": "basic",
+          "starterCode": "print(\"পণ্যের নাম:\")\nproduct = input()\nprint(\"দাম:\")\nprice = float(input())\nprint(\"পরিমাণ:\")\nquantity = int(input())\n\n# মোট দাম বের করুন এবং f-string দিয়ে দেখান",
+          "hints": [
+            "মোট দাম = price * quantity।",
+            "print(f\"{product} এর মোট দাম: {total}\")-এর মতো লিখুন।"
+          ],
+          "checklist": [
+            "নাম str, দাম float, পরিমাণ int হিসেবে নিয়েছি",
+            "মোট দাম গুণ করে বের করেছি",
+            "f-string দিয়ে ফল দেখিয়েছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · নাম ঠিক করুন",
+          "description": "নিচের কোডে বানান ও case-এর ভুল আছে। variable নামগুলো ঠিক করে প্রোগ্রামটি চালান যাতে নাম ও বয়স দুটোই সঠিকভাবে প্রিন্ট হয়।",
+          "difficulty": "basic",
+          "starterCode": "student_name = \"মিনা\"\nstudent_age = 14\nprint(student_nam)\nprint(student_Age)",
+          "hints": [
+            "print()-এর ভেতরের নামটি variable-এর আসল নামের সাথে হুবহু মিলতে হবে।",
+            "Python case-sensitive: student_age এবং student_Age আলাদা নাম।"
+          ],
+          "checklist": [
+            "সব নাম বৈধ Python identifier",
+            "একই variable একই বানানে ব্যবহার করেছি",
+            "প্রোগ্রাম কোনো NameError ছাড়াই চলে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · ছোট Student Info প্রোগ্রাম",
+          "description": "একটা ছোট প্রোগ্রাম লিখুন যা একটি ছাত্রের নাম, বয়স, এবং দুটি বিষয়ের নম্বর নেয়। তারপর মোট নম্বর, গড় নম্বর এবং আগামী বছরের বয়স দেখায়। সব ইনপুটের ধরন ঠিক রাখতে হবে এবং ফল f-string দিয়ে দেখাতে হবে।",
+          "difficulty": "intermediate",
+          "starterCode": "# Student Info\nprint(\"নাম:\")\nname = input()\n\nprint(\"বয়স:\")\nage = int(input())\n\nprint(\"প্রথম বিষয়ের নম্বর:\")\nmark1 = int(input())\n\nprint(\"দ্বিতীয় বিষয়ের নম্বর:\")\nmark2 = int(input())\n\n# মোট, গড়, আগামী বছরের বয়স বের করুন\ntotal = ...\naverage = ...\nnext_age = ...\n\nprint(f\"নাম: {name}\")\nprint(f\"আগামী বছর বয়স: {next_age}\")\nprint(f\"মোট নম্বর: {total}\")\nprint(f\"গড় নম্বর: {average}\")",
+          "hints": [
+            "মোট = mark1 + mark2; গড় = total / 2; আগামী বছর = age + 1।",
+            "নম্বর ও বয়স int() দিয়ে নিন, নাম string হিসেবেই রাখুন। type() দিয়ে একবার পরীক্ষা করতে পারেন।",
+            "উদাহরণ ইনপুট: মিনা, 14, 80, 90 দিলে মোট 170, গড় 85.0, আগামী বছর 15 দেখাবে।"
+          ],
+          "checklist": [
+            "নাম, বয়স, দুটি নম্বর ইনপুট নিয়েছি",
+            "বয়স ও নম্বর int-এ রূপান্তর করেছি",
+            "মোট, গড় ও আগামী বছরের বয়স সঠিকভাবে হিসাব করেছি",
+            "f-string দিয়ে ফল পরিষ্কারভাবে দেখিয়েছি",
+            "প্রোগ্রামটি সম্পূর্ণ চালানো যাচ্ছে"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "অধ্যায় শেষ: এরপর কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "অভিনন্দন! আপনি Chapter 2 শেষ করলেন। এখন আপনি variable-এ তথ্য রাখতে পারেন, ধরন চিনতে পারেন, input নিতে পারেন, রূপান্তর করতে পারেন এবং সহজ হিসাব করতে পারেন।"
+        },
+        {
+          "type": "paragraph",
+          "text": "পরবর্তী অধ্যায়ে আমরা অপারেটর (Operators) নিয়ে আরও গভীরে যাব — যেমন ভাগের বিশেষ ধরন, ভাগশেষ, ঘাত, এবং মান তুলনা করার উপায়। সেই তুলনা জানলেই আমরা শর্ত (condition) দিয়ে সিদ্ধান্ত নেওয়া শিখতে পারব।"
+        },
+        {
+          "type": "quiz",
+          "question": "নিচের কোন লাইনটি 'বয়স ১ বছর বাড়ানো'-র সঠিক Python উপায় (age আগে থেকেই int)?",
+          "options": [
+            "age == age + 1",
+            "age = age + 1",
+            "age + 1 = age",
+            "\"age\" = age + 1"
+          ],
+          "correctIndex": 1,
+          "explanation": "মান বদলাতে একটিমাত্র = (assignment) ব্যবহার করতে হয়: ডান পাশের age + 1 হিসাব হয়ে বাম পাশের age-এ রাখা হয়। == হলো তুলনা, age + 1 = age লিখলে বাম পাশে variable নামের বদলে হিসাব থাকায় SyntaxError হবে, আর \"age\" একটি string তাই তাতেও ভুল হবে।"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "NameError সাধারণত ভুল বানান বা তৈরি না করা variable থেকে আসে; TypeError আসে ভুল ধরনের মান মেশালে; ValueError আসে ভুল রূপান্তরে।",
+    "input() সবসময় str দেয় — হিসাবের আগে int() বা float() দরকার।",
+    "print(\"name\") শব্দটা দেখায়, print(name) variable-এর মান দেখায়; Python case-sensitive।",
+    "ভালো variable নাম (snake_case), সঠিক ধরন, এবং type() দিয়ে যাচাই — এই তিন অভ্যাস অনেক bug আগেই আটকায়।",
+    "এই অধ্যায়ের ধারণাগুলো একসাথে ব্যবহার করে ছোট বাস্তব প্রোগ্রাম বানানো যায়; এটাই পরের অধ্যায়গুলোর ভিত্তি।"
+  ],
+  "tasks": [
+    "অনুশীলন ১–৪ এবং চ্যালেঞ্জ নিজে টাইপ করে চালান",
+    "একটা ইচ্ছাকৃত NameError, TypeError ও ValueError তৈরি করে error message পড়ুন",
+    "নিজের একটা ছোট প্রোগ্রাম বানান যেখানে নাম, একটি সংখ্যা ইনপুট এবং একটি হিসাব আছে",
+    "পরবর্তী অধ্যায়ে যাওয়ার আগে এই অধ্যায়ের summaryগুলো একবার পড়ে নিন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "কোন কোডটি সঠিকভাবে একটি পূর্ণসংখ্যা ইনপুট নিয়ে ১ বাড়াবে?",
+      "options": [
+        "age = input(); print(age + 1)",
+        "age = int(input()); print(age + 1)",
+        "age = str(input()); print(age + 1)",
+        "age = input(); print(int(age + 1))"
+      ],
+      "correctIndex": 1,
+      "explanation": "input() string দেয়, তাই আগে int() দিয়ে সংখ্যায় বদলাতে হবে: age = int(input())। তারপর age + 1 স্বাভাবিকভাবে কাজ করবে। প্রথমটিতে TypeError, তৃতীয়টিতে একই সমস্যা, চতুর্থটিতে age + 1 করতেই TypeError হবে কারণ age তখনও str।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোন নামটি অবৈধ (SyntaxError দেবে)?",
+      "options": [
+        "student_name",
+        "age2",
+        "_count",
+        "2nd_place"
+      ],
+      "correctIndex": 3,
+      "explanation": "variable নাম সংখ্যা দিয়ে শুরু হতে পারে না, তাই 2nd_place অবৈধ। student_name, age2 (শেষে সংখ্যা ঠিক আছে) এবং _count (underscore দিয়ে শুরু করা যায়) — তিনটিই বৈধ নাম।"
+    },
+    {
+      "type": "quiz",
+      "question": "int(\"12.5\") চালালে কী হবে?",
+      "options": [
+        "12",
+        "12.5",
+        "13",
+        "ValueError আসবে"
+      ],
+      "correctIndex": 3,
+      "explanation": "int() দশমিক বিন্দু থাকা string সরাসরি পূর্ণসংখ্যায় বদলাতে পারে না, তাই ValueError দেয়। \"12.5\"-কে আগে float(\"12.5\") দিয়ে float করতে হবে; চাইলে পরে int(float(\"12.5\")) করে 12 পাওয়া যাবে।"
+    }
+  ],
+  "status": "published"
+}

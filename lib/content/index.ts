@@ -1,0 +1,296 @@
+import curriculumJson from "@/content/curriculum.json";
+import welcomeLesson from "@/content/lessons/foundation/getting-started/welcome.json";
+import firstProgramLesson from "@/content/lessons/foundation/getting-started/first-program.json";
+import helloPythonLesson from "@/content/lessons/foundation/getting-started/hello-python.json";
+import variablesIntroLesson from "@/content/lessons/variables-and-data/variables/variables-intro.json";
+import studentManagementProject from "@/content/projects/student-management.json";
+
+import type {
+  BreadcrumbItem,
+  ChapterMeta,
+  ContentBlock,
+  CurriculumManifest,
+  LessonDocument,
+  LessonLocation,
+  LessonRef,
+  ModuleMeta,
+  ProjectDocument,
+  ProjectRef,
+} from "./types";
+
+/**
+ * Static content registry.
+ *
+ * Content lives in `content/` and is imported at build time so that every route
+ * stays statically prerenderable under Next.js 16 Cache Components. To add a
+ * lesson: add its JSON under `content/lessons/<module>/<chapter>/<lesson>.json`,
+ * import it below, register it in `LESSONS`, and reference it in
+ * `content/curriculum.json`.
+ */
+export const curriculum = curriculumJson as CurriculumManifest;
+
+const LESSONS: Record<string, LessonDocument> = {
+  "foundation/getting-started/welcome": welcomeLesson as LessonDocument,
+  "foundation/getting-started/first-program":
+    firstProgramLesson as LessonDocument,
+  "foundation/getting-started/hello-python": helloPythonLesson as LessonDocument,
+  "variables-and-data/variables/variables-intro":
+    variablesIntroLesson as LessonDocument,
+};
+
+const PROJECTS: Record<string, ProjectDocument> = {
+  "student-management-system": studentManagementProject as ProjectDocument,
+};
+
+function lessonKey(moduleSlug: string, chapterSlug: string, lessonSlug: string) {
+  return `${moduleSlug}/${chapterSlug}/${lessonSlug}`;
+}
+
+const KNOWN_BLOCK_TYPES = new Set<ContentBlock["type"]>([
+  "paragraph",
+  "heading",
+  "list",
+  "callout",
+  "code",
+  "exercise",
+  "quiz",
+  "trace",
+  "diagram",
+]);
+
+function assertContentIntegrity(): void {
+  for (const courseModule of curriculum.modules) {
+    for (const chapter of courseModule.chapters) {
+      for (const lesson of chapter.lessons) {
+        const key = lessonKey(courseModule.slug, chapter.slug, lesson.slug);
+        const document = LESSONS[key];
+        if (!document) {
+          throw new Error(`Missing lesson document for "${key}"`);
+        }
+        if (document.slug !== lesson.slug) {
+          throw new Error(`Lesson slug mismatch for "${key}"`);
+        }
+        for (const block of [...document.intro, ...document.sections.flatMap((s) => s.blocks)]) {
+          if (!KNOWN_BLOCK_TYPES.has(block.type)) {
+            throw new Error(`Unknown content block type "${block.type}" in "${key}"`);
+          }
+        }
+      }
+    }
+  }
+  for (const project of curriculum.projects) {
+    if (!PROJECTS[project.slug]) {
+      throw new Error(`Missing project document for "${project.slug}"`);
+    }
+  }
+}
+
+assertContentIntegrity();
+
+export function getCurriculum(): CurriculumManifest {
+  return curriculum;
+}
+
+export function getModules(): ModuleMeta[] {
+  return [...curriculum.modules].sort((a, b) => a.order - b.order);
+}
+
+export function getModule(slug: string): ModuleMeta | undefined {
+  return curriculum.modules.find((item) => item.slug === slug);
+}
+
+export function getChapters(moduleSlug: string): ChapterMeta[] {
+  const courseModule = getModule(moduleSlug);
+  return courseModule
+    ? [...courseModule.chapters].sort((a, b) => a.order - b.order)
+    : [];
+}
+
+export function getChapter(
+  moduleSlug: string,
+  chapterSlug: string,
+): { module: ModuleMeta; chapter: ChapterMeta } | undefined {
+  const courseModule = getModule(moduleSlug);
+  const chapter = courseModule?.chapters.find(
+    (item) => item.slug === chapterSlug,
+  );
+  return courseModule && chapter ? { module: courseModule, chapter } : undefined;
+}
+
+export function getLessonLocation(
+  moduleSlug: string,
+  chapterSlug: string,
+  lessonSlug: string,
+): LessonLocation | undefined {
+  const found = getChapter(moduleSlug, chapterSlug);
+  if (!found) return undefined;
+
+  const { module, chapter } = found;
+  const lessons = [...chapter.lessons].sort((a, b) => a.order - b.order);
+  const lessonIndex = lessons.findIndex((item) => item.slug === lessonSlug);
+  if (lessonIndex === -1) return undefined;
+
+  const allLocations = getAllLessonLocations();
+  const flatIndex = allLocations.findIndex(
+    (loc) =>
+      loc.module.slug === moduleSlug &&
+      loc.chapter.slug === chapterSlug &&
+      loc.lesson.slug === lessonSlug,
+  );
+  const previous = flatIndex > 0 ? allLocations[flatIndex - 1] : undefined;
+  const next =
+    flatIndex >= 0 && flatIndex < allLocations.length - 1
+      ? allLocations[flatIndex + 1]
+      : undefined;
+
+  return {
+    module,
+    chapter,
+    lesson: lessons[lessonIndex],
+    lessonIndex,
+    previous: previous
+      ? {
+          href: lessonHref(
+            previous.module.slug,
+            previous.chapter.slug,
+            previous.lesson.slug,
+          ),
+          title: previous.lesson.title,
+        }
+      : undefined,
+    next: next
+      ? {
+          href: lessonHref(
+            next.module.slug,
+            next.chapter.slug,
+            next.lesson.slug,
+          ),
+          title: next.lesson.title,
+        }
+      : undefined,
+  };
+}
+
+export function getLessonDocument(
+  moduleSlug: string,
+  chapterSlug: string,
+  lessonSlug: string,
+): LessonDocument | undefined {
+  return LESSONS[lessonKey(moduleSlug, chapterSlug, lessonSlug)];
+}
+
+export function getProjects(): ProjectRef[] {
+  return curriculum.projects;
+}
+
+export function getProject(slug: string): ProjectDocument | undefined {
+  return PROJECTS[slug];
+}
+
+export function getTotalLessonCount(): number {
+  return curriculum.modules.reduce(
+    (total, module) =>
+      total +
+      module.chapters.reduce((chapterTotal, chapter) => {
+        return chapterTotal + chapter.lessons.length;
+      }, 0),
+    0,
+  );
+}
+
+export function getAllLessonLocations(): LessonLocation[] {
+  return getModules().flatMap((module) =>
+    getChapters(module.slug).flatMap((chapter) => {
+      const lessons = [...chapter.lessons].sort((a, b) => a.order - b.order);
+      return lessons.map((lesson, lessonIndex) => ({
+        module,
+        chapter,
+        lesson,
+        lessonIndex,
+      }));
+    }),
+  );
+}
+
+export function moduleHref(moduleSlug: string): string {
+  return `/learn/${moduleSlug}`;
+}
+
+export function chapterHref(moduleSlug: string, chapterSlug: string): string {
+  return `/learn/${moduleSlug}/${chapterSlug}`;
+}
+
+export function lessonHref(
+  moduleSlug: string,
+  chapterSlug: string,
+  lessonSlug: string,
+): string {
+  return `/learn/${moduleSlug}/${chapterSlug}/${lessonSlug}`;
+}
+
+export function projectHref(projectSlug: string): string {
+  return `/projects/${projectSlug}`;
+}
+
+export function getModuleParams(): { moduleSlug: string }[] {
+  return getModules().map((module) => ({ moduleSlug: module.slug }));
+}
+
+export function getChapterParams(): { moduleSlug: string; chapterSlug: string }[] {
+  return getModules().flatMap((module) =>
+    getChapters(module.slug).map((chapter) => ({
+      moduleSlug: module.slug,
+      chapterSlug: chapter.slug,
+    })),
+  );
+}
+
+export function getLessonParams(): {
+  moduleSlug: string;
+  chapterSlug: string;
+  lessonSlug: string;
+}[] {
+  return getAllLessonLocations().map(({ module, chapter, lesson }) => ({
+    moduleSlug: module.slug,
+    chapterSlug: chapter.slug,
+    lessonSlug: lesson.slug,
+  }));
+}
+
+export function getProjectParams(): { projectSlug: string }[] {
+  return getProjects().map((project) => ({ projectSlug: project.slug }));
+}
+
+export function getLessonId(
+  moduleSlug: string,
+  chapterSlug: string,
+  lessonSlug: string,
+): string {
+  return lessonKey(moduleSlug, chapterSlug, lessonSlug);
+}
+
+export function getLessonBreadcrumbs(location: LessonLocation) {
+  return [
+    { label: "কোর্স", href: "/" },
+    { label: "পাঠক্রম", href: "/curriculum" },
+    { label: location.module.title, href: moduleHref(location.module.slug) },
+    {
+      label: location.chapter.title,
+      href: chapterHref(location.module.slug, location.chapter.slug),
+    },
+    { label: location.lesson.title },
+  ];
+}
+
+export type {
+  BreadcrumbItem,
+  ChapterMeta,
+  ContentBlock,
+  CurriculumManifest,
+  LessonDocument,
+  LessonLocation,
+  LessonRef,
+  ModuleMeta,
+  ProjectDocument,
+  ProjectRef,
+};

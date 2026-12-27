@@ -1,0 +1,77 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils/cn";
+import { ThemeToggle } from "./theme-toggle";
+
+const NAV_LINKS = [
+  { href: "/", label: "হোম" },
+  { href: "/curriculum", label: "পাঠক্রম" },
+  { href: "/learn", label: "মডিউল" },
+  { href: "/projects", label: "প্রজেক্ট" },
+  { href: "/progress", label: "অগ্রগতি" },
+];
+
+export function SiteHeader({
+  title,
+  onOpenSidebar,
+}: {
+  title: string;
+  onOpenSidebar: () => void;
+}) {
+  const pathname = usePathname();
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-4 px-4 sm:px-6">
+        <button
+          type="button"
+          onClick={onOpenSidebar}
+          aria-label="নেভিগেশন খুলুন"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-lg lg:hidden"
+        >
+          ☰
+        </button>
+
+        <Link href="/" className="flex items-center gap-2.5 font-semibold">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-accent font-mono text-sm font-bold text-accent-foreground"
+          >
+            Py
+          </span>
+          <span className="hidden truncate text-base sm:inline">{title}</span>
+        </Link>
+
+        <nav aria-label="প্রধান নেভিগেশন" className="ml-auto hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname === link.href || pathname.startsWith(`${link.href}/`);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "rounded-lg px-3 py-1.5 text-sm font-medium transition-colors",
+                  active
+                    ? "bg-surface-muted text-accent"
+                    : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                )}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+  );
+}

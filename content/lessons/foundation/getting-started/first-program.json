@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "slug": "first-program",
+  "title": "পাঠ ২ · Python চালানোর প্রস্তুতি",
+  "subtitle": "অনলাইন এডিটর ও নিজের কম্পিউটারে Python সেটআপ, ফাইল তৈরি এবং প্রথম রান",
+  "estimatedMinutes": 15,
+  "prerequisites": ["পাঠ ১ · Programming কী, কেন এবং Python কেন"],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "আগের পাঠে বুঝেছি programming মানে কম্পিউটারকে নির্দেশ দেওয়া এবং সেই নির্দেশ পড়ে কাজ করায় Python Interpreter। এখন হাতে-কলমে শুরু করার আগে একটা জায়গা প্রস্তুত করতে হবে যেখানে কোড লিখে চালানো যাবে। সেটাই আজকের কাজ।"
+    },
+    {
+      "type": "paragraph",
+      "text": "দুটি পথ আছে: একদম শুরুতে অনলাইন এডিটর ব্যবহার করে ব্রাউজারেই কোড চালানো, অথবা নিজের কম্পিউটারে Python ইনস্টল করে স্থায়ী পরিবেশ তৈরি করা। জরুরি অবস্থায় প্রথমটি সহজ, কিন্তু নিয়মিত শিখতে হলে দ্বিতীয়টি অভ্যাস করা ভালো — ইন্টারনেট না থাকলেও কোড লেখা যাবে এবং বড় প্রজেক্টের জন্য এটাই প্রয়োজন।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "আসলে কী লাগবে",
+      "text": "একটা সাধারণ ল্যাপটপ বা কম্পিউটার (Windows, macOS বা Linux যেকোনো), ইনস্টলেশনের জন্য একবার ইন্টারনেট, আর কোড লেখার ইচ্ছা। দামি বা শক্তিশালী মেশিনের দরকার নেই।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-ways",
+      "title": "পথ ১: অনলাইন এডিটর",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ইনস্টলেশনের ঝামেলা এড়িয়ে আজই কোড লিখতে চাইলে যেকোনো বিশ্বস্ত অনলাইন Python এডিটর ব্যবহার করুন। এখানে সাধারণত ব্রাউজারে একটা কোড লেখার ঘর আর একটা Run বা Execute বাটন থাকে।"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "অনলাইন Python এডিটর খুলুন।",
+            "কোড লেখার ঘরে এক লাইন কোড টাইপ করুন।",
+            "Run বাটনে ক্লিক করুন।",
+            "নিচের আউটপুট ঘরে ফলাফল দেখুন।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কোনটা বেছে নেবেন",
+          "text": "আজকের পাঠ দ্রুত শেষ করতে চাইলে অনলাইন এডিটর ঠিক আছে। তবে সপ্তাহের শেষে নিজের কম্পিউটারে সেটআপ করে নেওয়ার চেষ্টা করুন — তখন কোড সংরক্ষণ, ফাইল খোলা ও বড় প্রজেক্টের অভ্যাস গড়ে উঠবে।"
+        }
+      ]
+    },
+    {
+      "id": "how-python-runs",
+      "title": "পথ ২: নিজের কম্পিউটারে Python",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিজের কম্পিউটারে কাজ করার সময় তিনটি জিনিস আলাদা করে চিনতে হবে: Code Editor, .py ফাইল এবং Terminal।"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Code Editor: কোড লেখার সফটওয়্যার। Python-এর সাথে আসা IDLE-এ শুরু করা যায়, চাইলে VS Code-এর মতো এডিটরও ব্যবহার করা যায়। এটি কোডকে রঙিন দেখায় এবং লেখার সময় সাহায্য করে।",
+            ".py ফাইল: আপনার লেখা কোড যে ফাইলে সংরক্ষণ করবেন, তার নামের শেষে .py থাকতে হবে, যেমন hello.py। এটি Python-কে বলে দেয় এটা একটা Python প্রোগ্রাম।",
+            "Terminal (Command Prompt): ফাইলটিকে Python Interpreter-এর কাছে পাঠানোর জায়গা। এখানে কমান্ড লিখে প্রোগ্রাম চালানো হয়।"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "কমান্ড চালানোর আগে নিশ্চিত হন Python ইনস্টল আছে কি না। Terminal-এ নিচের কমান্ডটি লিখে Enter চাপুন:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "Terminal",
+          "code": "python --version",
+          "expectedOutput": "Python 3.12.4"
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে 3.12.4-এর মতো সংখ্যাটা আপনার কম্পিউটারে ভিন্ন হতে পারে; 3 দিয়ে শুরু হলেই চলবে। macOS বা Linux-এ কখনো কখনো python-এর বদলে python3 লিখতে হয়: python3 --version।"
+        },
+        {
+          "type": "trace",
+          "title": "একটা .py ফাইল চালানোর ধাপ",
+          "columns": ["ধাপ", "আপনি কী করবেন", "কী ঘটবে"],
+          "rows": [
+            ["১", "কোড লিখে hello.py হিসেবে Save করুন", "কোড ফাইলে সংরক্ষিত হয়"],
+            ["২", "Terminal-এ সেই ফোল্ডারে যান", "python ফাইলটার ঠিকানা দেখতে পায়"],
+            ["৩", "python hello.py লিখে Enter চাপুন", "Interpreter ফাইলটি উপর থেকে নিচে পড়ে কাজ করায়"],
+            ["৪", "পর্দায় ফলাফল দেখুন", "এটাই Output"]]
+        }
+      ]
+    },
+    {
+      "id": "install-steps",
+      "title": "ইনস্টলেশনের ধাপে ধাপে নির্দেশনা",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "python.org সাইটে গিয়ে আপনার অপারেটিং সিস্টেমের জন্য সর্বশেষ Python 3 ডাউনলোড করুন।",
+            "ইনস্টল করার সময় Windows-এ 'Add Python to PATH' বা 'Add python.exe to PATH' অপশনটি অবশ্যই টিক দিন। এটি না দিলে Terminal-এ python কমান্ডটি চেনা যাবে না।",
+            "ইনস্টল শেষে Terminal বা Command Prompt নতুন করে খুলুন এবং python --version দিয়ে যাচাই করুন।",
+            "কোড লেখার জন্য Python-এর সাথে আসা IDLE খুলুন, অথবা আপনার পছন্দের কোড এডিটর ব্যবহার করুন।"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "একটা নতুন ফাইল তৈরি করে hello.py নামে সংরক্ষণ করুন। এরপর Terminal-এ ফাইলটি যে ফোল্ডারে আছে সেখানে গিয়ে নিচের মতো লিখে চালান:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "Terminal",
+          "code": "python hello.py",
+          "expectedOutput": "Python is ready!"
+        },
+        {
+          "type": "paragraph",
+          "text": "macOS বা Linux-এ প্রয়োজন হলে python3 hello.py লিখবেন। ফাইলটি সংরক্ষণ করার আগে চালালে পুরনো বা খালি বিষয়বস্তু চলবে, তাই Run করার আগে Save করা অভ্যাস করুন।"
+        }
+      ]
+    },
+    {
+      "id": "smoke-test",
+      "title": "প্রথম রান: সেটআপ যাচাই করুন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন hello.py ফাইলে নিচের এক লাইনটি টাইপ করে চালিয়ে দেখুন। এটি আমাদের সেটআপ ঠিক আছে কি না তা যাচাই করার ছোট্ট পরীক্ষা।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "hello.py",
+          "code": "print(\"Python is ready!\")",
+          "expectedOutput": "Python is ready!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "পর্দায় 'Python is ready!' দেখা গেলেই বুঝবেন আপনি কোড লিখতে, সংরক্ষণ করতে ও চালাতে পারছেন। print() পর্দায় লেখা দেখায় — এর পূর্ণ ব্যাখ্যা ও এর ভেতরের নিয়ম পরের পাঠে details সহ শিখব। এখন শুধু এইটুকু জেনে নিন যে বন্ধনীর ভেতরে লেখা textটি পর্দায় এসেছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Terminal আর Python REPL আলাদা",
+          "text": "Terminal-এ সাধারণত python লিখে Enter চাপলে একটা বিশেষ মোড খোলে যার প্রম্পট >>> দেখা যায়। একে REPL বলে; এখানে এক লাইন লিখে সাথে সাথে ফল দেখা যায়। পুরো ফাইল চালাতে হলে >>>-এর বাইরে এসে python hello.py লিখতে হয়। ফাইল তৈরি ও চালানোর অভ্যাস প্রথমে গড়ে নিন; REPL পরে ছোট পরীক্ষার জন্য কাজে লাগবে।"
+        }
+      ]
+    },
+    {
+      "id": "setup-mistakes",
+      "title": "সেটআপে সাধারণ ভুল ও সমাধান",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "শুরুতে সবচেয়ে বেশি সময় নষ্ট হয় সেটআপের ছোট ভুলে। নিচের তালিকাটা মনে রাখলে অনেকটা সময় বাঁচবে:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "'python' is not recognized বা command not found: Windows-এ ইনস্টলের সময় Add Python to PATH টিক দেননি, অথবা Terminal নতুন করে খোলেননি। আবার ইনস্টল করে PATH যোগ করুন ও Terminal পুনরায় খুলুন; macOS/Linux-এ python3 ব্যবহার করুন।",
+            "can't open file ... No such file or directory: Terminal এখন যে ফোল্ডারে আছেন সেখানে hello.py নেই। ফাইলটি যে ফোল্ডারে রেখেছেন সেখানে যান, অথবা ফাইলের পুরো পথ (path) দিয়ে কমান্ড দিন।",
+            "ফাইলটি hello.py.txt হিসেবে সেভ হয়েছে: এডিটরের Save As ডায়ালগে ফাইলের ধরন '.py' বেছে নিন এবং নাম দিন hello.py। নামের শেষে .txt থাকলে Python তা চিনবে না।",
+            "কোড Terminal-এ টাইপ করে ফেলেছেন: কোড কোড এডিটরে লিখে .py ফাইলে সেভ করুন, Terminal-এ শুধু চালানোর কমান্ড দিন।",
+            "Save করার আগেই Run করেছেন: ফাইল সেভ না করলে পুরনো কোড বা খালি ফাইল চলে; প্রতিবার Run-এর আগে Save করুন।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "filename": "Terminal (ভুল উদাহরণ)",
+          "code": "C:\\Users\\Me> python hello.py\npython: can't open file '...\\\\hello.py': [Errno 2] No such file or directory\n\nসমাধান: hello.py যে ফোল্ডারে আছে সেই ফোল্ডারে গিয়ে আবার চালান।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "ভুল হলে আতঙ্কিত হবেন না",
+          "text": "এই বার্তাগুলো কোনো বড় সমস্যা নয়, শুধু পথ বা নামের ছোট মিলনাহীনতা। Error message-এর প্রথম লাইনটি মন দিয়ে পড়লেই বোঝা যায় কী ঠিক করতে হবে।"
+        }
+      ]
+    },
+    {
+      "id": "practice-setup",
+      "title": "অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "নিজের সেটআপ যাচাই করুন",
+          "description": "hello.py ফাইলে নিচের লাইনটি লিখে চালান এবং পর্দায় নিজের নাম দেখুন। কপি-পেস্ট না করে নিজে টাইপ করুন।",
+          "difficulty": "basic",
+          "starterCode": "print(\"আমার নাম: ...\")",
+          "hints": [
+            "দুটি স্ট্রেট ডাবল কোটেশনের ভেতরে নিজের নাম লিখুন, কোটেশনের বাইরে নয়।",
+            "ফাইলটি Save করে Terminal-এ python hello.py দিয়ে চালান; ফলাফল না এলে আগের 'সাধারণ ভুল' তালিকা দেখুন।"
+          ],
+          "checklist": [
+            "নিজের হাতে কোডটি টাইপ করেছি",
+            "ফাইলটি .py এক্সটেনশনে সংরক্ষণ করেছি",
+            "আউটপুটে নিজের নাম দেখতে পেরেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "দ্বিতীয় ফাইল তৈরি করুন",
+          "description": "my_first_file.py নামে একটা নতুন ফাইল বানিয়ে তাতে পছন্দের একটি বাক্য print করুন এবং সেটি চালিয়ে দেখুন।",
+          "difficulty": "basic",
+          "starterCode": "print(\"আজ আমি Python শুরু করলাম!\")",
+          "hints": [
+            "Run করার আগে ফাইলের নাম ও .py এক্সটেনশন একবার যাচাই করুন।",
+            "Terminal যে ফোল্ডারে আছে সেটি যেন নতুন ফাইলের ফোল্ডারের সাথে মেলে।"
+          ],
+          "checklist": [
+            "নতুন .py ফাইল তৈরি করেছি",
+            "কমান্ড দিয়ে ফাইলটি চালিয়েছি",
+            "প্রত্যাশিত বাক্যটি আউটপুটে পেয়েছি"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "check-yourself-2",
+      "title": "নিজেকে পরীক্ষা করুন",
+      "blocks": [
+        {
+          "type": "quiz",
+          "question": "নিজের কম্পিউটারে লেখা Python ফাইল চালাতে Terminal-এ কোনটা লিখতে হয়?",
+          "options": [
+            "Python is ready!",
+            "python hello.py",
+            "print hello.py",
+            "save hello.py"
+          ],
+          "correctIndex": 1,
+          "explanation": "python hello.py লিখে Interpreter-কে hello.py ফাইলটি চালাতে বলা হয় (macOS/Linux-এ প্রয়োজন হলে python3 hello.py)। print হলো ফাইলের ভেতরে ব্যবহৃত কোড, Terminal কমান্ড নয়।"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "শুরু করতে অনলাইন Python এডিটর অথবা নিজের কম্পিউটারে Python 3 ইনস্টল করে ব্যবহার করতে পারেন।",
+    "কোড .py ফাইলে লিখে সংরক্ষণ করা হয়; Terminal বা Command Prompt থেকে python filename.py দিয়ে সেটি চালানো হয়।",
+    "Windows-এ ইনস্টলের সময় 'Add Python to PATH' দেওয়া জরুরি, নইলে python কমান্ড চেনা যাবে না।",
+    ">>> প্রম্পটযুক্ত REPL এক লাইন পরীক্ষার জায়গা; পুরো প্রোগ্রাম চালাতে .py ফাইল ব্যবহার করুন।",
+    "Run-এর আগে Save করা এবং error message-এর প্রথম লাইন পড়ার অভ্যাস গড়ে তুলুন।"
+  ],
+  "tasks": [
+    "hello.py চালিয়ে 'Python is ready!' আউটপুট নিশ্চিত করুন",
+    "নিজের নাম দিয়ে একটা .py ফাইল তৈরি করে চালান",
+    "সেটআপে কোনো error এলে সমাধান তালিকা দেখে নিজেই ঠিক করার চেষ্টা করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "Python প্রোগ্রাম ফাইলের নামের শেষে কোন এক্সটেনশন থাকে?",
+      "options": [".py", ".txt", ".exe", ".doc"],
+      "correctIndex": 0,
+      "explanation": ".py এক্সটেনশন Python Interpreter-কে বলে দেয় এটি একটা Python কোড ফাইল। .txt বা অন্য এক্সটেনশনে সেভ করলে সাধারণত ফাইলটি Python প্রোগ্রাম হিসেবে চালানো যায় না।"
+    },
+    {
+      "type": "quiz",
+      "question": "Windows-এ Python ইনস্টল করার সময় কোন অপশনটি টিক দেওয়া গুরুত্বপূর্ণ?",
+      "options": [
+        "Show welcome page",
+        "Add Python to PATH",
+        "Install documentation only",
+        "Create desktop shortcut"
+      ],
+      "correctIndex": 1,
+      "explanation": "Add Python to PATH না দিলে Terminal-এ python লিখে কমান্ড চালানো যাবে না, কারণ সিস্টেম python.exe কোথায় আছে তা খুঁজে পাবে না।"
+    }
+  ],
+  "status": "published"
+}

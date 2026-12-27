@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "version": "0.2.0",
+  "title": "বাংলায় Python Programming শিখি",
+  "tagline": "ধাপে ধাপে, উদাহরণ থেকে practice, প্রজেক্ট পর্যন্ত",
+  "modules": [
+    {
+      "slug": "foundation",
+      "title": "মডিউল ১ · ভিত্তি",
+      "titleEn": "Foundation",
+      "description": "Programming কী, Python কেন, পরিবেশ প্রস্তুতি এবং প্রথম প্রোগ্রাম।",
+      "order": 1,
+      "chapters": [
+        {
+          "slug": "getting-started",
+          "title": "অধ্যায় ১ · শুরুর পথ",
+          "description": "Programming কী ও কেন, Python কেন, পরিবেশ প্রস্তুতি এবং print() দিয়ে প্রথম সম্পূর্ণ প্রোগ্রাম।",
+          "order": 1,
+          "lessons": [
+            {
+              "slug": "welcome",
+              "title": "পাঠ ১ · Programming কী, কেন এবং Python কেন",
+              "order": 1,
+              "estimatedMinutes": 12,
+              "status": "published"
+            },
+            {
+              "slug": "first-program",
+              "title": "পাঠ ২ · Python চালানোর প্রস্তুতি",
+              "order": 2,
+              "estimatedMinutes": 15,
+              "status": "published"
+            },
+            {
+              "slug": "hello-python",
+              "title": "পাঠ ৩ · প্রথম Python প্রোগ্রাম: print()",
+              "order": 3,
+              "estimatedMinutes": 25,
+              "status": "published"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "variables-and-data",
+      "title": "মডিউল ২ · ভ্যারিয়েবল ও ডেটা",
+      "titleEn": "Variables & Data",
+      "description": "ভ্যারিয়েবল, ডেটা টাইপ, ইনপুট-আউটপুট ও টাইপ রূপান্তর।",
+      "order": 2,
+      "chapters": [
+        {
+          "slug": "variables",
+          "title": "অধ্যায় ১ · ভ্যারিয়েবল",
+          "description": "তথ্য সংরক্ষণের ভিত্তি।",
+          "order": 1,
+          "lessons": [
+            {
+              "slug": "variables-intro",
+              "title": "পাঠ ১ · ভ্যারিয়েবল কী",
+              "order": 1,
+              "estimatedMinutes": 15,
+              "status": "placeholder"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "student-management-system",
+      "title": "Student Management System",
+      "description": "ডেটা মডেল, CRUD, ফাইল সংরক্ষণ ও যাচাইসহ সম্পূর্ণ কনসোল প্রজেক্ট।",
+      "level": "Capstone",
+      "status": "placeholder"
+    }
+  ]
+}

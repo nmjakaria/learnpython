@@ -1,69 +1,77 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ContentCard } from "@/components/cards/content-card";
+import { PageHeader } from "@/components/layout/page-header";
+import { ProgressSummary } from "@/components/progress/progress-summary";
+import { getCurriculum, getModules, getProjects, getTotalLessonCount } from "@/lib/content";
 
 export default function Home() {
+  const curriculum = getCurriculum();
+  const modules = getModules();
+  const projects = getProjects();
+  const totalLessons = getTotalLessonCount();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="space-y-10">
+      <section className="rounded-2xl border border-border bg-surface p-7 sm:p-10">
+        <p className="text-sm font-semibold text-accent">ইন্টারঅ্যাক্টিভ শিক্ষা প্ল্যাটফর্ম</p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+          {curriculum.title}
+        </h1>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          {curriculum.tagline} — উদাহরণ, অনুশীলন ও প্রজেক্টের মাধ্যমে ধাপে ধাপে শিখুন।
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/curriculum"
+            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            পাঠক্রম দেখুন
+          </Link>
+          <Link
+            href="/learn"
+            className="rounded-lg border border-border bg-surface-elevated px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent"
+          >
+            মডিউল শুরু করুন
+          </Link>
+        </div>
+      </section>
+
+      <ProgressSummary />
+
+      <section>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h2 className="text-xl font-bold">শেখার পথ</h2>
+          <span className="text-sm text-muted-foreground">
+            {modules.length} মডিউল · {totalLessons} পাঠ · {projects.length} প্রজেক্ট
+          </span>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {modules.map((module) => (
+            <ContentCard
+              key={module.slug}
+              href={`/learn/${module.slug}`}
+              eyebrow={`মডিউল ${module.order}`}
+              title={module.titleEn ? `${module.title} (${module.titleEn})` : module.title}
+              description={module.description}
+              meta={`${module.chapters.length} অধ্যায় · ${module.chapters.reduce((sum, c) => sum + c.lessons.length, 0)} পাঠ`}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
+      </section>
+
+      <PageHeader eyebrow="প্রজেক্ট" title="হাতে-কলমে শেষ করে ফেলুন" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        {projects.map((project) => (
+          <ContentCard
+            key={project.slug}
+            href={`/projects/${project.slug}`}
+            eyebrow={project.level}
+            title={project.title}
+            description={project.description}
+            status={project.status}
+          />
+        ))}
+      </div>
     </div>
   );
 }

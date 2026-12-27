@@ -1,0 +1,118 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+
+export interface CodeBlockProps {
+  code: string;
+  language?: "python" | "text";
+  filename?: string;
+  expectedOutput?: string;
+  editable?: boolean;
+  showLineNumbers?: boolean;
+  /** Reserved for the interactive runner to be wired in a later phase. */
+  runnerSlot?: ReactNode;
+}
+
+export function CodeBlock({
+  code,
+  language = "python",
+  filename,
+  expectedOutput,
+  editable = false,
+  showLineNumbers = true,
+  runnerSlot,
+}: CodeBlockProps) {
+  const [value, setValue] = useState(code);
+  const [copied, setCopied] = useState(false);
+  const [editing, setEditing] = useState(editable);
+  const modified = value !== code;
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="my-5 overflow-hidden rounded-xl border border-border bg-code-bg text-code-fg">
+      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-2 text-xs">
+        <span className="font-mono text-slate-300">
+          {filename ?? `snippet.${language === "python" ? "py" : "txt"}`}
+        </span>
+        <div className="flex items-center gap-2">
+          {editable && (
+            <button
+              type="button"
+              onClick={() => setEditing((prev) => !prev)}
+              className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              {editing ? "দেখুন" : "সম্পাদনা"}
+            </button>
+          )}
+          {editing && modified && (
+            <button
+              type="button"
+              onClick={() => setValue(code)}
+              className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+            >
+              রিসেট
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={copy}
+            className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            {copied ? "কপি হয়েছে ✓" : "কপি"}
+          </button>
+        </div>
+      </div>
+
+      {editing ? (
+        <label className="block">
+          <span className="sr-only">কোড সম্পাদক</span>
+          <textarea
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            dir="ltr"
+            spellCheck={false}
+            rows={Math.max(4, value.split("\n").length + 1)}
+            className="w-full resize-y bg-transparent p-4 font-mono text-sm text-code-fg outline-none"
+          />
+        </label>
+      ) : (
+        <div dir="ltr" className="overflow-x-auto p-4">
+          <pre className="font-mono text-sm">
+            {showLineNumbers
+              ? value.split("\n").map((line, index) => (
+                  <div key={index} className="flex gap-4">
+                    <span className="w-6 shrink-0 select-none text-right text-slate-500">
+                      {index + 1}
+                    </span>
+                    <span className="whitespace-pre">{line || " "}</span>
+                  </div>
+                ))
+              : value}
+          </pre>
+        </div>
+      )}
+
+      {expectedOutput && (
+        <div className="border-t border-white/10 bg-black/20 px-4 py-3 text-sm">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            প্রত্যাশিত আউটপুট
+          </p>
+          <pre dir="ltr" className="whitespace-pre-wrap font-mono text-slate-200">
+            {expectedOutput}
+          </pre>
+        </div>
+      )}
+
+      {runnerSlot}
+    </div>
+  );
+}

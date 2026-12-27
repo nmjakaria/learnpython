@@ -1,0 +1,108 @@
+# TASKS — Detailed status checklist
+
+> Legend: `[x]` completed · `[~]` in progress / partial · `[ ]` not started
+>
+> **Current phase:** Phase 0–2 completed; **Phase 3 not started**. Do not start Phase 3 without explicit approval (`AGENTS.md`).
+
+---
+
+## Phase 0 — Source Analysis `[x]`
+
+- [x] Locate and analyze `source/বাংলায়_C_Programming_শিখি_by_Md_Shahriar_Alam.pdf` (1044 pages; front matter + 15 chapters).
+- [x] Identify Chapter 1 Foundation sections: ১.১ Programming কী, কন; ১.২ Setup — Computer প্রস্তুত কর; ১.৩ Hello World Program.
+- [x] Extract the 15-chapter table of contents and pedagogical symbols (★ Tip, ▲ Warning, ✎ Exercise, ▶ Example, ◆ Deep Dive, ● Key Point).
+- [x] Deliver 14-point pedagogical analysis and record decisions in `docs/source-analysis.md`, `docs/curriculum.md`, `docs/decisions.md`.
+- [x] Decide Python-first approach: source C book as pedagogical reference, not a translation source.
+
+## Phase 1 — Foundation Architecture `[x]`
+
+### Stack & config
+- [x] Next.js 16.5.3 App Router + React 19.3.1 + TypeScript strict.
+- [x] Tailwind CSS 4.3.3 with `@tailwindcss/turbopack` 4.3.3; ESLint 10 + `eslint-config-next` 16.5.3.
+- [x] `next.config.ts`: `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`.
+- [x] No unnecessary dependencies added beyond the original scaffold + Turbopack Tailwind plugin.
+
+### Structured content system
+- [x] `lib/content/types.ts`: `ContentStatus`, `CalloutVariant`, `Difficulty`, 9 `ContentBlock` variants, `LessonDocument`, `CurriculumManifest`, `ProjectDocument`, navigation types.
+- [x] `content/curriculum.json` manifest (`schemaVersion: 1`, `version: "0.2.0"`).
+- [x] `lib/content/index.ts`: static build-time registry, `assertContentIntegrity()` with `KNOWN_BLOCK_TYPES`, loaders, ordering, href helpers, breadcrumbs, `getLessonLocation()` prev/next, `generateStaticParams` helpers.
+- [x] `lib/utils/cn.ts` class-name helper.
+
+### Generic routes & reusable components
+- [x] `app/page.tsx`, `app/curriculum/page.tsx`, `app/learn/page.tsx`, `app/not-found.tsx`.
+- [x] `app/learn/[moduleSlug]/page.tsx`, `app/learn/[moduleSlug]/[chapterSlug]/page.tsx`, `app/learn/[moduleSlug]/[chapterSlug]/[lessonSlug]/page.tsx`.
+- [x] `app/projects/page.tsx`, `app/projects/[projectSlug]/page.tsx`, `app/progress/page.tsx`.
+- [x] Content components: `BlockRenderer`, `Callout`, `CodeBlock` (copy/edit/reset/line numbers/`expectedOutput`/`runnerSlot`), `Exercise`, `Quiz`, `StepTrace`, `SummaryCard`, `LessonNav`.
+- [x] Layout components: `AppShell`, `SiteHeader`, `CurriculumSidebar` (with title filter), `Breadcrumbs`, `PageHeader`, `StatusBadge`, `ThemeToggle`, `ContentCard`.
+- [x] Progress components: `ProgressProvider`, `ProgressSummary`, `LessonCompleteButton`.
+
+### Styling, progress foundation & verification
+- [x] `app/globals.css` light/dark CSS variables, Bengali + monospace fonts, focus-visible outline.
+- [x] `app/layout.tsx` `lang="bn"`, Hind Siliguri + Geist Mono, no-flash theme init script, root metadata.
+- [x] `lib/progress/store.ts` local `useSyncExternalStore` store (`learnpython:progress:v1`) validated against manifest lesson IDs.
+- [x] Placeholder records `variables-intro.json` and `student-management.json` marked `status: "placeholder"` for navigation validation.
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm run build` pass (26 pages at Phase 1).
+
+## Phase 2 — First Complete Chapter `[x]`
+
+### `foundation/getting-started` — reference implementation
+- [x] `welcome.json`: Programming কী/কেন, Binary/Machine Language, Interpreter vs Compiler, why Python, terminology, diagram, key-point/tip/warning/deep-dive callouts, 3 quizzes.
+- [x] `first-program.json`: online editor vs local setup, `python --version`, `.py` files, PATH, REPL note, common setup mistakes, trace table, 2 exercises with hints/checklists/starter code, 3 quizzes.
+- [x] `hello-python.json`: `print()`, strings/Bengali text/quotes/blank lines, comments, common mistakes, line-by-line trace, 4 exercises (including 1 challenge), 6 quizzes, chapter closing guidance.
+- [x] Verified totals: 3 published lessons, 6 exercises, 12 quizzes with explanations, 11 verified Python code blocks; chapter summary and task checklists.
+- [x] No placeholder wording remains inside the completed chapter.
+- [x] Fixed Phase 2 audit issues: `"step-trace"` → `"trace"` (3 blocks), added `"type": "quiz"` to 7 document-level quiz items, added `KNOWN_BLOCK_TYPES` integrity guard, corrected Bengali typo `তামার` → `তোমার` in the lesson task label.
+- [x] Verified chapter/lesson routes, content, exercises, quizzes, traces, diagrams, navigation chain `welcome → first-program → hello-python → variables-intro`, and responsive classes in prerendered HTML.
+- [x] `npm run lint`, `npx tsc --noEmit`, `npm run build` pass (27 pages); `assertContentIntegrity()` passes.
+
+## Current state — partial / known gaps `[~]`
+
+- [~] `/progress` and `ProgressSummary`: completion count, percentage and bar work; rest of the dashboard (streaks, badges, saved code, notes) is explicitly labelled placeholder in the UI.
+- [~] Search: sidebar title substring filter works; full-text search/practice catalog not implemented.
+- [~] Responsive/accessibility: semantic markup, ARIA attributes, focus outlines and responsive classes implemented; no real-browser/device audit yet.
+- [~] `README.md` is still `create-next-app` boilerplate; not yet updated to describe this project.
+- [~] `package.json` version `0.1.0` vs `content/curriculum.json` version `0.2.0`; unused default `public/*.svg` assets remain.
+- [~] Module 2 chapter title restarts at `অধ্যায় ১ · ভ্যারিয়েবল` (global chapter numbering not yet established).
+
+## Phase 3 — Curriculum Expansion `[ ]`
+
+- [ ] **STOP at boundary** until explicit approval from project owner.
+- [ ] Author Chapter 2 (Variables & Data Types) using `docs/chapter-template.md`, one chapter at a time.
+- [ ] Replace `variables-intro.json` placeholder with real published lesson(s); update manifest/registry.
+- [ ] Continue chapters in `docs/curriculum.md` order: Operators → Conditions → Loops → Lists/Tuples/Dicts → Strings → Functions → Recursion & Algorithmic Thinking → File I/O → Debugging & Error Handling.
+- [ ] For each chapter: verify Python syntax/outputs, exercises/quizzes/hints/challenge, prev/next navigation, integrity guard, and `npm run lint` + `npx tsc --noEmit` + `npm run build`.
+- [ ] Ensure previously completed chapters never regress.
+
+## Phase 4 — Interactive Python Runtime `[ ]`
+
+- [ ] Design/select safe client-side Python runtime (sandboxed/WASM) with no host filesystem/network access.
+- [ ] Wire execution into `CodeBlock.runnerSlot` with Run/Reset controls, stdout/stderr display and `input()`/`stdin` support.
+- [ ] Compare output with `expectedOutput`; keep `language: "text"` terminal snippets non-executable.
+- [ ] Verify all existing chapters and full lint/typecheck/build.
+
+## Phase 5 — Practice / Quiz / Progress `[ ]`
+
+- [ ] Auto-grade exercises and evaluate challenge problems using Phase 4 runtime.
+- [ ] Persist quiz attempts and scores; chapter-level quiz summaries.
+- [ ] Full `/progress` dashboard: module/chapter breakdown, streaks, badges, saved snippets, notes, resume link, reset/export.
+- [ ] Remove `/progress` placeholder notice and `ProgressSummary` placeholder notice.
+- [ ] Global content search and practice-problem catalog.
+
+## Phase 6 — Projects `[ ]`
+
+- [ ] Replace `content/projects/student-management.json` placeholder with real guided milestones.
+- [ ] Implement full Student Management System capstone: data model, CRUD, validation, search/sort, `with open()` persistence, decomposition, polish/testing checklist.
+- [ ] Verify all project Python snippets and published status.
+
+## Phase 7 — QA / Content Review `[ ]`
+
+- [ ] Curriculum-wide pedagogical and Python correctness audit.
+- [ ] Accessibility audit (keyboard, ARIA, contrast, Bengali typography).
+- [ ] Responsive audit (mobile/tablet/desktop, light/dark themes).
+- [ ] Resolve remaining inconsistencies (README, version mismatch, unused assets, chapter numbering).
+
+## Phase 8 — Production Readiness `[ ]`
+
+- [ ] SEO metadata, Open Graph, sitemap/robots, canonical URLs.
+- [ ] Production deployment verification (`next build` / `next start`).
+- [ ] Performance and final documentation polish.

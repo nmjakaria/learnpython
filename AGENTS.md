@@ -48,10 +48,10 @@ These are the standing instructions for every AI agent working in this repositor
 - **Phase 0 — Source Analysis:** completed
 - **Phase 1 — Foundation Architecture:** completed
 - **Phase 2 — First Complete Chapter:** completed (`foundation/getting-started`, reference implementation)
-- **Phase 3 — Curriculum Expansion:** **not started**
+- **Phase 3 — Curriculum Expansion:** **in progress** (Chapter 2 `variables-and-data/variables` completed; Chapters 3+ not started)
 - Phases 4–8: not started
 
-**STOP RULE:** The agent MUST stop at every phase boundary and wait for explicit approval from the project owner before starting the next phase. Do not infer approval from a general request to "continue", and never start Phase 3 automatically.
+**STOP RULE:** The agent MUST stop at every phase/chapter boundary and wait for explicit approval from the project owner before starting the next phase or next chapter. Do not infer approval from a general request to "continue", and never start the next chapter automatically.
 
 ## Phase gates
 
@@ -60,7 +60,7 @@ These are the standing instructions for every AI agent working in this repositor
 | 0 | Source Analysis | ✅ Completed | Source PDF structure analyzed; pedagogical decisions recorded in `docs/source-analysis.md` and `docs/decisions.md` |
 | 1 | Foundation Architecture | ✅ Completed | Structured content system, typed schema, manifest, loaders, generic routes, reusable components, navigation, progress foundation, styling; lint/typecheck/build pass |
 | 2 | First Complete Chapter | ✅ Completed | `foundation/getting-started` has 3 real published lessons, 6 exercises, 12 quizzes, verified Python examples; no placeholder text in that chapter |
-| 3 | Curriculum Expansion | ⛔ Not started | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on |
+| 3 | Curriculum Expansion | 🚧 In progress | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on (Chapter 2 completed; Chapters 3+ pending approval) |
 | 4 | Interactive Python Runtime | ⛔ Not started | Safe client-side Python execution wired into `CodeBlock.runnerSlot` |
 | 5 | Practice / Quiz / Progress | ⛔ Not started | Auto-grading, challenge evaluation, full progress dashboard, notes, saved snippets |
 | 6 | Projects | ⛔ Not started | Guided projects culminating in the Student Management System |
@@ -105,6 +105,19 @@ Additionally for chapter work:
 - Verify the chapter route, lesson routes, examples, exercises, quizzes, prev/next navigation, and responsive classes in the prerendered HTML or running app.
 - Confirm `assertContentIntegrity()` passes (manifest ↔ registered documents ↔ slug matching ↔ known block types).
 - Confirm no placeholder wording remains in published lessons.
+
+## README synchronization rule
+
+`README.md` must be kept synchronized with meaningful project milestones. Do **not** update README for every tiny internal code change.
+
+At minimum, after each approved completed chapter or major phase/milestone:
+- update current project status
+- update completed chapter/feature information
+- update relevant planned/current limitations if they changed
+- ensure README does not claim unimplemented features
+- include the README update in the same milestone commit when appropriate
+
+Meaningful milestones include: a completed chapter, a completed major phase, a major architecture change, a major user-facing feature, or a major project milestone.
 
 ## Key references
 

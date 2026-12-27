@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# বাংলায় Python Programming শিখি (Learn Python)
 
-## Getting Started
+A Bengali-language, beginner-friendly Python learning platform built with Next.js. The project teaches Python progressively through clear explanations, runnable code examples, practice exercises, quizzes, and chapter-by-chapter navigation.
 
-First, run the development server:
+> **Source note:** The curriculum is inspired by the pedagogical progression of the Bengali C programming book `source/বাংলায়_C_Programming_শিখি_by_Md_Shahriar_Alam.pdf` (Md. Shahriar Alam, CPS Academy, 2026). The book is used as a **pedagogical reference only** — this project does **not** mechanically translate C lessons into Python. Concepts are redesigned around Python idioms and beginner-friendly Python-first teaching.
+
+## Current status
+
+| Milestone | Status |
+|---|---|
+| Phase 0 — Source Analysis | ✅ Completed |
+| Phase 1 — Foundation Architecture | ✅ Completed |
+| Phase 2 — First Complete Chapter | ✅ Completed |
+| Phase 3 — Curriculum Expansion | 🚧 In progress |
+| Chapter 1 — শুরুর পথ (`foundation/getting-started`) | ✅ Complete |
+| Chapter 2 — ভ্যারিয়েবল ও ডেটা (`variables-and-data/variables`) | ✅ Complete |
+| Chapter 3+ | ⛔ Not yet implemented |
+
+**Current learning content:** 2 completed chapters, 8 published lessons, 22 exercises (including challenges), 35 quizzes with explanations, and 39 verified Python code examples (plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
+
+Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, remaining chapters, and the final capstone project are **not implemented yet**.
+
+## Implemented chapters
+
+| Chapter | Module | Lessons | What it covers | Status |
+|---|---|---:|---|---|
+| অধ্যায় ১ · শুরুর পথ | মডিউল ১ · ভিত্তি (Foundation) | 3 | Programming কী/কেন, Python কেন, setup/`python --version`/`.py` run, `print()`, string, comment, common beginner mistakes | ✅ Published |
+| অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | Variable, assignment, naming rules, `int`/`float`/`str`/`bool`, `type()`, `input()`, type conversion, basic arithmetic, common mistakes, integrated practice | ✅ Published |
+
+## What the platform includes today
+
+- **Structured curriculum UI:** home, curriculum, module/chapter/lesson routes, project page, and progress page.
+- **Data-driven lesson rendering:** lesson content lives in JSON and renders through reusable components (no per-chapter React page).
+- **Learning blocks:** paragraphs, headings, lists, callouts, code blocks, step traces, diagrams, exercises, quizzes, summaries, and task checklists.
+- **Code presentation:** syntax-friendly code blocks with copy, line numbers, expected output, and editable/reset UI. (A real Python runtime is not wired yet; `runnerSlot` is reserved for a later phase.)
+- **Progress foundation:** lesson completion can be marked locally in the browser; full progress analytics are not implemented yet.
+- **Bengali-first UX:** Bengali explanations with standard English programming terminology (`variable`, `string`, `function`, `input`, `output`, etc.).
+
+## Technology stack
+
+Based on the current implementation (`package.json` / app code):
+
+- **Next.js** 16.5.3 (App Router)
+- **React** 19.3.1 / React DOM 19.3.1
+- **TypeScript** 5 (strict)
+- **Tailwind CSS** 4.3.3 (via `@tailwindcss/turbopack`)
+- **ESLint** 10 + `eslint-config-next` 16.5.3
+- **Content system:** structured JSON (`content/curriculum.json` + lesson/project JSON documents) with a typed schema and static registry
+
+## Project structure
+
+```text
+app/                    # Next.js App Router pages/routes
+components/             # Reusable UI, layout, content, and progress components
+content/                # Curriculum manifest and lesson/project JSON content
+  curriculum.json       # Module/chapter/lesson manifest
+  lessons/              # Lesson JSON documents by module/chapter
+  projects/             # Project JSON documents
+docs/                   # Project documentation and decisions
+lib/                    # Content loaders/types, progress store, utilities
+public/                 # Static assets
+source/                 # Source reference PDF (pedagogical reference)
+```
+
+Key content/rendering pieces:
+
+- `lib/content/types.ts` — content schema/types
+- `lib/content/index.ts` — content registry/loaders and integrity checks
+- `components/content/block-renderer.tsx` — renders structured lesson blocks
+- `docs/chapter-template.md` — standard template for future chapters
+
+## Running locally
+
+### Prerequisites
+
+- Node.js (a recent LTS version recommended)
+- npm
+
+### Install
+
+```bash
+npm install
+```
+
+### Start development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Lint
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+```
 
-## Learn More
+### Type check
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx tsc --noEmit
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Production build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+### Start production server
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Documentation
+
+- [AGENTS.md](./AGENTS.md) — permanent operating instructions for agents/contributors
+- [PROJECT_REQUIREMENTS.md](./PROJECT_REQUIREMENTS.md) — product vision and requirements
+- [ROADMAP.md](./ROADMAP.md) — phase roadmap and acceptance criteria
+- [TASKS.md](./TASKS.md) — detailed task/status checklist
+- [docs/source-analysis.md](./docs/source-analysis.md) — source PDF analysis
+- [docs/curriculum.md](./docs/curriculum.md) — intended Python-first curriculum
+- [docs/architecture.md](./docs/architecture.md) — architecture (current + planned)
+- [docs/content-architecture.md](./docs/content-architecture.md) — content schema and registry rules
+- [docs/chapter-template.md](./docs/chapter-template.md) — chapter authoring template
+- [docs/decisions.md](./docs/decisions.md) — decision log
+
+## Planned / not yet implemented
+
+These are planned directions, not current features:
+
+- Interactive browser Python execution (safe sandbox/WASM) and stdin support
+- Auto-grading for exercises/challenges and quiz score persistence
+- Richer progress dashboard (streaks, notes, saved snippets, resume details)
+- Search and practice-problem catalog
+- Additional curriculum chapters (Operators, Conditions, Loops, Data Structures, Functions, Files, Debugging, etc.)
+- Final capstone project: Student Management System
+- Full QA/content audit and production-readiness hardening
+
+## Development philosophy
+
+- **Python-first:** teach Python idioms, not C syntax translated line-by-line.
+- **Bengali + standard terminology:** natural Bengali explanations with standard English programming terms.
+- **Progressive learning:** small concepts first, with clear prerequisites and no premature advanced topics.
+- **Practice-oriented:** every chapter includes examples, exercises, quizzes, and a challenge.
+- **Content separated from UI:** educational content lives in structured JSON; UI components render data.
+- **Verify before moving on:** chapters are added incrementally and verified (lint, typecheck, build, Python output checks).
+
+## License / source
+
+No project license file is currently defined in this repository. The referenced Bengali C book is an external source used for pedagogical inspiration only; this repository does not claim ownership of that book.

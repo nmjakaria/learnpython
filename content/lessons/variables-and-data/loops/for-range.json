@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "slug": "for-range",
+  "title": "পাঠ ২ · for Loop এবং range()",
+  "subtitle": "নির্দিষ্ট সংখ্যক বার ঘোরার সহজ উপায় — range() এর start, stop, step",
+  "estimatedMinutes": 24,
+  "prerequisites": [
+    "পাঠ ১ · while Loop"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "while loop শক্তিশালী, কিন্তু অনেক সময় আমরা শুধু জানি ‘এই কাজটা কতবার করব’। তখন প্রতিবার শুরু মান, condition, update আলাদা করে লিখতে একটু বেশি কোড লাগে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Python-এর for loop এই কাজটা সহজ করে। range() ব্যবহার করে আমরা বলতেই পারি কত থেকে কত পর্যন্ত মান নেবে। এই পাঠে আমরা for loop এবং range()-এর তিনটি রূপ শিখব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "মনে রাখুন",
+      "text": "for loop একটি loop variable-এ একের পর এক মান নেয়। range() দিয়ে সেই মানগুলোর পরিসর নির্ধারণ করা যায়। range()-এর stop মান নিজে loop-এ আসে না।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "basic-for",
+      "title": "for loop-এর মৌলিক রূপ",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "for_basic.py",
+          "code": "for number in range(1, 6):\n    print(number)",
+          "expectedOutput": "1\n2\n3\n4\n5",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে number হলো loop variable। range(1, 6) বলছে 1 থেকে শুরু করো, 6-এর আগে থামো। তাই number একবার 1, তারপর 2, তারপর 3, 4, 5 হয় — কিন্তু 6 হয় না।"
+        },
+        {
+          "type": "trace",
+          "title": "for loop trace",
+          "columns": ["iteration", "number-এর মান", "কী প্রিন্ট হলো"],
+          "rows": [
+            ["১ম", "1", "1"],
+            ["২য়", "2", "2"],
+            ["৩য়", "3", "3"],
+            ["৪র্থ", "4", "4"],
+            ["৫ম", "5", "5"],
+            ["এরপর", "6 হবে না", "loop শেষ"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "stop মান বাদ পড়ে",
+          "text": "range(1, 6) মানে 1 থেকে 5 পর্যন্ত। 6 অন্তর্ভুক্ত নয়। এটাকে off-by-one ভুল এড়াতে মনে রাখা খুব জরুরি।"
+        }
+      ]
+    },
+    {
+      "id": "range-forms",
+      "title": "range()-এর তিনটি রূপ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "range() তিনভাবে লেখা যায়।"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "range(stop) — 0 থেকে শুরু, stop-এর আগে শেষ।",
+            "range(start, stop) — start থেকে শুরু, stop-এর আগে শেষ।",
+            "range(start, stop, step) — start থেকে শুরু, প্রতিবার step যোগ হয়, stop-এর আগে শেষ।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "range_stop.py",
+          "code": "for number in range(5):\n    print(number)",
+          "expectedOutput": "0\n1\n2\n3\n4",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "range(5) মানে 0 থেকে শুরু করে 5-এর আগে পর্যন্ত। মোট 5টি মান আসে: 0, 1, 2, 3, 4।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "range_step.py",
+          "code": "for number in range(2, 11, 2):\n    print(number)",
+          "expectedOutput": "2\n4\n6\n8\n10",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে start 2, stop 11, step 2। তাই 2 থেকে শুরু করে 2 করে বাড়তে বাড়তে 10 পর্যন্ত এসেছে। 12 হতো না কারণ stop 11।"
+        }
+      ]
+    },
+    {
+      "id": "negative-step",
+      "title": "উল্টো দিকে count করা (negative step)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "step negative দিলে range() উল্টো দিকে যেতে পারে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "countdown_range.py",
+          "code": "for number in range(5, 0, -1):\n    print(number)",
+          "expectedOutput": "5\n4\n3\n2\n1",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে 5 থেকে শুরু, 0-এর আগে পর্যন্ত যাবে, এবং প্রতিবার 1 কমবে। তাই 5, 4, 3, 2, 1 পাওয়া যায়। 0 আসে না কারণ stop 0।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "খেয়াল করুন",
+          "text": "negative step ব্যবহার করলে start সাধারণত stop-এর চেয়ে বড় হয়। নয়তো loop চলবে না।"
+        }
+      ]
+    },
+    {
+      "id": "for-patterns",
+      "title": "for loop দিয়ে ছোট pattern",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "for loop-এ variable, condition (ভিতরে if), এবং arithmetic একসাথে ব্যবহার করা যায়। নিচের উদাহরণে 1 থেকে 5 পর্যন্ত যোগফল বের করা হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "sum_for.py",
+          "code": "total = 0\n\nfor number in range(1, 6):\n    total += number\n\nprint(\"Total:\", total)",
+          "expectedOutput": "Total: 15",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "total শুরু হয়েছে 0 থেকে, কারণ এখনো কিছু যোগ হয়নি। তারপর প্রতিবার number total-এর সাথে যোগ হয়েছে: 0+1=1, 1+2=3, 3+3=6, 6+4=10, 10+5=15।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "count_even.py",
+          "code": "count = 0\n\nfor number in range(1, 11):\n    if number % 2 == 0:\n        count += 1\n\nprint(\"Even numbers:\", count)",
+          "expectedOutput": "Even numbers: 5",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে loop 1 থেকে 10 পর্যন্ত ঘুরেছে। প্রতিবার number জোড় কিনা পরীক্ষা করেছে। জোড় হলে count 1 বেড়েছে। এটি Chapters 3–5-এর ধারণা একসাথে ব্যবহার করেছে।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · 1 থেকে 10",
+          "description": "for loop এবং range() ব্যবহার করে 1 থেকে 10 পর্যন্ত সংখ্যা প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "for number in range(1, 11):\n    print(number)",
+          "hints": [
+            "10 পর্যন্ত চাইলে stop 11 হবে।",
+            "range(1, 10) দিলে 9 পর্যন্ত যাবে।"
+          ],
+          "checklist": [
+            "1 থেকে 10 দেখাচ্ছে",
+            "stop মান সঠিক দিয়েছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · জোড় সংখ্যা",
+          "description": "range() এর step ব্যবহার করে 2 থেকে 20 পর্যন্ত জোড় সংখ্যা প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "for number in range(2, 21, 2):\n    print(number)",
+          "hints": [
+            "start 2, stop 21, step 2 দিন।",
+            "চাইলে if number % 2 == 0 দিয়েও করা যায়, কিন্তু step ব্যবহার সহজ।"
+          ],
+          "checklist": [
+            "2,4,6,8,10,12,14,16,18,20 দেখাচ্ছে",
+            "range() এর step ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · 1 থেকে N যোগফল",
+          "description": "n = 10 হলে 1 থেকে 10 পর্যন্ত সংখ্যার যোগফল বের করুন।",
+          "difficulty": "basic",
+          "starterCode": "n = 10\ntotal = 0\n\nfor number in range(1, n + 1):\n    total += number\n\nprint(\"Sum:\", total)",
+          "hints": [
+            "n পর্যন্ত নিতে হলে range(1, n + 1) লিখুন।",
+            "total শুরুতে 0 হতে হবে।"
+          ],
+          "checklist": [
+            "Sum: 55 দেখাচ্ছে",
+            "n + 1 ব্যবহার করেছি",
+            "total সঠিকভাবে আপডেট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "for loop একটি loop variable-এ range() থেকে মান নিয়ে বারবার কাজ করে।",
+    "range(stop), range(start, stop), range(start, stop, step) — তিনটি রূপই কাজে লাগে।",
+    "range()-এর stop মান কখনো loop-এ আসে না।",
+    "negative step দিয়ে countdown বা উল্টো দিকের sequence বানানো যায়।"
+  ],
+  "tasks": [
+    "range() দিয়ে 0 থেকে 4 প্রিন্ট করুন",
+    "1 থেকে 20 পর্যন্ত বিজোড় সংখ্যা প্রিন্ট করুন",
+    "10 থেকে 1 পর্যন্ত countdown for loop দিয়ে করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "range(1, 5) কোন মানগুলো দেবে?",
+      "options": [
+        "1, 2, 3, 4, 5",
+        "1, 2, 3, 4",
+        "0, 1, 2, 3, 4",
+        "2, 3, 4, 5"
+      ],
+      "correctIndex": 1,
+      "explanation": "range(start, stop)-এ start অন্তর্ভুক্ত, কিন্তু stop অন্তর্ভুক্ত নয়। তাই 1 থেকে 4 পর্যন্ত মান আসে।"
+    },
+    {
+      "type": "quiz",
+      "question": "range(3) দিলে loop variable কোন মানগুলো পাবে?",
+      "options": [
+        "1, 2, 3",
+        "0, 1, 2",
+        "0, 1, 2, 3",
+        "3"
+      ],
+      "correctIndex": 1,
+      "explanation": "range(stop) 0 থেকে শুরু করে stop-এর আগে পর্যন্ত যায়। তাই range(3) দেয় 0, 1, 2।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nfor n in range(5, 0, -1):\n    print(n)",
+      "options": [
+        "5\n4\n3\n2\n1",
+        "5\n4\n3\n2\n1\n0",
+        "1\n2\n3\n4\n5",
+        "0\n1\n2\n3\n4\n5"
+      ],
+      "correctIndex": 0,
+      "explanation": "start 5, stop 0, step -1। তাই 5 থেকে 1 পর্যন্ত নামে। stop 0 অন্তর্ভুক্ত নয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "1 থেকে 10 পর্যন্ত জোড় সংখ্যা পেতে কোন range() সঠিক?",
+      "options": [
+        "range(2, 10, 2)",
+        "range(2, 11, 2)",
+        "range(1, 10, 2)",
+        "range(2, 12, 1)"
+      ],
+      "correctIndex": 1,
+      "explanation": "2 থেকে শুরু করে 2 করে বাড়ালে 2,4,6,8,10 পাওয়া যায়। 10 অন্তর্ভুক্ত করতে stop 11 দিতে হবে। range(2, 10, 2) দিলে 10 বাদ পড়ত।"
+    }
+  ],
+  "status": "published"
+}

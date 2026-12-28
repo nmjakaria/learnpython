@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "slug": "while-loops",
+  "title": "পাঠ ১ · while Loop",
+  "subtitle": "একই কাজ বারবার করানো — condition, update, এবং infinite loop এড়ানো",
+  "estimatedMinutes": 24,
+  "prerequisites": [
+    "Chapter 4 · শর্ত (Conditions) — if/elif/else ও comparison"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "ধরুন আপনাকে 1 থেকে 5 পর্যন্ত সংখ্যা প্রিন্ট করতে বলা হলো। আপনি পাঁচটি print() লিখতে পারেন। কিন্তু 1 থেকে 100 বা 1000 হলে? একই রকম কোড বারবার লেখা কঠিন এবং ভুলের সম্ভাবনা বাড়ায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই সমস্যার সমাধান হলো loop। Loop মানে কোনো condition সত্য থাকা পর্যন্ত একই কাজ বারবার করা। Python-এ সবচেয়ে সহজ loop হলো while loop।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "while loop প্রতি বার ঘুরার আগে condition পরীক্ষা করে। condition True থাকলে block চলে; False হলে loop থামে। loop-এর ভেতরে এমন একটি পরিবর্তন থাকতে হবে যাতে condition একসময় False হয়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "while loop দিয়ে condition-ভিত্তিক repetition করতে।",
+            "for loop এবং range() দিয়ে নির্দিষ্ট সংখ্যক বার কাজ করাতে।",
+            "break দিয়ে loop আগেভাগে থামাতে এবং continue দিয়ে একটি iteration স্কিপ করতে।",
+            "nested loop পড়তে ও trace করতে।",
+            "common loop mistake চেনা এবং off-by-one error এড়াতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Chapters 2–4-এর সাথে সম্পর্ক",
+          "text": "Loop-এ variable (Chapter 2), arithmetic/comparison/assignment operator (Chapter 3), এবং condition (Chapter 4) একসাথে লাগে। তাই loop শেখা মানে আগের শেখাগুলোকে শক্তভাবে ব্যবহার করা।"
+        }
+      ]
+    },
+    {
+      "id": "why-loop",
+      "title": "কেন loop দরকার",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "loop ছাড়া একই কাজ বারবার লিখতে হয়। loop দিয়ে আমরা নিয়মটা একবার লিখি, Python সেটা বারবার চালায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "without_loop.py",
+          "code": "print(1)\nprint(2)\nprint(3)\nprint(4)\nprint(5)",
+          "expectedOutput": "1\n2\n3\n4\n5",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এটা কাজ করে, কিন্তু সংখ্যার পরিমাণ বাড়লে এই পদ্ধতি ভালো না। এখন একই কাজ while loop দিয়ে করি।"
+        }
+      ]
+    },
+    {
+      "id": "basic-while",
+      "title": "while loop কীভাবে কাজ করে",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "while_basic.py",
+          "code": "count = 1\n\nwhile count <= 5:\n    print(count)\n    count += 1",
+          "expectedOutput": "1\n2\n3\n4\n5",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে তিনটি গুরুত্বপূর্ণ অংশ আছে: শুরু মান (count = 1), condition (count <= 5), এবং update (count += 1)। while প্রতি iteration-এর আগে condition পরীক্ষা করে।"
+        },
+        {
+          "type": "trace",
+          "title": "ধাপে ধাপে trace",
+          "columns": ["ধাপ", "count-এর মান", "condition (count <= 5)", "কী হলো"],
+          "rows": [
+            ["শুরু", "1", "-", "count = 1 সেট হলো"],
+            ["ঘুর ১", "1", "True", "1 প্রিন্ট, তারপর count 2 হলো"],
+            ["ঘুর ২", "2", "True", "2 প্রিন্ট, তারপর count 3 হলো"],
+            ["ঘুর ৩", "3", "True", "3 প্রিন্ট, তারপর count 4 হলো"],
+            ["ঘুর ৪", "4", "True", "4 প্রিন্ট, তারপর count 5 হলো"],
+            ["ঘুর ৫", "5", "True", "5 প্রিন্ট, তারপর count 6 হলো"],
+            ["ঘুর ৬ চেষ্টা", "6", "False", "loop থেমে গেল"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "লক্ষ্য করুন: count 6 হওয়ার পর condition False হয়, তাই loop আর ভেতরে ঢোকে না। শেষবার 5 প্রিন্ট হয়েছিল, কারণ তখন count ছিল 5 এবং condition True ছিল।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "while-এর গঠন",
+          "text": "while condition:\n    কাজ\n    update — condition-এর পরে colon, block indented, এবং প্রতিবার condition আবার পরীক্ষা হয়।"
+        }
+      ]
+    },
+    {
+      "id": "update-matters",
+      "title": "update কেন জরুরি",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "loop-এর ভেতরে এমন কিছু বদলাতে হবে যাতে condition একসময় False হয়। না হলে loop থামবে না — একে infinite loop বলে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "infinite_loop_example.py",
+          "code": "number = 1\n\nwhile number <= 5:\n    print(number)\n# number += 1 নেই, তাই number সবসময় 1 থাকবে"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "এই কোড চালাবেন না",
+          "text": "উপরের উদাহরণে number কখনো বদলাচ্ছে না, তাই number <= 5 সবসময় True থাকবে। এর মানে loop কখনো শেষ হবে না। এটি infinite loop-এর একটি সাধারণ কারণ। শেখার সময় এমন কোড রান করলে প্রোগ্রাম থামাতে হতে পারে।"
+        },
+        {
+          "type": "paragraph",
+          "text": "সঠিক সমাধান হলো loop variable আপডেট করা।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "countdown.py",
+          "code": "number = 5\n\nwhile number >= 1:\n    print(number)\n    number -= 1\n\nprint(\"Go!\")",
+          "expectedOutput": "5\n4\n3\n2\n1\nGo!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে number প্রতি বার 1 কমছে। একসময় number 0 হয়ে যাবে, তখন number >= 1 False হবে এবং loop থামবে।"
+        }
+      ]
+    },
+    {
+      "id": "controlled-repetition",
+      "title": "নিয়ন্ত্রিত repetition: একটি বাস্তব উদাহরণ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ধরুন আমরা একটি বার্তা নির্দিষ্ট সংখ্যক বার দেখাতে চাই। কতবার দেখাব তা একটি variable-এ রাখব এবং while দিয়ে নিয়ন্ত্রণ করব।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "repeat_message.py",
+          "code": "count = 3\n\nwhile count > 0:\n    print(\"Hello Python!\")\n    count -= 1",
+          "expectedOutput": "Hello Python!\nHello Python!\nHello Python!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "count 3 থেকে শুরু হয়েছে। প্রতিবার একটি বার্তা প্রিন্ট হওয়ার পর count 1 কমেছে। count 0 হলে condition False হয়ে loop থেমেছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "input() দিয়েও করা যায়",
+          "text": "Chapter 2-এর মতো input() নিয়ে সংখ্যাটা ব্যবহারকারী থেকে নেওয়া যায়: count = int(input(\"কতবার দেখাব? \"))। তারপর একই while loop চলবে। এখানে আমরা ফিক্সড মান দিয়ে ধারণাটি পরিষ্কার করছি।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · 1 থেকে 10",
+          "description": "while loop ব্যবহার করে 1 থেকে 10 পর্যন্ত সংখ্যা প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "number = 1\n\nwhile number <= 10:\n    print(number)\n    number += 1",
+          "hints": [
+            "number 1 থেকে শুরু করুন।",
+            "condition হবে number <= 10।",
+            "প্রতিবার number += 1 করতে ভুলবেন না।"
+          ],
+          "checklist": [
+            "1 থেকে 10 সব সংখ্যা দেখাচ্ছে",
+            "number আপডেট করা হয়েছে",
+            "loop থামছে (infinite নয়)"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · Countdown",
+          "description": "5 থেকে 1 পর্যন্ত উল্টো করে প্রিন্ট করুন, শেষে 'Start!' প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "number = 5\n\nwhile number >= 1:\n    print(number)\n    number -= 1\n\nprint(\"Start!\")",
+          "hints": [
+            "এখানে number কমবে, বাড়বে না।",
+            "number -= 1 ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "5 থেকে 1 পর্যন্ত দেখাচ্ছে",
+            "শেষে Start! দেখাচ্ছে",
+            "condition সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · যোগফল বের করা",
+          "description": "while loop দিয়ে 1 থেকে 5 পর্যন্ত সংখ্যার যোগফল বের করুন। total নামের variable-এ যোগফল জমা করুন এবং শেষে প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "number = 1\ntotal = 0\n\nwhile number <= 5:\n    total += number\n    number += 1\n\nprint(\"Total:\", total)",
+          "hints": [
+            "total শুরুতে 0 হবে।",
+            "প্রতিবার total += number করুন।",
+            "number-ও আপডেট করতে হবে।"
+          ],
+          "checklist": [
+            "total সঠিক (15)",
+            "loop-এর ভেতরে দুইটি আপডেট আছে (total এবং number)",
+            "শেষে total প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "while loop condition True থাকা পর্যন্ত একই block বারবার চালায়।",
+    "প্রতিটি iteration-এর আগে condition পরীক্ষা হয়।",
+    "loop variable আপডেট না করলে infinite loop হতে পারে।",
+    "শুরু মান, condition, এবং update — এই তিনটি মিলেই while loop ঠিকভাবে কাজ করে।"
+  ],
+  "tasks": [
+    "1 থেকে 20 পর্যন্ত সংখ্যা while দিয়ে প্রিন্ট করুন",
+    "10 থেকে 1 পর্যন্ত countdown লিখুন",
+    "1 থেকে 10 পর্যন্ত সংখ্যার যোগফল বের করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "while loop কখন condition পরীক্ষা করে?",
+      "options": [
+        "শুধু প্রথমবার",
+        "প্রতি iteration-এর আগে",
+        "শুধু loop শেষ হওয়ার পরে",
+        "প্রতি iteration-এর পরে"
+      ],
+      "correctIndex": 1,
+      "explanation": "while loop প্রতিবার block চালানোর আগে condition পরীক্ষা করে। condition False হলে block-এ ঢোকে না।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\ncount = 1\nwhile count <= 3:\n    print(count)\n    count += 1",
+      "options": [
+        "1\n2",
+        "1\n2\n3",
+        "1\n2\n3\n4",
+        "0\n1\n2"
+      ],
+      "correctIndex": 1,
+      "explanation": "count 1,2,3 হলে condition True থাকে এবং সেগুলো প্রিন্ট হয়। count 4 হলে condition False হয়, তাই 4 প্রিন্ট হয় না।"
+    },
+    {
+      "type": "quiz",
+      "question": "কোন সমস্যার কারণে while loop infinite হতে পারে?",
+      "options": [
+        "print() বেশি ব্যবহার করলে",
+        "loop variable আপডেট না করলে",
+        "variable নাম ছোট হলে",
+        "comment না লিখলে"
+      ],
+      "correctIndex": 1,
+      "explanation": "loop variable আপডেট না হলে condition-এর মান বদলায় না। ফলে condition সবসময় True থেকে যেতে পারে এবং loop কখনো থামে না।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডে শেষ পর্যন্ত count-এর মান কত হবে?\ncount = 0\nwhile count < 3:\n    count += 1",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "0"
+      ],
+      "correctIndex": 1,
+      "explanation": "count 0,1,2 অবস্থায় loop চলে এবং প্রতিবার 1 বাড়ে। count 3 হলে condition count < 3 False হয়, তাই loop থামে। শেষ মান 3।"
+    }
+  ],
+  "status": "published"
+}

@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "slug": "break-continue",
+  "title": "পাঠ ৩ · break, continue এবং Loop Control",
+  "subtitle": "loop আগেভাগে থামানো বা নির্দিষ্ট iteration স্কিপ করা",
+  "estimatedMinutes": 22,
+  "prerequisites": [
+    "পাঠ ২ · for Loop এবং range()"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "সব সময় loop-কে পুরো range বা পুরো condition শেষ পর্যন্ত চলতে দিতে চাই না। কখনো একটি শর্ত মিললেই থামাতে চাই, আবার কখনো নির্দিষ্ট একটি মান বাদ দিয়ে বাকি কাজ চালিয়ে যেতে চাই।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই নিয়ন্ত্রণের জন্য Python-এ দুটি statement আছে: break এবং continue। এরা loop-এর ভেতরে সাধারণত if-এর সাথে ব্যবহার হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "সহজ পার্থক্য",
+      "text": "break মানে পুরো loop এখানেই শেষ। continue মানে এই iteration-এর বাকি অংশ বাদ দাও, পরের iteration-এ যাও।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "break",
+      "title": "break: loop আগেভাগে থামানো",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "break চললে Python সাথে সাথে loop থেকে বের হয়ে যায়। loop-এর বাকি iteration আর চলে না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "break_example.py",
+          "code": "for number in range(1, 11):\n    if number == 6:\n        break\n    print(number)",
+          "expectedOutput": "1\n2\n3\n4\n5",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "break trace",
+          "columns": ["number", "number == 6?", "কী হলো"],
+          "rows": [
+            ["1", "False", "1 প্রিন্ট"],
+            ["2", "False", "2 প্রিন্ট"],
+            ["3", "False", "3 প্রিন্ট"],
+            ["4", "False", "4 প্রিন্ট"],
+            ["5", "False", "5 প্রিন্ট"],
+            ["6", "True", "break — loop শেষ"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "number 6 হওয়ার সাথে সাথে break চলেছে। তাই 6 প্রিন্ট হয়নি এবং 7,8,9,10-এর জন্য loop আর চলেনি।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "break কোথায় কাজ করে",
+          "text": "break শুধু loop-এর ভেতরে কাজ করে (for বা while)। এটি যেই loop-এর ভেতরে আছে, সেই loop-টাই থামায়।"
+        }
+      ]
+    },
+    {
+      "id": "continue",
+      "title": "continue: বর্তমান iteration স্কিপ করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "continue চললে বর্তমান iteration-এর নিচের কোড স্কিপ হয়, কিন্তু loop নিজে থামে না। পরের iteration শুরু হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "continue_example.py",
+          "code": "for number in range(1, 6):\n    if number == 3:\n        continue\n    print(number)",
+          "expectedOutput": "1\n2\n4\n5",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "continue trace",
+          "columns": ["number", "number == 3?", "কী হলো"],
+          "rows": [
+            ["1", "False", "1 প্রিন্ট"],
+            ["2", "False", "2 প্রিন্ট"],
+            ["3", "True", "continue — print স্কিপ, পরের iteration"],
+            ["4", "False", "4 প্রিন্ট"],
+            ["5", "False", "5 প্রিন্ট"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "number 3 হলে continue চলেছে। তাই print(number) স্কিপ হয়েছে, কিন্তু loop থামেনি। 4 এবং 5 স্বাভাবিকভাবে প্রিন্ট হয়েছে।"
+        }
+      ]
+    },
+    {
+      "id": "break-vs-continue",
+      "title": "break বনাম continue",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "break: loop পুরোপুরি বন্ধ করে দেয়।",
+            "continue: শুধু বর্তমান iteration বাদ দেয়, loop চলতে থাকে।",
+            "দুটোই সাধারণত if condition-এর ভেতরে ব্যবহার হয়।",
+            "অপ্রয়োজনীয়ভাবে ব্যবহার করলে কোড পড়া কঠিন হতে পারে।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "find_first.py",
+          "code": "for number in range(1, 11):\n    if number % 7 == 0:\n        print(\"Found:\", number)\n        break",
+          "expectedOutput": "Found: 7",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে 1 থেকে 10-এর মধ্যে প্রথম যে সংখ্যা 7 দিয়ে ভাগ যায় সেটি পাওয়া মাত্র break করা হয়েছে। কারণ প্রথমটি পাওয়ার পর আর খোঁজার দরকার নেই।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কখন ব্যবহার করবেন",
+          "text": "যখন একটি নির্দিষ্ট ফল পাওয়া মাত্র loop বন্ধ করা দরকার, তখন break কাজে লাগে। যখন কিছু মান বাদ দিয়ে বাকিগুলো প্রসেস করতে চান, তখন continue কাজে লাগে।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "break খুব আগে বসালে দরকারি কাজও বাদ পড়ে।",
+            "continue-এর পরে প্রয়োজনীয় update বা কাজ ভুল জায়গায় থাকলে সমস্যা হতে পারে।",
+            "break এবং continue গুলিয়ে ফেললে প্রোগ্রামের আচরণ বদলে যায়।",
+            "যেখানে সাধারণ if যথেষ্ট, সেখানে জোর করে break/continue ব্যবহার না করাই ভালো।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "while loop-এ continue সতর্কতা",
+          "text": "while loop-এ continue ব্যবহার করলে খেয়াল রাখতে হবে update লাইন স্কিপ হচ্ছে কিনা। update স্কিপ হলে loop infinite হতে পারে। এই অধ্যায়ে আমরা এই ধারণাটি জানছি, কিন্তু নিরাপদ উদাহরণ ব্যবহার করছি।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · 5 এ থামো",
+          "description": "1 থেকে 10 পর্যন্ত প্রিন্ট করুন, কিন্তু 6 এলে loop থামিয়ে দিন।",
+          "difficulty": "basic",
+          "starterCode": "for number in range(1, 11):\n    if number == 6:\n        break\n    print(number)",
+          "hints": [
+            "number == 6 হলে break দিন।",
+            "print() break-এর পরে রাখবেন না, না হলে 6-ও প্রিন্ট হবে।"
+          ],
+          "checklist": [
+            "1 থেকে 5 প্রিন্ট হয়েছে",
+            "6 প্রিন্ট হয়নি",
+            "break ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · 3 বাদ দাও",
+          "description": "1 থেকে 5 পর্যন্ত প্রিন্ট করুন, কিন্তু 3 স্কিপ করুন।",
+          "difficulty": "basic",
+          "starterCode": "for number in range(1, 6):\n    if number == 3:\n        continue\n    print(number)",
+          "hints": [
+            "number == 3 হলে continue দিন।",
+            "loop থামবে না, শুধু 3 বাদ যাবে।"
+          ],
+          "checklist": [
+            "1,2,4,5 দেখাচ্ছে",
+            "3 দেখাচ্ছে না",
+            "continue ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · প্রথম জোড় সংখ্যা খুঁজুন",
+          "description": "1 থেকে 10 পর্যন্ত ঘুরে প্রথম জোড় সংখ্যা পাওয়া মাত্র সেটি প্রিন্ট করে break করুন।",
+          "difficulty": "basic",
+          "starterCode": "for number in range(1, 11):\n    if number % 2 == 0:\n        print(\"First even:\", number)\n        break",
+          "hints": [
+            "জোড় সংখ্যার শর্ত: number % 2 == 0।",
+            "প্রথমটি পেলেই break করুন।"
+          ],
+          "checklist": [
+            "First even: 2 দেখাচ্ছে",
+            "break ব্যবহার করেছি",
+            "condition সঠিক"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "break loop পুরোপুরি বন্ধ করে দেয়।",
+    "continue বর্তমান iteration স্কিপ করে পরের iteration-এ যায়।",
+    "break/continue সাধারণত if-এর সাথে ব্যবহার হয়।",
+    "অপ্রয়োজনীয় বা ভুল জায়গায় break/continue ব্যবহার করলে কোড ভুলভাবে আচরণ করতে পারে।"
+  ],
+  "tasks": [
+    "1 থেকে 20 পর্যন্ত ঘুরে 13 পেলে থামান",
+    "1 থেকে 10 পর্যন্ত ঘুরে 5 বাদ দিয়ে বাকিগুলো প্রিন্ট করুন",
+    "1 থেকে 20-এর মধ্যে প্রথম 5-এর গুণিতক খুঁজে break করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "break statement কী করে?",
+      "options": [
+        "শুধু বর্তমান iteration স্কিপ করে",
+        "পুরো loop বন্ধ করে দেয়",
+        "পরের iteration দ্রুত করে",
+        "condition বদলে দেয়"
+      ],
+      "correctIndex": 1,
+      "explanation": "break চললে loop সাথে সাথে শেষ হয়। বাকি iteration আর চালানো হয় না।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\nfor n in range(1, 6):\n    if n == 3:\n        continue\n    print(n)",
+      "options": [
+        "1\n2",
+        "1\n2\n4\n5",
+        "1\n2\n3\n4\n5",
+        "4\n5"
+      ],
+      "correctIndex": 1,
+      "explanation": "n == 3 হলে continue হওয়ায় শুধু 3 প্রিন্ট স্কিপ হয়। loop চালু থাকে, তাই 4 এবং 5 প্রিন্ট হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "কোন পরিস্থিতিতে break ব্যবহার যুক্তিসঙ্গত?",
+      "options": [
+        "সবসময় loop দ্রুত করার জন্য",
+        "প্রয়োজনীয় মান পাওয়া মাত্র loop থামাতে",
+        "print() এড়াতে",
+        "variable ঘোষণা করতে"
+      ],
+      "correctIndex": 1,
+      "explanation": "যখন দরকারি ফল পাওয়া গেছে এবং আর loop চালানোর প্রয়োজন নেই, তখন break ব্যবহার করা যুক্তিসঙ্গত।"
+    }
+  ],
+  "status": "published"
+}

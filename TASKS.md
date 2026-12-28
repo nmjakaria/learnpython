@@ -2,7 +2,7 @@
 
 > Legend: `[x]` completed · `[~]` in progress / partial · `[ ]` not started
 >
-> **Current phase:** Phase 0–2 completed; **Phase 3 in progress (Chapters 2–4 completed; Chapter 5+ not started)**. Do not start the next chapter/phase without explicit approval (`AGENTS.md`).
+> **Current phase:** Phase 0–2 completed; **Phase 3 in progress (Chapters 2–5 completed; Chapter 6+ not started)**. Do not start the next chapter/phase without explicit approval (`AGENTS.md`).
 
 ---
 
@@ -66,16 +66,18 @@
 
 ## Phase 3 — Curriculum Expansion `[~]`
 
-- [ ] **STOP at boundary** until explicit approval from project owner. (Chapters 2–4 done; next chapter requires explicit approval.)
+- [ ] **STOP at boundary** until explicit approval from project owner. (Chapters 2–5 done; next chapter requires explicit approval.)
 - [x] Author Chapter 2 (`variables-and-data/variables` — "অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা") using `docs/chapter-template.md`: 5 published lessons, 16 exercises (including 1 challenge), 23 quizzes with explanations, 28 verified Python code blocks with `expectedOutput` + 16 syntactically valid Python starter snippets.
 - [x] Replace `variables-intro.json` placeholder with real published lessons; update `content/curriculum.json` and `lib/content/index.ts`.
 - [x] Author Chapter 3 (`variables-and-data/operators` — "অধ্যায় ৩ · অপারেটর") using `docs/chapter-template.md`: 4 published lessons, 13 exercises (including 1 challenge), 14 quizzes with explanations, 19 verified Python code blocks with `expectedOutput` + 13 syntactically valid Python starter snippets.
 - [x] Author Chapter 4 (`variables-and-data/conditions` — "অধ্যায় ৪ · শর্ত (Conditions)") using `docs/chapter-template.md`: 4 published lessons, 14 exercises (including 1 challenge), 16 quizzes with explanations, 17 verified Python code blocks with `expectedOutput` + 14 syntactically valid Python starter snippets.
-- [ ] Continue chapters in `docs/curriculum.md` order: Loops → Lists/Tuples/Dicts → Strings → Functions → Recursion & Algorithmic Thinking → File I/O → Debugging & Error Handling.
+- [x] Author Chapter 5 (`variables-and-data/loops` — "অধ্যায় ৫ · লুপ (Loops)") using `docs/chapter-template.md`: 5 published lessons, 17 exercises (including 1 challenge), 18 quizzes with explanations, 21 Python code blocks (19 runnable with `expectedOutput` + 2 static infinite-loop demonstration blocks) + 17 syntactically valid Python starter snippets.
+- [ ] Continue chapters in `docs/curriculum.md` order: Lists/Tuples/Dicts → Strings → Functions → Recursion & Algorithmic Thinking → File I/O → Debugging & Error Handling.
 - [x] Chapter 2 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified, integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
 - [x] Chapter 3 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch2 last -> Ch3 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
 - [x] Chapter 4 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch3 last -> Ch4 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
-- [x] Chapter 1 (`foundation/getting-started`), Chapter 2 (`variables-and-data/variables`), and Chapter 3 (`variables-and-data/operators`) unchanged and still build/render.
+- [x] Chapter 5 verification complete: Python syntax/outputs checked (infinite-loop demos not executed), exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch4 last -> Ch5 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
+- [x] Chapter 1 (`foundation/getting-started`), Chapter 2 (`variables-and-data/variables`), Chapter 3 (`variables-and-data/operators`), and Chapter 4 (`variables-and-data/conditions`) unchanged and still build/render.
 
 ## Phase 4 — Interactive Python Runtime `[ ]`
 

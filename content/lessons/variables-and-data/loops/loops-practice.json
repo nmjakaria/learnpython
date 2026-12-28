@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "slug": "loops-practice",
+  "title": "পাঠ ৫ · Loop-এর সাধারণ ভুল ও অনুশীলন",
+  "subtitle": "off-by-one, infinite loop, tracing, এবং Chapters 2–5 মিলিয়ে বাস্তব সমস্যা",
+  "estimatedMinutes": 30,
+  "prerequisites": [
+    "পাঠ ৪ · Nested Loops ও Loop Tracing"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Loop শক্তিশালী, কিন্তু ছোট একটি ভুলেও loop ভুল সংখ্যক বার চলতে পারে, কিছু মান বাদ দিতে পারে, বা কখনো না থামতেও পারে। তাই loop লেখার পরে মাথায় trace করা খুব দরকার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা common loop mistake দেখব, তারপর Chapters 2–5-এর ধারণা মিলিয়ে বাস্তব ছোট সমস্যা সমাধান করব। সব সমাধান শুধু variable, operator, condition, এবং loop দিয়ে করা হবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের লক্ষ্য",
+      "text": "Loop-এর ভুল চেনা, range boundary ঠিক করা, এবং accumulator/counting pattern ব্যবহার করে সমস্যা সমাধান করা।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "common-mistakes",
+      "title": "Common mistakes",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "while loop-এ update ভুলে যাওয়া — infinite loop হতে পারে।",
+            "range()-এর stop মান অন্তর্ভুক্ত ভাবা — off-by-one error হয়।",
+            "ভুল start/stop/step দেওয়া।",
+            "indentation ভুল হওয়ায় update loop-এর বাইরে চলে যাওয়া।",
+            "break ভুল জায়গায় দিলে দরকারি কাজ বাদ পড়ে।",
+            "continue ভুলভাবে ব্যবহার করলে প্রয়োজনীয় লাইন স্কিপ হয়।",
+            "nested loop-এর outer/inner variable গুলিয়ে ফেলা।",
+            "accumulator শুরু মান ভুল দেওয়া (যেমন total শুরুতে 0 না দেওয়া)।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "off_by_one.py",
+          "code": "for number in range(1, 5):\n    print(number)",
+          "expectedOutput": "1\n2\n3\n4",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "যদি আপনি ভেবেছিলেন 1 থেকে 5 দেখাবে, তাহলে এটি off-by-one ভুল। 5 দেখতে চাইলে range(1, 6) লাগবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "wrong_update.py",
+          "code": "count = 1\n\nwhile count <= 3:\n    print(count)\n# count += 1 নেই — তাই এটি infinite loop হবে (চালাবেন না)",
+          "editable": false
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Infinite loop চেনার উপায়",
+          "text": "while loop দেখলেই নিজেকে প্রশ্ন করুন: loop-এর ভেতরে এমন কোন পরিবর্তন আছে যা condition-কে একসময় False করবে? না থাকলে loop থামবে না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fixed_while.py",
+          "code": "count = 1\n\nwhile count <= 3:\n    print(count)\n    count += 1",
+          "expectedOutput": "1\n2\n3",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "trace-practice",
+      "title": "Trace করে বুঝুন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের কোডটি 1 থেকে 5 পর্যন্ত সংখ্যার মধ্যে জোড় সংখ্যাগুলোর যোগফল বের করে। চালানোর আগে মনে মনে trace করুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "sum_even_trace.py",
+          "code": "total = 0\n\nfor number in range(1, 6):\n    if number % 2 == 0:\n        total += number\n\nprint(\"Even sum:\", total)",
+          "expectedOutput": "Even sum: 6",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "Trace",
+          "columns": ["number", "জোড়?", "total"],
+          "rows": [
+            ["1", "না", "0"],
+            ["2", "হ্যাঁ", "2"],
+            ["3", "না", "2"],
+            ["4", "হ্যাঁ", "6"],
+            ["5", "না", "6"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে total শুরু হয়েছে 0 থেকে। শুধু 2 এবং 4 জোড় হওয়ায় total হয়েছে 6। এই pattern-এ loop, condition, arithmetic, assignment — সব একসাথে কাজ করেছে।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "একীভূত অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · 1 থেকে N পর্যন্ত জোড় সংখ্যা",
+          "description": "n = 10 হলে 1 থেকে 10 পর্যন্ত জোড় সংখ্যাগুলো প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "n = 10\n\nfor number in range(1, n + 1):\n    if number % 2 == 0:\n        print(number)",
+          "hints": [
+            "number % 2 == 0 মানে জোড়।",
+            "n পর্যন্ত অন্তর্ভুক্ত করতে range(1, n + 1) ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "2,4,6,8,10 দেখাচ্ছে",
+            "condition সঠিক",
+            "range boundary সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · জোড় সংখ্যার যোগফল",
+          "description": "1 থেকে 10 পর্যন্ত জোড় সংখ্যার যোগফল বের করুন।",
+          "difficulty": "basic",
+          "starterCode": "total = 0\n\nfor number in range(1, 11):\n    if number % 2 == 0:\n        total += number\n\nprint(\"Sum:\", total)",
+          "hints": [
+            "total শুরুতে 0 হবে।",
+            "শুধু জোড় সংখ্যা যোগ হবে।"
+          ],
+          "checklist": [
+            "Sum: 30 দেখাচ্ছে",
+            "শুধু জোড় সংখ্যা যোগ হয়েছে",
+            "total সঠিকভাবে আপডেট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · প্রথম 5-এর গুণিতক",
+          "description": "1 থেকে 30 পর্যন্ত ঘুরে প্রথম যে সংখ্যা 5 দিয়ে বিভাজ্য সেটি প্রিন্ট করে থামুন।",
+          "difficulty": "intermediate",
+          "starterCode": "for number in range(1, 31):\n    if number % 5 == 0:\n        print(\"Found:\", number)\n        break",
+          "hints": [
+            "5 দিয়ে বিভাজ্য মানে number % 5 == 0।",
+            "প্রথমটি পেলেই break করুন।"
+          ],
+          "checklist": [
+            "Found: 5 দেখাচ্ছে",
+            "break ব্যবহার করেছি",
+            "condition সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · 3-এর গুণিতক বাদ দিন",
+          "description": "1 থেকে 10 পর্যন্ত সংখ্যা প্রিন্ট করুন, কিন্তু 3-এর গুণিতকগুলো স্কিপ করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "for number in range(1, 11):\n    if number % 3 == 0:\n        continue\n    print(number)",
+          "hints": [
+            "3-এর গুণিতক: 3, 6, 9।",
+            "number % 3 == 0 হলে continue।"
+          ],
+          "checklist": [
+            "3,6,9 বাদ গেছে",
+            "বাকি সংখ্যা প্রিন্ট হয়েছে",
+            "continue ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · সংখ্যা বিশ্লেষণ",
+          "description": "n = 10 হলে 1 থেকে n পর্যন্ত সংখ্যা বিশ্লেষণ করুন। মোট কতটি জোড়, কতটি বিজোড়, এবং সব সংখ্যার যোগফল কত — এগুলো বের করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "n = 10\neven_count = 0\nodd_count = 0\ntotal = 0\n\nfor number in range(1, n + 1):\n    total += number\n    if number % 2 == 0:\n        even_count += 1\n    else:\n        odd_count += 1\n\nprint(\"Even count:\", even_count)\nprint(\"Odd count:\", odd_count)\nprint(\"Total:\", total)",
+          "hints": [
+            "even_count, odd_count, total তিনটি accumulator/counter লাগবে।",
+            "প্রতিটি number এর জন্য total আপডেট করুন।",
+            "জোড়/বিজোড় আলাদা করতে if/else ব্যবহার করুন।",
+            "n বদলে পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "Even count: 5 দেখাচ্ছে",
+            "Odd count: 5 দেখাচ্ছে",
+            "Total: 55 দেখাচ্ছে",
+            "শুধু Chapters 1-5 এর ধারণা ব্যবহার করেছি"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "অধ্যায় শেষ: এরপর কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আপনি Chapter 5 শেষ করলেন। এখন আপনি while, for, range(), break, continue এবং nested loop ব্যবহার করে Python-এ repetition নিয়ন্ত্রণ করতে পারেন।"
+        },
+        {
+          "type": "paragraph",
+          "text": "পরের ধাপে আমরা একাধিক মান একসাথে রাখার উপায় শিখব — যেমন list। তখন loop দিয়ে সেই মানগুলোর উপর কাজ করা আরও কাজে লাগবে। সেটি পরবর্তী অধ্যায়ের বিষয়।"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "while condition-ভিত্তিক loop; for এবং range() নির্দিষ্ট পরিসরের loop সহজ করে।",
+    "range(stop), range(start, stop), range(start, stop, step) — stop মান অন্তর্ভুক্ত নয়।",
+    "break loop থামায়, continue বর্তমান iteration স্কিপ করে।",
+    "Nested loop-এ outer-এর প্রতিটি iteration-এ inner পুরোটা চলে।",
+    "Infinite loop, off-by-one, ভুল update, ভুল break/continue — এগুলো loop-এর সাধারণ ভুল।"
+  ],
+  "tasks": [
+    "1 থেকে 50 পর্যন্ত 3-এর গুণিতক প্রিন্ট করুন",
+    "1 থেকে 20-এর মধ্যে বিজোড় সংখ্যার যোগফল বের করুন",
+    "একটি nested loop দিয়ে 1-3 এবং 1-3 এর সব জোড়া প্রিন্ট করুন",
+    "এই অধ্যায়ের quiz গুলো আবার সমাধান করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "কোন range() 1 থেকে 5 পর্যন্ত মান দেবে?",
+      "options": [
+        "range(1, 5)",
+        "range(1, 6)",
+        "range(5)",
+        "range(0, 5)"
+      ],
+      "correctIndex": 1,
+      "explanation": "stop মান বাদ পড়ে। তাই 5 অন্তর্ভুক্ত করতে stop 6 দিতে হবে: range(1, 6)।"
+    },
+    {
+      "type": "quiz",
+      "question": "একটি while loop কখন infinite হতে পারে?",
+      "options": [
+        "condition কখনো False না হলে",
+        "loop-এর ভেতরে print() থাকলে",
+        "range() ব্যবহার করলে",
+        "variable নাম দীর্ঘ হলে"
+      ],
+      "correctIndex": 0,
+      "explanation": "while loop condition True থাকা পর্যন্ত চলতে থাকে। condition কখনো False না হলে loop থামবে না।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোডের আউটপুট কী?\ntotal = 0\nfor n in range(1, 4):\n    total += n\nprint(total)",
+      "options": [
+        "3",
+        "6",
+        "10",
+        "4"
+      ],
+      "correctIndex": 1,
+      "explanation": "range(1, 4) দেয় 1,2,3। যোগফল 1+2+3 = 6।"
+    },
+    {
+      "type": "quiz",
+      "question": "continue এবং break-এর মূল পার্থক্য কী?",
+      "options": [
+        "দুটোই একই কাজ করে",
+        "continue পুরো loop বন্ধ করে, break শুধু একটি iteration স্কিপ করে",
+        "break পুরো loop বন্ধ করে, continue বর্তমান iteration স্কিপ করে",
+        "break শুধু while-এ কাজ করে"
+      ],
+      "correctIndex": 2,
+      "explanation": "break loop থেকে বের হয়ে যায়। continue বর্তমান iteration-এর বাকি অংশ স্কিপ করে loop-এর পরের iteration-এ যায়।"
+    }
+  ],
+  "status": "published"
+}

@@ -15,6 +15,11 @@ import ifAndIndentationLesson from "@/content/lessons/variables-and-data/conditi
 import elseAndElifLesson from "@/content/lessons/variables-and-data/conditions/else-and-elif.json";
 import logicalAndNestedLesson from "@/content/lessons/variables-and-data/conditions/logical-and-nested.json";
 import conditionsPracticeLesson from "@/content/lessons/variables-and-data/conditions/conditions-practice.json";
+import whileLoopsLesson from "@/content/lessons/variables-and-data/loops/while-loops.json";
+import forRangeLesson from "@/content/lessons/variables-and-data/loops/for-range.json";
+import breakContinueLesson from "@/content/lessons/variables-and-data/loops/break-continue.json";
+import nestedLoopsTracingLesson from "@/content/lessons/variables-and-data/loops/nested-loops-tracing.json";
+import loopsPracticeLesson from "@/content/lessons/variables-and-data/loops/loops-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -72,6 +77,16 @@ const LESSONS: Record<string, LessonDocument> = {
     logicalAndNestedLesson as LessonDocument,
   "variables-and-data/conditions/conditions-practice":
     conditionsPracticeLesson as LessonDocument,
+  "variables-and-data/loops/while-loops":
+    whileLoopsLesson as LessonDocument,
+  "variables-and-data/loops/for-range":
+    forRangeLesson as LessonDocument,
+  "variables-and-data/loops/break-continue":
+    breakContinueLesson as LessonDocument,
+  "variables-and-data/loops/nested-loops-tracing":
+    nestedLoopsTracingLesson as LessonDocument,
+  "variables-and-data/loops/loops-practice":
+    loopsPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

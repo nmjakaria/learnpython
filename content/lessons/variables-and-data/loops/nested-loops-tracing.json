@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "slug": "nested-loops-tracing",
+  "title": "পাঠ ৪ · Nested Loops ও Loop Tracing",
+  "subtitle": "loop-এর ভেতরে loop — outer/inner loop বুঝে ধাপে ধাপে trace করা",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ৩ · break, continue এবং Loop Control"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "কিছু সমস্যায় এক স্তরের repetition যথেষ্ট নয়। যেমন 1 থেকে 3 পর্যন্ত প্রতিটি সংখ্যার জন্য আবার 1 থেকে 3 পর্যন্ত জোড়া দেখাতে চাইলে, একটি loop-এর ভেতরে আরেকটি loop দরকার হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Loop-এর ভেতরে loop থাকলে তাকে nested loop বলে। Nested loop প্রথমে একটু জটিল লাগে, কিন্তু tracing করলে সহজ হয়ে যায়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "মূল নিয়ম",
+      "text": "Outer loop একবার এগোলে, inner loop তার পুরো কাজটা শুরু থেকে শেষ করে। তারপর outer loop আবার পরের iteration-এ যায়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "basic-nested",
+      "title": "Nested loop-এর ধারণা",
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "nested_basic.py",
+          "code": "for row in range(1, 4):\n    for column in range(1, 4):\n        print(row, column)",
+          "expectedOutput": "1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n3 1\n3 2\n3 3",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে outer loop হলো row-এর loop, inner loop হলো column-এর loop। row 1 থাকা অবস্থায় column 1,2,3 তিনবার ঘুরেছে। তারপর row 2 হয়েছে, আবার column 1,2,3 ঘুরেছে।"
+        },
+        {
+          "type": "trace",
+          "title": "Nested loop trace",
+          "columns": ["row", "column", "আউটপুট"],
+          "rows": [
+            ["1", "1", "1 1"],
+            ["1", "2", "1 2"],
+            ["1", "3", "1 3"],
+            ["2", "1", "2 1"],
+            ["2", "2", "2 2"],
+            ["2", "3", "2 3"],
+            ["3", "1", "3 1"],
+            ["3", "2", "3 2"],
+            ["3", "3", "3 3"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "কতবার চলল?",
+          "text": "Outer loop 3 বার চলে, আর প্রতিবার inner loop 3 বার চলে। তাই মোট print() 3 x 3 = 9 বার হয়েছে।"
+        }
+      ]
+    },
+    {
+      "id": "multiplication-table",
+      "title": "বাস্তব উদাহরণ: গুণের নামতা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nested loop দিয়ে ছোট একটি গুণের নামতা দেখা যায়। এখানে outer loop সংখ্যাটি ঠিক করে, inner loop 1 থেকে 3 পর্যন্ত গুণ করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "multiplication_table.py",
+          "code": "for number in range(1, 4):\n    for i in range(1, 4):\n        print(number, \"x\", i, \"=\", number * i)\n    print(\"---\")",
+          "expectedOutput": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n---\n2 x 1 = 2\n2 x 2 = 4\n2 x 3 = 6\n---\n3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n---",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "number 1 হলে inner loop 1x1, 1x2, 1x3 প্রিন্ট করেছে। তারপর --- প্রিন্ট হয়েছে। এরপর number 2 হয়ে পুরো inner loop আবার চলেছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Outer loop-এর block",
+          "text": "print(\"---\") লাইনটি inner loop-এর বাইরে কিন্তু outer loop-এর ভিতরে। তাই প্রতিটি number-এর গ্রুপ শেষে একবার করে --- প্রিন্ট হয়েছে।"
+        }
+      ]
+    },
+    {
+      "id": "trace-carefully",
+      "title": "Trace করার সহজ উপায়",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nested loop trace করার সময় একটি প্রশ্ন করুন: ‘outer loop-এর এই মানে inner loop কতবার এবং কোন কোন মানে চলবে?’ প্রতিবার inner loop শেষ হলে outer loop-এর পরের মানে যান।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "small_nested.py",
+          "code": "for outer in range(1, 3):\n    for inner in range(1, 3):\n        total = outer + inner\n        print(outer, inner, total)",
+          "expectedOutput": "1 1 2\n1 2 3\n2 1 3\n2 2 4",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "outer ও inner-এর মান",
+          "columns": ["outer", "inner", "outer + inner"],
+          "rows": [
+            ["1", "1", "2"],
+            ["1", "2", "3"],
+            ["2", "1", "3"],
+            ["2", "2", "4"]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সাধারণ ভুল",
+          "text": "inner loop-এর variable নাম outer-এর মতো করে দিলে বিভ্রান্তি হয়। স্পষ্ট নাম ব্যবহার করুন, যেমন row/column বা outer/inner। এছাড়া অপ্রয়োজনীয়ভাবে nested loop ব্যবহার করলে কোড জটিল হয়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · জোড়া প্রিন্ট",
+          "description": "row 1 থেকে 2 এবং column 1 থেকে 3 পর্যন্ত সব জোড়া প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "for row in range(1, 3):\n    for column in range(1, 4):\n        print(row, column)",
+          "hints": [
+            "outer loop 1 থেকে 2 পর্যন্ত যাবে।",
+            "inner loop 1 থেকে 3 পর্যন্ত যাবে।",
+            "মোট 6টি লাইন প্রিন্ট হবে।"
+          ],
+          "checklist": [
+            "মোট 6টি জোড়া দেখাচ্ছে",
+            "row বদলালে column আবার 1 থেকে শুরু হচ্ছে",
+            "range-এর stop মান সঠিক"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · ছোট গুণের নামতা",
+          "description": "5-এর নামতা 1 থেকে 10 পর্যন্ত প্রিন্ট করুন (একটি loop যথেষ্ট)।",
+          "difficulty": "basic",
+          "starterCode": "number = 5\n\nfor i in range(1, 11):\n    print(number, \"x\", i, \"=\", number * i)",
+          "hints": [
+            "এখানে nested loop দরকার নেই।",
+            "number * i দিয়ে ফল বের করুন।"
+          ],
+          "checklist": [
+            "5 x 1 থেকে 5 x 10 পর্যন্ত দেখাচ্ছে",
+            "একটি loop ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · 2 থেকে 4-এর নামতা",
+          "description": "nested loop ব্যবহার করে 2, 3, 4 সংখ্যার নামতা 1 থেকে 5 পর্যন্ত প্রিন্ট করুন। প্রতিটি সংখ্যার নামতার পরে একটি ফাঁকা লাইন দিন।",
+          "difficulty": "intermediate",
+          "starterCode": "for number in range(2, 5):\n    for i in range(1, 6):\n        print(number, \"x\", i, \"=\", number * i)\n    print()",
+          "hints": [
+            "outer loop number বদলাবে (2,3,4)।",
+            "inner loop 1 থেকে 5 পর্যন্ত গুণ করবে।",
+            "ফাঁকা লাইনের print() outer loop-এর ভিতরে কিন্তু inner loop-এর বাইরে রাখুন।"
+          ],
+          "checklist": [
+            "2,3,4 তিনটির নামতা দেখাচ্ছে",
+            "প্রতিটি নামতার পরে ফাঁকা লাইন আছে",
+            "nested loop সঠিকভাবে ব্যবহার করেছি"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Nested loop মানে একটি loop-এর ভেতরে আরেকটি loop।",
+    "Outer loop-এর প্রতিটি iteration-এ inner loop পুরোটা আবার চলে।",
+    "মোট iteration সংখ্যা প্রায়ই outer x inner হয় (নির্ভর করে range-এর উপর)।",
+    "Nested loop trace করার সময় outer মান ধরে inner-এর সব মান লিখে নিলে সহজ হয়।"
+  ],
+  "tasks": [
+    "2x2 nested loop trace নিজে হাতে লিখুন",
+    "3-এর নামতা এবং 4-এর নামতা nested loop দিয়ে প্রিন্ট করুন",
+    "একটি nested loop বানান যেখানে outer 3 বার এবং inner 2 বার চলে"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "Outer loop 3 বার এবং inner loop 4 বার চললে মোট inner body কতবার চলবে?",
+      "options": [
+        "7 বার",
+        "12 বার",
+        "1 বার",
+        "4 বার"
+      ],
+      "correctIndex": 1,
+      "explanation": "outer-এর প্রতিটি iteration-এ inner পুরো 4 বার চলে। তাই মোট 3 x 4 = 12 বার।"
+    },
+    {
+      "type": "quiz",
+      "question": "Nested loop-এ কোনটি সঠিক?",
+      "options": [
+        "inner loop শেষ না হলেও outer loop পরের iteration-এ যায়",
+        "outer loop একবার এগোলে inner loop পুরোটা চলে",
+        "inner loop শুধু একবারই চলে",
+        "outer এবং inner একসাথে একই iteration-এ চলে"
+      ],
+      "correctIndex": 1,
+      "explanation": "outer loop-এর একটি নির্দিষ্ট মানের জন্য inner loop তার সম্পূর্ণ range শেষ করে। তারপর outer loop পরের মানে যায়।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোড কত লাইন আউটপুট দেবে?\nfor i in range(1, 3):\n    for j in range(1, 4):\n        print(i, j)",
+      "options": [
+        "5",
+        "6",
+        "3",
+        "4"
+      ],
+      "correctIndex": 1,
+      "explanation": "outer loop 2 বার (1,2) এবং inner loop 3 বার (1,2,3) চলে। মোট 2 x 3 = 6 লাইন।"
+    }
+  ],
+  "status": "published"
+}

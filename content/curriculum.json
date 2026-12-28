@@ -163,6 +163,49 @@
               "status": "published"
             }
           ]
+        },
+        {
+          "slug": "loops",
+          "title": "অধ্যায় ৫ · লুপ (Loops)",
+          "description": "while, for, range(), break, continue, nested loop, tracing এবং loop-এর সাধারণ ভুল।",
+          "order": 4,
+          "lessons": [
+            {
+              "slug": "while-loops",
+              "title": "পাঠ ১ · while Loop",
+              "order": 1,
+              "estimatedMinutes": 24,
+              "status": "published"
+            },
+            {
+              "slug": "for-range",
+              "title": "পাঠ ২ · for Loop এবং range()",
+              "order": 2,
+              "estimatedMinutes": 24,
+              "status": "published"
+            },
+            {
+              "slug": "break-continue",
+              "title": "পাঠ ৩ · break, continue এবং Loop Control",
+              "order": 3,
+              "estimatedMinutes": 22,
+              "status": "published"
+            },
+            {
+              "slug": "nested-loops-tracing",
+              "title": "পাঠ ৪ · Nested Loops ও Loop Tracing",
+              "order": 4,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "loops-practice",
+              "title": "পাঠ ৫ · Loop-এর সাধারণ ভুল ও অনুশীলন",
+              "order": 5,
+              "estimatedMinutes": 30,
+              "status": "published"
+            }
+          ]
         }
       ]
     }

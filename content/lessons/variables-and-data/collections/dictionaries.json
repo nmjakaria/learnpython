@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "slug": "dictionaries",
+  "title": "পাঠ ৪ · Dictionary",
+  "subtitle": "key/value জোড়ায় ডেটা — পড়া, যোগ, বদলানো, মুছে ফেলা ও loop",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ৩ · Tuple ও Set"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "List-এ মান রাখা হয় index দিয়ে — 0, 1, 2। কিন্তু বাস্তব ডেটায় অনেক সময় index-এর বদলে নাম দিয়ে মান পড়া সুবিধাজনক: একজন শিক্ষার্থীর \"name\", \"age\", বা একটি পণ্যের \"price\"।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই কাজের জন্য Python-এ dictionary আছে। Dictionary একাধিক key/value জোড়া রাখে, যেখানে key দিয়ে সংশ্লিষ্ট value পড়া যায়। এই পাঠে আমরা dictionary তৈরি, পড়া, বদলানো, মুছে ফেলা এবং loop দিয়ে প্রসেস করা শিখব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Dictionary লেখা হয় {key: value} আকারে। student[\"name\"] লিখলে \"name\" key-এর value পাওয়া যায়। List-এ index সংখ্যা, আর dictionary-তে key দিয়ে access করা হয়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Dictionary তৈরি এবং key/value ধারণা বুঝতে।",
+            "Key দিয়ে value পড়া, নতুন key/value যোগ করা ও value বদলানো।",
+            "del দিয়ে key/value মুছে ফেলা এবং len() দিয়ে আকার বের করা।",
+            "in দিয়ে key আছে কিনা যাচাই করা।",
+            "for দিয়ে keys এবং items() দিয়ে key/value জোড়া নিয়ে কাজ করা।",
+            "List index বনাম dictionary key এবং missing key-এর ভুল এড়াতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি key/value জোড়াকে ভাবুন একটি নাম আর তার মান হিসেবে: \"name\" → \"Rahim\", \"age\" → 20। Key দিয়ে মান খুঁজে পাওয়া যায়, value দিয়ে key নয়।"
+        }
+      ]
+    },
+    {
+      "id": "dict-basics",
+      "title": "Dictionary তৈরি ও value পড়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dictionary লেখা হয় curly brace {} এর ভেতরে, প্রতিটি জোড়া key: value আকারে এবং জোড়াগুলো কমা দিয়ে আলাদা করা হয়। নিচের উদাহরণে student একটি dictionary।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "dict_basic.py",
+          "code": "student = {\n    \"name\": \"Rahim\",\n    \"age\": 20\n}\n\nprint(student[\"name\"])\nprint(student[\"age\"])",
+          "expectedOutput": "Rahim\n20",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "Key ও Value",
+          "columns": [
+            "Key",
+            "Value"
+          ],
+          "rows": [
+            [
+              "\"name\"",
+              "\"Rahim\""
+            ],
+            [
+              "\"age\"",
+              "20"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে \"name\" হলো key এবং \"Rahim\" হলো তার value। \"age\" key-এর value হলো 20 (এটি সংখ্যা, string নয়)। student[\"name\"] লিখলে key \"name\"-এর মান পাওয়া যায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "List index বনাম Dictionary key",
+          "text": "numbers = [10, 20, 30] হলে numbers[0] — এখানে 0 একটি index (সংখ্যা)। student = {\"name\": \"Rahim\", \"age\": 20} হলে student[\"name\"] — এখানে \"name\" একটি key (string)। List-এ [] এর ভেতর index, আর dictionary-তে [] এর ভেতর key বসে।"
+        },
+        {
+          "type": "quiz",
+          "question": "student = {\"name\": \"Rahim\", \"age\": 20} হলে student[\"age\"] কী দেবে?",
+          "options": [
+            "\"age\"",
+            "20",
+            "\"Rahim\"",
+            "0"
+          ],
+          "correctIndex": 1,
+          "explanation": "\"age\" হলো key এবং তার value হলো 20। Dictionary key দিয়ে সেই key-এর value পাওয়া যায়, তাই ফল 20।"
+        }
+      ]
+    },
+    {
+      "id": "change-add-delete",
+      "title": "যোগ, পরিবর্তন, মুছে ফেলা ও Membership",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dictionary-তে বিদ্যমান key-এর মান বদলানো এবং নতুন key/value যোগ করা একই নিয়মে হয়: dictionary[key] = value। Key আগে থেকে থাকলে তার মান বদলায়, না থাকলে নতুন জোড়া যোগ হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "dict_update_add.py",
+          "code": "student = {\"name\": \"Rahim\", \"age\": 20}\n\nstudent[\"age\"] = 21\nstudent[\"grade\"] = \"A\"\n\nprint(student[\"age\"])\nprint(student[\"grade\"])\nprint(len(student))",
+          "expectedOutput": "21\nA\n3",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "student[\"age\"] = 21 লিখলে আগে থেকেই থাকা \"age\" key-এর মান 20 থেকে 21 হয়ে গেল। student[\"grade\"] = \"A\" লিখলে নতুন একটি জোড়া যোগ হলো। এখন মোট 3টি key/value জোড়া আছে।"
+        },
+        {
+          "type": "paragraph",
+          "text": "কোনো জোড়া মুছে ফেলতে del keyword ব্যবহার করা হয়: del dictionary[key]। আর in দিয়ে যাচাই করা যায় কোনো key dictionary-তে আছে কিনা — in শুধু key খোঁজে, value নয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "dict_delete.py",
+          "code": "student = {\"name\": \"Rahim\", \"age\": 20, \"grade\": \"A\"}\n\ndel student[\"grade\"]\n\nprint(\"grade\" in student)\nprint(len(student))",
+          "expectedOutput": "False\n2",
+          "editable": true
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "dict_in_keys.py",
+          "code": "student = {\"name\": \"Rahim\", \"age\": 20}\n\nprint(\"name\" in student)\nprint(\"Rahim\" in student)",
+          "expectedOutput": "True\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "দ্বিতীয় উদাহরণে \"name\" একটি key, তাই in True দিয়েছে। কিন্তু \"Rahim\" একটি value, key নয় — তাই in False দিয়েছে। মনে রাখুন: dictionary-তে in শুধু key খোঁজে।"
+        },
+        {
+          "type": "quiz",
+          "question": "student = {\"name\": \"Rahim\", \"age\": 20} এ \"Rahim\" in student কী দেবে?",
+          "options": [
+            "True",
+            "False",
+            "Error",
+            "20"
+          ],
+          "correctIndex": 1,
+          "explanation": "in শুধু key খোঁজে। \"Rahim\" একটি value, key নয়। তাই \"Rahim\" in student False দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "looping-dict",
+      "title": "Dictionary-র উপর loop",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "সরাসরি dictionary-র উপর for loop চালালে loop variable প্রতিবার একটি key পায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "dict_keys_loop.py",
+          "code": "student = {\"name\": \"Rahim\", \"age\": 20}\n\nfor key in student:\n    print(key)",
+          "expectedOutput": "name\nage",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে key প্রথমে \"name\", তারপর \"age\" পেয়েছে। প্রতিটি key-এর value পড়তে চাইলে student[key] ব্যবহার করা যায়।"
+        },
+        {
+          "type": "paragraph",
+          "text": "Key ও value দুটোই একসাথে দরকার হলে items() ব্যবহার করা সুবিধাজনক। student.items() প্রতিবার একটি key-value জোড়া দেয়, তাই for key, value in student.items(): লিখে দুইটি loop variable দিয়ে key ও value নেওয়া হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "dict_items_loop.py",
+          "code": "student = {\"name\": \"Rahim\", \"age\": 20}\n\nfor key, value in student.items():\n    print(key, \":\", value)",
+          "expectedOutput": "name : Rahim\nage : 20",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রতিবার key ও value আলাদা হয়ে আসে। Key-এর সাথে \" : \" এবং value প্রিন্ট করে জোড়া আকারে দেখানো হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "product_info.py",
+          "code": "product = {\"name\": \"বই\", \"price\": 350, \"stock\": 4}\n\ntotal = product[\"price\"] * product[\"stock\"]\nprint(\"Total value:\", total)",
+          "expectedOutput": "Total value: 1400",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "Dictionary-তে নামকরণ করা মান রাখা থাকায় product[\"price\"] ও product[\"stock\"] দিয়ে সরাসরি হিসাব করা গেল। এটি Student Management System-এর মতো প্রোগ্রামে খুব কাজে লাগবে।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Dictionary-র key-এর ক্রম",
+          "text": "Python dictionary-তে যোগ করা key-গুলো সাধারণত যোগ করার ক্রমেই রাখা হয়, তাই উপরের উদাহরণে name আগে ও age পরে দেখাচ্ছে। তবে অধ্যায়ের শুরুতে শেখার জন্য মূল বিষয় হলো key দিয়ে value পড়া ও loop করে প্রতিটি জোড়া পাওয়া।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "না থাকা key দিয়ে access করা: student[\"grade\"] লিখলে \"grade\" key না থাকলে KeyError হয়।",
+            "List index আর dictionary key গুলিয়ে ফেলা: list-এ numbers[0] index, আর dictionary-তে student[\"name\"] key; student[0] লিখলে KeyError হতে পারে।",
+            "in মানে value খুঁজবে ভাবা: in শুধু key খোঁজে।",
+            "{} আর [] গুলিয়ে ফেলা: dictionary {} দিয়ে, list [] দিয়ে লেখা হয়।",
+            "del দিয়ে না থাকা key মুছতে চাওয়া: del student[\"grade\"] লিখলে key না থাকলে KeyError হয়।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_key_demo.py",
+          "code": "student = {\"name\": \"Rahim\", \"age\": 20}\n# \"grade\" key নেই, তাই নিচের লাইনটি KeyError দেবে\nprint(student[\"grade\"])",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "Key আছে কিনা আগে in দিয়ে পরীক্ষা করে তারপর access করলে missing key-এর সমস্যা এড়ানো যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "safe_key_check.py",
+          "code": "student = {\"name\": \"Rahim\", \"age\": 20}\n\nif \"grade\" in student:\n    print(student[\"grade\"])\nelse:\n    print(\"No grade key\")",
+          "expectedOutput": "No grade key",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "KeyError মানে কী",
+          "text": "Dictionary-তে যে key নেই সেটি দিয়ে access করলে Python KeyError দেয়। তাই নিজের কোডে আগে in দিয়ে key আছে কিনা যাচাই করা নিরাপদ। Error সামলানোর কৌশল পরে শিখবেন।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · শিক্ষার্থীর তথ্য বদলান",
+          "description": "student = {\"name\": \"Mina\", \"age\": 21} থেকে name প্রিন্ট করুন, age 22 করুন, \"city\": \"রাজশাহী\" যোগ করুন, তারপর age ও len(student) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "student = {\"name\": \"Mina\", \"age\": 21}\n\nprint(student[\"name\"])\nstudent[\"age\"] = 22\nstudent[\"city\"] = \"রাজশাহী\"\n\nprint(student[\"age\"])\nprint(len(student))",
+          "hints": [
+            "বিদ্যমান key-এর মান বদলাতে dictionary[key] = new_value লিখুন।",
+            "নতুন key/value যোগ করতেও একই নিয়ম।"
+          ],
+          "checklist": [
+            "Mina দেখাচ্ছে",
+            "age 22 দেখাচ্ছে",
+            "len(student) 3 দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · না থাকা Key নিরাপদে যাচাই",
+          "description": "scores = {\"math\": 80, \"english\": 75} থেকে in ব্যবহার করে দেখুন \"science\" key আছে কিনা; না থাকলে 'No science score' প্রিন্ট করুন। তারপর scores[\"science\"] = 88 করে সেটি প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "scores = {\"math\": 80, \"english\": 75}\n\nif \"science\" in scores:\n    print(scores[\"science\"])\nelse:\n    print(\"No science score\")\n\nscores[\"science\"] = 88\nprint(scores[\"science\"])",
+          "hints": [
+            "if \"key\" in dict: দিয়ে key আছে কিনা দেখুন।",
+            "নতুন key যোগ করতে scores[\"science\"] = 88 লিখুন।"
+          ],
+          "checklist": [
+            "No science score দেখাচ্ছে",
+            "88 দেখাচ্ছে",
+            "in ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Dictionary-র উপর loop",
+          "description": "product = {\"name\": \"কলম\", \"price\": 20, \"stock\": 5} থেকে items() দিয়ে সব key/value প্রিন্ট করুন এবং price * stock হিসাব করে 'Total value:' প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "product = {\"name\": \"কলম\", \"price\": 20, \"stock\": 5}\n\nfor key, value in product.items():\n    print(key, \":\", value)\n\nprint(\"Total value:\", product[\"price\"] * product[\"stock\"])",
+          "hints": [
+            "for key, value in product.items(): ব্যবহার করুন।",
+            "Total value বের করতে product[\"price\"] * product[\"stock\"] করুন।"
+          ],
+          "checklist": [
+            "তিনটি key/value জোড়া দেখাচ্ছে",
+            "Total value: 100 দেখাচ্ছে",
+            "items() ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Score ডেটায় গণনা",
+          "description": "marks = {\"রহিম\": 85, \"মিনা\": 92, \"করিম\": 78} থেকে কতজন শিক্ষার্থীর নম্বর 80 বা তার বেশি তা loop ও if ব্যবহার করে গণনা করুন এবং প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "marks = {\"রহিম\": 85, \"মিনা\": 92, \"করিম\": 78}\npassed = 0\n\nfor name, mark in marks.items():\n    if mark >= 80:\n        passed += 1\n\nprint(\"80+:\", passed)",
+          "hints": [
+            "for name, mark in marks.items(): দিয়ে প্রতিটি শিক্ষার্থীর নম্বর পান।",
+            "mark >= 80 হলে passed += 1 করুন।"
+          ],
+          "checklist": [
+            "80+: 2 দেখাচ্ছে",
+            "items() ও if ব্যবহার করেছি",
+            "গণনা সঠিক"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Dictionary {key: value} জোড়ায় ডেটা রাখে; key দিয়ে value পড়া যায়।",
+    "dictionary[key] = value দিয়ে বিদ্যমান value বদলানো এবং নতুন key/value যোগ করা যায়।",
+    "del dictionary[key] জোড়া মুছে দেয়; len() জোড়ার সংখ্যা দেয়।",
+    "in শুধু key খোঁজে, value নয়; missing key দিয়ে access করলে KeyError হয়।",
+    "for key in dictionary: প্রতিটি key দেয়, আর for key, value in dictionary.items(): প্রতিটি key/value জোড়া দেয়।"
+  ],
+  "tasks": [
+    "একজন শিক্ষার্থীর name, age, city নিয়ে একটি dictionary বানিয়ে সব value প্রিন্ট করুন",
+    "একটি dictionary-তে নতুন key যোগ করুন ও একটি key del দিয়ে মুছুন",
+    "in ব্যবহার করে একটি key আছে কিনা যাচাই করুন",
+    "items() দিয়ে একটি dictionary-র সব জোড়া প্রিন্ট করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "student = {\"name\": \"Rahim\", \"age\": 20} এ student[\"age\"] = 21 করলে কী হয়?",
+      "options": [
+        "নতুন একটি key যোগ হয়",
+        "বিদ্যমান age-এর value 21 হয়ে যায়",
+        "dictionary খালি হয়ে যায়",
+        "Error হয়"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"age\" key আগে থেকেই আছে, তাই student[\"age\"] = 21 লিখলে তার value 20 থেকে বদলে 21 হয়; নতুন key যোগ হয় না।"
+    },
+    {
+      "type": "quiz",
+      "question": "student = {\"name\": \"Rahim\", \"age\": 20} এ student[\"grade\"] লিখলে কী হবে?",
+      "options": [
+        "None",
+        "খালি string",
+        "KeyError",
+        "0"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"grade\" key dictionary-তে নেই। না থাকা key দিয়ে access করলে Python KeyError দেয়।"
+    }
+  ],
+  "status": "published"
+}

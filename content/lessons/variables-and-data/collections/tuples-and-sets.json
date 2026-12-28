@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "slug": "tuples-and-sets",
+  "title": "পাঠ ৩ · Tuple ও Set",
+  "subtitle": "যে collection বদলায় না (tuple) এবং যেখানে মান অনন্য (set)",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ২ · List পরিবর্তন ও Methods"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "List শিখলাম — এটি mutable, তাই দরকারমতো মান যোগ, বদল বা মুছে ফেলা যায়। কিন্তু সব collection একই রকম নয়। কখনো আমাদের এমন collection দরকার যার মান বদলানো উচিত নয়, আবার কখনো দরকার শুধু অনন্য (unique) মান রাখার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা দুইটি নতুন collection শিখব: tuple — যার মান পরিবর্তন করা যায় না, এবং set — যা duplicate মান রাখে না এবং index দিয়ে access করা যায় না।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Tuple লেখা হয় () দিয়ে এবং immutable — মান বদলানো যায় না, কিন্তু index/slice কাজ করে। Set লেখা হয় {} দিয়ে, duplicate মান বাদ দেয়, index নেই, তবে in দিয়ে membership পরীক্ষা সহজ।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Tuple তৈরি, indexing ও slicing করতে।",
+            "Tuple immutable — মান বদলানো যায় না — এই ধারণা বুঝতে।",
+            "কখন tuple ব্যবহার করা বুদ্ধিমানের কাজ তা বুঝতে।",
+            "Set তৈরি, duplicate বাদ পড়া এবং uniqueness বোঝতে।",
+            "Set-এ add(), remove() ও in দিয়ে membership পরীক্ষা করতে।",
+            "Set-এ index নেই এবং set-এর প্রদর্শিত order নির্ভরযোগ্য নয় — এটি বুঝতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে ভাববেন",
+          "text": "List, tuple, set — তিনটিই collection, কিন্তু উদ্দেশ্য আলাদা: list বদলাতেই পারে, tuple বদলানো উচিত নয়, আর set শুধু অনন্য মান রাখে।"
+        }
+      ]
+    },
+    {
+      "id": "tuple-basics",
+      "title": "Tuple: পরিবর্তনযোগ্য নয় এমন collection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tuple লেখা হয় parentheses () দিয়ে, মানগুলো কমা দিয়ে আলাদা করে। List-এর মতোই tuple-এও index ও slicing কাজ করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "tuple_basic.py",
+          "code": "point = (10, 20)\n\nprint(point)\nprint(point[0])\nprint(point[-1])",
+          "expectedOutput": "(10, 20)\n10\n20",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে point একটি tuple যেখানে দুটি মান আছে। point[0] প্রথম মান 10 দেয় এবং point[-1] শেষ মান 20 দেয় — indexing list-এর মতোই।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "tuple_slice.py",
+          "code": "days = (\"শনি\", \"রবি\", \"সোম\", \"মঙ্গল\")\n\nprint(len(days))\nprint(days[1:3])",
+          "expectedOutput": "4\n('রবি', 'সোম')",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "len(days) 4 দেয়। days[1:3] মানে index 1 থেকে index 3-এর আগে পর্যন্ত — তাই ('রবি', 'সোম')। Slice-এর নিয়ম এখানেও একই: stop index বাদ পড়ে।"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tuple immutable — অর্থাৎ tuple তৈরি হওয়ার পরে তার ভেতরের কোনো মান বদলানো যায় না। নিচের কোডটি tuple-এর মান বদলাতে গেলে কী সমস্যা হয় তা বোঝানোর জন্য দেওয়া হলো।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "tuple_immutable_demo.py",
+          "code": "point = (10, 20)\n# tuple immutable — নিচের লাইনটি TypeError দেবে\npoint[0] = 99",
+          "editable": false
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Tuple বদলানো যায় না",
+          "text": "point[0] = 99 লিখলে Python TypeError দেয়, কারণ tuple-এর মান পরিবর্তন করা যায় না। Tuple-এর বদলে নতুন মান দরকার হলে সম্পূর্ণ নতুন tuple বানিয়ে variable-এ রাখুন: point = (99, 20)। এটি পুরনো tuple বদলানো নয় — নতুন tuple বসানো।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "tuple_new_value.py",
+          "code": "point = (10, 20)\npoint = (99, 20)\n\nprint(point)",
+          "expectedOutput": "(99, 20)",
+          "editable": true
+        },
+        {
+          "type": "quiz",
+          "question": "Tuple এবং list-এর মধ্যে প্রধান পার্থক্য কী?",
+          "options": [
+            "Tuple-এ index কাজ করে না",
+            "Tuple immutable, list mutable",
+            "Tuple শুধু সংখ্যা রাখতে পারে",
+            "Tuple-এ len() কাজ করে না"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tuple ও list দুটোতেই index ও slicing কাজ করে এবং len() কাজ করে। মূল পার্থক্য: tuple immutable (বদলানো যায় না), list mutable (বদলানো যায়)।"
+        }
+      ]
+    },
+    {
+      "id": "set-basics",
+      "title": "Set: অনন্য মানের collection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Set লেখা হয় curly brace {} দিয়ে, মানগুলো কমা দিয়ে আলাদা করে। Set-এর সবচেয়ে বড় বৈশিষ্ট্য হলো এটি duplicate মান রাখে না — একই মান যতবার দিলেও একবারই থাকে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "set_unique.py",
+          "code": "numbers = {1, 2, 2, 3, 3, 3}\n\nprint(len(numbers))\nprint(3 in numbers)\nprint(4 in numbers)",
+          "expectedOutput": "3\nTrue\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে 2 দুবার ও 3 তিনবার দেওয়া হলেও set-এ অনন্য মানমাত্র থাকে: 1, 2, 3। তাই len(numbers) = 3। in দিয়ে membership পরীক্ষা করা যায় — 3 আছে কি না (True) এবং 4 আছে কি না (False)।"
+        },
+        {
+          "type": "paragraph",
+          "text": "Set-এ নতুন মান যোগ করতে add() এবং মান মুছতে remove() ব্যবহার করা হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "set_add_remove.py",
+          "code": "colors = {\"লাল\", \"নীল\"}\ncolors.add(\"সবুজ\")\ncolors.remove(\"নীল\")\n\nprint(len(colors))\nprint(\"সবুজ\" in colors)\nprint(\"নীল\" in colors)",
+          "expectedOutput": "2\nTrue\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "colors-এ \"সবুজ\" যোগ করায় এবং \"নীল\" মুছে যাওয়ায় দুইটি মান রইল। তাই len 2, \"সবুজ\" আছে (True), \"নীল\" নেই (False)।"
+        },
+        {
+          "type": "paragraph",
+          "text": "Set indexed collection নয় — অর্থাৎ set[0] লিখে প্রথম মান পাওয়া যায় না। Set-এর প্রদর্শিত orderও নির্দিষ্ট নয়, তাই set প্রিন্ট করে নির্দিষ্ট ক্রম ধরে নেওয়া উচিত নয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "set_no_index_demo.py",
+          "code": "numbers = {10, 20, 30}\n# set index করা যায় না — নিচের লাইনটি TypeError দেবে\nprint(numbers[0])",
+          "editable": false
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Set-এর order ও index",
+          "text": "Set-এ index করার চেষ্টা করলে TypeError হয়। কোনো মান set-এ আছে কিনা জানতে in ব্যবহার করুন। এছাড়া set প্রিন্ট করলে যে ক্রম দেখবেন তাকে নির্দিষ্ট order ভাববেন না।"
+        },
+        {
+          "type": "quiz",
+          "question": "numbers = {1, 2, 2, 3} হলে len(numbers) কত?",
+          "options": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "correctIndex": 1,
+          "explanation": "Set duplicate মান রাখে না। 2 দুইবার দিলেও একবারই থাকে, তাই অনন্য মান {1, 2, 3} এবং len 3।"
+        }
+      ]
+    },
+    {
+      "id": "compare-collections",
+      "title": "List, Tuple ও Set পাশাপাশি",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "List [] — ordered, mutable, index ও slice আছে; মান বদলানো/যোগ/মোছা যায়।",
+            "Tuple () — ordered, immutable, index ও slice আছে; মান বদলানো যায় না।",
+            "Set {} — unique মান, mutable (add/remove), index নেই, order নির্ভরযোগ্য নয়; membership পরীক্ষায় সুবিধা।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কখন কোনটি",
+          "text": "কোঅর্ডিনেট (x, y) বা স্থির মানের তালিকা যেখানে বদলানো উচিত নয় — tuple। একই মান বারবার এলেও শুধু অনন্য মান ও membership দরকার — set। ক্রম গুরুত্বপূর্ণ এবং মান বদলাতে পারে — list।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Tuple-এর মান বদলানোর চেষ্টা করা: point[0] = 99 দিলে TypeError হয়।",
+            "Set-এ index করা: numbers[0] দিলে TypeError হয়; in দিয়ে membership পরীক্ষা করুন।",
+            "Set-এর প্রদর্শিত order ধরে নেওয়া: set-এর order নির্দিষ্ট নয়, তাই output-এর ক্রমের উপর ভরসা করবেন না।",
+            "Set-এ duplicate থাকবে ভাবা: একই মান যতবার দিলেও set-এ একবারই থাকে।",
+            "Set থেকে remove() দিয়ে এমন মান মোছা যা নেই: তখন ValueError হয় (নিচের উদাহরণ দেখুন)।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "set_remove_error_demo.py",
+          "code": "numbers = {1, 2, 3}\n# 9 set-এ নেই, তাই নিচের লাইনটি ValueError দেবে\nnumbers.remove(9)",
+          "editable": false
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "মনে রাখুন",
+          "text": "remove() দিয়ে set থেকে এমন মান মোছার চেষ্টা করলে যা set-এ নেই, Python ValueError দেয়। এখন শুধু কারণটা বুঝুন; error সামলানোর কৌশল পরে শিখবেন।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · Tuple থেকে মান",
+          "description": "days = (\"শনি\", \"রবি\", \"সোম\", \"মঙ্গল\") tuple থেকে প্রথম মান, শেষ মান এবং days[1:3] slice প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "days = (\"শনি\", \"রবি\", \"সোম\", \"মঙ্গল\")\n\nprint(days[0])\nprint(days[-1])\nprint(days[1:3])",
+          "hints": [
+            "প্রথম মান days[0], শেষ মান days[-1]।",
+            "Slice days[1:3] index 1 ও 2 দেবে, index 3 নয়।"
+          ],
+          "checklist": [
+            "শনি দেখাচ্ছে",
+            "মঙ্গল দেখাচ্ছে",
+            "('রবি', 'সোম') দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · নতুন Tuple বানান",
+          "description": "point = (5, 8) tuple-এর মান সরাসরি বদলাতে না গিয়ে নতুন tuple (99, 8) বানিয়ে print করুন।",
+          "difficulty": "basic",
+          "starterCode": "point = (5, 8)\nnew_point = (99, 8)\n\nprint(new_point)",
+          "hints": [
+            "tuple-এর index দিয়ে মান বদলানো যায় না।",
+            "নতুন tuple বানিয়ে অন্য variable-এ রাখুন।"
+          ],
+          "checklist": [
+            "(99, 8) দেখাচ্ছে",
+            "tuple mutation করিনি",
+            "নতুন tuple ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · অনন্য মান ও Membership",
+          "description": "numbers = {1, 2, 2, 3, 4, 4, 5} set-এর দৈর্ঘ্য, 5 আছে কিনা, এবং 10 আছে কিনা প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "numbers = {1, 2, 2, 3, 4, 4, 5}\n\nprint(len(numbers))\nprint(5 in numbers)\nprint(10 in numbers)",
+          "hints": [
+            "Set duplicate মান বাদ দেয়, তাই অনন্য মান count করুন।",
+            "Membership পরীক্ষার জন্য in ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "len 4 দেখাচ্ছে",
+            "5 in numbers → True",
+            "10 in numbers → False"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Set-এ যোগ ও মুছে ফেলা",
+          "description": "colors = {\"লাল\", \"নীল\"} set-এ \"সবুজ\" যোগ করুন, \"লাল\" মুছে ফেলুন, তারপর দৈর্ঘ্য ও membership প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "colors = {\"লাল\", \"নীল\"}\n\ncolors.add(\"সবুজ\")\ncolors.remove(\"লাল\")\n\nprint(len(colors))\nprint(\"সবুজ\" in colors)\nprint(\"লাল\" in colors)",
+          "hints": [
+            "যোগ করতে add(), মুছতে remove() ব্যবহার করুন।",
+            "মুছে ফেলার পরে membership আবার পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "len 2 দেখাচ্ছে",
+            "সবুজ in colors → True",
+            "লাল in colors → False"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Tuple () দিয়ে লেখা হয়, ordered, immutable; index ও slicing কাজ করে কিন্তু মান বদলানো যায় না।",
+    "কখনো tuple বদলাতে চাইলে নতুন tuple বানিয়ে variable-এ বসাতে হয়; পুরনো tuple পরিবর্তন করা যায় না।",
+    "Set {} দিয়ে লেখা হয়, duplicate মান রাখে না, add()/remove() দিয়ে মান যোগ/মুছা যায়।",
+    "Set indexed নয় — set[0] কাজ করে না; in দিয়ে membership পরীক্ষা করা যায়।",
+    "Set-এর প্রদর্শিত order নির্দিষ্ট নয়, তাই ক্রমের উপর নির্ভর করবেন না।"
+  ],
+  "tasks": [
+    "একটি ৩ মানের tuple বানিয়ে index ও slice দিয়ে মান প্রিন্ট করুন",
+    "একটি tuple বদলানোর চেষ্টা করলে কী error হয় তা মন্তব্যে লিখুন",
+    "একটি set-এ duplicate মান দিয়ে তার len() যাচাই করুন",
+    "একটি set-এ add() ও remove() করে membership পরীক্ষা করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "Tuple-এর মান বদলাতে চাইলে কী হয়?",
+      "options": [
+        "মান বদলে যায়",
+        "নতুন tuple স্বয়ংক্রিয়ভাবে তৈরি হয়",
+        "TypeError হয়",
+        "কিছুই হয় না"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tuple immutable, তাই tuple[index] = value লিখলে Python TypeError দেয়। নতুন মান দরকার হলে সম্পূর্ণ নতুন tuple বানিয়ে variable-এ বসাতে হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোনটি set-এর বৈশিষ্ট্য?",
+      "options": [
+        "Index দিয়ে মান পড়া যায়",
+        "Duplicate মান রাখে না",
+        "মান বদলানো যায় না",
+        "Order সবসময় নির্দিষ্ট"
+      ],
+      "correctIndex": 1,
+      "explanation": "Set duplicate মান রাখে না এবং index দিয়ে access করা যায় না। Set mutable (add/remove), আর তার order নির্দিষ্ট নয়।"
+    }
+  ],
+  "status": "published"
+}

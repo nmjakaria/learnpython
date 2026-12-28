@@ -20,6 +20,11 @@ import forRangeLesson from "@/content/lessons/variables-and-data/loops/for-range
 import breakContinueLesson from "@/content/lessons/variables-and-data/loops/break-continue.json";
 import nestedLoopsTracingLesson from "@/content/lessons/variables-and-data/loops/nested-loops-tracing.json";
 import loopsPracticeLesson from "@/content/lessons/variables-and-data/loops/loops-practice.json";
+import listsIndexingSlicingLesson from "@/content/lessons/variables-and-data/collections/lists-indexing-slicing.json";
+import listMutationMethodsLesson from "@/content/lessons/variables-and-data/collections/list-mutation-methods.json";
+import tuplesAndSetsLesson from "@/content/lessons/variables-and-data/collections/tuples-and-sets.json";
+import dictionariesLesson from "@/content/lessons/variables-and-data/collections/dictionaries.json";
+import collectionsPracticeLesson from "@/content/lessons/variables-and-data/collections/collections-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -87,6 +92,15 @@ const LESSONS: Record<string, LessonDocument> = {
     nestedLoopsTracingLesson as LessonDocument,
   "variables-and-data/loops/loops-practice":
     loopsPracticeLesson as LessonDocument,
+  "variables-and-data/collections/lists-indexing-slicing":
+    listsIndexingSlicingLesson as LessonDocument,
+  "variables-and-data/collections/list-mutation-methods":
+    listMutationMethodsLesson as LessonDocument,
+  "variables-and-data/collections/tuples-and-sets":
+    tuplesAndSetsLesson as LessonDocument,
+  "variables-and-data/collections/dictionaries": dictionariesLesson as LessonDocument,
+  "variables-and-data/collections/collections-practice":
+    collectionsPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

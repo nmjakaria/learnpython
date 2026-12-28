@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "slug": "list-mutation-methods",
+  "title": "পাঠ ২ · List পরিবর্তন ও Methods",
+  "subtitle": "Mutable list — append(), insert(), remove(), pop() এবং loop দিয়ে list প্রসেস করা",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ১ · List, Indexing ও Slicing"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "আগের পাঠে আমরা list থেকে মান পড়তে শিখেছি। কিন্তু বাস্তব প্রোগ্রামে list প্রায়ই বদলাতে হয়: নতুন মান যোগ করতে হয়, পুরনো মান মুছতে হয়, বা কোনো মান বদলাতে হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "Python-এ list mutable — অর্থাৎ একটি list তৈরি হওয়ার পরে তার মান পরিবর্তন করা যায়। এই পরিবর্তনের জন্য list-এর নিজস্ব কিছু method আছে, যেমন append(), insert(), remove(), pop()।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Mutation মানে একটি collection-এর ভেতরের মান পরিবর্তন করা। Method হলো list-এর সাথে যুক্ত কাজ, যা ডট (.) দিয়ে ডাকা হয় — যেমন fruits.append(\"আম\")। Method মূল list-টিকেই বদলায়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "List mutable হওয়ার অর্থ এবং mutation বনাম reassignment বোঝা।",
+            "append() ও insert() দিয়ে list-এ নতুন মান যোগ করতে।",
+            "remove() ও pop() দিয়ে মান মুছতে এবং দুটির পার্থক্য বুঝতে।",
+            "পরিবর্তনের পরে len() দিয়ে দৈর্ঘ্য যাচাই করতে।",
+            "for loop দিয়ে list-এর প্রতিটি মান প্রসেস করতে এবং accumulator/counting করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি method চালানোর আগে ভাবুন: এটি কি list-এর মান বদলাবে, না নতুন কিছু ফেরত দেবে? এবং list-এর দৈর্ঘ্য কি বদলাবে?"
+        }
+      ]
+    },
+    {
+      "id": "mutation-vs-reassignment",
+      "title": "Mutation বনাম নতুন মান বসানো",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "numbers[0] = 100 লিখলে একই list-এর ভেতরের মান বদলায় — এটিই mutation। আর numbers = [1, 2] লিখলে variable-টি সম্পূর্ণ নতুন একটি list পায় — এটি reassignment।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "mutation_vs_reassign.py",
+          "code": "numbers = [10, 20, 30]\nnumbers[0] = 100\nprint(numbers)\n\nnumbers = [1, 2]\nprint(numbers)",
+          "expectedOutput": "[100, 20, 30]\n[1, 2]",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম print-এ পুরনো list-এর index 0 বদলে 100 হয়েছে — বাকি মান 20, 30 রয়ে গেছে। দ্বিতীয়বার numbers-এ নতুন [1, 2] list বসানো হয়েছে। সহজ প্রশ্ন: আমি কি পুরনো list-এর একটি অংশ বদলাচ্ছি, নাকি variable-এ নতুন list দিচ্ছি?"
+        },
+        {
+          "type": "quiz",
+          "question": "numbers = [1, 2, 3] এর পরে numbers[1] = 20 লিখলে কী হবে?",
+          "options": [
+            "numbers হয়ে যাবে [20]",
+            "numbers হয়ে যাবে [1, 20, 3]",
+            "numbers অপরিবর্তিত থাকবে",
+            "একটি নতুন list তৈরি হবে [1, 20, 3]"
+          ],
+          "correctIndex": 1,
+          "explanation": "numbers[1] = 20 হলো mutation — একই list-এর index 1-এর মান বদলে 20 হয়, বাকি মান একই থাকে। তাই ফল [1, 20, 3]।"
+        }
+      ]
+    },
+    {
+      "id": "append-and-insert",
+      "title": "নতুন মান যোগ করা: append() ও insert()",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "append() list-এর শেষে একটি নতুন মান যোগ করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "append_example.py",
+          "code": "fruits = [\"আপেল\", \"কলা\"]\nfruits.append(\"আম\")\nprint(fruits)\nprint(len(fruits))",
+          "expectedOutput": "['আপেল', 'কলা', 'আম']\n3",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "append(\"আম\") শেষে \"আম\" যোগ করেছে এবং list-এর দৈর্ঘ্য 2 থেকে বেড়ে 3 হয়েছে। insert(index, value) দিয়ে নির্দিষ্ট index-এ মান ঢোকানো যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "insert_example.py",
+          "code": "numbers = [10, 30, 40]\nnumbers.insert(1, 20)\nprint(numbers)\nprint(len(numbers))",
+          "expectedOutput": "[10, 20, 30, 40]\n4",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "numbers.insert(1, 20) বলছে index 1-এ 20 বসাও। ফলে 20 index 1-এ চলে এলো এবং আগের 30, 40 ডান দিকে সরে গেল। list-এর দৈর্ঘ্যও 3 থেকে 4 হলো।"
+        }
+      ]
+    },
+    {
+      "id": "remove-and-pop",
+      "title": "মান মুছে ফেলা: remove() ও pop()",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "remove(value) দেওয়া value খুঁজে প্রথমবার যেখানে আছে সেটি মুছে দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "remove_example.py",
+          "code": "fruits = [\"আপেল\", \"কলা\", \"আম\"]\nfruits.remove(\"কলা\")\nprint(fruits)",
+          "expectedOutput": "['আপেল', 'আম']",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে remove(\"কলা\") মান \"কলা\" খুঁজে মুছে দিয়েছে। মনে রাখুন: remove-এ index নয়, value দিতে হয়।"
+        },
+        {
+          "type": "paragraph",
+          "text": "pop() list-এর শেষ মান মুছে দেয় এবং সেই মুছে ফেলা মান ফেরত দেয়। pop(index) দিলে নির্দিষ্ট index-এর মান মুছে ফেরত দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "pop_example.py",
+          "code": "numbers = [10, 20, 30, 40]\nremoved = numbers.pop()\nprint(\"Removed:\", removed)\nprint(numbers)\n\nfirst = numbers.pop(0)\nprint(\"Removed:\", first)\nprint(numbers)",
+          "expectedOutput": "Removed: 40\n[10, 20, 30]\nRemoved: 10\n[20, 30]",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "pop() ধাপে ধাপে",
+          "columns": [
+            "লাইন",
+            "list",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "শুরু",
+              "[10, 20, 30, 40]",
+              "-"
+            ],
+            [
+              "numbers.pop()",
+              "[10, 20, 30]",
+              "40 ফেরত"
+            ],
+            [
+              "numbers.pop(0)",
+              "[20, 30]",
+              "10 ফেরত"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "remove() বনাম pop()",
+          "text": "remove(\"কলা\") মান দিয়ে খুঁজে মুছে দেয় এবং কিছু ফেরত দেয় না। pop() index (না দিলে শেষটি) থেকে মুছে দেয় এবং মুছে ফেলা মান ফেরত দেয়। এছাড়া list.clear() ডাকলে list-এর সব মান মুছে খালি list হয়ে যায়।"
+        },
+        {
+          "type": "quiz",
+          "question": "numbers = [10, 20, 30] হলে numbers.pop() এর পর numbers ও ফেরত পাওয়া মান কী হবে?",
+          "options": [
+            "numbers = [10, 20], ফেরত 30",
+            "numbers = [20, 30], ফেরত 10",
+            "numbers = [10, 30], ফেরত 20",
+            "numbers = [] , ফেরত 30"
+          ],
+          "correctIndex": 0,
+          "explanation": "pop() শেষ মানটি মুছে সেটি ফেরত দেয়। শেষ মান 30 মুছে গেলে list থাকে [10, 20] এবং ফেরত আসে 30।"
+        }
+      ]
+    },
+    {
+      "id": "looping-lists",
+      "title": "for loop দিয়ে list প্রসেস করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chapter 5-এ শেখা for loop দিয়ে এখন list-এর প্রতিটি মান একের পর এক নেওয়া যায়। এখানে loop variable fruits-এর প্রতিটি value নেয় — index নয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "loop_list.py",
+          "code": "fruits = [\"আপেল\", \"কলা\", \"আম\"]\n\nfor fruit in fruits:\n    print(fruit)",
+          "expectedOutput": "আপেল\nকলা\nআম",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "List-এর উপর loop চালিয়ে Chapter 5-এর accumulator ও counting pattern আবার ব্যবহার করা যায়। নিচে marks list-এর সব নম্বর যোগ করা হচ্ছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "sum_list.py",
+          "code": "marks = [70, 85, 60, 90]\ntotal = 0\n\nfor mark in marks:\n    total += mark\n\nprint(\"Total:\", total)",
+          "expectedOutput": "Total: 305",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "total শুরু হয়েছে 0 থেকে। প্রতিবার mark-এর মান total-এর সাথে যোগ হয়েছে: 70, তারপর 85, তারপর 60, তারপর 90 — শেষে 305।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "count_with_condition.py",
+          "code": "marks = [70, 85, 60, 90]\ncount = 0\n\nfor mark in marks:\n    if mark >= 80:\n        count += 1\n\nprint(\"80+:\", count)",
+          "expectedOutput": "80+: 2",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে প্রতিটি mark পরীক্ষা করে দেখা হয়েছে সেটি 80 বা বেশি কিনা। 85 ও 90 শর্ত পূরণ করেছে, তাই count 2 হয়েছে। List, loop, এবং Chapter 4-এর condition একসাথে কাজ করেছে।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "remove() এ index দিতে চেষ্টা করা: numbers.remove(2) মানে index 2 নয়, মান 2 খোঁজা। index দিয়ে মুছতে pop(2) ব্যবহার করুন।",
+            "remove() ও pop() গুলিয়ে ফেলা: remove(value) ফেরত দেয় না, pop() মুছে ফেলা মান ফেরত দেয়।",
+            "numbers = numbers.append(5) লেখা: append মূল list পরিবর্তন করে; আলাদা করে numbers.append(5) লিখলেই যথেষ্ট।",
+            "loop-এর ভেতরে একই list-এ নতুন মান যোগ করা: এতে loop কতবার চলবে তা বদলে যেতে পারে; না বুঝে এমন করবেন না।",
+            "Mutation ও reassignment গুলিয়ে ফেলা: numbers[0] = 5 পুরনো list বদলায়; numbers = [5] নতুন list দেয়।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "remove_error_demo.py",
+          "code": "fruits = [\"আপেল\", \"কলা\"]\n# list-এ \"আম\" নেই, তাই নিচের লাইনটি ValueError দেবে\nfruits.remove(\"আম\")",
+          "editable": false
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "list-এ না থাকা মান remove করলে",
+          "text": "remove(value) দেওয়া মানটি list-এ না থাকলে Python ValueError দেয়। এখন শুধু কারণটা মনে রাখুন: remove করার আগে মানটি list-এ আছে কিনা নিশ্চিত হওয়া ভালো। error সামলানোর কৌশল পরে আসবে।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · নতুন ফল যোগ করুন",
+          "description": "fruits = [\"আপেল\", \"কলা\"] list-এ append() দিয়ে \"আম\" এবং insert() দিয়ে index 1-এ \"কমলা\" যোগ করুন। তারপর list ও len() প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "fruits = [\"আপেল\", \"কলা\"]\n\nfruits.append(\"আম\")\nfruits.insert(1, \"কমলা\")\n\nprint(fruits)\nprint(len(fruits))",
+          "hints": [
+            "append(\"আম\") শেষে যোগ করবে।",
+            "insert(1, \"কমলা\") index 1-এ কমলা বসাবে, বাকি মান ডানে সরবে।"
+          ],
+          "checklist": [
+            "list-এ চারটি ফল আছে",
+            "কমলা index 1-এ আছে",
+            "len(fruits) 4 দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · remove() ও pop()",
+          "description": "numbers = [10, 20, 30, 40] থেকে remove() দিয়ে 30 মুছুন, তারপর pop() দিয়ে শেষ মানটি মুছে removed-এ রাখুন এবং প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "numbers = [10, 20, 30, 40]\n\nnumbers.remove(30)\nremoved = numbers.pop()\n\nprint(\"Removed:\", removed)\nprint(numbers)",
+          "hints": [
+            "remove(30) মান 30 খুঁজে মুছে দেয়।",
+            "pop() শেষ মান মুছে সেটি ফেরত দেয়।"
+          ],
+          "checklist": [
+            "Removed: 40 দেখাচ্ছে",
+            "শেষ list [10, 20] আছে",
+            "remove() ও pop() দুটোই ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · List-এর যোগফল",
+          "description": "marks = [65, 80, 92, 70, 88] list-এর সব নম্বরের যোগফল for loop দিয়ে বের করুন এবং total প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "marks = [65, 80, 92, 70, 88]\ntotal = 0\n\nfor mark in marks:\n    total += mark\n\nprint(\"Total:\", total)",
+          "hints": [
+            "total শুরুতে 0 দিন।",
+            "প্রতিটি mark total-এর সাথে যোগ করুন।"
+          ],
+          "checklist": [
+            "Total: 395 দেখাচ্ছে",
+            "for loop ব্যবহার করেছি",
+            "total সঠিকভাবে আপডেট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · শর্ত পূরণ করা নম্বর গণনা",
+          "description": "marks = [65, 80, 92, 70, 88] থেকে কতগুলো নম্বর 75 বা তার বেশি তা for loop ও if ব্যবহার করে গণনা করুন এবং প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "marks = [65, 80, 92, 70, 88]\ncount = 0\n\nfor mark in marks:\n    if mark >= 75:\n        count += 1\n\nprint(\"75+:\", count)",
+          "hints": [
+            "count শুরুতে 0 দিন।",
+            "শর্ত হবে mark >= 75।",
+            "শর্ত সত্য হলে count += 1 করুন।"
+          ],
+          "checklist": [
+            "75+: 3 দেখাচ্ছে",
+            "for ও if একসাথে ব্যবহার করেছি",
+            "count সঠিকভাবে আপডেট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "List mutable — index দিয়ে মান বদলানো যায়; reassignment পুরো variable-এ নতুন list বসায়।",
+    "append() শেষে যোগ করে, insert(index, value) নির্দিষ্ট index-এ মান ঢোকায়।",
+    "remove(value) মান খুঁজে মুছে দেয়; pop()/pop(index) মুছে ফেলা মান ফেরত দেয়।",
+    "list.clear() সব মান মুছে খালি list করে।",
+    "for loop দিয়ে list-এর প্রতিটি মান প্রসেস করা যায়; Chapter 5-এর accumulator ও counting pattern এখানে সরাসরি কাজে লাগে।"
+  ],
+  "tasks": [
+    "একটি ফলের list-এ দুটি নতুন মান append() ও insert() করে দেখুন",
+    "একটি সংখ্যার list থেকে remove() ও pop() দিয়ে মান মুছে ফলাফল মিলিয়ে দেখুন",
+    "একটি list-এর সব মানের যোগফল for loop দিয়ে বের করুন",
+    "একটি list-এ কতগুলো মান একটি শর্ত পূরণ করে তা গণনা করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "কোন statement-টি সঠিকভাবে list থেকে মান \"আম\" মুছে দেবে?",
+      "options": [
+        "fruits.pop(\"আম\")",
+        "fruits.remove(\"আম\")",
+        "fruits.delete(\"আম\")",
+        "fruits.append(\"আম\")"
+      ],
+      "correctIndex": 1,
+      "explanation": "remove(value) দেওয়া মানটি খুঁজে মুছে দেয়। pop() index নেয় (না দিলে শেষ মান), append() যোগ করে, আর delete নামের method নেই।"
+    },
+    {
+      "type": "quiz",
+      "question": "for mark in marks: — এই loop-এ mark প্রতিবার কী পায়?",
+      "options": [
+        "marks list-এর index",
+        "marks list-এর প্রতিটি value",
+        "marks list-এর দৈর্ঘ্য",
+        "সবসময় 0"
+      ],
+      "correctIndex": 1,
+      "explanation": "list-এর উপর সরাসরি for loop চালালে loop variable প্রতিবার list-এর একটি করে value পায়, index নয়।"
+    }
+  ],
+  "status": "published"
+}

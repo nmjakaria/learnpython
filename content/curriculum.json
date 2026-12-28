@@ -206,6 +206,49 @@
               "status": "published"
             }
           ]
+        },
+        {
+          "slug": "collections",
+          "title": "অধ্যায় ৬ · কালেকশন (Collections)",
+          "description": "List, tuple, set ও dictionary — indexing, slicing, mutation, loop, key/value এবং সঠিক collection নির্বাচন।",
+          "order": 5,
+          "lessons": [
+            {
+              "slug": "lists-indexing-slicing",
+              "title": "পাঠ ১ · List, Indexing ও Slicing",
+              "order": 1,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "list-mutation-methods",
+              "title": "পাঠ ২ · List পরিবর্তন ও Methods",
+              "order": 2,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "tuples-and-sets",
+              "title": "পাঠ ৩ · Tuple ও Set",
+              "order": 3,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "dictionaries",
+              "title": "পাঠ ৪ · Dictionary",
+              "order": 4,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "collections-practice",
+              "title": "পাঠ ৫ · Collections অনুশীলন ও সঠিক Collection নির্বাচন",
+              "order": 5,
+              "estimatedMinutes": 32,
+              "status": "published"
+            }
+          ]
         }
       ]
     }

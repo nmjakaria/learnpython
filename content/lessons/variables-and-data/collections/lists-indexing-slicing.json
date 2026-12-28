@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "slug": "lists-indexing-slicing",
+  "title": "পাঠ ১ · List, Indexing ও Slicing",
+  "subtitle": "একাধিক মান একসাথে রাখা — list, zero-based index, negative index, len() ও slice",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "Chapter 5 · লুপ (Loops)"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত প্রতিটি variable-এ আমরা একটি করে মান রেখেছি। কিন্তু বাস্তব প্রোগ্রামে প্রায়ই একসাথে অনেক মান রাখতে হয়: পাঁচজন শিক্ষার্থীর নম্বর, কয়েকটি ফলের নাম, বা অনেকগুলো দাম। আলাদা আলাদা variable বানানো ঝামেলার।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই সমস্যার সমাধান হলো collection। Python-এর সবচেয়ে পরিচিত collection হলো list — একাধিক মান একটি নির্দিষ্ট ক্রমে রাখার উপায়। এই পাঠে আমরা list তৈরি, index দিয়ে মান পড়া ও বদলানো, len() এবং slicing শিখব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই অধ্যায়ের মূল ধারণা",
+      "text": "List একটি ordered collection — প্রতিটি মানের একটি নির্দিষ্ট অবস্থান বা index আছে। Index শুরু হয় 0 থেকে। Slice-এ start index অন্তর্ভুক্ত, কিন্তু stop index বাদ পড়ে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "কেন collection দরকার এবং list কীভাবে তৈরি করতে হয়।",
+            "Zero-based indexing ও negative indexing দিয়ে list-এর মান পড়তে।",
+            "List-এর একটি মান বদলাতে এবং len() দিয়ে দৈর্ঘ্য বের করতে।",
+            "Slicing দিয়ে list-এর অংশ বের করতে এবং stop index-এর নিয়ম বুঝতে।",
+            "IndexError, index বনাম value, ও off-by-one ভুল এড়াতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Chapter 5-এর সাথে সম্পর্ক",
+          "text": "Chapter 5-এ শেখা for loop এখন list-এর প্রতিটি মান নিয়ে কাজ করতে ব্যবহার হবে। তাই loop ও list একসাথে শিখলে প্রোগ্রাম আরও শক্তিশালী হয়।"
+        }
+      ]
+    },
+    {
+      "id": "list-basics",
+      "title": "List তৈরি করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "List লেখা হয় square bracket [] এর ভেতরে, মানগুলো কমা দিয়ে আলাদা করে। নিচের উদাহরণে fruits একটি list যেখানে তিনটি ফল রাখা আছে, আর numbers একটি list যেখানে তিনটি সংখ্যা আছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "list_basic.py",
+          "code": "fruits = [\"আপেল\", \"কলা\", \"আম\"]\nnumbers = [10, 20, 30]\n\nprint(fruits)\nprint(numbers)\nprint(len(fruits))",
+          "expectedOutput": "['আপেল', 'কলা', 'আম']\n[10, 20, 30]\n3",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "List একাধিক মান একটি variable-এ রাখে এবং ক্রম (order) মনে রাখে। print() দিয়ে পুরো list দেখলে square bracket সহ সব মান দেখা যায়। len() দিয়ে বের হয় list-এ মোট কতটি মান আছে — এখানে 3টি।"
+        }
+      ]
+    },
+    {
+      "id": "indexing",
+      "title": "Indexing: index দিয়ে মান পড়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "List-এর প্রতিটি মানের অবস্থানকে index বলে। Python-এ index শুরু হয় 0 থেকে। তাই প্রথম মানের index 0, দ্বিতীয়টির index 1, তৃতীয়টির index 2।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "indexing.py",
+          "code": "fruits = [\"আপেল\", \"কলা\", \"আম\"]\n\nprint(fruits[0])\nprint(fruits[1])\nprint(fruits[2])",
+          "expectedOutput": "আপেল\nকলা\nআম",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "Index ও value",
+          "columns": [
+            "Index",
+            "Value"
+          ],
+          "rows": [
+            [
+              "0",
+              "আপেল"
+            ],
+            [
+              "1",
+              "কলা"
+            ],
+            [
+              "2",
+              "আম"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "fruits[0] লেখার সময় 0 হলো index, আর \"আপেল\" হলো সেই index-এর value। fruits[0] লিখলে index নয়, ওই index-এ থাকা value-ই পাওয়া যায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Index বনাম value",
+          "text": "fruits = [\"আপেল\", \"কলা\", \"আম\"] — এখানে 0 একটি index, আর \"আপেল\" একটি value। fruits[0] লিখলে index 0-এর value \"আপেল\" পাওয়া যায়। fruits[0] কে fruits[\"আপেল\"] ভাববেন না।"
+        },
+        {
+          "type": "paragraph",
+          "text": "Python-এ negative index-ও ব্যবহার করা যায়। -1 মানে শেষ মান, -2 মানে শেষ থেকে দ্বিতীয় মান।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "negative_index.py",
+          "code": "fruits = [\"আপেল\", \"কলা\", \"আম\"]\n\nprint(fruits[-1])\nprint(fruits[-2])",
+          "expectedOutput": "আম\nকলা",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "fruits[-1] দিয়েই শেষ মানটি পাওয়া গেল, পুরো দৈর্ঘ্য না জেনেও। len(fruits) = 3 হলে শেষ মানের index 2, কিন্তু negative index দিয়ে সেটি সহজেই -1 হিসেবে পাওয়া যায়।"
+        }
+      ]
+    },
+    {
+      "id": "changing-and-slicing",
+      "title": "মান বদলানো ও Slicing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "List-এর একটি মান index দিয়ে বদলানো যায়। নিচের কোডে index 1-এর পুরনো মান 20 বদলে 99 হয়ে গেছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "change_element.py",
+          "code": "numbers = [10, 20, 30]\n\nnumbers[1] = 99\nprint(numbers)",
+          "expectedOutput": "[10, 99, 30]",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "numbers[1] = 99 লিখলে list-এর index 1-এ থাকা মান বদলে যায়। List mutable — অর্থাৎ এর মান পরিবর্তন করা যায়। এই বিষয়ে পরের পাঠে আরও বিস্তারিত দেখব।"
+        },
+        {
+          "type": "paragraph",
+          "text": "List-এর একটি অংশ বের করতে slicing ব্যবহার করা হয়: list[start:stop]। এখানে start index থেকে শুরু হয়, আর stop index-এর আগে থামে। অর্থাৎ stop index নিজে ফলাফলে আসে না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "slicing.py",
+          "code": "numbers = [10, 20, 30, 40, 50]\n\nprint(numbers[1:4])\nprint(numbers[:2])\nprint(numbers[3:])\nprint(numbers[-2:])",
+          "expectedOutput": "[20, 30, 40]\n[10, 20]\n[40, 50]\n[40, 50]",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "numbers[1:4] মানে index 1 থেকে শুরু করে index 4-এর আগে থামো — তাই index 1, 2, 3-এর মান: [20, 30, 40]। numbers[:2] মানে শুরু থেকে index 2-এর আগে পর্যন্ত। numbers[3:] মানে index 3 থেকে শেষ পর্যন্ত। numbers[-2:] মানে শেষ দুইটি মান।"
+        },
+        {
+          "type": "trace",
+          "title": "Slice-এর index",
+          "columns": [
+            "Slice",
+            "যে index-গুলো আসে",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "numbers[1:4]",
+              "1, 2, 3",
+              "[20, 30, 40]"
+            ],
+            [
+              "numbers[:2]",
+              "0, 1",
+              "[10, 20]"
+            ],
+            [
+              "numbers[3:]",
+              "3, 4",
+              "[40, 50]"
+            ],
+            [
+              "numbers[-2:]",
+              "3, 4",
+              "[40, 50]"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Slice-এ একটি তৃতীয় অংশ step-ও দেওয়া যায়: list[start:stop:step]। Step বলে দেয় প্রতিবার কত ঘর এগোবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "slicing_step.py",
+          "code": "numbers = [10, 20, 30, 40, 50]\n\nprint(numbers[::2])\nprint(numbers[1:5:2])",
+          "expectedOutput": "[10, 30, 50]\n[20, 40]",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "numbers[::2] মানে শুরু থেকে শেষ পর্যন্ত প্রতি 2 ঘর পরে মান নাও — তাই 10, 30, 50। numbers[1:5:2] মানে index 1 থেকে index 5-এর আগে পর্যন্ত প্রতি 2 ঘর পরে — তাই 20, 40।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সাধারণ ভুল: stop index অন্তর্ভুক্ত নয়",
+          "text": "numbers[1:4] লিখলে index 4-এর মান 50 আসে না। Stop index সবসময় বাদ পড়ে। index 4 পর্যন্ত চাইলে numbers[1:5] লিখতে হবে। এই off-by-one ভুলটি খুব সাধারণ।"
+        },
+        {
+          "type": "quiz",
+          "question": "fruits = [\"আপেল\", \"কলা\", \"আম\"] হলে fruits[1] কী দেবে?",
+          "options": [
+            "আপেল",
+            "কলা",
+            "আম",
+            "1"
+          ],
+          "correctIndex": 1,
+          "explanation": "Index শুরু হয় 0 থেকে। তাই index 0 = আপেল, index 1 = কলা, index 2 = আম। fruits[1] দেয় কলা।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "IndexError: list-এর দৈর্ঘ্য 3 হলে বৈধ index 0, 1, 2। numbers[3] লিখলে error হয়।",
+            "Index ও value গুলিয়ে ফেলা: fruits[0] ঠিক, কিন্তু fruits[\"আপেল\"] ভুল — list index সংখ্যা দিয়ে হয়।",
+            "Slice-এর stop index অন্তর্ভুক্ত ভাবা: numbers[1:4]-এ index 4 আসে না।",
+            "Negative index ভুল বোঝা: -1 শেষ মান, -2 শেষ থেকে দ্বিতীয়; এর বাইরে গেলে IndexError হয়।",
+            "len() না জেনে শেষ index অনুমান করা: শেষ বৈধ index সবসময় len(list) - 1।"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "index_error_demo.py",
+          "code": "numbers = [10, 20, 30]\n# বৈধ index: 0, 1, 2 — তাই নিচের লাইনটি IndexError দেবে\nprint(numbers[3])",
+          "editable": false
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "IndexError মানে কী",
+          "text": "List-এর বাইরের কোনো index চাইলে Python IndexError দেয়। যেমন len(numbers) = 3 হলে numbers[3] বৈধ নয়, কারণ শেষ index 2। এখন শুধু কারণটা বুঝুন; error সামলানোর কৌশল পরে শিখবেন।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · প্রথম ও শেষ মান",
+          "description": "numbers = [5, 10, 15, 20] থেকে প্রথম ও শেষ মান index ব্যবহার করে প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "numbers = [5, 10, 15, 20]\n\nprint(numbers[0])\nprint(numbers[-1])",
+          "hints": [
+            "প্রথম মানের index 0।",
+            "শেষ মানের জন্য negative index -1 ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "প্রথম মান 5 দেখাচ্ছে",
+            "শেষ মান 20 দেখাচ্ছে",
+            "index ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · মাঝের অংশ",
+          "description": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\"] থেকে slicing দিয়ে মাঝের তিনটি মান (b, c, d) বের করে প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\"]\n\nprint(letters[1:4])",
+          "hints": [
+            "start index 1, stop index 4 হলে index 1, 2, 3 আসে।",
+            "Stop index বাদ পড়ে, তাই 4 দিলেও d পর্যন্ত আসবে।"
+          ],
+          "checklist": [
+            "['b', 'c', 'd'] দেখাচ্ছে",
+            "slice ব্যবহার করেছি",
+            "stop index সঠিক দিয়েছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · প্রতি দ্বিতীয় মান",
+          "description": "numbers = [3, 6, 9, 12, 15, 18] থেকে step ব্যবহার করে 3, 9, 15 প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "numbers = [3, 6, 9, 12, 15, 18]\n\nprint(numbers[::2])",
+          "hints": [
+            "প্রতি দ্বিতীয় মান নিতে step 2 দিন।",
+            "numbers[::2] লিখলেই হবে।"
+          ],
+          "checklist": [
+            "[3, 9, 15] দেখাচ্ছে",
+            "step ব্যবহার করেছি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · List সারাংশ",
+          "description": "marks = [70, 85, 92, 60] থেকে মোট সংখ্যা (len), প্রথম ও শেষ নম্বর, এবং মাঝের দুটি নম্বর slice দিয়ে প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "marks = [70, 85, 92, 60]\n\nprint(\"Count:\", len(marks))\nprint(\"First:\", marks[0])\nprint(\"Last:\", marks[-1])\nprint(\"Middle:\", marks[1:3])",
+          "hints": [
+            "len(marks) দিয়ে count বের করুন।",
+            "মাঝের দুটি মানের index 1 ও 2, তাই slice হবে marks[1:3]।"
+          ],
+          "checklist": [
+            "Count: 4 দেখাচ্ছে",
+            "প্রথম ও শেষ নম্বর সঠিক",
+            "মাঝের slice [85, 92] দেখাচ্ছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "List একাধিক মান একটি নির্দিষ্ট ক্রমে রাখে এবং square bracket [] দিয়ে লেখা হয়।",
+    "Index শুরু হয় 0 থেকে; negative index শেষ থেকে গোনা হয় (-1 = শেষ মান)।",
+    "numbers[0] মানে index 0-এর value; index আর value এক নয়।",
+    "Slice list[start:stop] এ start অন্তর্ভুক্ত, stop বাদ পড়ে; step দিয়ে প্রতি k-th মান নেওয়া যায়।",
+    "len() list-এর দৈর্ঘ্য দেয়; শেষ বৈধ index = len(list) - 1।"
+  ],
+  "tasks": [
+    "5টি ফলের নাম দিয়ে একটি list বানিয়ে প্রথম, শেষ ও মাঝের মান index দিয়ে প্রিন্ট করুন",
+    "একটি list-এর slice দিয়ে প্রথম তিনটি ও শেষ তিনটি মান বের করুন",
+    "step ব্যবহার করে একটি list-এর জোড় index-এর মানগুলো বের করুন",
+    "ইচ্ছাকৃতভাবে ভুল index দিলে কোন error হয় তা মন্তব্যে লিখুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "numbers = [10, 20, 30, 40] হলে numbers[-1] কী দেবে?",
+      "options": [
+        "10",
+        "40",
+        "30",
+        "Error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Negative index শেষ থেকে গোনা হয়। -1 মানে শেষ মান, তাই ফল 40।"
+    },
+    {
+      "type": "quiz",
+      "question": "numbers = [10, 20, 30, 40, 50] হলে numbers[1:4] কী দেবে?",
+      "options": [
+        "[10, 20, 30]",
+        "[20, 30, 40]",
+        "[20, 30, 40, 50]",
+        "[30, 40]"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slice-এ start 1 অন্তর্ভুক্ত আর stop 4 বাদ পড়ে। তাই index 1, 2, 3-এর মান: [20, 30, 40]।"
+    },
+    {
+      "type": "quiz",
+      "question": "numbers = [5, 10, 15] হলে numbers[3] লিখলে কী হবে?",
+      "options": [
+        "15",
+        "0",
+        "IndexError হবে",
+        "None"
+      ],
+      "correctIndex": 2,
+      "explanation": "len(numbers) = 3, তাই বৈধ index 0, 1, 2। index 3 list-এর বাইরে, তাই IndexError হয়।"
+    }
+  ],
+  "status": "published"
+}

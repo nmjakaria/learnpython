@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "slug": "collections-practice",
+  "title": "পাঠ ৫ · Collections অনুশীলন ও সঠিক Collection নির্বাচন",
+  "subtitle": "List, tuple, set ও dictionary একসাথে — সঠিক collection বেছে নিয়ে বাস্তব সমস্যা সমাধান",
+  "estimatedMinutes": 32,
+  "prerequisites": [
+    "পাঠ ১ · List, Indexing ও Slicing",
+    "পাঠ ২ · List পরিবর্তন ও Methods",
+    "পাঠ ৩ · Tuple ও Set",
+    "পাঠ ৪ · Dictionary"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "বাস্তব প্রোগ্রামে একটিমাত্র collection দিয়ে কাজ চলে না। একই প্রোগ্রামে কোথাও দরকার ক্রম মেনে চলা একটি তালিকা, কোথাও নাম দিয়ে মান খোঁজা, কোথাও শুধু অনন্য মান, আবার কোথাও এমন মান যা বদলানো উচিত নয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা list, tuple, set ও dictionary একসাথে ব্যবহার করে সমস্যা সমাধান করব। সাথে শিখব কীভাবে পরিস্থিতি দেখে সঠিক collection বেছে নিতে হয় — কারণ সঠিক collection বেছে নিলে কোড সহজ ও পরিষ্কার হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "List = ক্রম গুরুত্বপূর্ণ ও পরিবর্তনযোগ্য তালিকা। Tuple = পরিবর্তন করা উচিত নয় এমন স্থির মান। Set = শুধু অনন্য মান ও membership পরীক্ষা। Dictionary = key দিয়ে value খোঁজার জোড়া।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "পরিস্থিতি দেখে list, tuple, set ও dictionary-র মধ্যে সঠিকটি বেছে নিতে।",
+            "একই প্রোগ্রামে একাধিক collection একসাথে ব্যবহার করতে।",
+            "Collection-এর সাথে loop ও condition মিলিয়ে হিসাব, গণনা ও খোঁজা করতে।",
+            "Chapter 6-এর সাধারণ ভুলগুলো এক নজরে যাচাই করতে।",
+            "শেখা সব ধারণা ব্যবহার করে একটি একীভূত চ্যালেঞ্জ সমাধান করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি সমস্যায় কোড লেখার আগে নিজেকে জিজ্ঞাসা করুন: ডেটার ক্রম গুরুত্বপূর্ণ? মান কি বদলাবে? একই মান কি একাধিকবার আসতে পারে? নাম দিয়ে মান খুঁজতে হবে? এই উত্তরগুলোই সঠিক collection বেছে নিতে সাহায্য করবে।"
+        }
+      ]
+    },
+    {
+      "id": "choose-collection",
+      "title": "কোন Collection বেছে নেব?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "চারটি collection-এর উদ্দেশ্য আলাদা। নিচের তুলনাটি মনে রাখলে দ্রুত সঠিকটি বেছে নেওয়া যাবে।"
+        },
+        {
+          "type": "trace",
+          "title": "চারটি Collection-এর তুলনা",
+          "columns": ["Collection", "Order আছে?", "পরিবর্তনযোগ্য?", "Index?", "সেরা ব্যবহার"],
+          "rows": [
+            ["list []", "হ্যাঁ", "হ্যাঁ", "হ্যাঁ (0 থেকে)", "ক্রম গুরুত্বপূর্ণ তালিকা, যার মান বদলাতে পারে"],
+            ["tuple ()", "হ্যাঁ", "না (immutable)", "হ্যাঁ (0 থেকে)", "স্থির মান, যেমন (x, y) বা fixed threshold"],
+            ["set {}", "না (ক্রম নির্ভরযোগ্য নয়)", "হ্যাঁ (add/remove)", "না", "শুধু অনন্য মান ও দ্রুত membership"],
+            ["dict {}", "key যোগের ক্রম (তবে key দিয়েই access)", "হ্যাঁ (key/value বদলানো যায়)", "না (key দিয়ে access)", "নাম বা লেবেল দিয়ে value খুঁজতে"]
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "List → দৈনিক কাজের তালিকা: ক্রম গুরুত্বপূর্ণ এবং নতুন কাজ যোগ বা পুরনো কাজ মুছে ফেলা যায়।",
+            "Tuple → স্থির মানের জোড়া: যেমন (x, y) coordinate বা grade-এর fixed threshold, যা ভুলে বদলে যাওয়া উচিত নয়।",
+            "Set → ক্লাসে উপস্থিত শিক্ষার্থীদের নাম: একই নাম বারবার এলেও একবারই রাখতে চাই এবং নাম আছে কিনা জানতে চাই।",
+            "Dict → শিক্ষার্থীর নাম → নম্বর বা পণ্যের নাম → দাম: নামকরণ করা key দিয়ে মান খুঁজতে চাই।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "মনে রাখুন",
+          "text": "Set-এর প্রদর্শিত ক্রম নিয়ে কখনো ভরসা করবেন না এবং set-এ index করা যায় না। আর dictionary-তে in দিয়ে শুধু key খোঁজা হয়, value নয়।"
+        }
+      ]
+    },
+    {
+      "id": "integration-example",
+      "title": "একসাথে ব্যবহার: ক্লাসের ফলাফল সংক্ষিপ্তসার",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণে চারটি collection একসাথে ব্যবহার করা হয়েছে: শিক্ষার্থীর নামের তালিকা একটি list, নাম → নম্বর একটি dictionary, grade-এর threshold একটি tuple, আর subject-এর তালিকা একটি set।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "class_summary.py",
+          "code": "students = [\"রহিম\", \"মিনা\", \"করিম\"]\nscores = {\"রহিম\": 85, \"মিনা\": 55, \"করিম\": 90}\ngrade_limits = (80, 60, 40)\nsubjects = {\"গণিত\", \"বিজ্ঞান\", \"ইংরেজি\"}\n\ntotal = 0\npassed = []\ngrade_count = {\"A\": 0, \"B\": 0, \"C\": 0, \"F\": 0}\n\nfor name in students:\n    score = scores[name]\n    total += score\n\n    if score >= grade_limits[0]:\n        grade = \"A\"\n    elif score >= grade_limits[1]:\n        grade = \"B\"\n    elif score >= grade_limits[2]:\n        grade = \"C\"\n    else:\n        grade = \"F\"\n\n    grade_count[grade] += 1\n    print(name, \"-\", grade)\n\n    if score >= grade_limits[1]:\n        passed.append(name)\n\nprint(\"Total:\", total)\nprint(\"Average:\", total // len(students))\nprint(\"Passed:\", passed)\nprint(\"A count:\", grade_count[\"A\"])\nprint(\"Subjects:\", len(subjects))",
+          "expectedOutput": "রহিম - A\nমিনা - C\nকরিম - A\nTotal: 230\nAverage: 76\nPassed: ['রহিম', 'করিম']\nA count: 2\nSubjects: 3",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "students list-এর উপর for loop চলে; প্রতিবার scores[name] দিয়ে নামের সাথে সম্পর্কিত নম্বর নেওয়া হয়। grade_limits tuple থেকে threshold পড়া হয় — কারণ এই মানগুলো বদলানো উচিত নয়। grade_count dictionary-তে প্রতিটি grade কতবার এসেছে তা গণনা করা হয়, আর passed list-এ append() দিয়ে উত্তীর্ণদের নাম যোগ করা হয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কোন collection কোথায় কাজে লাগল",
+          "text": "শিক্ষার্থীর ক্রম → list; নাম দিয়ে নম্বর খোঁজা → dictionary; বদলাবে না এমন threshold → tuple; অনন্য subject গণনা → set। একই সমস্যায় একাধিক collection ব্যবহার করলে প্রতিটির সুবিধা আলাদাভাবে পাওয়া যায়।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-review",
+      "title": "Chapter 6-এর সাধারণ ভুল এক নজরে",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "IndexError: list-এর দৈর্ঘ্যের বাইরের index দিলে error হয়; শেষ বৈধ index = len(list) - 1।",
+            "Index ও value গুলিয়ে ফেলা: fruits[0] ঠিক, fruits[\"আপেল\"] নয়; list index সংখ্যা নেয়।",
+            "Slicing-এ stop index অন্তর্ভুক্ত ভাবা: numbers[1:4] এ index 4 আসে না।",
+            "Tuple-এর মান বদলানোর চেষ্টা করা: point[0] = 99 দিলে TypeError হয়; দরকার হলে নতুন tuple বানান।",
+            "Set-এ index করা বা set-এর প্রদর্শিত order ধরে নেওয়া: set[0] TypeError দেয় এবং set-এর ক্রম নির্ভরযোগ্য নয়।",
+            "remove() ও pop() গুলিয়ে ফেলা: remove(value) মান খুঁজে মুছে দেয়, pop() মুছে ফেলা মান ফেরত দেয়।",
+            "List [] আর dictionary {} গুলিয়ে ফেলা: list-এ index, dictionary-তে key বসে।",
+            "না থাকা key দিয়ে dictionary access করা: KeyError হয়; আগে in দিয়ে key আছে কিনা যাচাই করুন।",
+            "ভুলে list পরিবর্তন করে ফেলা: numbers[0] = 100 পুরনো list বদলায়, আর numbers = [1, 2] নতুন list বসায়।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "Index কি সীমার ভেতরে? Slice-এ stop কি বাদ পড়বে? Tuple বদলাতে যাচ্ছি না তো? Set-এ index করছি না তো? Dictionary-তে যে key দিচ্ছি তা কি আসলেই আছে? এই পাঁচটি প্রশ্ন ভুলের বড় অংশ আটকে দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: একীভূত অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · কেনাকাটার তালিকা (list)",
+          "description": "items = [\"চাল\", \"ডাল\", \"তেল\", \"লবণ\", \"চিনি\"] থেকে slicing দিয়ে প্রথম তিনটি ও শেষ দুটি প্রিন্ট করুন। তারপর \"ডাল\" remove() করে \"রসুন\" append() করুন এবং নতুন list ও len(items) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "items = [\"চাল\", \"ডাল\", \"তেল\", \"লবণ\", \"চিনি\"]\n\nprint(items[:3])\nprint(items[-2:])\n\nitems.remove(\"ডাল\")\nitems.append(\"রসুন\")\n\nprint(items)\nprint(len(items))",
+          "hints": [
+            "প্রথম তিনটির জন্য items[:3] এবং শেষ দুটির জন্য items[-2:]।",
+            "remove(\"ডাল\") মান খুঁজে মুছে দেয়, append(\"রসুন\") শেষে যোগ করে।"
+          ],
+          "checklist": [
+            "প্রথম তিনটি ও শেষ দুটি আলাদা slice-এ প্রিন্ট হয়েছে",
+            "\"ডাল\" মুছে গিয়ে শেষে \"রসুন\" যোগ হয়েছে",
+            "len(items) 5 দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · বাজেট হিসাব (dictionary)",
+          "description": "prices = {\"চাল\": 70, \"ডাল\": 120, \"তেল\": 180, \"লবণ\": 40} থেকে items() দিয়ে সব জোড়া প্রিন্ট করুন, প্রতিটি দাম total-এ যোগ করুন, এবং যেসব পণ্যের দাম 100 বা তার বেশি সেগুলো গণনা করুন। শেষে Total ও 100+ count প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "prices = {\"চাল\": 70, \"ডাল\": 120, \"তেল\": 180, \"লবণ\": 40}\ntotal = 0\nexpensive = 0\n\nfor name, price in prices.items():\n    print(name, \"-\", price)\n    total += price\n    if price >= 100:\n        expensive += 1\n\nprint(\"Total:\", total)\nprint(\"100+ count:\", expensive)",
+          "hints": [
+            "for name, price in prices.items(): দিয়ে প্রতিটি key ও value একসাথে পাওয়া যায়।",
+            "total শুরুতে 0 এবং প্রতিবার total += price করুন।",
+            "price >= 100 হলে expensive += 1 করুন।"
+          ],
+          "checklist": [
+            "চারটি পণ্যের নাম ও দাম প্রিন্ট হয়েছে",
+            "Total: 410 দেখাচ্ছে",
+            "100+ count: 2 দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · উপস্থিতি ও সময়সূচি (tuple ও set)",
+          "description": "schedule = (\"সকাল\", \"দুপুর\", \"বিকাল\") tuple থেকে প্রথম ও শেষ সময় index দিয়ে প্রিন্ট করুন এবং len(schedule) দেখান। attendance = {\"রহিম\", \"মিনা\", \"রহিম\", \"করিম\", \"মিনা\"} set-এর অনন্য সদস্য সংখ্যা ও \"সাদিয়া\" আছে কিনা প্রিন্ট করুন; তারপর \"সাদিয়া\" add করে আবার আছে কিনা দেখান।",
+          "difficulty": "intermediate",
+          "starterCode": "schedule = (\"সকাল\", \"দুপুর\", \"বিকাল\")\n\nprint(schedule[0])\nprint(schedule[-1])\nprint(len(schedule))\n\nattendance = {\"রহিম\", \"মিনা\", \"রহিম\", \"করিম\", \"মিনা\"}\n\nprint(len(attendance))\nprint(\"সাদিয়া\" in attendance)\n\nattendance.add(\"সাদিয়া\")\nprint(\"সাদিয়া\" in attendance)",
+          "hints": [
+            "Tuple-এ index list-এর মতোই কাজ করে: প্রথমটি schedule[0], শেষটি schedule[-1]।",
+            "Set duplicate মান বাদ দেয়, তাই len(attendance) অনন্য নামের সংখ্যা দেয়।",
+            "যোগ করার পরে in আবার পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "সকাল ও বিকাল প্রিন্ট হয়েছে এবং len 3 দেখাচ্ছে",
+            "attendance-এর len 3 দেখাচ্ছে",
+            "যোগের আগে False ও পরে True দেখাচ্ছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · শিক্ষার্থী ফলাফল সংক্ষিপ্তসার",
+          "description": "students = [\"রহিম\", \"মিনা\", \"করিম\", \"সাদিয়া\"], scores = {\"রহিম\": 85, \"মিনা\": 72, \"করিম\": 90, \"সাদিয়া\": 58}, grade_limits = (80, 60, 40), subjects = {\"গণিত\", \"বিজ্ঞান\", \"ইংরেজি\", \"গণিত\"} দেওয়া আছে। (১) প্রত্যেক শিক্ষার্থীর নম্বর ও grade (80+ = A, 60+ = B, 40+ = C, নাহলে F) name: score (grade) আকারে প্রিন্ট করুন। (২) মোট নম্বর, শিক্ষার্থী সংখ্যা ও গড় (// দিয়ে পূর্ণসংখ্যা) বের করুন। (৩) loop দিয়ে সবচেয়ে বেশি নম্বর পাওয়া শিক্ষার্থীর নাম topper বের করুন। (৪) 60 বা বেশি পাওয়া শিক্ষার্থীদের নাম passed list-এ append করে প্রিন্ট করুন। (৫) subjects set-এর অনন্য সংখ্যা ও \"বিজ্ঞান\" আছে কিনা প্রিন্ট করুন।",
+          "difficulty": "advanced",
+          "starterCode": "students = [\"রহিম\", \"মিনা\", \"করিম\", \"সাদিয়া\"]\nscores = {\"রহিম\": 85, \"মিনা\": 72, \"করিম\": 90, \"সাদিয়া\": 58}\ngrade_limits = (80, 60, 40)\nsubjects = {\"গণিত\", \"বিজ্ঞান\", \"ইংরেজি\", \"গণিত\"}\n\ntotal = 0\npassed = []\ntopper = \"\"\ntop_score = -1\n\nfor name in students:\n    score = scores[name]\n    total += score\n\n    if score >= grade_limits[0]:\n        grade = \"A\"\n    elif score >= grade_limits[1]:\n        grade = \"B\"\n    elif score >= grade_limits[2]:\n        grade = \"C\"\n    else:\n        grade = \"F\"\n\n    print(name + \":\", score, \"(\" + grade + \")\")\n\n    if score > top_score:\n        top_score = score\n        topper = name\n\n    if score >= grade_limits[1]:\n        passed.append(name)\n\nprint(\"Total:\", total)\nprint(\"Count:\", len(students))\nprint(\"Average:\", total // len(students))\nprint(\"Topper:\", topper)\nprint(\"Passed:\", passed)\nprint(\"Subjects:\", len(subjects))\nprint(\"Has science:\", \"বিজ্ঞান\" in subjects)",
+          "hints": [
+            "প্রত্যেক শিক্ষার্থীর নম্বর scores[name] দিয়ে নিন, তারপর grade_limits tuple-এর সঙ্গে তুলনা করুন।",
+            "Topper বের করতে top_score শুরুতে -1 ধরুন; কোনো নম্বর তার চেয়ে বড় হলে top_score ও topper দুটোই বদলান।",
+            "Passed list-এ শুধু grade_limits[1] (60) বা তার বেশি পাওয়া নাম append করুন।",
+            "subjects set-এ duplicate \"গণিত\" একবারই থাকে, তাই len(subjects) অনন্য subject গণনা দেয়।",
+            "গড়ের জন্য total // len(students) ব্যবহার করুন — এটি পূর্ণসংখ্যা দেয়।"
+          ],
+          "checklist": [
+            "চারজন শিক্ষার্থীর নম্বর ও grade সঠিকভাবে প্রিন্ট হয়েছে (A, B, A, C)",
+            "Total: 305, Count: 4, Average: 76 দেখাচ্ছে",
+            "Topper: করিম দেখাচ্ছে",
+            "Passed: ['রহিম', 'মিনা', 'করিম'] দেখাচ্ছে",
+            "Subjects: 3 এবং Has science: True দেখাচ্ছে"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "অধ্যায় শেষ: এরপর কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আপনি Chapter 6 শেষ করলেন। এখন আপনি list, tuple, set ও dictionary তৈরি করতে, তাদের মান পড়তে ও বদলাতে, loop ও condition দিয়ে তাদের উপর কাজ করতে এবং পরিস্থিতি দেখে সঠিক collection বেছে নিতে পারেন।"
+        },
+        {
+          "type": "paragraph",
+          "text": "এই collection-গুলো সামনের অধ্যায়গুলোতে বারবার কাজে লাগবে — বিশেষ করে function, ফাইল ও প্রজেক্টের সময়। তাই প্রতিটি উদাহরণ নিজে টাইপ করে চালিয়ে এবং অনুশীলনগুলো নিজে সমাধান করে এগোনোই সবচেয়ে ভালো উপায়।"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "List — ordered, mutable; index ও slicing আছে; append(), insert(), remove(), pop() দিয়ে মান বদলানো যায়।",
+    "Tuple — ordered, immutable; index ও slicing কাজ করে কিন্তু মান বদলানো যায় না; দরকার হলে নতুন tuple বানাতে হয়।",
+    "Set — শুধু অনন্য মান রাখে; index নেই ও ক্রম নির্ভরযোগ্য নয়; add(), remove() ও in দিয়ে membership পরীক্ষা করা যায়।",
+    "Dictionary — {key: value} জোড়া রাখে; key দিয়ে value পড়া/বদলানো/যোগ করা যায়, del দিয়ে মোছা যায়, in শুধু key খোঁজে, items() দিয়ে key/value জোড়া পাওয়া যায়।",
+    "সঠিক collection নির্বাচন: ক্রম ও পরিবর্তন → list; স্থির মান → tuple; অনন্য মান ও membership → set; key/value সম্পর্ক → dictionary।",
+    "Collection-এর সাথে for loop ও if/elif/else মিলিয়ে হিসাব, গণনা ও খোঁজার কাজ সহজে করা যায়।"
+  ],
+  "tasks": [
+    "একটি ছোট সমস্যা নিয়ে ভাবুন কোন collection উপযুক্ত এবং কেন তা এক বাক্যে লিখুন",
+    "একটি list-এ slice, append(), remove() ও pop() ব্যবহার করে ফল মিলিয়ে দেখুন",
+    "একটি dictionary-তে loop ও condition চালিয়ে মোট ও গণনা বের করুন",
+    "চ্যালেঞ্জটি নিজে সমাধান করে প্রতিটি প্রিন্টের সাথে মিলিয়ে নিন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "কোন collection-টি key/value জোড়া রাখার জন্য সবচেয়ে উপযুক্ত?",
+      "options": [
+        "list",
+        "tuple",
+        "set",
+        "dictionary"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dictionary {key: value} আকারে জোড়া রাখে এবং key দিয়ে সংশ্লিষ্ট value পড়া যায়। List/tuple index দিয়ে মান রাখে, আর set শুধু অনন্য মান রাখে।"
+    },
+    {
+      "type": "quiz",
+      "question": "একটি ক্লাসের উপস্থিত শিক্ষার্থীদের নাম রাখতে হবে যেখানে একই নাম একাধিকবার এলেও শুধু একবারই থাকবে এবং নাম আছে কিনা দ্রুত জানতে হবে। কোন collection উপযুক্ত?",
+      "options": [
+        "list",
+        "set",
+        "dictionary",
+        "tuple"
+      ],
+      "correctIndex": 1,
+      "explanation": "Set duplicate মান রাখে না এবং in দিয়ে membership পরীক্ষা করা যায়। তাই অনন্য নাম রাখা ও আছে কিনা যাচাইয়ের জন্য set উপযুক্ত।"
+    },
+    {
+      "type": "quiz",
+      "question": "কোন পরিস্থিতিতে tuple ব্যবহার করা সবচেয়ে উপযুক্ত?",
+      "options": [
+        "যে তালিকায় নতুন মান যোগ হতে থাকবে",
+        "যে মানগুলো পরিবর্তন করা উচিত নয়",
+        "যেখানে duplicate মান বাদ দিতে হবে",
+        "যেখানে নাম দিয়ে মান খুঁজতে হবে"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tuple immutable — তৈরি হওয়ার পরে তার মান বদলানো যায় না। তাই যে মানগুলো স্থির থাকা উচিত, সেখানে tuple উপযুক্ত।"
+    },
+    {
+      "type": "quiz",
+      "question": "numbers = [10, 20, 30, 40, 50] থেকে numbers[1:4] কী দেবে?",
+      "options": [
+        "[10, 20, 30, 40]",
+        "[20, 30, 40]",
+        "[20, 30, 40, 50]",
+        "[30, 40, 50]"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slice-এ start index 1 অন্তর্ভুক্ত এবং stop index 4 বাদ পড়ে। তাই index 1, 2, 3-এর মান: [20, 30, 40]।"
+    }
+  ],
+  "status": "published"
+}

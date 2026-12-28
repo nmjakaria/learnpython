@@ -22,9 +22,10 @@ A Bengali-language, beginner-friendly Python learning platform built with Next.j
 | Chapter 8 — ফাংশন (Functions) (`functions/functions`) | ✅ Complete |
 | Chapter 9 — রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) (`recursion/recursion`) | ✅ Complete |
 | Chapter 10 — ফাইল ও ডেটা সংরক্ষণ (Files & Data Persistence) (`files/files`) | ✅ Complete |
-| Chapter 11+ | ⛔ Not yet implemented |
+| Chapter 11 — ত্রুটি ও ডিবাগিং (Errors & Debugging) (`debugging/debugging`) | ✅ Complete |
+| Chapter 12+ | ⛔ Not yet implemented |
 
-**Current learning content:** 10 completed chapters, 46 published lessons, 166 exercises (including challenges), 183 quizzes with explanations, and 253 Python code blocks (225 runnable examples verified by output + 28 static error/behavior demonstrations, plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure. Curriculum hierarchy has been corrected so Chapters 2–10 are separate pedagogical modules (one module per chapter) while preserving Chapter 1–9 lesson content and backward-compatible old deep-link redirects.
+**Current learning content:** 11 completed chapters, 51 published lessons, 186 exercises (including challenges), 203 quizzes with explanations, and 285 Python code blocks (249 runnable examples verified by output + 36 static error/behavior demonstrations, plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure. Curriculum hierarchy has been corrected so Chapters 2–11 are separate pedagogical modules (one module per chapter) while preserving Chapter 1–10 lesson content and backward-compatible old deep-link redirects.
 
 Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, remaining chapters, and the final capstone project are **not implemented yet**.
 
@@ -42,6 +43,7 @@ Planned platform features such as interactive Python execution, auto-grading, ri
 | অধ্যায় ৮ · ফাংশন (Functions) | মডিউল ৮ · ফাংশন (Functions) | 5 | Function definition vs call, parameters & arguments, positional and default parameters, `return` vs `print()`, early return, local scope, avoiding global reliance and clean function design, integrated practice | ✅ Published |
 | অধ্যায় ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) | মডিউল ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) | 5 | Recursion basics (base case & recursive case), call stack & recursion tracing, recursive thinking, common recursion mistakes, recursion vs iteration and gentle memoization, integrated practice with nested folder-tree report | ✅ Published |
 | অধ্যায় ১০ · ফাইল ও ডেটা সংরক্ষণ (Files & Data Persistence) | মডিউল ১০ · ফাইল ও এরর (Files & Errors) | 5 | `with open()`, read/write/append, line processing, CSV-like parsing, JSON save/load (`json.dump`/`json.load`), missing file handling with `FileNotFoundError` default, integrated Student Records persistence challenge | ✅ Published |
+| অধ্যায় ১১ · ত্রুটি ও ডিবাগিং (Errors & Debugging) | মডিউল ১১ · ত্রুটি ও ডিবাগিং (Errors & Debugging) | 5 | Traceback পড়া, common runtime errors (`NameError`, `TypeError`, `ValueError`, `IndexError`, `KeyError`, `FileNotFoundError`, `ZeroDivisionError`), `try/except`, নিরাপদ input validation, debugging অভ্যাস, নিরাপদ Student Records challenge | ✅ Published |
 
 ## What the platform includes today
 

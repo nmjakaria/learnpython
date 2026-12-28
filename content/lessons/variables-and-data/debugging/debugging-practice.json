@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "slug": "debugging-practice",
+  "title": "পাঠ ৫ · Debugging অভ্যাস ও একীভূত অনুশীলন",
+  "subtitle": "ছোট ধাপে পরীক্ষা, print দিয়ে state দেখা, error থেকে শেখা, এবং নিরাপদ Student Records প্রোগ্রাম",
+  "estimatedMinutes": 34,
+  "prerequisites": [
+    "পাঠ ৪ · Defensive Input ও Validation",
+    "পাঠ ৩ · try/except দিয়ে Error সামলানো",
+    "পাঠ ৫ · Missing File, সাধারণ ভুল ও একীভূত অনুশীলন"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Debugging মানে শুধু error ঠিক করা নয়; এটি একটি চিন্তার পদ্ধতি। কোথায় সমস্যা শুরু হলো, কোন মান অপ্রত্যাশিত, কোন assumption ভুল ছিল — এগুলো ছোট ছোট পরীক্ষার মাধ্যমে বের করা যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই শেষ পাঠে আমরা practical debugging অভ্যাস শিখব: ছোট input দিয়ে পরীক্ষা, print দিয়ে মাঝের state দেখা, traceback পড়া, এবং validation যোগ করা। শেষে একটি একীভূত Student Records challenge থাকবে যেখানে file, JSON, exception handling এবং validation একসাথে লাগবে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "ভালো debugging-এর নিয়ম: সমস্যাটি ছোট করুন, একবারে এক জিনিস পরীক্ষা করুন, actual output দেখুন, তারপর fix করুন। অনুমান নয়, প্রমাণ দেখুন।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই পাঠে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Debugging-এর একটি সহজ কাজের ধারা অনুসরণ করতে।",
+            "print দিয়ে intermediate state পরীক্ষা করতে।",
+            "ছোট test case দিয়ে function যাচাই করতে।",
+            "file + JSON + validation মিলিয়ে ছোট নিরাপদ flow বানাতে।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debugging-habits",
+      "title": "Debugging-এর সহজ অভ্যাস",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "বড় প্রোগ্রামে bug খুঁজতে হলে প্রথমে সমস্যাটাকে ছোট করতে হয়। কোন function ভুল করছে? কোন input দিলে ভুল হচ্ছে? কোন line-এর পরে মান অপ্রত্যাশিত হয়ে যাচ্ছে?"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "error নাম ও traceback পড়ুন।",
+            "সবচেয়ে ছোট input দিয়ে সমস্যা পুনরায় তৈরি করুন।",
+            "মাঝের variable print করে দেখুন।",
+            "একবারে একটি পরিবর্তন করুন।",
+            "fix করার পরে আবার আগের problematic case চালান।"
+          ]
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ১১.৩ · Debugging loop",
+          "content": "সমস্যা দেখুন\n   │\n   v\nছোট উদাহরণ বানান\n   │\n   v\nকারণ অনুমান করুন\n   │\n   v\nএকটি পরিবর্তন করুন\n   │\n   v\nআবার পরীক্ষা করুন ──→ ঠিক হলে শেষ\n   │\n   └── না হলে আবার কারণ দেখুন"
+        }
+      ]
+    },
+    {
+      "id": "print-debugging",
+      "title": "Print Debugging ও State দেখা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "সবচেয়ে সহজ debugging কৌশলগুলোর একটি হলো মাঝপথে মান print করা। এতে বোঝা যায় variable-এ আসলে কী আছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "print_debug.py",
+          "code": "values = [\"10\", \"20\", \"30\"]\ntotal = 0\n\nfor text in values:\n    number = int(text)\n    total += number\n    print(\"এখন total:\", total)\n\nprint(\"চূড়ান্ত:\", total)",
+          "expectedOutput": "এখন total: 10\nএখন total: 30\nএখন total: 60\nচূড়ান্ত: 60",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে loop-এর ভেতরে total প্রিন্ট করে দেখা গেছে প্রতিটি ধাপে মান কীভাবে বদলাচ্ছে। সমস্যা সমাধানের সময় এই ধরনের intermediate output খুব কাজে লাগে। পরে এগুলো সরিয়ে বা কমিয়ে ফেলা যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "bug_fix_example.py",
+          "code": "def average(values):\n    if len(values) == 0:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([10, 20, 30]))\nprint(average([]))",
+          "expectedOutput": "20.0\n0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "খালি list হলে sum(values)/len(values) ZeroDivisionError দিত। এখানে guard যোগ করে bug fix করা হয়েছে। ছোট test case দিয়ে দুই অবস্থাই পরীক্ষা করা হলো।"
+        },
+        {
+          "type": "quiz",
+          "question": "Print debugging-এর সুবিধা কী?",
+          "options": [
+            "মাঝের ধাপে variable-এর আসল মান দেখা যায়",
+            "সব error নিজে ঠিক হয়ে যায়",
+            "কোড ছোট হয়ে যায়",
+            "loop বন্ধ হয়ে যায়"
+          ],
+          "correctIndex": 0,
+          "explanation": "মাঝপথে print করলে বোঝা যায় কোন ধাপে কোন variable-এর মান কী ছিল, যা bug খুঁজতে সাহায্য করে।"
+        }
+      ]
+    },
+    {
+      "id": "safe-json-flow",
+      "title": "নিরাপদ File/JSON Flow",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chapter 10-এ আমরা missing file handling দেখেছি। এখন সেটার সাথে validation মিলিয়ে একটু নিরাপদ flow বানাই।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "safe_json_flow.py",
+          "code": "import json\n\ndef load_scores(filename):\n    try:\n        with open(filename, \"r\", encoding=\"utf-8\") as file:\n            data = json.load(file)\n    except FileNotFoundError:\n        return []\n    if not isinstance(data, list):\n        return []\n    return data\n\nscores = load_scores(\"scores.json\")\nprint(scores)",
+          "expectedOutput": "[]",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে missing file হলে খালি list ফেরত দেওয়া হয়েছে। data list না হলেও খালি list দেওয়া হয়েছে। এটি ছোট কিন্তু দরকারী defensive check।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "validate_and_save.py",
+          "code": "import json\n\ndef add_score(scores, text):\n    try:\n        score = int(text)\n    except ValueError:\n        return False\n    if score < 0 or score > 100:\n        return False\n    scores.append(score)\n    return True\n\nscores = []\nprint(add_score(scores, \"80\"))\nprint(add_score(scores, \"abc\"))\nprint(add_score(scores, \"150\"))\nprint(scores)",
+          "expectedOutput": "True\nFalse\nFalse\n[80]",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে রূপান্তর এবং range validation আলাদা ধাপে আছে। valid score হলে list-এ যোগ হয়েছে, invalid হলে False ফেরত এসেছে।"
+        }
+      ]
+    },
+    {
+      "id": "integrated-challenge",
+      "title": "একীভূত চ্যালেঞ্জ: নিরাপদ Student Records",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন Chapter 10-এর Student Records ধারণাকে একটু নিরাপদ করি। missing file হলে default নেব, score validate করব, তারপর summary বানাব।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "student_records_safe.py",
+          "code": "import json\n\ndef load_students(filename):\n    try:\n        with open(filename, \"r\", encoding=\"utf-8\") as file:\n            data = json.load(file)\n    except FileNotFoundError:\n        return []\n    if not isinstance(data, list):\n        return []\n    return data\n\ndef add_student(students, name, score_text):\n    if name.strip() == \"\":\n        return \"নাম খালি\"\n    try:\n        score = int(score_text)\n    except ValueError:\n        return \"সংখ্যা নয়\"\n    if score < 0 or score > 100:\n        return \"range ভুল\"\n    students.append({\"name\": name.strip(), \"score\": score})\n    return \"ok\"\n\nstudents = load_students(\"students.json\")\nprint(add_student(students, \"নাদিয়া\", \"87\"))\nprint(add_student(students, \"\", \"90\"))\nprint(add_student(students, \"করিম\", \"abc\"))\nprint(add_student(students, \"রহিম\", \"91\"))\n\nwith open(\"students.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(students, file, ensure_ascii=False)\n\nwith open(\"students.json\", \"r\", encoding=\"utf-8\") as file:\n    saved = json.load(file)\n\ntotal = 0\nfor student in saved:\n    total += student[\"score\"]\n\naverage = total / len(saved)\nprint(\"মোট:\", len(saved))\nprint(\"গড়:\", average)",
+          "expectedOutput": "ok\nনাম খালি\nসংখ্যা নয়\nok\nমোট: 2\nগড়: 89.0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এই সমাধানে তিনটি স্তর আছে: file load নিরাপদ করা, input validate করা, এবং শেষে valid data সংরক্ষণ ও summary বের করা। এভাবেই ছোট প্রোগ্রামকে ধীরে ধীরে robust করা যায়।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "error দেখেই random পরিবর্তন করা: আগে কারণ বুঝুন।",
+            "একসাথে অনেক কিছু বদলানো: ছোট পরিবর্তন সহজে যাচাই করা যায়।",
+            "শুধু happy path পরীক্ষা করা: খালি input, ভুল input, missing file-ও পরীক্ষা করুন।",
+            "সব exception গোপন করা: নির্দিষ্ট সমস্যা ধরুন।",
+            "fix করার পর আবার পরীক্ষা না করা।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · খালি list guard",
+          "description": "average function বানান যা খালি list হলে 0 দেয়।",
+          "difficulty": "basic",
+          "starterCode": "def average(values):\n    if len(values) == 0:\n        return 0\n    return sum(values) / len(values)\n\nprint(average([10, 20, 30]))\nprint(average([]))",
+          "hints": [
+            "আগে len(values) == 0 পরীক্ষা করুন।",
+            "খালি হলে 0 ফেরত দিন।"
+          ],
+          "checklist": [
+            "20.0 প্রিন্ট হয়েছে",
+            "0 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · নিরাপদ score যোগ",
+          "description": "add_score function বানান যা ভুল বা range-বাইরের score নেবে না।",
+          "difficulty": "basic",
+          "starterCode": "def add_score(scores, text):\n    try:\n        score = int(text)\n    except ValueError:\n        return False\n    if score < 0 or score > 100:\n        return False\n    scores.append(score)\n    return True\n\nscores = []\nprint(add_score(scores, \"70\"))\nprint(add_score(scores, \"abc\"))\nprint(scores)",
+          "hints": [
+            "ValueError ধরুন।",
+            "0-100 range পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "True এবং False দেখাচ্ছে",
+            "scores তালিকায় শুধু 70 আছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · নিরাপদ JSON load",
+          "description": "missing file হলে খালি list ফেরত দেওয়া load_scores function বানান।",
+          "difficulty": "intermediate",
+          "starterCode": "import json\n\ndef load_scores(filename):\n    try:\n        with open(filename, \"r\", encoding=\"utf-8\") as file:\n            data = json.load(file)\n    except FileNotFoundError:\n        return []\n    if not isinstance(data, list):\n        return []\n    return data\n\nprint(load_scores(\"scores.json\"))",
+          "hints": [
+            "FileNotFoundError ধরুন।",
+            "data list কিনা যাচাই করুন।"
+          ],
+          "checklist": [
+            "[] প্রিন্ট হয়েছে",
+            "প্রোগ্রাম crash করেনি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · নিরাপদ Student record",
+          "description": "নাম ও score validate করে valid record list-এ যোগ করুন।",
+          "difficulty": "advanced",
+          "starterCode": "def add_student(students, name, score_text):\n    if name.strip() == \"\":\n        return \"নাম খালি\"\n    try:\n        score = int(score_text)\n    except ValueError:\n        return \"সংখ্যা নয়\"\n    if score < 0 or score > 100:\n        return \"range ভুল\"\n    students.append({\"name\": name.strip(), \"score\": score})\n    return \"ok\"\n\nstudents = []\nprint(add_student(students, \"নাদিয়া\", \"88\"))\nprint(add_student(students, \"করিম\", \"200\"))\nprint(students)",
+          "hints": [
+            "name.strip() খালি কিনা দেখুন।",
+            "score রূপান্তর ও range আলাদা করে যাচাই করুন।"
+          ],
+          "checklist": [
+            "ok এবং range ভুল দেখাচ্ছে",
+            "valid record list-এ যোগ হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Debugging একটি ধাপে ধাপে সমস্যা খোঁজার প্রক্রিয়া।",
+    "Traceback, ছোট test case, এবং intermediate print debugging-এ সাহায্য করে।",
+    "Guard condition এবং validation অনেক সাধারণ runtime error আগেই আটকায়।",
+    "try/except নির্দিষ্ট error সামলাতে ব্যবহার করুন, সবকিছু লুকাতে নয়।",
+    "file, JSON, validation, এবং exception handling মিলিয়ে ছোট প্রোগ্রামকে robust করা যায়।"
+  ],
+  "tasks": [
+    "একটি function-এ খালি input guard যোগ করুন",
+    "ভুল score input reject করুন",
+    "missing JSON file safe ভাবে load করুন",
+    "ছোট test case দিয়ে একটি bug fix যাচাই করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "Debugging-এর ভালো প্রথম ধাপ কোনটি?",
+      "options": [
+        "error বার্তা/সমস্যা ছোট করে বোঝা",
+        "randomভাবে অনেক কোড মুছে ফেলা",
+        "সব try/except দিয়ে ঢেকে দেওয়া",
+        "প্রোগ্রাম আর না চালানো"
+      ],
+      "correctIndex": 0,
+      "explanation": "সমস্যা ছোট করে বুঝলে কারণ খোঁজা সহজ হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "খালি list-এর average বের করার সময় কোনটি নিরাপদ?",
+      "options": [
+        "আগে length 0 কিনা দেখা",
+        "সবসময় ভাগ করা",
+        "list মুছে ফেলা",
+        "শুধু print করা"
+      ],
+      "correctIndex": 0,
+      "explanation": "খালি list-এ len(values) 0 হলে ভাগ করলে ZeroDivisionError হতে পারে।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিরাপদ JSON load flow-তে কোনটি যুক্তিসঙ্গত?",
+      "options": [
+        "missing file হলে default দেওয়া",
+        "সবসময় crash করা",
+        "file না পড়েই guess করা",
+        "error নাম না দেখা"
+      ],
+      "correctIndex": 0,
+      "explanation": "missing file সাধারণ পরিস্থিতি হতে পারে; তাই default মান দিয়ে প্রোগ্রাম চালিয়ে নেওয়া যেতে পারে।"
+    }
+  ],
+  "status": "published"
+}

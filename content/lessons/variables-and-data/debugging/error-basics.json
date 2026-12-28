@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "slug": "error-basics",
+  "title": "পাঠ ১ · Error, Bug ও Traceback পড়া",
+  "subtitle": "প্রোগ্রাম কেন থামে, traceback কীভাবে পড়তে হয়, এবং ভুল বার্তা থেকে সমস্যা খোঁজার প্রথম ধাপ",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ৩ · Return Value",
+    "পাঠ ৪ · JSON দিয়ে Structure সংরক্ষণ",
+    "পাঠ ৫ · Missing File, সাধারণ ভুল ও একীভূত অনুশীলন"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "প্রোগ্রাম লিখলে ভুল হবেই — এটা স্বাভাবিক। গুরুত্বপূর্ণ বিষয় হলো ভুল হলে ঘাবড়ে না গিয়ে Python যে বার্তা দেয় তা পড়ে বোঝা। Python সাধারণত থেমে যায় না চুপচাপ; সে বলে কোথায় সমস্যা হয়েছে, কোন ধরনের সমস্যা, এবং কোন line-এ গিয়ে আটকে গেছে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা bug ও error-এর ধারণা, traceback কীভাবে পড়তে হয়, এবং runtime error মানে কী তা শিখব। তারপর NameError, TypeError ও ZeroDivisionError-এর মতো সাধারণ runtime error দেখে বুঝব Python কী বলতে চাইছে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Traceback পড়ার সময় শেষের line-টি প্রথমে দেখুন: সেখানে error-এর নাম ও বার্তা থাকে। তারপর তার উপরের অংশে কোন file-এর কোন line-এ সমস্যা হয়েছে তা দেখুন।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই পাঠে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Bug, error ও exception শব্দগুলোর সাধারণ অর্থ বুঝতে।",
+            "Traceback-এর মূল অংশগুলো চিনতে।",
+            "Runtime error কী এবং এটি কখন ঘটে তা বোঝতে।",
+            "NameError, TypeError, ZeroDivisionError-এর সাধারণ কারণ চিনতে।",
+            "ভুল বার্তা দেখে সমস্যার জায়গা খুঁজে নেওয়ার অভ্যাস তৈরি করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি error উদাহরণে পুরো traceback মুখস্থ করার দরকার নেই। শুধু তিনটি জিনিস খুঁজুন: error-এর নাম, error-এর বার্তা, এবং কোন line-এ সমস্যা হয়েছে।"
+        }
+      ]
+    },
+    {
+      "id": "bug-and-error",
+      "title": "Bug ও Error কী?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Bug মানে প্রোগ্রামের logic বা কোডে ভুল। Error বা exception মানে প্রোগ্রাম চলার সময় Python এমন একটি সমস্যায় পড়ল যে সে স্বাভাবিকভাবে এগোতে পারল না। কখনো bug-এর কারণে ভুল output আসে, আবার কখনো error হয়ে প্রোগ্রাম থেমে যায়।"
+        },
+        {
+          "type": "paragraph",
+          "text": "সব ভুল একরকম নয়। কিছু ভুল কোড লেখার সময়ই ধরা পড়ে (যেমন SyntaxError), আবার কিছু ভুল প্রোগ্রাম চালানোর পরে নির্দিষ্ট line-এ গিয়ে ঘটে। এই দ্বিতীয় ধরনকে সাধারণভাবে runtime error বলা যায়।"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "ভুল output: প্রোগ্রাম চলে, কিন্তু ফল ঠিক নয় — এটি logic bug হতে পারে।",
+            "Runtime error: প্রোগ্রাম চলার সময় থেমে যায় এবং traceback দেখায়।",
+            "Error message: Python যে ব্যাখ্যা দেয়, সেটিই সমাধানের প্রথম সূত্র।"
+          ]
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ১১.১ · Bug থেকে সমাধানের সহজ পথ",
+          "content": "কোড চালালাম\n    │\n    ├── সঠিক output এলো → ভালো\n    │\n    └── সমস্যা হলো\n          ├── ভুল output → logic পরীক্ষা করুন\n          └── traceback/error → error নাম, বার্তা, line দেখুন"
+        }
+      ]
+    },
+    {
+      "id": "traceback-reading",
+      "title": "Traceback কীভাবে পড়বেন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Traceback হলো Python-এর দেওয়া একটি রিপোর্ট। এতে দেখায় error ঘটার আগে প্রোগ্রাম কোন কোন call/line দিয়ে গেছে এবং শেষে কোন error হয়েছে। নতুনদের জন্য traceback লম্বা মনে হতে পারে, কিন্তু শুরুতে শেষের দিকে তাকালেই অনেক তথ্য পাওয়া যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "name_error_demo.py",
+          "code": "print(\"শুরু\")\nprint(message)\nprint(\"শেষ\")",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "এই কোডে message নামের কোনো variable আগে বানানো হয়নি। তাই Python দ্বিতীয় line-এ গিয়ে NameError দেয়। শেষের দিকে দেখলে error নাম NameError এবং বার্তা বোঝায় message নামটি চেনা নয়। প্রথম print() চালু হলেও error-এর পরে শেষ print() আর চলে না।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Error-এর পরে কী হয়?",
+          "text": "যখন কোনো line-এ unhandled error হয়, সেই জায়গায় প্রোগ্রাম থেমে যায়। তার পরের line আর execute হয় না, যদি না আমরা error সামলাই।"
+        },
+        {
+          "type": "trace",
+          "title": "Traceback পড়ার তিনটি ধাপ",
+          "columns": [
+            "ধাপ",
+            "কী দেখবেন",
+            "এই উদাহরণে"
+          ],
+          "rows": [
+            [
+              "১",
+              "শেষ line-এর error নাম",
+              "NameError"
+            ],
+            [
+              "২",
+              "error বার্তা",
+              "name 'message' is not defined"
+            ],
+            [
+              "৩",
+              "উপরের line তথ্য",
+              "problematic line: print(message)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-runtime-errors",
+      "title": "কিছু সাধারণ Runtime Error",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Runtime error মানে প্রোগ্রাম চলার সময় error হয়েছে। error-এর নাম দেখে বোঝা যায় সমস্যার ধরন কী। নিচে কয়েকটি খুব সাধারণ runtime error দেখানো হলো।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "type_error_demo.py",
+          "code": "age = 20\ntext = \"বয়স: \" + age\nprint(text)",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে string-এর সাথে int সরাসরি যোগ করা হয়েছে। Python বোঝে না কীভাবে একটি string এবং একটি int কে + দিয়ে জোড়া দেবে। তাই TypeError হয়। সমাধান হতে পারে age-কে str(age) করা, বা f-string ব্যবহার করা।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "zero_division_demo.py",
+          "code": "total = 100\ncount = 0\nresult = total / count\nprint(result)",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "কোনো সংখ্যাকে 0 দিয়ে ভাগ করা যায় না। তাই Python ZeroDivisionError দেয়। ভাগ করার আগে denominator 0 কিনা দেখা নিরাপদ অভ্যাস।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "value_error_demo.py",
+          "code": "number = int(\"hello\")\nprint(number)",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "int() একটি string-কে সংখ্যায় বদলাতে পারে যদি string-টা সত্যিই সংখ্যা হয়, যেমন \"42\"। কিন্তু \"hello\" থেকে সংখ্যা বানানো যায় না, তাই ValueError হয়।"
+        },
+        {
+          "type": "quiz",
+          "question": "int(\"hello\") চালালে কোন ধরনের error হওয়ার সম্ভাবনা বেশি?",
+          "options": [
+            "ValueError",
+            "IndexError",
+            "NameError",
+            "কোনো error হবে না"
+          ],
+          "correctIndex": 0,
+          "explanation": "ValueError তখন হয় যখন function-এর argument-এর type ঠিক আছে, কিন্তু মানটি ওই কাজের জন্য উপযুক্ত নয়। \"hello\" string হলেও সেটি integer মান নয়।"
+        }
+      ]
+    },
+    {
+      "id": "fix-by-reading",
+      "title": "Error Message থেকে Fix করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Error দেখলে প্রথম কাজ panic নয়, পড়া। error নাম বলবে সমস্যার ধরন, আর বার্তা বলবে কী ভুল হয়েছে। তারপর সংশ্লিষ্ট line-এ গিয়ে variable, type, value বা logic পরীক্ষা করুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fix_type_error.py",
+          "code": "age = 20\ntext = \"বয়স: \" + str(age)\nprint(text)",
+          "expectedOutput": "বয়স: 20",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "আগের TypeError উদাহরণে আমরা age-কে str(age) করে string বানিয়েছি। এখন string + string যোগ করা যাচ্ছে, তাই প্রোগ্রাম ঠিকভাবে চলে। এটিই ছোট debugging: error পড়ো, কারণ বোঝো, ঠিক করো, আবার চালাও।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fix_value_error.py",
+          "code": "value = \"42\"\nnumber = int(value)\nprint(number + 8)",
+          "expectedOutput": "50",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে string-এর ভেতরে সংখ্যা আছে, তাই int() সফল হয়েছে। যদি user input বা file থেকে data আসে, তাহলে সব সময় মানটি সংখ্যা কিনা ভাবতে হবে। এই বিষয়টি পরে defensive input validation-এ আরও দেখব।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Debugging-এর ছোট চক্র",
+          "text": "চালাও → error/output দেখো → কারণ খোঁজো → এক জায়গায় ঠিক করো → আবার চালাও। একসাথে অনেক কিছু বদলালে কোন পরিবর্তন কাজ করল বোঝা কঠিন হয়।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "Error পড়ার সময় সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "পুরো traceback না দেখে ঘাবড়ে যাওয়া: শেষের error নাম ও বার্তা সবচেয়ে দরকারি clues।",
+            "শুধু প্রথম line দেখা: traceback-এর শেষের অংশে আসল error type থাকে।",
+            "error নাম না পড়া: NameError, TypeError, ValueError আলাদা সমস্যা বোঝায়।",
+            "একসাথে অনেক line বদলানো: ছোট পরিবর্তন করে আবার চালালে কারণ ধরতে সহজ হয়।",
+            "error message-কে শত্রু ভাবা: এটি আসলে Python-এর সাহায্যকারী বার্তা।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · NameError ঠিক করা",
+          "description": "নিচের মতো পরিস্থিতি ভাবুন: একটি variable বানানোর আগে print করলে NameError হয়। city নামের variable-এ নিজের শহরের নাম রেখে সেটি প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "city = \"Dhaka\"\nprint(city)",
+          "hints": [
+            "variable আগে বানান, তারপর print করুন।",
+            "variable নামের বানান ঠিক রাখুন।"
+          ],
+          "checklist": [
+            "NameError হয়নি",
+            "শহরের নাম প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · TypeError ঠিক করা",
+          "description": "একটি সংখ্যাকে string-এর সাথে সরাসরি যোগ না করে f-string বা str() ব্যবহার করে বার্তা প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "score = 85\nprint(\"Score: \" + str(score))",
+          "hints": [
+            "int-কে সরাসরি string-এর সাথে + করা যাবে না।",
+            "str(score) বা f-string ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "TypeError হয়নি",
+            "Score: 85 বা সমতুল্য বার্তা প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · ZeroDivisionError এড়ানো",
+          "description": "total 120 এবং count 0 হলে ভাগ করার আগে count 0 কিনা পরীক্ষা করুন। 0 হলে একটি বার্তা দেখান।",
+          "difficulty": "intermediate",
+          "starterCode": "total = 120\ncount = 0\n\nif count == 0:\n    print(\"ভাগ করা যাবে না\")\nelse:\n    print(total / count)",
+          "hints": [
+            "count == 0 শর্ত আগে পরীক্ষা করুন।",
+            "শুধু safe হলে ভাগ করুন।"
+          ],
+          "checklist": [
+            "ZeroDivisionError হয়নি",
+            "ভাগ করা যাবে না প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · ValueError বোঝা",
+          "description": "\"120\" string-কে int-এ রূপান্তর করে 30 যোগ করুন। সংখ্যায় রূপান্তরযোগ্য string ব্যবহার করুন যাতে ValueError না হয়।",
+          "difficulty": "intermediate",
+          "starterCode": "value = \"120\"\nnumber = int(value)\nprint(number + 30)",
+          "hints": [
+            "সংখ্যা আছে এমন string int()-এ রূপান্তর করা যায়।",
+            "সংখ্যা নয় এমন string int()-এ দিলে ValueError হয়।"
+          ],
+          "checklist": [
+            "150 প্রিন্ট হয়েছে",
+            "ValueError হয়নি"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Bug মানে কোড বা logic-এর ভুল; runtime error মানে চলার সময় প্রোগ্রাম একটি সমস্যায় থেমে গেছে।",
+    "Traceback পড়ার শুরুটা সহজ: শেষের error নাম ও বার্তা দেখুন, তারপর কোন line-এ সমস্যা হয়েছে দেখুন।",
+    "NameError সাধারণত না থাকা নাম/variable ব্যবহার করলে হয়।",
+    "TypeError ভুল type নিয়ে কাজ করলে হয়, যেমন string + int।",
+    "ValueError type ঠিক থাকলেও মান অনুপযুক্ত হলে হয়, যেমন int(\"hello\")।",
+    "Error message সমাধানের সূত্র; ছোট পরিবর্তন করে বারবার চালানো ভালো debugging অভ্যাস।"
+  ],
+  "tasks": [
+    "একটি NameError ইচ্ছাকৃতভাবে তৈরি করে traceback পড়ুন",
+    "একটি TypeError fix করে আবার চালান",
+    "ZeroDivisionError এড়াতে if শর্ত ব্যবহার করুন",
+    "int() দিয়ে কোন string convertible আর কোনটি নয় পরীক্ষা করুন",
+    "ভুল হলে শেষ line-এর error নাম পড়ার অভ্যাস করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "Traceback পড়ার সময় প্রথমে কোনটি দেখা সবচেয়ে সাহায্য করে?",
+      "options": [
+        "শেষের error নাম ও বার্তা",
+        "ফাইলের প্রথম line",
+        "কম্পিউটারের নাম",
+        "সব print বন্ধ করা"
+      ],
+      "correctIndex": 0,
+      "explanation": "শেষের error নাম ও বার্তা দ্রুত বলে দেয় কী ধরনের সমস্যা হয়েছে। তারপর উপরের অংশ থেকে line নম্বর দেখা যায়।"
+    },
+    {
+      "type": "quiz",
+      "question": "কোন পরিস্থিতিতে NameError হওয়ার সম্ভাবনা বেশি?",
+      "options": [
+        "সংজ্ঞায়িত না করা variable ব্যবহার করলে",
+        "0 দিয়ে ভাগ করলে",
+        "ভুল index ব্যবহার করলে",
+        "JSON file ভাঙা হলে"
+      ],
+      "correctIndex": 0,
+      "explanation": "NameError মানে Python ওই নামটি চেনে না — সাধারণত variable বানানো হয়নি বা নামের বানান ভুল।"
+    },
+    {
+      "type": "quiz",
+      "question": "int(\"hello\") থেকে কোন error হয়?",
+      "options": [
+        "ValueError",
+        "FileNotFoundError",
+        "IndentationError",
+        "KeyError"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"hello\" কে integer মানে রূপান্তর করা যায় না, তাই ValueError হয়।"
+    }
+  ],
+  "status": "published"
+}

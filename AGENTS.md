@@ -48,7 +48,7 @@ These are the standing instructions for every AI agent working in this repositor
 - **Phase 0 — Source Analysis:** completed
 - **Phase 1 — Foundation Architecture:** completed
 - **Phase 2 — First Complete Chapter:** completed (`foundation/getting-started`, reference implementation)
-- **Phase 3 — Curriculum Expansion:** **in progress** (Chapters 2–10 completed: Ch2 `variables-and-data/variables`, Ch3 `operators/operators`, Ch4 `conditions/conditions`, Ch5 `loops/loops`, Ch6 `collections/collections`, Ch7 `strings/strings`, Ch8 `functions/functions`, Ch9 `recursion/recursion`, Ch10 `files/files`; Chapter 11+ not started). Curriculum hierarchy was restructured into separate modules per chapter (backward-compatible redirects added for old deep links); Chapter 1–9 lesson content unchanged.
+- **Phase 3 — Curriculum Expansion:** **in progress** (Chapters 2–11 completed: Ch2 `variables-and-data/variables`, Ch3 `operators/operators`, Ch4 `conditions/conditions`, Ch5 `loops/loops`, Ch6 `collections/collections`, Ch7 `strings/strings`, Ch8 `functions/functions`, Ch9 `recursion/recursion`, Ch10 `files/files`, Ch11 `debugging/debugging`; Chapter 12+ not started). Curriculum hierarchy was restructured into separate modules per chapter (backward-compatible redirects added for old deep links); Chapter 1–10 lesson content unchanged.
 - Phases 4–8: not started
 
 **STOP RULE:** The agent MUST stop at every phase/chapter boundary and wait for explicit approval from the project owner before starting the next phase or next chapter. Do not infer approval from a general request to "continue", and never start the next chapter automatically.
@@ -60,7 +60,7 @@ These are the standing instructions for every AI agent working in this repositor
 | 0 | Source Analysis | ✅ Completed | Source PDF structure analyzed; pedagogical decisions recorded in `docs/source-analysis.md` and `docs/decisions.md` |
 | 1 | Foundation Architecture | ✅ Completed | Structured content system, typed schema, manifest, loaders, generic routes, reusable components, navigation, progress foundation, styling; lint/typecheck/build pass |
 | 2 | First Complete Chapter | ✅ Completed | `foundation/getting-started` has 3 real published lessons, 6 exercises, 12 quizzes, verified Python examples; no placeholder text in that chapter |
-| 3 | Curriculum Expansion | 🚧 In progress | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on (Chapters 2–10 completed; Chapter 11+ pending approval) |
+| 3 | Curriculum Expansion | 🚧 In progress | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on (Chapters 2–11 completed; Chapter 12+ pending approval) |
 | 4 | Interactive Python Runtime | ⛔ Not started | Safe client-side Python execution wired into `CodeBlock.runnerSlot` |
 | 5 | Practice / Quiz / Progress | ⛔ Not started | Auto-grading, challenge evaluation, full progress dashboard, notes, saved snippets |
 | 6 | Projects | ⛔ Not started | Guided projects culminating in the Student Management System |

@@ -45,6 +45,12 @@ import writingAndAppendingLesson from "@/content/lessons/variables-and-data/file
 import readingAndParsingLesson from "@/content/lessons/variables-and-data/files/reading-and-parsing.json";
 import jsonPersistenceLesson from "@/content/lessons/variables-and-data/files/json-persistence.json";
 import filesPracticeLesson from "@/content/lessons/variables-and-data/files/files-practice.json";
+
+import errorBasicsLesson from "@/content/lessons/variables-and-data/debugging/error-basics.json";
+import commonRuntimeErrorsLesson from "@/content/lessons/variables-and-data/debugging/common-runtime-errors.json";
+import tryExceptLesson from "@/content/lessons/variables-and-data/debugging/try-except.json";
+import defensiveInputValidationLesson from "@/content/lessons/variables-and-data/debugging/defensive-input-validation.json";
+import debuggingPracticeLesson from "@/content/lessons/variables-and-data/debugging/debugging-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -159,6 +165,16 @@ const LESSONS: Record<string, LessonDocument> = {
     jsonPersistenceLesson as LessonDocument,
   "files/files/files-practice":
     filesPracticeLesson as LessonDocument,
+  "debugging/debugging/error-basics":
+    errorBasicsLesson as LessonDocument,
+  "debugging/debugging/common-runtime-errors":
+    commonRuntimeErrorsLesson as LessonDocument,
+  "debugging/debugging/try-except":
+    tryExceptLesson as LessonDocument,
+  "debugging/debugging/defensive-input-validation":
+    defensiveInputValidationLesson as LessonDocument,
+  "debugging/debugging/debugging-practice":
+    debuggingPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

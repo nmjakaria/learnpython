@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "slug": "try-except",
+  "title": "পাঠ ৩ · try/except দিয়ে Error সামলানো",
+  "subtitle": "প্রোগ্রাম থামিয়ে না দিয়ে নিরাপদভাবে error ধরার মৌলিক কৌশল",
+  "estimatedMinutes": 30,
+  "prerequisites": [
+    "পাঠ ২ · সাধারণ Runtime Error চেনা",
+    "পাঠ ৪ · শর্ত (Conditions)",
+    "পাঠ ১ · Function কী এবং কেন?"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "কিছু error আমরা আগেই পরীক্ষা করে এড়াতে পারি, যেমন count 0 কিনা দেখা। কিন্তু কিছু error runtime-এ ঘটতে পারে, বিশেষ করে user input, file, বা বাহ্যিক data নিয়ে কাজ করলে। তখন প্রোগ্রাম পুরোপুরি থেমে যাওয়ার বদলে সুন্দরভাবে error সামলানো দরকার হতে পারে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা try/except শিখব। try ব্লকে ঝুঁকিপূর্ণ কোড থাকবে, আর except ব্লকে error হলে কী করতে হবে তা থাকবে। আমরা নির্দিষ্ট error ধরব, একাধিক error ধরব, এবং কখন error না ধরাই ভালো সেটিও বুঝব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "try/except দিয়ে আমরা সম্ভাব্য error সামলাতে পারি। কিন্তু সব error লুকিয়ে ফেলা debugging কঠিন করে। যতটা সম্ভব নির্দিষ্ট error ধরুন এবং পরিষ্কার বার্তা দিন।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই পাঠে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "try/except-এর basic structure বুঝতে।",
+            "নির্দিষ্ট exception ধরতে।",
+            "একাধিক ধরনের exception আলাদাভাবে সামলাতে।",
+            "error হলে default মান বা নিরাপদ বার্তা দিতে।",
+            "কখন error ধরা উচিত আর কখন ধরা উচিত নয় তা বুঝতে।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "basic-try-except",
+      "title": "try/except এর মৌলিক রূপ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "try ব্লকের ভেতরের কোড চালানো হয়। যদি সেখানে নির্দিষ্ট error হয়, Python সাথে সাথে except ব্লকে চলে যায়। error না হলে except ব্লক এড়িয়ে যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "basic_try_except.py",
+          "code": "try:\n    number = int(\"abc\")\n    print(number)\nexcept ValueError:\n    print(\"সংখ্যা পাওয়া যায়নি\")",
+          "expectedOutput": "সংখ্যা পাওয়া যায়নি",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে int(\"abc\") ValueError তৈরি করে। তাই except ValueError ব্লক চালু হয়েছে এবং প্রোগ্রাম crash না করে একটি বার্তা দেখিয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "try_success.py",
+          "code": "try:\n    number = int(\"42\")\n    print(number)\nexcept ValueError:\n    print(\"সংখ্যা পাওয়া যায়নি\")",
+          "expectedOutput": "42",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এইবার error হয়নি, তাই try ব্লকের print(number) চালু হয়েছে এবং except ব্লক দরকার হয়নি।"
+        },
+        {
+          "type": "quiz",
+          "question": "try ব্লকে error না হলে except ব্লক কি চালু হয়?",
+          "options": [
+            "না",
+            "হ্যাঁ",
+            "সবসময়",
+            "শুধু ValueError হলে"
+          ],
+          "correctIndex": 0,
+          "explanation": "except ব্লক শুধু তখনই চালু হয় যখন try ব্লকে মিল থাকা error ঘটে।"
+        }
+      ]
+    },
+    {
+      "id": "specific-exceptions",
+      "title": "নির্দিষ্ট Exception ধরা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "সব error একভাবে ধরলে আসল সমস্যাটি লুকিয়ে যেতে পারে। তাই সম্ভব হলে নির্দিষ্ট exception ধরাই ভালো।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "specific_exception.py",
+          "code": "text = \"abc\"\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"ভুল সংখ্যা ইনপুট\")",
+          "expectedOutput": "ভুল সংখ্যা ইনপুট",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে শুধু ValueError ধরা হয়েছে। ফলে অন্য অপ্রত্যাশিত error থাকলে সেটি লুকাবে না, যা debugging-এ সাহায্য করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "multiple_excepts.py",
+          "code": "data = {\"name\": \"সারা\"}\nkey = \"age\"\n\ntry:\n    print(data[key])\nexcept KeyError:\n    print(\"key পাওয়া যায়নি\")\nexcept TypeError:\n    print(\"type সমস্যা\")",
+          "expectedOutput": "key পাওয়া যায়নি",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "একাধিক except ব্লক দিয়ে বিভিন্ন error আলাদাভাবে সামলানো যায়। যে error ঘটবে, তার সাথে matching except ব্লক চালু হবে।"
+        }
+      ]
+    },
+    {
+      "id": "default-and-flow",
+      "title": "Default মান ও Program Flow",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "error হলে প্রোগ্রাম বন্ধ না করে default মান সেট করা একটি practical কৌশল। Chapter 10-এ missing file-এর ক্ষেত্রে আমরা এমন pattern দেখেছি।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "default_on_error.py",
+          "code": "text = \"abc\"\n\ntry:\n    number = int(text)\nexcept ValueError:\n    number = 0\n\nprint(\"সংখ্যা:\", number)",
+          "expectedOutput": "সংখ্যা: 0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে রূপান্তর ব্যর্থ হলে number = 0 নেওয়া হয়েছে। এতে পরের কোড একটি বৈধ মান নিয়ে কাজ চালিয়ে যেতে পারে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "safe_divide.py",
+          "code": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\nprint(safe_divide(10, 2))\nprint(safe_divide(10, 0))",
+          "expectedOutput": "5.0\nNone",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "function-এর ভেতরে try/except ব্যবহার করে risky কাজ নিরাপদ করা যায়। এখানে 0 দিয়ে ভাগ হলে None ফেরত দেওয়া হয়েছে।"
+        },
+        {
+          "type": "trace",
+          "title": "safe_divide() trace",
+          "columns": [
+            "call",
+            "b এর মান",
+            "ঘটনা",
+            "ফেরত"
+          ],
+          "rows": [
+            [
+              "safe_divide(10, 2)",
+              "2",
+              "ভাগ সফল",
+              "5.0"
+            ],
+            [
+              "safe_divide(10, 0)",
+              "0",
+              "ZeroDivisionError ধরা হলো",
+              "None"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "what-not-to-do",
+      "title": "সব Error লুকিয়ে ফেলবেন না",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নতুনরা অনেক সময় except লিখে সব error চুপচাপ লুকিয়ে ফেলতে চায়। এতে প্রোগ্রাম এখন crash করবে না, কিন্তু ভুল কারণ লুকিয়ে যাবে এবং পরে বড় bug তৈরি হবে।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "খারাপ অভ্যাস",
+          "text": "খালি except: বা সব error গোপন করা debug করা কঠিন করে। নির্দিষ্ট error ধরুন, পরিষ্কার বার্তা দিন, এবং প্রয়োজনে default মান ব্যবহার করুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "clear_message.py",
+          "code": "values = [\"10\", \"20\", \"x\", \"30\"]\ntotal = 0\n\nfor text in values:\n    try:\n        total += int(text)\n    except ValueError:\n        print(\"বাদ দেওয়া হলো:\", text)\n\nprint(\"মোট:\", total)",
+          "expectedOutput": "বাদ দেওয়া হলো: x\nমোট: 60",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে শুধু ValueError ধরা হয়েছে এবং কোন মানটি বাদ দেওয়া হলো তা দেখানো হয়েছে। এটি গোপন করার চেয়ে অনেক বেশি সহায়ক।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "try-তে খুব বেশি কোড রাখা: কোন line-এ সমস্যা হলো বোঝা কঠিন হয়।",
+            "সব error একসাথে ধরা: আসল bug লুকিয়ে যেতে পারে।",
+            "except ব্লকে কিছু না বলে চুপ থাকা: ব্যবহারকারী বা developer কিছুই বুঝবে না।",
+            "error এড়ানোর বদলে সব জায়গায় try/except বসানো: আগে logic ঠিক করা ভালো।",
+            "ValueError আর IndexError গুলিয়ে ফেলা: error নাম অনুযায়ী কারণ আলাদা।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · ValueError সামলানো",
+          "description": "\"hello\" কে int-এ রূপান্তর করার চেষ্টা করুন। ValueError হলে \"সংখ্যা নয়\" প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "text = \"hello\"\n\ntry:\n    number = int(text)\n    print(number)\nexcept ValueError:\n    print(\"সংখ্যা নয়\")",
+          "hints": [
+            "int() try ব্লকে রাখুন।",
+            "ValueError ধরুন।"
+          ],
+          "checklist": [
+            "সংখ্যা নয় প্রিন্ট হয়েছে",
+            "প্রোগ্রাম crash করেনি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · Default মান",
+          "description": "text = \"abc\" হলে number = 0 দিন, আর \"25\" হলে আসল সংখ্যা নিন। শেষ number প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "text = \"abc\"\n\ntry:\n    number = int(text)\nexcept ValueError:\n    number = 0\n\nprint(number)",
+          "hints": [
+            "except ব্লকে default মান দিন।",
+            "try সফল হলে number সেট হবে।"
+          ],
+          "checklist": [
+            "0 প্রিন্ট হয়েছে",
+            "ValueError সামলানো হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · নিরাপদ ভাগ",
+          "description": "safe_divide function লিখুন যা ZeroDivisionError হলে None ফেরত দেয়।",
+          "difficulty": "intermediate",
+          "starterCode": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\nprint(safe_divide(10, 2))\nprint(safe_divide(10, 0))",
+          "hints": [
+            "ভাগ করার line try ব্লকে রাখুন।",
+            "ZeroDivisionError হলে None return করুন।"
+          ],
+          "checklist": [
+            "5.0 প্রিন্ট হয়েছে",
+            "None প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · খারাপ মান বাদ দিয়ে যোগ",
+          "description": "list-এর সব convertible সংখ্যার যোগফল বের করুন, খারাপ মান বাদ দিন।",
+          "difficulty": "intermediate",
+          "starterCode": "values = [\"10\", \"x\", \"5\", \"3\"]\ntotal = 0\n\nfor text in values:\n    try:\n        total += int(text)\n    except ValueError:\n        print(\"বাদ:\", text)\n\nprint(\"মোট:\", total)",
+          "hints": [
+            "loop-এর ভেতরে int() try করুন।",
+            "ValueError হলে বাদ দিন।"
+          ],
+          "checklist": [
+            "বাদ: x দেখাচ্ছে",
+            "মোট: 18 দেখাচ্ছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "try ব্লকে ঝুঁকিপূর্ণ কোড রাখা হয়, except ব্লকে error সামলানো হয়।",
+    "নির্দিষ্ট exception ধরলে অন্য সমস্যা লুকায় না।",
+    "error হলে default মান বা পরিষ্কার বার্তা দেওয়া যায়।",
+    "সব error গোপন করা খারাপ অভ্যাস; যতটা সম্ভব নির্দিষ্ট error ধরুন।",
+    "Chapter 10-এর missing file handling ছিল try/except-এর একটি practical ব্যবহার।"
+  ],
+  "tasks": [
+    "ValueError ধরা একটি উদাহরণ লিখুন",
+    "safe_divide function বানান",
+    "খারাপ input বাদ দিয়ে valid সংখ্যাগুলো যোগ করুন",
+    "কেন নির্দিষ্ট exception ধরাও ভালো তা নিজের ভাষায় লিখুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "try/except-এর মূল উদ্দেশ্য কী?",
+      "options": [
+        "সম্ভাব্য error সামলে প্রোগ্রামকে নিয়ন্ত্রণে রাখা",
+        "সব bug লুকানো",
+        "কোড ধীর করা",
+        "variable মুছে ফেলা"
+      ],
+      "correctIndex": 0,
+      "explanation": "try/except error হলে কী হবে তা নির্ধারণ করতে দেয়, যাতে প্রোগ্রাম হঠাৎ বন্ধ না হয়ে যায়।"
+    },
+    {
+      "type": "quiz",
+      "question": "কোনটি ভালো অভ্যাস?",
+      "options": [
+        "নির্দিষ্ট exception ধরা",
+        "সব error চুপচাপ গোপন করা",
+        "try ছাড়া except লেখা",
+        "error নাম না দেখা"
+      ],
+      "correctIndex": 0,
+      "explanation": "নির্দিষ্ট exception ধরলে অপ্রত্যাশিত bug লুকায় না এবং সমাধান পরিষ্কার থাকে।"
+    },
+    {
+      "type": "quiz",
+      "question": "int(\"abc\") থেকে কোন error হয় এবং কোন except তা ধরতে পারে?",
+      "options": [
+        "ValueError",
+        "KeyError",
+        "IndexError",
+        "FileNotFoundError"
+      ],
+      "correctIndex": 0,
+      "explanation": "অসাংখ্যিক string integer-এ রূপান্তর করতে গেলে ValueError হয়।"
+    }
+  ],
+  "status": "published"
+}

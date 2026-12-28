@@ -495,6 +495,58 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "debugging",
+      "title": "মডিউল ১১ · ত্রুটি ও ডিবাগিং",
+      "titleEn": "Errors & Debugging",
+      "description": "Traceback পড়া, সাধারণ runtime error চেনা, try/except, input validation এবং debugging অভ্যাস।",
+      "order": 11,
+      "chapters": [
+        {
+          "slug": "debugging",
+          "title": "অধ্যায় ১১ · ত্রুটি ও ডিবাগিং",
+          "description": "Traceback পড়া, ValueError/IndexError/KeyError/FileNotFoundError, try/except, defensive input validation এবং debugging habits।",
+          "order": 11,
+          "lessons": [
+            {
+              "slug": "error-basics",
+              "title": "পাঠ ১ · Error, Bug ও Traceback পড়া",
+              "order": 1,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "common-runtime-errors",
+              "title": "পাঠ ২ · সাধারণ Runtime Error চেনা",
+              "order": 2,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "try-except",
+              "title": "পাঠ ৩ · try/except দিয়ে Error সামলানো",
+              "order": 3,
+              "estimatedMinutes": 30,
+              "status": "published"
+            },
+            {
+              "slug": "defensive-input-validation",
+              "title": "পাঠ ৪ · Defensive Input ও Validation",
+              "order": 4,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "debugging-practice",
+              "title": "পাঠ ৫ · Debugging অভ্যাস ও একীভূত অনুশীলন",
+              "order": 5,
+              "estimatedMinutes": 34,
+              "status": "published"
+            }
+          ]
+        }
+      ]
     }
   ],
   "projects": [

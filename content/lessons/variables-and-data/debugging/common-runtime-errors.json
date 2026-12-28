@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "slug": "common-runtime-errors",
+  "title": "পাঠ ২ · সাধারণ Runtime Error চেনা",
+  "subtitle": "IndexError, KeyError, FileNotFoundError, ValueError — কেন হয় এবং traceback থেকে কীভাবে বোঝা যায়",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ১ · Error, Bug ও Traceback পড়া",
+    "পাঠ ২ · List Indexing ও Slicing",
+    "পাঠ ৪ · Dictionary Basics"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "একই ধরনের ভুল বারবার হলে ভয় লাগে না, চেনা লাগে। Python-এর অনেক runtime error-এর নামই বলে দেয় সমস্যাটা কোন শ্রেণির। list নিয়ে কাজ করলে IndexError দেখা যেতে পারে, dict নিয়ে কাজ করলে KeyError, file খুঁজে না পেলে FileNotFoundError, আর ভুল মান রূপান্তর করলে ValueError।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা এই চারটি সাধারণ runtime error আলাদা উদাহরণে দেখব। লক্ষ্য শুধু error নাম মনে রাখা নয়, বরং কোন পরিস্থিতিতে কোন error আসে এবং কীভাবে সমাধান শুরু করতে হয় তা বোঝা।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Error নাম একটি clue। IndexError মানে index সীমার বাইরে, KeyError মানে dict-এ key নেই, FileNotFoundError মানে file/path পাওয়া যায়নি, ValueError মানে মানটি অনুপযুক্ত।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই পাঠে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "IndexError কেন হয় এবং কীভাবে এড়ানো যায়।",
+            "KeyError কেন হয় এবং dict-এ নিরাপদভাবে key খোঁজার ধারণা বুঝতে।",
+            "FileNotFoundError-এর সাধারণ কারণ চিনতে।",
+            "ValueError-এর সাধারণ পরিস্থিতি চিনতে।",
+            "Traceback দেখে error ধরন অনুযায়ী প্রথম পদক্ষেপ নিতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি error-এর জন্য নিজেকে প্রশ্ন করুন: আমি কোন data structure বা কোন মান নিয়ে কাজ করছিলাম? সেই প্রশ্নের উত্তরেই সমাধানের পথ পাওয়া যায়।"
+        }
+      ]
+    },
+    {
+      "id": "indexerror",
+      "title": "IndexError: index সীমার বাইরে",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "list-এ যতগুলো item আছে, valid index হয় 0 থেকে len(list)-1 পর্যন্ত। এর বাইরে গেলে Python IndexError দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "index_error_demo.py",
+          "code": "names = [\"রহিম\", \"করিম\", \"নাদিয়া\"]\nprint(names[3])",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "এই list-এ তিনটি item আছে, তাই valid index হলো 0, 1, 2। index 3 চাওয়ায় Python বলছে list index out of range।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "index_error_fix.py",
+          "code": "names = [\"রহিম\", \"করিম\", \"নাদিয়া\"]\nindex = 3\n\nif index < len(names):\n    print(names[index])\nelse:\n    print(\"ভুল index\")",
+          "expectedOutput": "ভুল index",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে index ব্যবহারের আগে len(names) দিয়ে সীমা পরীক্ষা করা হয়েছে। তাই error না হয়ে নিরাপদ বার্তা দেখানো হয়েছে।"
+        },
+        {
+          "type": "quiz",
+          "question": "৩টি item থাকা list-এ কোন index-টি ভুল?",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "3"
+          ],
+          "correctIndex": 3,
+          "explanation": "৩টি item থাকলে শেষ index হলো 2। index 3 সীমার বাইরে, তাই IndexError হবে।"
+        }
+      ]
+    },
+    {
+      "id": "keyerror",
+      "title": "KeyError: dict-এ key নেই",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "dict থেকে value নিতে হলে key থাকতে হয়। ভুল key দিলে বা key না থাকলে Python KeyError দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "key_error_demo.py",
+          "code": "student = {\"name\": \"সারা\", \"score\": 90}\nprint(student[\"age\"])",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "student dict-এ name এবং score key আছে, কিন্তু age key নেই। তাই KeyError হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "key_error_fix.py",
+          "code": "student = {\"name\": \"সারা\", \"score\": 90}\n\nif \"age\" in student:\n    print(student[\"age\"])\nelse:\n    print(\"age key পাওয়া যায়নি\")",
+          "expectedOutput": "age key পাওয়া যায়নি",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে key আছে কিনা আগে পরীক্ষা করা হয়েছে। চাইলে get() method-ও ব্যবহার করা যায়, যা missing key হলে None বা default মান দিতে পারে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "key_error_get.py",
+          "code": "student = {\"name\": \"সারা\", \"score\": 90}\nprint(student.get(\"age\", \"তথ্য নেই\"))\nprint(student.get(\"name\", \"তথ্য নেই\"))",
+          "expectedOutput": "তথ্য নেই\nসারা",
+          "editable": true
+        }
+      ]
+    },
+    {
+      "id": "file-and-value",
+      "title": "FileNotFoundError ও ValueError",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "FileNotFoundError Chapter 10-এ দেখেছেন: read mode-এ না থাকা file খুললে এটি হয়। debugging-এর সময় এই error দেখলে file নাম, path এবং current folder চিন্তা করতে হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "file_not_found_demo.py",
+          "code": "with open(\"missing_data.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read())",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "এই error মানে Python নির্দিষ্ট জায়গায় file খুঁজে পায়নি। Chapter 10-এ আমরা প্রয়োজনে FileNotFoundError ধরে default মান নিয়েছি।"
+        },
+        {
+          "type": "paragraph",
+          "text": "ValueError তখনও হতে পারে যখন user বা file থেকে আসা string সংখ্যায় রূপান্তরযোগ্য নয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "value_error_input.py",
+          "code": "text = \"12.5\"\nnumber = int(text)\nprint(number)",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "int() দশমিক বিন্দু থাকা string সরাসরি integer বানাতে পারে না। এ ক্ষেত্রে float() বা আগে মান যাচাই করা দরকার হতে পারে। error নাম দেখে বোঝা যায় মানটি integer হিসেবে গ্রহণযোগ্য নয়।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ১১.২ · Error নাম থেকে প্রথম প্রশ্ন",
+          "content": "IndexError        → index কি সীমার মধ্যে?\nKeyError          → dict-এ key আছে কি?\nFileNotFoundError → file/path ঠিক আছে কি?\nValueError        → মানটা এই কাজের জন্য সঠিক কি?"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "সব error-কে একইভাবে দেখা: error নাম অনুযায়ী কারণ আলাদা।",
+            "list index সবসময় 1 থেকে শুরু ভাবা: Python index 0 থেকে শুরু হয়।",
+            "dict-এ missing key সরাসরি নেওয়া: আগে in বা get() ভাবুন।",
+            "file নাম/অবস্থান না দেখে FileNotFoundError অনুমান করা।",
+            "int() সব সংখ্যার string-এ কাজ করবে ভাবা: \"12.5\" বা \"abc\" ভিন্ন সমস্যা তৈরি করে।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · নিরাপদ list access",
+          "description": "names list থেকে একটি index প্রিন্ট করুন, কিন্তু index সীমার বাইরে হলে বার্তা দেখান।",
+          "difficulty": "basic",
+          "starterCode": "names = [\"রহিম\", \"করিম\", \"নাদিয়া\"]\nindex = 2\n\nif index < len(names):\n    print(names[index])\nelse:\n    print(\"ভুল index\")",
+          "hints": [
+            "len(names) দিয়ে সীমা জানুন।",
+            "index < len(names) হলে access করুন।"
+          ],
+          "checklist": [
+            "নাদিয়া প্রিন্ট হয়েছে",
+            "IndexError হয়নি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · dict-এ key খোঁজা",
+          "description": "student dict-এ age key থাকলে প্রিন্ট করুন, না থাকলে \"তথ্য নেই\" দেখান।",
+          "difficulty": "basic",
+          "starterCode": "student = {\"name\": \"সারা\", \"score\": 90}\n\nif \"age\" in student:\n    print(student[\"age\"])\nelse:\n    print(\"তথ্য নেই\")",
+          "hints": [
+            "\"age\" in student দিয়ে key আছে কিনা দেখুন।",
+            "নিরাপদ বার্তা দিন।"
+          ],
+          "checklist": [
+            "তথ্য নেই প্রিন্ট হয়েছে",
+            "KeyError হয়নি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · get() দিয়ে default",
+          "description": "dict.get() ব্যবহার করে missing key-এর জন্য default মান দেখান।",
+          "difficulty": "intermediate",
+          "starterCode": "student = {\"name\": \"সারা\", \"score\": 90}\nage = student.get(\"age\", 0)\nprint(age)",
+          "hints": [
+            "get(key, default) missing key হলে default দেয়।",
+            "এতে KeyError হয় না।"
+          ],
+          "checklist": [
+            "0 প্রিন্ট হয়েছে",
+            "KeyError হয়নি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · নিরাপদ সংখ্যা রূপান্তর",
+          "description": "text = \"45\" হলে int-এ রূপান্তর করুন। text = \"abc\" হলে রূপান্তর করার চেষ্টা না করে বার্তা দিন।",
+          "difficulty": "intermediate",
+          "starterCode": "text = \"45\"\n\nif text.isdigit():\n    print(int(text) + 5)\nelse:\n    print(\"সংখ্যা নয়\")",
+          "hints": [
+            "isdigit() দিয়ে string শুধু digit কিনা পরীক্ষা করা যায়।",
+            "শুধু safe হলে int() করুন।"
+          ],
+          "checklist": [
+            "50 প্রিন্ট হয়েছে",
+            "ValueError হয়নি"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "IndexError হয় list index সীমার বাইরে গেলে।",
+    "KeyError হয় dict-এ অনুপস্থিত key চাইলে।",
+    "FileNotFoundError হয় file/path না পেলে।",
+    "ValueError হয় type ঠিক থাকলেও মান অনুপযুক্ত হলে।",
+    "error নাম অনুযায়ী প্রথম পরীক্ষা আলাদা হয়: সীমা, key, path, বা মান।"
+  ],
+  "tasks": [
+    "একটি IndexError তৈরি করে fix করুন",
+    "একটি dict-এ get() ব্যবহার করুন",
+    "ভুল file নাম দিয়ে FileNotFoundError দেখুন",
+    "isdigit() দিয়ে safe conversion করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "কোন errorটি dict-এ missing key থেকে হতে পারে?",
+      "options": [
+        "KeyError",
+        "IndexError",
+        "NameError",
+        "ZeroDivisionError"
+      ],
+      "correctIndex": 0,
+      "explanation": "dict-এ চাওয়া key না থাকলে Python KeyError দেয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "3টি item থাকা list-এ index 5 ব্যবহার করলে কী হবে?",
+      "options": [
+        "IndexError",
+        "KeyError",
+        "ValueError",
+        "কিছুই না"
+      ],
+      "correctIndex": 0,
+      "explanation": "index 5 list-এর সীমার বাইরে, তাই IndexError হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "FileNotFoundError দেখলে প্রথম কোনটি পরীক্ষা করা যুক্তিসঙ্গত?",
+      "options": [
+        "file নাম ও path ঠিক আছে কিনা",
+        "list-এর length",
+        "dict-এর key",
+        "while loop চলছে কিনা"
+      ],
+      "correctIndex": 0,
+      "explanation": "এই error মানে Python file খুঁজে পায়নি, তাই path/name/current folder প্রথমে দেখা উচিত।"
+    }
+  ],
+  "status": "published"
+}

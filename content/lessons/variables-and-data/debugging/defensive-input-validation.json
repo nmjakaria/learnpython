@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "slug": "defensive-input-validation",
+  "title": "পাঠ ৪ · Defensive Input ও Validation",
+  "subtitle": "ভুল input আসলেও প্রোগ্রাম যেন ভেঙে না পড়ে — যাচাই, পুনরায় চেষ্টা, এবং নিরাপদ রূপান্তর",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ৩ · try/except দিয়ে Error সামলানো",
+    "পাঠ ২ · while লুপ",
+    "পাঠ ৩ · String Methods"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "বাস্তব প্রোগ্রামে input সবসময় নিখুঁত আসে না। ব্যবহারকারী হয়তো সংখ্যা জায়গায় লেখা দেবে, খালি input দেবে, বা সীমার বাইরে মান দেবে। এসব ক্ষেত্রে প্রোগ্রাম হঠাৎ crash করলে ব্যবহারকারীর জন্য অভিজ্ঞতা খারাপ হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা defensive programming-এর সহজ ধারণা শিখব: input নেওয়ার আগে/পরে যাচাই করা, ভুল হলে পরিষ্কার বার্তা দেওয়া, এবং প্রয়োজনে আবার input নেওয়া। এখানে আমরা আগের অধ্যায়ের while, string method, condition এবং try/except ব্যবহার করব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Defensive programming মানে এমনভাবে কোড লেখা যেন ভুল input বা অপ্রত্যাশিত অবস্থা এলেও প্রোগ্রাম নিয়ন্ত্রণে থাকে। যাচাই করুন, ধরুন, এবং দরকার হলে আবার সুযোগ দিন।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই পাঠে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Defensive programming-এর সহজ অর্থ বুঝতে।",
+            "input যাচাই করার সাধারণ কৌশল ব্যবহার করতে।",
+            "try/except দিয়ে নিরাপদ সংখ্যা রূপান্তর করতে।",
+            "ভুল হলে আবার input নেওয়ার loop pattern বুঝতে।",
+            "range/choice validation করতে।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-validate",
+      "title": "Input যাচাই কেন দরকার?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "input() সবসময় string দেয়। তাই সংখ্যার দরকার হলে রূপান্তর করতে হয়, এবং রূপান্তর ব্যর্থ হতে পারে। এছাড়া সংখ্যা হলেও মানটি গ্রহণযোগ্য নাও হতে পারে — যেমন বয়স -5 হওয়া উচিত নয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "simple_validation.py",
+          "code": "age_text = \"25\"\n\nif age_text.isdigit():\n    age = int(age_text)\n    print(\"বয়স:\", age)\nelse:\n    print(\"সংখ্যা দিন\")",
+          "expectedOutput": "বয়স: 25",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে রূপান্তরের আগে isdigit() দিয়ে দেখা হয়েছে string-টি শুধু digit কিনা। এটি একটি সাধারণ guard।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "isdigit() এর সীমা",
+          "text": "isdigit() সাধারণ ধনাত্মক পূর্ণসংখ্যার string-এর জন্য সহায়ক। negative সংখ্যা বা দশমিকের জন্য ভিন্ন পরীক্ষা লাগতে পারে। তাই সমস্যার ধরন বুঝে যাচাই করা দরকার।"
+        }
+      ]
+    },
+    {
+      "id": "safe-conversion",
+      "title": "নিরাপদ রূপান্তর",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "isdigit() ছাড়াও try/except দিয়ে নিরাপদ রূপান্তর করা যায়। এটি অনেক ক্ষেত্রে সুবিধাজনক কারণ int() নিজেই বলে দেবে মানটি convertible কিনা।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "safe_int.py",
+          "code": "def safe_int(text, default):\n    try:\n        return int(text)\n    except ValueError:\n        return default\n\nprint(safe_int(\"42\", 0))\nprint(safe_int(\"abc\", 0))",
+          "expectedOutput": "42\n0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "safe_int() functionটি reusable। যেখানে দরকার সেখানে এটিকে ব্যবহার করা যায়। এটি defensive design-এর ভালো উদাহরণ।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "validate_range.py",
+          "code": "score = 85\n\nif 0 <= score <= 100:\n    print(\"গ্রহণযোগ্য নম্বর\")\nelse:\n    print(\"নম্বর 0 থেকে 100 হতে হবে\")",
+          "expectedOutput": "গ্রহণযোগ্য নম্বর",
+          "editable": true
+        },
+        {
+          "type": "quiz",
+          "question": "রূপান্তর সম্ভব কিনা না জেনে int() করলে কোন error হতে পারে?",
+          "options": [
+            "ValueError",
+            "KeyError",
+            "IndexError",
+            "FileNotFoundError"
+          ],
+          "correctIndex": 0,
+          "explanation": "অসাংখ্যিক বা অনুপযুক্ত মান integer-এ রূপান্তর করতে গেলে ValueError হতে পারে।"
+        }
+      ]
+    },
+    {
+      "id": "retry-loop",
+      "title": "ভুল হলে আবার Input নেওয়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একবার ভুল হলে প্রোগ্রাম বন্ধ না করে আবার সুযোগ দেওয়া যায়। এই pattern-এ while loop দরকারী।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "retry_pattern.py",
+          "code": "inputs = [\"abc\", \"20\"]\nindex = 0\n\nwhile True:\n    text = inputs[index]\n    index += 1\n    try:\n        number = int(text)\n        break\n    except ValueError:\n        print(\"আবার চেষ্টা করুন:\", text)\n\nprint(\"পাওয়া গেছে:\", number)",
+          "expectedOutput": "আবার চেষ্টা করুন: abc\nপাওয়া গেছে: 20",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে input() এর বদলে একটি list থেকে মান নেওয়া হয়েছে যাতে উদাহরণটি স্বয়ংক্রিয়ভাবে চলতে পারে। ধারণাটি একই: ভুল মান এলে আবার চেষ্টা, সঠিক মান পেলে break।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "menu_choice.py",
+          "code": "choices = [\"5\", \"2\"]\nindex = 0\n\nwhile True:\n    choice = choices[index]\n    index += 1\n    if choice in [\"1\", \"2\", \"3\"]:\n        break\n    print(\"ভুল choice:\", choice)\n\nprint(\"নির্বাচিত:\", choice)",
+          "expectedOutput": "ভুল choice: 5\nনির্বাচিত: 2",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "Menu-জাতীয় প্রোগ্রামে valid choice যাচাই খুব দরকার। এখানে 1-3 ছাড়া কিছু দিলে আবার নেওয়া হচ্ছে।"
+        }
+      ]
+    },
+    {
+      "id": "practical-validation",
+      "title": "ছোট Practical Validation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Validation মানে শুধু type নয়, মানের অর্থও পরীক্ষা করা। যেমন age ধনাত্মক হতে হবে, score 0-100 এর মধ্যে হতে হবে, নাম খালি হওয়া উচিত নয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "name_validation.py",
+          "code": "name = \"   \"\n\nif name.strip() == \"\":\n    print(\"নাম খালি রাখা যাবে না\")\nelse:\n    print(\"নাম:\", name.strip())",
+          "expectedOutput": "নাম খালি রাখা যাবে না",
+          "editable": true
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "full_validation.py",
+          "code": "def parse_score(text):\n    try:\n        score = int(text)\n    except ValueError:\n        return \"সংখ্যা দিন\"\n\n    if score < 0 or score > 100:\n        return \"0 থেকে 100 দিন\"\n    return score\n\nprint(parse_score(\"85\"))\nprint(parse_score(\"abc\"))\nprint(parse_score(\"150\"))",
+          "expectedOutput": "85\nসংখ্যা দিন\n0 থেকে 100 দিন",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এই function-টি দুই ধাপের validation দেখায়: প্রথমে মানটি সংখ্যা কিনা, তারপর মানটি সঠিক range-এ আছে কিনা। এই pattern অনেক বাস্তব প্রোগ্রামে কাজে লাগে।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "input() কে সরাসরি সংখ্যা ভাবা: এটি string দেয়।",
+            "শুধু type যাচাই করে range ভুলে যাওয়া।",
+            "ভুল input হলে প্রোগ্রাম crash করতে দেওয়া যেখানে পুনরায় চেষ্টা সম্ভব।",
+            "সব exception গোপন করা: ব্যবহারকারীকে পরিষ্কার বার্তা দিন।",
+            "খালি string যাচাই না করা: strip() কাজে লাগে।"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · নিরাপদ integer",
+          "description": "safe_int function বানান যা ভুল মান হলে 0 দেয়।",
+          "difficulty": "basic",
+          "starterCode": "def safe_int(text, default):\n    try:\n        return int(text)\n    except ValueError:\n        return default\n\nprint(safe_int(\"10\", 0))\nprint(safe_int(\"x\", 0))",
+          "hints": [
+            "int() try ব্লকে রাখুন।",
+            "ValueError হলে default ফেরত দিন।"
+          ],
+          "checklist": [
+            "10 প্রিন্ট হয়েছে",
+            "0 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · বয়স যাচাই",
+          "description": "age_text = \"18\" হলে বৈধ বয়স প্রিন্ট করুন, আর \"abc\" হলে বার্তা দিন।",
+          "difficulty": "basic",
+          "starterCode": "age_text = \"18\"\n\ntry:\n    age = int(age_text)\n    print(\"বয়স:\", age)\nexcept ValueError:\n    print(\"সঠিক সংখ্যা দিন\")",
+          "hints": [
+            "রূপান্তর try/except দিয়ে করুন।",
+            "সফল হলে age ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "বয়স: 18 প্রিন্ট হয়েছে",
+            "ValueError হয়নি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · নম্বর range যাচাই",
+          "description": "parse_score function বানান যা 0-100-এর বাইরে হলে বার্তা দেয়।",
+          "difficulty": "intermediate",
+          "starterCode": "def parse_score(text):\n    try:\n        score = int(text)\n    except ValueError:\n        return \"সংখ্যা দিন\"\n    if score < 0 or score > 100:\n        return \"0 থেকে 100 দিন\"\n    return score\n\nprint(parse_score(\"90\"))\nprint(parse_score(\"-1\"))",
+          "hints": [
+            "আগে type/range-safe রূপান্তর করুন।",
+            "তারপর range পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "90 প্রিন্ট হয়েছে",
+            "0 থেকে 100 দিন প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · সঠিক choice না পাওয়া পর্যন্ত চেষ্টা",
+          "description": "1, 2, 3 এর মধ্যে valid choice আসা পর্যন্ত loop চালান।",
+          "difficulty": "intermediate",
+          "starterCode": "choices = [\"9\", \"2\"]\nindex = 0\n\nwhile True:\n    choice = choices[index]\n    index += 1\n    if choice in [\"1\", \"2\", \"3\"]:\n        print(\"ঠিক আছে:\", choice)\n        break\n    print(\"ভুল choice:\", choice)",
+          "hints": [
+            "while True এবং break ব্যবহার করুন।",
+            "valid choice list/set দিয়ে পরীক্ষা করুন।"
+          ],
+          "checklist": [
+            "ভুল choice: 9 দেখাচ্ছে",
+            "ঠিক আছে: 2 দেখাচ্ছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Defensive programming মানে ভুল input বা অপ্রত্যাশিত অবস্থাতেও প্রোগ্রামকে নিয়ন্ত্রণে রাখা।",
+    "input() থেকে পাওয়া string যাচাই করে তারপর রূপান্তর করা নিরাপদ।",
+    "try/except এবং condition দুটোই validation-এ কাজে লাগে।",
+    "শুধু type নয়, range ও খালি মানও যাচাই করা দরকার।",
+    "ভুল হলে আবার চেষ্টা নেওয়ার pattern while loop দিয়ে করা যায়।"
+  ],
+  "tasks": [
+    "safe_int function লিখুন",
+    "একটি score validator বানান",
+    "menu choice validation করুন",
+    "খালি নাম input ধরার জন্য strip() ব্যবহার করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "input() থেকে পাওয়া মান সাধারণত কোন type-এর হয়?",
+      "options": [
+        "str",
+        "int",
+        "float",
+        "bool"
+      ],
+      "correctIndex": 0,
+      "explanation": "input() ব্যবহারকারীর দেওয়া মান string হিসেবে দেয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "ভুল input এলে আবার নেওয়ার জন্য কোন pattern সহায়ক?",
+      "options": [
+        "while loop + validation",
+        "শুধু print()",
+        "শুধু break",
+        "শুধু list"
+      ],
+      "correctIndex": 0,
+      "explanation": "while loop দিয়ে বারবার চেষ্টা করা যায়, আর validation দিয়ে সঠিক input পাওয়া গেলে break করা যায়।"
+    },
+    {
+      "type": "quiz",
+      "question": "parse_score(\"abc\")-এর ক্ষেত্রে প্রথম কোন সমস্যা হবে?",
+      "options": [
+        "int() রূপান্তর ValueError দেবে",
+        "IndexError হবে",
+        "KeyError হবে",
+        "ফাইল খুলবে না"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"abc\" সংখ্যায় রূপান্তরযোগ্য নয়, তাই int() ValueError দেবে।"
+    }
+  ],
+  "status": "published"
+}

@@ -249,6 +249,49 @@
               "status": "published"
             }
           ]
+        },
+        {
+          "slug": "strings",
+          "title": "অধ্যায় ৭ · স্ট্রিং (Strings)",
+          "description": "String তৈরি, indexing ও slicing, f-string, দরকারি string method, searching ও parsing এবং একীভূত অনুশীলন।",
+          "order": 6,
+          "lessons": [
+            {
+              "slug": "string-basics",
+              "title": "পাঠ ১ · String Basics",
+              "order": 1,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "string-formatting",
+              "title": "পাঠ ২ · String Formatting ও Input",
+              "order": 2,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "string-methods",
+              "title": "পাঠ ৩ · String Methods",
+              "order": 3,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "string-search-and-parse",
+              "title": "পাঠ ৪ · Searching, Checking ও Parsing Text",
+              "order": 4,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "strings-practice",
+              "title": "পাঠ ৫ · String Practice ও সাধারণ ভুল",
+              "order": 5,
+              "estimatedMinutes": 32,
+              "status": "published"
+            }
+          ]
         }
       ]
     }

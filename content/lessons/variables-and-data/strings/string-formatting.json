@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "slug": "string-formatting",
+  "title": "পাঠ ২ · String Formatting ও Input",
+  "subtitle": "input() থেকে লেখা নেওয়া, f-string দিয়ে পরিষ্কার output তৈরি ও সাধারণ ভুল",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ১ · String Basics",
+    "পাঠ ৩ · input() ও Type Conversion"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "আগের পাঠে আমরা string তৈরি, index ও slicing শিখেছি। কিন্তু বাস্তব প্রোগ্রামে ব্যবহারকারীর কাছ থেকে লেখা নিতে হয়, তার সাথে হিসাবের ফল মিলিয়ে সুন্দর ও পাঠযোগ্য output দেখাতে হয়। যেমন: \"স্বাগতম, রহিম! আপনার মোট দাম 750 টাকা।\""
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা input() দিয়ে string নেওয়া ও দরকারে সংখ্যায় বদলানো, f-string দিয়ে variable ও সহজ হিসাব লেখার ভেতরে বসানো, এবং concatenation আর f-string-এর পার্থক্য দেখব। শেষে রসিদ ও ফলাফলের মতো বাস্তব উদাহরণ তৈরি করব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "input() সবসময় string ফেরত দেয় — সংখ্যা দরকার হলে int() বা float() দিয়ে বদলাতে হয়। আর Python-এ পাঠযোগ্য output তৈরির আধুনিক ও সহজ উপায় হলো f-string: কোটেশনের আগে f দিয়ে {variable} বা {সহজ হিসাব} বসানো।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "input() থেকে পাওয়া string বুঝে দরকারে int() বা float() দিয়ে সংখ্যায় বদলাতে।",
+            "f-string দিয়ে variable-এর মান লেখার ভেতরে বসাতে।",
+            "f-string-এর { } ভেতরে সহজ হিসাব ও function call লিখতে।",
+            "Concatenation ও f-string কখন কোনটি ভালো তা বুঝতে।",
+            "রসিদ, প্রোফাইল ও ফলাফলের মতো পাঠযোগ্য output তৈরি করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি উদাহরণে খেয়াল করুন কোথায় f লেখা আছে আর কোথায় নেই। f না থাকলে {name} সাধারণ লেখা হিসেবে ছাপা হয়, আর f থাকলে সেখানে variable-এর মান বসে। নিজে হাতে দুটোই লিখে পার্থক্য দেখুন।"
+        }
+      ]
+    },
+    {
+      "id": "input-from-user",
+      "title": "input() থেকে String নেওয়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chapter 2-তে শিখেছেন যে input() ব্যবহারকারী যা টাইপ করেন তা একটি string হিসেবে ফেরত দেয় — এমনকি ব্যবহারকারী সংখ্যা টাইপ করলেও। তাই নামের জন্য সরাসরি ব্যবহার করা যায়, কিন্তু বয়স বা দাম নিয়ে হিসাব করতে হলে আগে int() বা float() দিয়ে সংখ্যায় বদলাতে হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "name_age_input.py",
+          "code": "print(\"তোমার নাম কী?\")\nname = input()\nprint(\"তোমার বয়স কত?\")\nage_text = input()\nage = int(age_text)\n\nprint(\"নাম:\", name)\nprint(\"বয়স:\", age)\nprint(\"আগামী বছর বয়স:\", age + 1)\nprint(type(age_text))\nprint(type(age))",
+          "expectedOutput": "তোমার নাম কী?\nতোমার বয়স কত?\nনাম: রহিম\nবয়স: 15\nআগামী বছর বয়স: 16\n<class 'str'>\n<class 'int'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "ব্যবহারকারী রহিম ও 15 টাইপ করলে name-এ \"রহিম\" string আর age_text-এ \"15\" string আসে। age_text কে int() দিয়ে বদলে age-এ 15 রাখা হয়েছে, তাই age + 1 করা গেছে। type() দেখায় age_text এখনও string আর age এখন int।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "মনে রাখুন",
+          "text": "input() সবসময় string দেয়। তাই input() দিয়ে সরাসরি বয়স + 1 করা যায় না; আগে int(input()) বা আলাদা করে int() করতে হয়। দশমিক সংখ্যা দরকার হলে float() ব্যবহার করুন।"
+        }
+      ]
+    },
+    {
+      "id": "fstrings-basics",
+      "title": "f-string: লেখার ভেতরে মান বসানো",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "f-string হলো এমন একটি string, যার শুরুতে কোটেশনের ঠিক আগে f লেখা থাকে। এর ভেতরে { } বন্ধনীর মধ্যে variable-এর নাম লিখলে Python সেই জায়গায় variable-এর মান বসিয়ে দেয়। { } ভেতরে সহজ হিসাব বা len()-এর মতো function call-ও লেখা যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fstring_expressions.py",
+          "code": "name = \"রহিম\"\nage = 15\nprice = 250\nquantity = 3\n\nprint(f\"নাম: {name}, বয়স: {age}\")\nprint(f\"আগামী বছর বয়স: {age + 1}\")\nprint(f\"{quantity} কপির মোট দাম: {price * quantity} টাকা\")\nprint(f\"দুই বন্ধুর মোট বয়স: {age + 10}\")",
+          "expectedOutput": "নাম: রহিম, বয়স: 15\nআগামী বছর বয়স: 16\n3 কপির মোট দাম: 750 টাকা\nদুই বন্ধুর মোট বয়স: 25",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম লাইনে {name}-এর জায়গায় রহিম এবং {age}-এর জায়গায় 15 বসেছে। দ্বিতীয় লাইনে {age + 1} হিসাব করে 16 বসেছে। তৃতীয় লাইনে 3, 750 ও টাকা — সব একসাথে একটি পাঠযোগ্য বাক্যে এসেছে। খেয়াল করুন, f-string-এর ভেতরে হিসাব করলে ফল আলাদা variable-এ রাখার দরকার নেই।"
+        },
+        {
+          "type": "quiz",
+          "question": "price = 120 এবং quantity = 2 হলে কোন লাইনটি \"মোট: 240 টাকা\" প্রিন্ট করবে?",
+          "options": [
+            "print(\"মোট: {price * quantity} টাকা\")",
+            "print(f\"মোট: {price * quantity} টাকা\")",
+            "print(f\"মোট: price * quantity টাকা\")",
+            "print(\"মোট: \" + price * quantity + \" টাকা\")"
+          ],
+          "correctIndex": 1,
+          "explanation": "f-string-এ {price * quantity} আগে হিসাব করে 240 বসায়। প্রথম অপশনে f নেই, তাই {price * quantity} লেখা হিসেবে ছাপা হবে; তৃতীয়টিতে { } নেই; চতুর্থটিতে string আর সংখ্যা + করার চেষ্টা করা হয়েছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "f লিখতে ভুলবেন না",
+          "text": "f না থাকলে {name} বা {age + 1} Python হিসাব করে না — যেমন আছে তেমন লেখা হিসেবে প্রিন্ট করে। কোটেশনের আগে ছোট হাতের f আছে কি না সবসময় দেখুন।"
+        }
+      ]
+    },
+    {
+      "id": "concat-vs-fstring",
+      "title": "Concatenation না f-string?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আগের পাঠে + দিয়ে string জোড়া লাগানো শিখেছেন। সংখ্যা বা অন্য ধরনের মান লেখার সাথে জোড়া লাগাতে হলে প্রতিবার str() ব্যবহার করতে হয় এবং কোথায় ফাঁকা জায়গা বা কমা বসবে তা আলাদা করে লিখতে হয়। f-string-এ এই কাজগুলো একই লেখার ভেতরে সহজে হয়ে যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "concat_vs_fstring.py",
+          "code": "name = \"মিনা\"\nscore = 92\n\nprint(\"শিক্ষার্থী: \" + name + \", নম্বর: \" + str(score))\nprint(f\"শিক্ষার্থী: {name}, নম্বর: {score}\")",
+          "expectedOutput": "শিক্ষার্থী: মিনা, নম্বর: 92\nশিক্ষার্থী: মিনা, নম্বর: 92",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "দুই লাইনের output একই। প্রথম লাইনে score-কে str(score) দিয়ে বদলাতে হয়েছে এবং প্রতিটি অংশের মাঝে \" , \" বা ফাঁকা জায়গা আলাদা করে যোগ করতে হয়েছে। দ্বিতীয় লাইনে f-string সবকিছু একসাথে পরিষ্কারভাবে দেখাচ্ছে। তাই নতুন কোডে পাঠযোগ্য output তৈরির জন্য f-string ব্যবহার করাই ভালো অভ্যাস।"
+        }
+      ]
+    },
+    {
+      "id": "practical-output",
+      "title": "বাস্তব উদাহরণ: রসিদ ও ফলাফল",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণে একটি ছোট রসিদ তৈরি করা হয়েছে। এখানে item string, price ও quantity সংখ্যা, আর total হিসাব করে f-string-এর মাধ্যমে সুন্দরভাবে সাজানো হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "receipt.py",
+          "code": "item = \"খাতা\"\nprice = 45\nquantity = 4\ntotal = price * quantity\n\nprint(\"=== রসিদ ===\")\nprint(f\"পণ্য: {item}\")\nprint(f\"দাম: {price} টাকা\")\nprint(f\"পরিমাণ: {quantity}\")\nprint(f\"মোট: {total} টাকা\")",
+          "expectedOutput": "=== রসিদ ===\nপণ্য: খাতা\nদাম: 45 টাকা\nপরিমাণ: 4\nমোট: 180 টাকা",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "একইভাবে condition-এর ফলাফলও f-string দিয়ে সুন্দরভাবে দেখানো যায়। নিচের প্রোগ্রামে নম্বর দেখে একটি ফলাফল ঠিক করা হয়েছে, তারপর নাম, ফলাফল ও নম্বর একসাথে প্রিন্ট করা হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "score_result.py",
+          "code": "name = \"করিম\"\nscore = 78\n\nif score >= 80:\n    result = \"চমৎকার\"\nelif score >= 60:\n    result = \"ভালো\"\nelse:\n    result = \"আরও অনুশীলন দরকার\"\n\nprint(f\"{name}-এর ফলাফল: {result} ({score} নম্বর)\")",
+          "expectedOutput": "করিম-এর ফলাফল: ভালো (78 নম্বর)",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "পাঠযোগ্য output-এর অভ্যাস",
+          "text": "শুধু মান নয়, মানের সাথে লেবেল দিন — যেমন \"নম্বর: 92\" বা \"মোট: 180 টাকা\"। এতে output পড়ে বোঝা সহজ হয় এবং ভুল ধরাও সহজ হয়।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণে প্রথম print()-এ f নেই, তাই {name} বদলে যায়নি; দ্বিতীয় print()-এ f আছে, তাই name-এর মান বসেছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_f_demo.py",
+          "code": "name = \"রহিম\"\nprint(\"স্বাগতম, {name}\")\nprint(f\"স্বাগতম, {name}\")",
+          "expectedOutput": "স্বাগতম, {name}\nস্বাগতম, রহিম",
+          "editable": true
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "f-string-এর আগে f ভুলে যাওয়া: f না থাকলে {name} সাধারণ লেখা হিসেবে প্রিন্ট হয়।",
+            "input() থেকে পাওয়া মানকে সংখ্যা না বদলে হিসাব করা: age = input(); age + 1 করলে TypeError হয়; int(input()) বা int() লাগবে।",
+            "String আর সংখ্যাকে সরাসরি + করা: \"নম্বর: \" + score না করে f\"নম্বর: {score}\" লিখুন বা str(score) ব্যবহার করুন।",
+            "f-string-এর { } বন্ধ করতে ভুলে যাওয়া বা বাইরের কোটেশন না দেওয়া: f\"নাম: {name} লিখলে SyntaxError হয়।",
+            "ভুল variable-এর নাম { } ভেতরে লেখা: f\"নাম: {nmae}\" লিখলে NameError হয়; নামের বানান মিলিয়ে নিন।",
+            "String-এর ভেতরে টাইপ করা হিসাব কাজ করবে না: \"মোট: {price * quantity}\" নয়, f\"মোট: {price * quantity}\" লিখতে হবে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "input() থেকে সংখ্যা দরকার হলে কি বদলেছেন? f-string-এ f আছে কি? প্রতিটি { এর জন্য } আছে কি? হিসাবের ফলটি দেখাতে চাইলে { } ভেতরে লিখেছেন কি? এই প্রশ্নগুলোই বেশিরভাগ ভুল আটকে দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: Formatting অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · প্রোফাইল তৈরি",
+          "description": "input() দিয়ে নাম, শহর ও বয়স নিন। বয়সকে int()-এ বদলে নিন এবং f-string দিয়ে \"নাম (বয়স) — শহর\" আকারে প্রিন্ট করুন। (পরীক্ষার সময় নাম Rahim, শহর Dhaka, বয়স 15 দিলে output হবে: Rahim (15) — Dhaka)",
+          "difficulty": "basic",
+          "starterCode": "print(\"নাম লিখুন:\")\nname = input()\nprint(\"শহর লিখুন:\")\ncity = input()\nprint(\"বয়স লিখুন:\")\nage = int(input())\n\nprint(f\"{name} ({age}) — {city}\")",
+          "hints": [
+            "নাম ও শহর string হিসেবেই রাখা যায়।",
+            "বয়সের হিসাব না থাকলেও int() দিয়ে বদলে রাখলে তার ধরন পরিষ্কার থাকে; দরকারে age + 1 করতে পারবেন।",
+            "f-string-এ {name}, {age}, {city} বসান।"
+          ],
+          "checklist": [
+            "ব্যবহারকারীর কাছ থেকে নাম, শহর ও বয়স নেওয়া হয়েছে",
+            "বয়স int()-এ বদলানো হয়েছে",
+            "f-string দিয়ে নাম (বয়স) — শহর আকারে output এসেছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · ছোট রসিদ",
+          "description": "item = \"কলম\", price = 20, quantity = 5 নিয়ে total হিসাব করুন এবং f-string দিয়ে শিরোনামসহ রসিদ প্রিন্ট করুন: পণ্য, একক দাম, পরিমাণ ও মোট।",
+          "difficulty": "basic",
+          "starterCode": "item = \"কলম\"\nprice = 20\nquantity = 5\ntotal = price * quantity\n\nprint(\"=== রসিদ ===\")\nprint(f\"পণ্য: {item}\")\nprint(f\"একক দাম: {price} টাকা\")\nprint(f\"পরিমাণ: {quantity}\")\nprint(f\"মোট: {total} টাকা\")",
+          "hints": [
+            "total = price * quantity দিয়ে মোট দাম বের করুন।",
+            "প্রতিটি লাইনে f-string ব্যবহার করে মানের সাথে লেবেল বসান।"
+          ],
+          "checklist": [
+            "শিরোনাম হিসেবে === রসিদ === প্রিন্ট হয়েছে",
+            "পণ্য হিসেবে কলম প্রিন্ট হয়েছে",
+            "দাম 20 টাকা, পরিমাণ 5 ও মোট 100 টাকা প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · নম্বরের গড় ও ফলাফল",
+          "description": "marks = [80, 65, 90, 72] list-এর সব নম্বর loop দিয়ে যোগ করে total বের করুন, average = total / len(marks) হিসাব করুন। গড় 80 বা বেশি হলে A, 70 বা বেশি হলে B, 60 বা বেশি হলে C, নাহলে F দিন। তারপর f-string দিয়ে মোট, গড় ও ফলাফল প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "marks = [80, 65, 90, 72]\ntotal = 0\n\nfor mark in marks:\n    total += mark\n\naverage = total / len(marks)\n\nif average >= 80:\n    grade = \"A\"\nelif average >= 70:\n    grade = \"B\"\nelif average >= 60:\n    grade = \"C\"\nelse:\n    grade = \"F\"\n\nprint(f\"মোট: {total}\")\nprint(f\"গড়: {average}\")\nprint(f\"ফলাফল: {grade}\")",
+          "hints": [
+            "প্রতিটি নম্বর total-এ যোগ করতে for mark in marks: loop ব্যবহার করুন।",
+            "গড়ের জন্য total / len(marks) ব্যবহার করুন।",
+            "if/elif/else দিয়ে grade ঠিক করে f-string-এ সেগুলো প্রিন্ট করুন।"
+          ],
+          "checklist": [
+            "মোট 307 প্রিন্ট হয়েছে",
+            "গড় 76.75 প্রিন্ট হয়েছে",
+            "ফলাফল B প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · দুইটি সংখ্যার হিসাব",
+          "description": "input() দিয়ে দুটি সংখ্যা নিন, প্রতিটিকে int()-এ বদলান এবং f-string দিয়ে যোগ ও গুণ প্রিন্ট করুন। (পরীক্ষার সময় 12 ও 30 দিলে output হবে: যোগ: 42 এবং গুণ: 360)",
+          "difficulty": "intermediate",
+          "starterCode": "print(\"প্রথম সংখ্যা:\")\na = int(input())\nprint(\"দ্বিতীয় সংখ্যা:\")\nb = int(input())\n\nprint(f\"যোগ: {a + b}\")\nprint(f\"গুণ: {a * b}\")",
+          "hints": [
+            "int(input()) একসাথে input()-এর string নেয় ও int()-এ বদলায়।",
+            "f-string-এর { } ভেতরে a + b এবং a * b সরাসরি লিখতে পারেন।"
+          ],
+          "checklist": [
+            "দুটি সংখ্যা input() দিয়ে নেওয়া হয়েছে",
+            "দুটি মানই int()-এ বদলানো হয়েছে",
+            "যোগ: 42 এবং গুণ: 360 আকারে প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "input() সবসময় string দেয়; সংখ্যার হিসাব করতে হলে int() বা float() দিয়ে বদলাতে হয়।",
+    "f-string লেখা হয় কোটেশনের আগে f দিয়ে: f\"নাম: {name}\"।",
+    "{ } ভেতরে variable, সহজ হিসাব বা len()-এর মতো function call বসানো যায়।",
+    "f ভুলে গেলে {name} বদলে যায় না — যেমন আছে তেমন লেখা হিসেবে প্রিন্ট হয়।",
+    "String ও সংখ্যা জোড়া লাগানোর চেয়ে f-string দিয়ে output তৈরি করা পরিষ্কার ও কম ভুলের।",
+    "পাঠযোগ্য output-এ মানের সাথে লেবেল ও একক (যেমন টাকা, নম্বর) দেওয়া ভালো অভ্যাস।"
+  ],
+  "tasks": [
+    "নিজের নাম ও বয়স input() দিয়ে নিয়ে f-string দিয়ে প্রিন্ট করুন",
+    "একটি রসিদের জন্য f-string ব্যবহার করে মোট দাম দেখান",
+    "একটি f-string-এর { } ভেতরে যোগ, গুণ ও len() ব্যবহার করে দেখুন",
+    "ইচ্ছাকৃতভাবে f বাদ দিয়ে দেখুন output-এ কী পরিবর্তন আসে"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "input() সবসময় কোন ধরনের মান ফেরত দেয়?",
+      "options": [
+        "str",
+        "int",
+        "float",
+        "ব্যবহারকারী যা টাইপ করেন তার ধরন অনুযায়ী বদলায়"
+      ],
+      "correctIndex": 0,
+      "explanation": "input() সবসময় string (str) ফেরত দেয়। ব্যবহারকারী 15 টাইপ করলেও সেটি \"15\" string হিসেবে আসে; হিসাব করতে int() দিয়ে বদলাতে হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "price = 50 এবং quantity = 3 হলে print(f\"মোট: {price * quantity}\") কী প্রিন্ট করবে?",
+      "options": [
+        "মোট: 150",
+        "মোট: 50 * 3",
+        "মোট: {150}",
+        "একটি error"
+      ],
+      "correctIndex": 0,
+      "explanation": "f-string-এর { } ভেতরের price * quantity আগে হিসাব হয়ে 150 হয়, তারপর লেখার সাথে বসে: মোট: 150।"
+    },
+    {
+      "type": "quiz",
+      "question": "name = \"রহিম\" হলে print(\"স্বাগতম, {name}\") কী প্রিন্ট করবে?",
+      "options": [
+        "স্বাগতম, রহিম",
+        "স্বাগতম, {name}",
+        "স্বাগতম, name",
+        "একটি error"
+      ],
+      "correctIndex": 1,
+      "explanation": "কোটেশনের আগে f নেই, তাই এটি সাধারণ string। {name} বদলে যায় না, যেমন আছে তেমন প্রিন্ট হয়: স্বাগতম, {name}।"
+    }
+  ],
+  "status": "published"
+}

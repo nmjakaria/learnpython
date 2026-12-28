@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "slug": "string-search-and-parse",
+  "title": "পাঠ ৪ · Searching, Checking ও Parsing Text",
+  "subtitle": "in, not in, find(), count(), isdigit()/isalpha() এবং সহজ input যাচাই ও parsing",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ১ · String Basics",
+    "পাঠ ২ · String Formatting ও Input",
+    "পাঠ ৩ · String Methods"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "একটি প্রোগ্রামকে প্রায়ই জানতে হয়: ব্যবহারকারীর লেখায় নির্দিষ্ট শব্দ আছে কি? কতবার আছে? কোথায় আছে? পুরো ইনপুট কি শুধু অক্ষর, নাকি শুধু সংখ্যা? আর \"নাম, নম্বর, শহর\" আকারে আসা একটি লাইন থেকে আলাদা আলাদা মান কীভাবে বের করা যায়?"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা string-এর মধ্যে খোঁজা ও গণনার সহজ উপায় শিখব — in, not in, .find(), .count(), .isdigit() ও .isalpha()। তারপর এই জ্ঞান দিয়ে ব্যবহারকারীর ইনপুটের সহজ যাচাই এবং কমা দিয়ে আলাদা করা লাইন parsing করব। এটি পূর্ণ validation বা exception handling অধ্যায় নয় — শুধু দৈনন্দিন কাজের সহজ ও নিরাপদ পরীক্ষা।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "in ও not in True/False দিয়ে বলে অংশটি আছে কি নেই; .find() প্রথমবার কোথায় আছে সেই index দেয় (না থাকলে -1); .count() কতবার আছে তা গোনে; .isdigit()/.isalpha() দিয়ে বোঝা যায় string-এর সব character সংখ্যা না অক্ষর। আর parsing মানে লেখাকে ভাগ করে দরকারি অংশ বের করে সঠিক ধরনে বদলানো।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "in ও not in দিয়ে string-এর মধ্যে অংশ আছে কিনা যাচাই করতে।",
+            ".find() দিয়ে প্রথম অবস্থানের index এবং .count() দিয়ে উপস্থিতির সংখ্যা বের করতে।",
+            ".isdigit() ও .isalpha() দিয়ে ইনপুটের ধরন সম্পর্কে সহজ ধারণা পেতে।",
+            "whitespace ও case ঠিক করে সহজ input যাচাই করতে।",
+            "কমা দিয়ে আলাদা করা লাইনকে ভাগ করে সংখ্যা ও লেখায় বদলাতে এবং আবার জোড়া লাগাতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "মনে রাখুন — খোঁজার কাজে Python-এর built-in উপায় আছে; জটিল নিয়মের জন্য আলাদা কিছু (যেমন regular expression) এখন দরকার নেই। এই পাঠের সহজ উপায়গুলোই ছোট প্রোগ্রামের জন্য যথেষ্ট।"
+        }
+      ]
+    },
+    {
+      "id": "membership",
+      "title": "খোঁজার সহজ উপায়: in ও not in",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "কোনো ছোট string বা character অন্য একটি string-এর মধ্যে আছে কিনা জানতে in ব্যবহার করা হয়। থাকলে ফল True, না থাকলে False। উল্টো প্রশ্নের জন্য not in ব্যবহার করা যায়। খোঁজাটি case-sensitive — বড়-ছোট হাতের অক্ষর মিলতে হবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "membership.py",
+          "code": "text = \"I am learning Python\"\n\nprint(\"Python\" in text)\nprint(\"python\" in text)\nprint(\"Java\" not in text)\nprint(\"Java\" in text)",
+          "expectedOutput": "True\nFalse\nTrue\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম লাইনে \"Python\" ঠিক আছে, তাই True। দ্বিতীয় লাইনে \"python\" ছোট হাতের লেখা খোঁজা হয়েছে, কিন্তু মূল লেখায় \"Python\" বড় হাতের P দিয়ে আছে, তাই False। \"Java\" নেই, তাই \"Java\" not in text True এবং \"Java\" in text False।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Case না মিললে",
+          "text": "বড়-ছোট হাতের অক্ষর না মিলিয়ে খুঁজতে চাইলে আগে .lower() দিয়ে দুটো string-ই ছোট হাতের বানিয়ে নিন, যেমন \"python\" in text.lower()।"
+        }
+      ]
+    },
+    {
+      "id": "find-count",
+      "title": "অবস্থান ও সংখ্যা: find() ও count()",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "in শুধু আছে কি নেই জানায়। কোথায় আছে জানতে .find(part) ব্যবহার করা হয় — এটি প্রথমবার যে index-এ part শুরু হয়েছে সেটি দেয়, আর না থাকলে -1 দেয়। কতবার আছে জানতে .count(part) ব্যবহার করা হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "find_count.py",
+          "code": "text = \"banana\"\n\nprint(text.find(\"a\"))\nprint(text.find(\"na\"))\nprint(text.find(\"x\"))\nprint(text.count(\"a\"))\nprint(text.count(\"na\"))",
+          "expectedOutput": "1\n2\n-1\n3\n2",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "\"banana\"-তে প্রথম \"a\" আছে index 1-এ, তাই find(\"a\") 1 দেয়। প্রথম \"na\" শুরু হয় index 2-এ, তাই find(\"na\") 2। \"x\" নেই, তাই -1। পুরো শব্দে \"a\" আছে 3বার আর \"na\" আছে 2বার — তাই count() যথাক্রমে 3 ও 2 দেয়।"
+        },
+        {
+          "type": "quiz",
+          "question": "\"banana\".find(\"na\") কী ফেরত দেবে?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "-1"
+          ],
+          "correctIndex": 2,
+          "explanation": "\"banana\"-তে প্রথম \"na\" শুরু হয় index 2-এ (b=0, a=1, n=2)। তাই find(\"na\") 2 দেয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "find()-এর ফল শর্তে সরাসরি ব্যবহার করবেন না",
+          "text": "find() কখনো index 0 দিতে পারে, আর Python-এ 0 শর্তে False ধরা হয়। তাই if text.find(\"b\"): না লিখে if \"b\" in text: অথবা if text.find(\"b\") != -1: লিখুন।"
+        }
+      ]
+    },
+    {
+      "id": "alpha-digit",
+      "title": "অক্ষর না সংখ্যা: isalpha() ও isdigit()",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": ".isdigit() True দেয় যদি string-এর সব character সংখ্যা হয় এবং string খালি না হয়। .isalpha() True দেয় যদি সব character অক্ষর হয় এবং string খালি না হয়। ফাঁকা জায়গা, যতিচিহ্ন বা মিশ্র অক্ষর-সংখ্যা থাকলে দুটোই False দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "check_types.py",
+          "code": "print(\"123\".isdigit())\nprint(\"12a\".isdigit())\nprint(\"Rahim\".isalpha())\nprint(\"Rahim123\".isalpha())\nprint(\"\".isdigit())",
+          "expectedOutput": "True\nFalse\nTrue\nFalse\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "\"123\"-এ শুধু সংখ্যা, তাই isdigit() True। \"12a\"-তে a আছে, তাই False। \"Rahim\"-এ শুধু অক্ষর, তাই isalpha() True; কিন্তু \"Rahim123\"-এ সংখ্যাও আছে, তাই False। খালি string-এ কোনো character নেই, তাই \"\".isdigit() False।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "আগে strip() করুন",
+          "text": "ইনপুটে শুরু বা শেষে ফাঁকা জায়গা থাকলে \" 123 \".isdigit() False দেবে। তাই যাচাই করার আগে .strip() দিয়ে ফাঁকা জায়গা সরিয়ে নেওয়া ভালো।"
+        }
+      ]
+    },
+    {
+      "id": "simple-validation",
+      "title": "সহজ Input যাচাই",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন পর্যন্ত শেখা method দিয়ে ব্যবহারকারীর দেওয়া ইনপুটের সহজ যাচাই করা যায়। যেমন ইউজারনেমে কমপক্ষে ৩টি অক্ষর আছে কি না, আর সেখানে শুধু অক্ষর আছে কি না। নিচের প্রোগ্রামে input()-এর ফল প্রথমে strip() করা হয়েছে, তারপর len() ও isalpha() দিয়ে যাচাই করা হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "username_check.py",
+          "code": "print(\"ইউজারনেম লিখুন:\")\nusername = input()\nusername = username.strip()\n\nif len(username) >= 3 and username.isalpha():\n    print(f\"ইউজারনেম ঠিক আছে: {username}\")\nelse:\n    print(\"ইউজারনেমে কমপক্ষে ৩টি অক্ষর থাকতে হবে এবং শুধু অক্ষর থাকবে\")",
+          "expectedOutput": "ইউজারনেম লিখুন:\nইউজারনেম ঠিক আছে: Rahim",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "ব্যবহারকারী \"  Rahim  \" টাইপ করলে strip() সেটিকে \"Rahim\" বানায়। এর দৈর্ঘ্য 5, যা 3 বা তার বেশি, এবং সব character অক্ষর — তাই শর্ত True হয়। ফাঁকা জায়গা না সরালে length ও isalpha() দুটোই ভুল ফল দিত।"
+        },
+        {
+          "type": "paragraph",
+          "text": "একইভাবে বয়সের ইনপুট যাচাই করা যায়। নিচের প্রোগ্রামে আগে নিশ্চিত করা হয় যে লেখাটি শুধু সংখ্যা; তবেই int() দিয়ে বদলানো হয়। এটি খুব সহজ validation — পূর্ণ validation ও exception handling পরে শিখবেন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "age_check.py",
+          "code": "print(\"বয়স লিখুন:\")\nage_text = input().strip()\n\nif age_text.isdigit():\n    age = int(age_text)\n    print(f\"বয়স: {age}\")\nelse:\n    print(\"বয়স শুধু সংখ্যা হতে হবে\")",
+          "expectedOutput": "বয়স লিখুন:\nবয়স: 15",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সহজ validation-এর সীমা",
+          "text": "isdigit() শুধু বলে সব character সংখ্যা কি না — ঋণাত্মক সংখ্যা, দশমিক বা খালি ইনপুটের মতো জটিল বিষয় এটি নিজে থেকে সামলায় না। এই পাঠে আমরা শুধু সহজ যাচাই শিখছি; পূর্ণ validation ও error সামলানো পরের অধ্যায়গুলোর বিষয়।"
+        }
+      ]
+    },
+    {
+      "id": "parse-line",
+      "title": "লাইন Parsing: ভাগ করা, বদলানো ও জোড়া লাগানো",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parsing মানে কাঁচা লেখাকে ভেঙে দরকারি অংশ বের করা। ধরা যাক একটি লাইন আছে: \"রহিম,85,ঢাকা\"। এখানে কমা দিয়ে আলাদা তিনটি অংশ — নাম, নম্বর ও শহর। .split(\",\") দিয়ে ভাগ করে প্রতিটি অংশের দুই পাশের ফাঁকা জায়গা .strip() দিয়ে সরানো যায়, আর নম্বরকে int() দিয়ে সংখ্যায় বদলানো যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "parse_line.py",
+          "code": "line = \"রহিম,85,ঢাকা\"\nparts = line.split(\",\")\n\nname = parts[0].strip()\nscore = int(parts[1].strip())\ncity = parts[2].strip()\n\nprint(f\"নাম: {name}\")\nprint(f\"নম্বর: {score}\")\nprint(f\"শহর: {city}\")\nprint(f\"পাস: {score >= 40}\")\nprint(\" | \".join([name, str(score), city]))",
+          "expectedOutput": "নাম: রহিম\nনম্বর: 85\nশহর: ঢাকা\nপাস: True\nরহিম | 85 | ঢাকা",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "split()-এর পর parts হলো তিনটি string-এর list। parts[1] প্রথমে \"85\" string, তাই তুলনা বা হিসাবের আগে int() দিয়ে 85 সংখ্যায় বদলানো হয়েছে। শেষ লাইনে \" | \".join(...) দিয়ে আবার একটি লেখা বানানো হয়েছে — এখানে score সংখ্যা ছিল, তাই তাকে str(score) দিয়ে string-এ বদলাতে হয়েছে, কারণ join() শুধু string নেয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Parsing-এর ছোট ছোট ধাপ",
+          "text": "১) split() দিয়ে টুকরো করুন। ২) প্রতিটি টুকরোর দরকারি ফাঁকা জায়গা strip() করুন। ৩) যেটি সংখ্যা দরকার সেটি int() বা float() করুন। ৪) আবার জোড়া লাগাতে দরকার হলে str() দিয়ে string বানিয়ে join() করুন।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "find()-এর ফল শর্তে সরাসরি ব্যবহার করা: if text.find(\"a\"): লিখলে index 0 মিলে False হয়ে যেতে পারে; বরং if \"a\" in text: বা if text.find(\"a\") != -1: লিখুন।",
+            "find() না পাওয়া গেলে 0 বা None ভাবা: না থাকলে find() -1 দেয়।",
+            "in case-sensitive ভুলে যাওয়া: \"python\" in \"I learn Python\" False দেয়; দরকারে .lower() ব্যবহার করুন।",
+            "isdigit()/isalpha()-এর আগে strip() না করা: \" 123 \".isdigit() False দেয়, কারণ space-ও একটি character।",
+            "split()-এর ফলকে string ভাবা: split() list দেয়; দরকারে index বা loop দিয়ে উপাদান নিতে হয়।",
+            "split()-এর উপাদানকে সরাসরি সংখ্যা ভাবা: \"85\" string নিয়ে যোগ করলে জোড়া লাগবে; আগে int() করুন।",
+            "join()-এ সংখ্যা দেওয়া: list-এর প্রতিটি উপাদান string হতে হবে; str() দিয়ে বদলে নিন।",
+            "join()-এর দিক উল্টে ফেলা: সঠিক রূপ separator.join(list), list.join(separator) নয়।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "খোঁজার জন্য True/False দরকার না index? দরকার অনুযায়ী in বা find() বেছে নিন। খোঁজা ও যাচাইয়ের আগে ইনপুটের বাড়তি space ও case ঠিক করেছেন কি? split()-এর অংশগুলো দরকারমতো int() বা str() করেছেন কি? এই প্রশ্নগুলোই ভুল কমিয়ে দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: Searching ও Parsing অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · শব্দ খোঁজা ও গণনা",
+          "description": "sentence = \"Python is easy to learn\" থেকে প্রিন্ট করুন: \"Python\" আছে কিনা, \"java\" আছে কিনা, \"easy\" নেই কিনা (not in), \"easy\"-র প্রথম index (find), এবং \"a\" কতবার আছে (count)।",
+          "difficulty": "basic",
+          "starterCode": "sentence = \"Python is easy to learn\"\n\nprint(\"Python\" in sentence)\nprint(\"java\" in sentence)\nprint(\"easy\" not in sentence)\nprint(sentence.find(\"easy\"))\nprint(sentence.count(\"a\"))",
+          "hints": [
+            "in ও not in True/False দেয়।",
+            "find(\"easy\") প্রথম অবস্থানের index দেয়; না থাকলে -1 দিত।",
+            "count(\"a\") সব ছোট হাতের a গোনে।"
+          ],
+          "checklist": [
+            "প্রথম তিনটি ফল: True, False, False",
+            "find(\"easy\") 10 দিয়েছে",
+            "count(\"a\") 2 দিয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · বারবার আসা শব্দ",
+          "description": "text = \"Python is fun and Python is easy\" থেকে \"Python\" ও \"is\" কতবার আছে, \"fun\" কোথায় আছে, \"hard\" কোথায় আছে (না থাকলে -1), \"easy\" আছে কিনা এবং \"hard\" নেই কিনা প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "text = \"Python is fun and Python is easy\"\n\nprint(text.count(\"Python\"))\nprint(text.count(\"is\"))\nprint(text.find(\"fun\"))\nprint(text.find(\"hard\"))\nprint(\"easy\" in text)\nprint(\"hard\" not in text)",
+          "hints": [
+            "count() দিয়ে প্রতিটি শব্দের উপস্থিতি সংখ্যা বের করুন।",
+            "find() না পাওয়া গেলে -1 দেয়।",
+            "in ও not in দিয়ে আছে/নেই যাচাই করুন।"
+          ],
+          "checklist": [
+            "count(\"Python\") 2 এবং count(\"is\") 2 দেখাচ্ছে",
+            "find(\"fun\") 10 এবং find(\"hard\") -1 দেখাচ্ছে",
+            "শেষ দুটি ফল True ও True"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · ইউজারনেম যাচাই",
+          "description": "names = [\"  Mina  \", \"  mina123  \", \"  A  \"] list-এর প্রতিটি নাম নিয়ে strip() করুন। যদি দৈর্ঘ্য 3 বা বেশি হয় এবং শুধু অক্ষর থাকে, তবে \"নাম: ঠিক আছে\" ছাপুন; নাহলে \"[নাম]: ঠিক নয়\" ছাপুন।",
+          "difficulty": "intermediate",
+          "starterCode": "names = [\"  Mina  \", \"  mina123  \", \"  A  \"]\n\nfor raw in names:\n    clean = raw.strip()\n    if len(clean) >= 3 and clean.isalpha():\n        print(f\"{clean}: ঠিক আছে\")\n    else:\n        print(f\"[{clean}]: ঠিক নয়\")",
+          "hints": [
+            "প্রতিটি নামের উপর for loop চালান এবং শুরুতেই raw.strip() করুন।",
+            "শর্তে len(clean) >= 3 এবং clean.isalpha() — দুইটি একসাথে and দিয়ে যাচাই করুন।",
+            "mina123-এ সংখ্যা আছে, তাই isalpha() False হবে; A-এর দৈর্ঘ্য 3-এর কম।"
+          ],
+          "checklist": [
+            "Mina: ঠিক আছে প্রিন্ট হয়েছে",
+            "[mina123]: ঠিক নয় প্রিন্ট হয়েছে",
+            "[A]: ঠিক নয় প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · কমা দিয়ে আলাদা লাইন Parsing",
+          "description": "line = \"মিনা, 92, রাজশাহী\" থেকে নাম, নম্বর (int) ও শহর বের করুন, প্রতিটি অংশের বাড়তি space সরান। তারপর নাম, নম্বর, শহর, পাস (নম্বর 40 বা বেশি কি না) প্রিন্ট করুন এবং \" | \" দিয়ে তিনটি অংশ আবার জোড়া লাগিয়ে প্রিন্ট করুন।",
+          "difficulty": "advanced",
+          "starterCode": "line = \"মিনা, 92, রাজশাহী\"\nparts = line.split(\",\")\n\nname = parts[0].strip()\nscore = int(parts[1].strip())\ncity = parts[2].strip()\n\nprint(f\"নাম: {name}\")\nprint(f\"নম্বর: {score}\")\nprint(f\"শহর: {city}\")\nprint(f\"পাস: {score >= 40}\")\nprint(\" | \".join([name, str(score), city]))",
+          "hints": [
+            "line.split(\",\") তিনটি অংশের list দেবে।",
+            "প্রতিটি অংশে .strip() চালিয়ে বাড়তি ফাঁকা জায়গা সরান।",
+            "নম্বরকে int() করুন; join()-এর আগে নম্বরকে আবার str() করুন।"
+          ],
+          "checklist": [
+            "নাম: মিনা, নম্বর: 92, শহর: রাজশাহী প্রিন্ট হয়েছে",
+            "পাস: True প্রিন্ট হয়েছে",
+            "মিনা | 92 | রাজশাহী প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "in ও not in দিয়ে string-এর মধ্যে অংশ আছে কিনা True/False হিসেবে জানা যায়; এটি case-sensitive।",
+    ".find(part) প্রথমবারের index দেয়, না থাকলে -1; শর্তে সরাসরি find()-এর ফল ব্যবহার না করে in বা != -1 ব্যবহার করা ভালো।",
+    ".count(part) string-এর মধ্যে part কতবার আছে তা গোনে।",
+    ".isdigit() ও .isalpha() দিয়ে সব character সংখ্যা না অক্ষর কিনা জানা যায়; খালি string ও space থাকলে False দেয়।",
+    "Input যাচাইয়ের আগে .strip() দিয়ে বাড়তি ফাঁকা জায়গা সরানো ভালো; দরকারে .lower() দিয়ে case ঠিক করা যায়।",
+    "Parsing: .split() দিয়ে ভাগ করা, .strip() দিয়ে পরিষ্কার করা, দরকারি অংশ int()/float() দিয়ে বদলানো এবং আবার .join() দিয়ে জোড়া লাগানো।"
+  ],
+  "tasks": [
+    "একটি বাক্যে একটি শব্দ আছে কিনা in দিয়ে এবং কতবার আছে count() দিয়ে পরীক্ষা করুন",
+    "একটি শব্দ find() দিয়ে খুঁজে দেখুন index কত; না থাকলে -1 দেখাচ্ছে কি না যাচাই করুন",
+    "একটি ইনপুট .strip() ও .isalpha()/.isdigit() দিয়ে যাচাই করে দেখুন",
+    "একটি কমা দিয়ে আলাদা লাইন split(), int() ও join() দিয়ে parsing করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "\"python\" in \"I learn Python\" কী দেবে?",
+      "options": [
+        "True",
+        "False",
+        "একটি error",
+        "\"python\""
+      ],
+      "correctIndex": 1,
+      "explanation": "in খোঁজাটি case-sensitive। মূল লেখায় \"Python\" আছে বড় হাতের P দিয়ে, কিন্তু খোঁজা হয়েছে ছোট হাতের \"python\", তাই False।"
+    },
+    {
+      "type": "quiz",
+      "question": "\"123\".isdigit() এবং \"12a\".isdigit() — যথাক্রমে কী দেবে?",
+      "options": [
+        "True এবং False",
+        "False এবং True",
+        "True এবং True",
+        "False এবং False"
+      ],
+      "correctIndex": 0,
+      "explanation": "\"123\"-এ সব character সংখ্যা, তাই True। \"12a\"-তে a আছে, তাই সব character সংখ্যা নয় — ফলে False।"
+    },
+    {
+      "type": "quiz",
+      "question": "\"Python is fun\".split() কী দেবে?",
+      "options": [
+        "[\"Python is fun\"]",
+        "[\"Python\", \"is\", \"fun\"]",
+        "\"Python\", \"is\", \"fun\"",
+        "একটি error"
+      ],
+      "correctIndex": 1,
+      "explanation": "কোনো separator না দিলে .split() খালি জায়গা ধরে ভাগ করে তিনটি শব্দের list দেয়: [\"Python\", \"is\", \"fun\"]।"
+    }
+  ],
+  "status": "published"
+}

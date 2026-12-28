@@ -48,7 +48,7 @@ These are the standing instructions for every AI agent working in this repositor
 - **Phase 0 — Source Analysis:** completed
 - **Phase 1 — Foundation Architecture:** completed
 - **Phase 2 — First Complete Chapter:** completed (`foundation/getting-started`, reference implementation)
-- **Phase 3 — Curriculum Expansion:** **in progress** (Chapters 2–6 completed: `variables-and-data/variables`, `variables-and-data/operators`, `variables-and-data/conditions`, `variables-and-data/loops`, `variables-and-data/collections`; Chapter 7+ not started)
+- **Phase 3 — Curriculum Expansion:** **in progress** (Chapters 2–7 completed: `variables-and-data/variables`, `variables-and-data/operators`, `variables-and-data/conditions`, `variables-and-data/loops`, `variables-and-data/collections`, `variables-and-data/strings`; Chapter 8+ not started)
 - Phases 4–8: not started
 
 **STOP RULE:** The agent MUST stop at every phase/chapter boundary and wait for explicit approval from the project owner before starting the next phase or next chapter. Do not infer approval from a general request to "continue", and never start the next chapter automatically.
@@ -60,7 +60,7 @@ These are the standing instructions for every AI agent working in this repositor
 | 0 | Source Analysis | ✅ Completed | Source PDF structure analyzed; pedagogical decisions recorded in `docs/source-analysis.md` and `docs/decisions.md` |
 | 1 | Foundation Architecture | ✅ Completed | Structured content system, typed schema, manifest, loaders, generic routes, reusable components, navigation, progress foundation, styling; lint/typecheck/build pass |
 | 2 | First Complete Chapter | ✅ Completed | `foundation/getting-started` has 3 real published lessons, 6 exercises, 12 quizzes, verified Python examples; no placeholder text in that chapter |
-| 3 | Curriculum Expansion | 🚧 In progress | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on (Chapters 2–6 completed; Chapter 7+ pending approval) |
+| 3 | Curriculum Expansion | 🚧 In progress | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on (Chapters 2–7 completed; Chapter 8+ pending approval) |
 | 4 | Interactive Python Runtime | ⛔ Not started | Safe client-side Python execution wired into `CodeBlock.runnerSlot` |
 | 5 | Practice / Quiz / Progress | ⛔ Not started | Auto-grading, challenge evaluation, full progress dashboard, notes, saved snippets |
 | 6 | Projects | ⛔ Not started | Guided projects culminating in the Student Management System |

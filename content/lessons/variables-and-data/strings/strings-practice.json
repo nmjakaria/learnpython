@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "slug": "strings-practice",
+  "title": "পাঠ ৫ · String Practice ও সাধারণ ভুল",
+  "subtitle": "Indexing, slicing, loop, methods, search ও formatting একসাথে — সাধারণ ভুল এড়িয়ে একীভূত চ্যালেঞ্জ",
+  "estimatedMinutes": 32,
+  "prerequisites": [
+    "পাঠ ১ · String Basics",
+    "পাঠ ২ · String Formatting ও Input",
+    "পাঠ ৩ · String Methods",
+    "পাঠ ৪ · Searching, Checking ও Parsing Text"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত আমরা string তৈরি, index ও slicing, f-string, দরকারি method এবং searching ও parsing শিখেছি। বাস্তব প্রোগ্রামে এগুলো আলাদাভাবে থাকে না — একই সমস্যায় index, loop, method, condition ও f-string একসাথে ব্যবহার করতে হয়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা প্রথমে for loop দিয়ে string-এর প্রতিটি character নিয়ে কাজ করা ও লেখা উল্টানো শিখব। তারপর Chapter 7-এর সাধারণ ভুলগুলো এক নজরে দেখব এবং শেষে একটি বড় একীভূত চ্যালেঞ্জ সমাধান করব — যেখানে শুধু Chapter 1–7-এর ধারণা ব্যবহার করতে হবে, কোনো function লাগবে না।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "for ch in text: loop-এ প্রতিবার ch-এ string-এর একটি character (এক-অক্ষরের string) আসে। সেই character নিয়ে condition, method বা গণনা করা যায়। আগের পাঠগুলোর মতোই string immutable, তাই পরিবর্তন দরকার হলে নতুন string বা নতুন variable ব্যবহার করতে হবে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "for loop দিয়ে string-এর প্রতিটি character এক এক করে নিয়ে কাজ করতে।",
+            "Loop ও slicing দিয়ে লেখা উল্টাতে।",
+            "Indexing, slicing, method, searching ও f-string একসাথে ব্যবহার করতে।",
+            "Chapter 7-এর সাধারণ ভুলগুলো চিনে এড়াতে।",
+            "শেখা সব ধারণা দিয়ে একটি একীভূত পাঠ-বিশ্লেষণ চ্যালেঞ্জ সমাধান করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "চ্যালেঞ্জটি সরাসরি সমাধান দেখার আগে নিজে ভাবার চেষ্টা করুন। প্রথমে ছোট ছোট অংশে ভাগ করুন — পরিষ্কার করা, শব্দে ভাগ করা, গণনা করা, দীর্ঘতম শব্দ খোঁজা — তারপর অংশগুলো একসাথে মিলিয়ে নিন।"
+        }
+      ]
+    },
+    {
+      "id": "loop-over-string",
+      "title": "String-এর উপর Loop: প্রতিটি Character ধরে",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "String হলো character-এর একটি ক্রম, তাই for loop দিয়ে একটি string-এর উপর চললে প্রতিবার পরের character-টি পাওয়া যায়। নিচের উদাহরণে loop চলার প্রতিবার ch-এ একটি করে character আসে এবং print(ch) সেটি আলাদা লাইনে দেখায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "loop_characters.py",
+          "code": "text = \"Python\"\n\nfor ch in text:\n    print(ch)",
+          "expectedOutput": "P\ny\nt\nh\no\nn",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে ch প্রতিবার একটি character-এর string — প্রথমবার \"P\", তারপর \"y\", এভাবে শেষবার \"n\"। String-এ ফাঁকা জায়গা থাকলে সেটিও একটি character হিসেবে loop-এ আসে। এখন এই ch-এর উপর condition চালিয়ে সহজেই গণনা করা যায়: নিচের উদাহরণে স্বরবর্ণ (vowel) গোনা হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "count_vowels.py",
+          "code": "text = \"Python is fun\"\nvowels = 0\n\nfor ch in text:\n    if ch.lower() in \"aeiou\":\n        vowels += 1\n\nprint(\"Vowel count:\", vowels)",
+          "expectedOutput": "Vowel count: 3",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "\"Python is fun\"-এ o, i, u — মোট 3টি vowel আছে; y vowel নয়। ch.lower() ব্যবহার করা হয়েছে যাতে বড় হাতের অক্ষরও (যেমন \"A\") মিলে যায়। \"aeiou\"-এর মধ্যে ch আছে কিনা in দিয়ে যাচাই করা হয়েছে; ফাঁকা জায়গা বা অন্য ব্যঞ্জনবর্ণ মিললে গণনা হয় না।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Loop variable আসলে কী?",
+          "text": "for ch in text: এ ch প্রতিবার একটি character-এর string পায়, তাই ch.lower(), ch in \"aeiou\" বা ch == \"a\" — সবই কাজ করে। ch কোনো index সংখ্যা নয়; index দরকার হলে আলাদা করে range(len(text)) ব্যবহার করা যায়, তবে এই পাঠে তা দরকার নেই।"
+        }
+      ]
+    },
+    {
+      "id": "reverse-text",
+      "title": "লেখা উল্টানো: Loop ও Slicing",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "কোনো লেখা উল্টাতে চাইলে প্রথম উপায় হলো একটি খালি string নিয়ে loop-এ প্রতিটি character-কে তার সামনে জোড়া লাগানো। এতে প্রতিবার নতুন character সামনে যোগ হয়, ফলে শেষে পুরো লেখা উল্টে যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "reverse_text.py",
+          "code": "text = \"Python\"\nreversed_text = \"\"\n\nfor ch in text:\n    reversed_text = ch + reversed_text\n\nprint(reversed_text)\nprint(text[::-1])",
+          "expectedOutput": "nohtyP\nnohtyP",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "Loop-এ প্রথমে \"P\", তারপর \"yP\", তারপর \"tyP\" — এভাবে শেষে \"nohtyP\" তৈরি হয়। দ্বিতীয় লাইনে text[::-1] একই ফল দেয়: slice-এর তৃতীয় অংশটি হলো step, আর step -1 হলে Python শেষ থেকে শুরু করে উল্টো দিকে character নেয়। দুটো উপায়ই মূল text-কে বদলায় না।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কোনটি কখন?",
+          "text": "শুধু উল্টাতে হলে text[::-1] সংক্ষিপ্ত ও পরিষ্কার। Loop দিয়ে উল্টালে প্রতিটি character ধরে অন্য কাজও করা যায় — যেমন শর্ত মিলিয়ে গণনা বা নতুন string তৈরি।"
+        }
+      ]
+    },
+    {
+      "id": "integration-example",
+      "title": "একসাথে ব্যবহার: লেখা পরিষ্কার ও সারসংক্ষেপ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের ছোট উদাহরণে আগের সব ধারণা একসাথে ব্যবহার করা হয়েছে: .strip() দিয়ে দুই পাশের ফাঁকা জায়গা সরানো, .lower() দিয়ে case ঠিক করা, .split() দিয়ে শব্দের list বানানো, list-এর দৈর্ঘ্য ও index ব্যবহার এবং f-string দিয়ে সারসংক্ষেপ প্রিন্ট করা।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "normalize_summary.py",
+          "code": "text = \"  Python is fun  \"\n\nclean = text.strip().lower()\nwords = clean.split()\n\nprint(f\"পরিষ্কার টেক্সট: [{clean}]\")\nprint(f\"শব্দ সংখ্যা: {len(words)}\")\nprint(f\"প্রথম শব্দ: {words[0]}\")\nprint(f\"শেষ শব্দ: {words[-1]}\")\nprint(f\"বড় হাতের অক্ষরে: {clean.upper()}\")",
+          "expectedOutput": "পরিষ্কার টেক্সট: [python is fun]\nশব্দ সংখ্যা: 3\nপ্রথম শব্দ: python\nশেষ শব্দ: fun\nবড় হাতের অক্ষরে: PYTHON IS FUN",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "clean = text.strip().lower() ধাপে ধাপে কাজ করে: আগে strip() ফল দেয়, তারপর সেই ফলে lower() চলে। words = clean.split() তিনটি শব্দের list দেয়; len(words) শব্দ সংখ্যা বলে, words[0] প্রথম শব্দ আর words[-1] শেষ শব্দ দেয়। শেষ লাইনে clean.upper() মূল clean বদলায় না, শুধু বড় হাতের সংস্করণ প্রিন্ট করে।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "মনে রাখুন",
+          "text": "এই ধরনের ছোট ছোট ধাপ একসাথে জুড়েই বড় প্রোগ্রাম তৈরি হয়: পরিষ্কার করা → ভাগ করা → গণনা করা → দরকারি ফল বের করা → পরিষ্কারভাবে প্রিন্ট করা।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-review",
+      "title": "Chapter 7-এর সাধারণ ভুল এক নজরে",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Index 0 থেকে শুরু ভুলে যাওয়া: প্রথম character text[0], শেষ বৈধ index len(text) - 1; সীমার বাইরে গেলে IndexError হয়।",
+            "String indexing-এর সাথে dictionary-র key access গুলিয়ে ফেলা: text[0] ঠিক, text[\"name\"] নয়; dictionary-তে key দিয়ে মান পড়া আলাদা বিষয়।",
+            "Slicing-এ stop index অন্তর্ভুক্ত ভাবা: text[1:4] এ index 1, 2, 3 আসে, 4 আসে না।",
+            "String-এর character সরাসরি বদলানোর চেষ্টা করা: text[0] = \"J\" TypeError দেয়; string immutable, নতুন string বানাতে হয়।",
+            "Method মূল string বদলায় ভাবা: name.upper() বা name.strip() মূল name বদলায় না; name = name.upper() করে ফলটি রাখতে হয়।",
+            "Method-এর returned value কোথাও না রাখা: ফলটি না ধরলে সেটি হারিয়ে যায়।",
+            "String আর সংখ্যা সরাসরি + করা: \"10\" + 20 TypeError দেয়; দরকারে int() বা str() ব্যবহার করতে হয়।",
+            "input() string দেয় ভুলে যাওয়া: বয়স = input(); বয়স + 1 করলে TypeError হয়; আগে int() করুন।",
+            "Whitespace সমস্যা না দেখা: ব্যবহারকারীর লেখায় বাড়তি space থাকলে .strip() দিয়ে সরান।",
+            "Case mismatch: \"Python\" আর \"python\" আলাদা; তুলনার আগে .lower() বা .upper() দিয়ে মিলিয়ে নিন।",
+            ".split()-এর ফল না বোঝা: এটি list দেয়, string নয়; parts[0] বা loop দিয়ে উপাদান নিন।",
+            ".join()-এর দিক ও syntax ভুল: সঠিক রূপ separator.join(list), list.join(separator) নয়; উপাদান অবশ্যই string হতে হবে।",
+            ".find() ভুলভাবে ব্যবহার করা: না থাকলে -1 দেয়, আর index 0 শর্তে False হয়; আছে কি নেই জানতে in ব্যবহার করুন।",
+            "f-string-এর আগে f ভুলে যাওয়া: f না থাকলে {name} বদলে যায় না; আর { } বন্ধ করতে ভুলবেন না।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "Index সীমার ভেতরে? Slice-এ stop বাদ পড়ছে? Method-এর ফল কোনো variable-এ রাখছি? String আর সংখ্যার ধরন মিলিয়েছি? ইনপুটের space ও case ঠিক করেছি? split() list দিচ্ছে আর join() string নিচ্ছে কি? এই প্রশ্নগুলো ভুলের বড় অংশ আটকে দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: একীভূত অনুশীলন ও চ্যালেঞ্জ",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · Vowel ও Consonant গণনা",
+          "description": "text = \"education\" নিয়ে loop চালিয়ে vowel (a, e, i, o, u) ও consonant কতগুলো আছে গণনা করুন। শেষে \"Vowels:\" ও \"Consonants:\" সহ প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "text = \"education\"\nvowels = 0\nconsonants = 0\n\nfor ch in text:\n    if ch.lower() in \"aeiou\":\n        vowels += 1\n    else:\n        consonants += 1\n\nprint(\"Vowels:\", vowels)\nprint(\"Consonants:\", consonants)",
+          "hints": [
+            "প্রতিটি character-এর জন্য ch.lower() in \"aeiou\" দিয়ে দেখুন vowel কি না।",
+            "Vowel হলে vowels += 1, নাহলে consonants += 1 করুন।",
+            "\"education\"-এ 5টি vowel আর 4টি consonant আছে।"
+          ],
+          "checklist": [
+            "Vowels: 5 প্রিন্ট হয়েছে",
+            "Consonants: 4 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · লেখা উল্টানো",
+          "description": "text = \"Bangladesh\" নিয়ে loop দিয়ে reversed_text তৈরি করুন, তার reversed_text ও len(reversed_text) প্রিন্ট করুন। শেষে text[::-1] দিয়ে একই ফল প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "text = \"Bangladesh\"\nreversed_text = \"\"\n\nfor ch in text:\n    reversed_text = ch + reversed_text\n\nprint(reversed_text)\nprint(len(reversed_text))\nprint(text[::-1])",
+          "hints": [
+            "প্রতিটি character সামনে যোগ করতে reversed_text = ch + reversed_text লিখুন।",
+            "len(reversed_text) মূল দৈর্ঘ্যের সমানই থাকবে।",
+            "text[::-1] দিয়েও একই উল্টো লেখা পাওয়া যায়।"
+          ],
+          "checklist": [
+            "hsedalgnaB প্রিন্ট হয়েছে",
+            "len(reversed_text) 10 দেখাচ্ছে",
+            "text[::-1] দিয়েও hsedalgnaB প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · লেখা পরিষ্কার ও শব্দ গণনা",
+          "description": "raw_text = \"  Python makes coding fun and Python is popular  \" থেকে .strip() ও .lower() দিয়ে clean_text বানান, .split() দিয়ে words list নিন। Loop চালিয়ে মোট শব্দ সংখ্যা ও কতবার \"python\" আছে গণনা করুন এবং f-string দিয়ে তিনটি ফল প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "raw_text = \"  Python makes coding fun and Python is popular  \"\nclean_text = raw_text.strip().lower()\nwords = clean_text.split()\n\nword_count = 0\npython_count = 0\n\nfor word in words:\n    word_count += 1\n    if word == \"python\":\n        python_count += 1\n\nprint(f\"পরিষ্কার: {clean_text}\")\nprint(f\"শব্দ: {word_count}\")\nprint(f\"python আছে: {python_count} বার\")",
+          "hints": [
+            "প্রথমে clean_text = raw_text.strip().lower() এবং words = clean_text.split() করুন।",
+            "Loop-এ প্রতিবার word_count += 1 করুন; word == \"python\" হলে python_count += 1 করুন।",
+            "মোট 8টি শব্দের মধ্যে \"python\" আছে 2বার।"
+          ],
+          "checklist": [
+            "পরিষ্কার লেখা python makes coding fun and python is popular প্রিন্ট হয়েছে",
+            "শব্দ: 8 প্রিন্ট হয়েছে",
+            "python আছে: 2 বার প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · পাঠ বিশ্লেষণ প্রতিবেদন",
+          "description": "text = \"  Python is easy to learn and Python is powerful  \" দেওয়া আছে। (১) .strip() ও .lower() দিয়ে clean_text বানান এবং .split() দিয়ে words নিন। (২) Loop চালিয়ে word_count ও unique_words (যে শব্দ আগে আসেনি শুধু সেটি append) তৈরি করুন এবং longest শব্দ বের করুন। (৩) clean_text.count(\"python\") দিয়ে python_count, in দিয়ে আছে কিনা, endswith() দিয়ে \"powerful\" দিয়ে শেষ হয় কিনা, এবং slicing দিয়ে প্রথম 6 ও শেষ 8 character বের করুন। (৪) নিচের লেবেল অনুযায়ী f-string দিয়ে সব প্রিন্ট করুন: Clean text: [...], Word count:, Unique count:, Unique words: (\" | \" দিয়ে জোড়া), Longest word:, Python count:, Has python:, Ends with powerful:, First 6 characters:, Last 8 characters:।",
+          "difficulty": "advanced",
+          "starterCode": "text = \"  Python is easy to learn and Python is powerful  \"\n\nclean_text = text.strip().lower()\nwords = clean_text.split()\n\nword_count = 0\nunique_words = []\nlongest = \"\"\n\nfor word in words:\n    word_count += 1\n    if word not in unique_words:\n        unique_words.append(word)\n    if len(word) > len(longest):\n        longest = word\n\npython_count = clean_text.count(\"python\")\n\nprint(f\"Clean text: [{clean_text}]\")\nprint(f\"Word count: {word_count}\")\nprint(f\"Unique count: {len(unique_words)}\")\nprint(f\"Unique words: {' | '.join(unique_words)}\")\nprint(f\"Longest word: {longest}\")\nprint(f\"Python count: {python_count}\")\nprint(f\"Has python: {'python' in clean_text}\")\nprint(f\"Ends with powerful: {clean_text.endswith('powerful')}\")\nprint(f\"First 6 characters: {clean_text[:6]}\")\nprint(f\"Last 8 characters: {clean_text[-8:]}\")",
+          "hints": [
+            "প্রথমে clean_text = text.strip().lower() এবং words = clean_text.split() করুন।",
+            "একই loop-এ word_count বাড়ান, word unique_words-এ না থাকলে append করুন, আর len(word) > len(longest) হলে longest = word করুন।",
+            "unique_words list-এ শুধু প্রথমবার আসা শব্দ রাখুন — set() বা function লাগবে না।",
+            "python_count = clean_text.count(\"python\") দিয়ে সরাসরি গণনা করা যায়; আছে কিনা জানতে \"python\" in clean_text।",
+            "প্রথম 6 character clean_text[:6], শেষ 8 character clean_text[-8:]; endswith(\"powerful\") True/False দেবে।"
+          ],
+          "checklist": [
+            "Clean text: [python is easy to learn and python is powerful] প্রিন্ট হয়েছে",
+            "Word count: 9 এবং Unique count: 7 প্রিন্ট হয়েছে",
+            "Unique words: python | is | easy | to | learn | and | powerful প্রিন্ট হয়েছে",
+            "Longest word: powerful এবং Python count: 2 প্রিন্ট হয়েছে",
+            "Has python: True এবং Ends with powerful: True প্রিন্ট হয়েছে",
+            "First 6 characters: python এবং Last 8 characters: powerful প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "for ch in text: loop-এ প্রতিবার ch-এ string-এর একটি character (এক-অক্ষরের string) আসে।",
+    "Character ধরে ধরে condition, method ও গণনা করা যায় — যেমন vowel গণনা বা অক্ষর যাচাই।",
+    "Loop-এ প্রতিটি character সামনে জোড়া লাগিয়ে লেখা উল্টানো যায়; text[::-1] একই কাজ সংক্ষেপে করে।",
+    "একীভূত কাজের ধাপ: strip() → lower() → split() → loop/গণনা → slicing/search → f-string output।",
+    "String immutable — method মূল string বদলায় না; ফল ধরে রাখতে assign করতে হয়।",
+    "Index 0 থেকে শুরু, slice-এ stop বাদ, split() list দেয়, join() separator.join(list) নেয়, find() না পেলে -1 দেয়।",
+    "শেখা ধারণাগুলো ধাপে ধাপে সাজিয়ে যেকোনো ছোট পাঠ-বিশ্লেষণ সমস্যা function ছাড়াই সমাধান করা যায়।"
+  ],
+  "tasks": [
+    "একটি শব্দের প্রতিটি character loop দিয়ে প্রিন্ট করুন",
+    "একটি শব্দ loop ও slicing দুটো উপায়েই উল্টান",
+    "একটি বাক্যের vowel সংখ্যা ও মোট শব্দ সংখ্যা বের করুন",
+    "চ্যালেঞ্জটি নিজে সমাধান করে প্রতিটি প্রিন্টের সাথে checklist মিলিয়ে নিন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "for ch in \"Python\": loop-এ প্রতিবার ch-এ কী আসে?",
+      "options": [
+        "প্রতিটি index সংখ্যা (0, 1, 2, ...)",
+        "প্রতিটি character একবার একবার করে",
+        "পুরো string একবারে",
+        "শুধু প্রথম character"
+      ],
+      "correctIndex": 1,
+      "explanation": "String-এর উপর for loop চালালে প্রতিবার পরের character-টি ch-এ আসে — প্রথমবার \"P\", তারপর \"y\", এভাবে শেষবার \"n\"।"
+    },
+    {
+      "type": "quiz",
+      "question": "text = \"abc\" হলে print(text[::-1]) কী প্রিন্ট করবে?",
+      "options": [
+        "abc",
+        "cba",
+        "একটি error",
+        "a"
+      ],
+      "correctIndex": 1,
+      "explanation": "Slice-এর step -1 হলে Python শেষ থেকে উল্টো দিকে character নেয়, তাই \"abc\"[::-1] হলো \"cba\"।"
+    },
+    {
+      "type": "quiz",
+      "question": "text = \"Python\" এরপর text[0] = \"J\" লিখলে কী হবে?",
+      "options": [
+        "TypeError হবে, কারণ string immutable",
+        "text হয়ে যাবে \"Jython\"",
+        "কিছুই হবে না, text \"Python\"-ই থাকবে",
+        "\"J\" প্রিন্ট হবে"
+      ],
+      "correctIndex": 0,
+      "explanation": "String immutable — এর একটি character সরাসরি বদলানো যায় না, তাই text[0] = \"J\" TypeError দেয়। নতুন string দরকার হলে \"J\" + text[1:] লিখতে হবে।"
+    },
+    {
+      "type": "quiz",
+      "question": "text = \"  Hi  \" হলে print(text.strip().lower()) কী প্রিন্ট করবে?",
+      "options": [
+        "hi",
+        "  hi  ",
+        "HI",
+        "একটি error"
+      ],
+      "correctIndex": 0,
+      "explanation": "text.strip() আগে দুই পাশের space সরিয়ে \"Hi\" দেয়, তারপর .lower() সেটিকে \"hi\" বানায়। প্রতিটি method নতুন string ফেরত দেয়, তাই চেইন করা যায়।"
+    }
+  ],
+  "status": "published"
+}

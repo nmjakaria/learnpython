@@ -18,9 +18,10 @@ A Bengali-language, beginner-friendly Python learning platform built with Next.j
 | Chapter 4 — শর্ত (Conditions) (`variables-and-data/conditions`) | ✅ Complete |
 | Chapter 5 — লুপ (Loops) (`variables-and-data/loops`) | ✅ Complete |
 | Chapter 6 — কালেকশন (Collections) (`variables-and-data/collections`) | ✅ Complete |
-| Chapter 7+ | ⛔ Not yet implemented |
+| Chapter 7 — স্ট্রিং (Strings) (`variables-and-data/strings`) | ✅ Complete |
+| Chapter 8+ | ⛔ Not yet implemented |
 
-**Current learning content:** 6 completed chapters, 26 published lessons, 86 exercises (including challenges), 103 quizzes with explanations, and 130 Python code blocks (including static error/infinite-loop demonstrations; runnable examples verified by output, plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
+**Current learning content:** 7 completed chapters, 31 published lessons, 106 exercises (including challenges), 123 quizzes with explanations, and 161 Python code blocks (including static error/infinite-loop demonstrations; runnable examples verified by output, plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
 
 Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, remaining chapters, and the final capstone project are **not implemented yet**.
 
@@ -34,6 +35,7 @@ Planned platform features such as interactive Python execution, auto-grading, ri
 | অধ্যায় ৪ · শর্ত (Conditions) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 4 | `if`, `else`, `elif`, indentation/code blocks, condition tracing, `and`/`or`/`not` in decisions, simple nested conditions, common mistakes | ✅ Published |
 | অধ্যায় ৫ · লুপ (Loops) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | `while`, `for`, `range()`, loop tracing, `break`, `continue`, simple nested loops, counting/accumulator patterns, common loop mistakes | ✅ Published |
 | অধ্যায় ৬ · কালেকশন (Collections) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | List indexing/slicing, list mutation methods (`append`, `insert`, `remove`, `pop`), tuples & sets, dictionaries (`key: value`, `in`, `items()`), choosing the right collection, integrated practice | ✅ Published |
+| অধ্যায় ৭ · স্ট্রিং (Strings) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | String creation, indexing/negative indexing, slicing, concatenation/repetition, f-strings and `input()`, string methods (`lower`, `upper`, `strip`, `replace`, `split`, `join`, `startswith`, `endswith`), searching/checking/parsing, immutability, common mistakes, integrated practice | ✅ Published |
 
 ## What the platform includes today
 
@@ -143,7 +145,7 @@ These are planned directions, not current features:
 - Auto-grading for exercises/challenges and quiz score persistence
 - Richer progress dashboard (streaks, notes, saved snippets, resume details)
 - Search and practice-problem catalog
-- Additional curriculum chapters (Strings, Functions, Files, Debugging, etc.)
+- Additional curriculum chapters (Functions, Recursion, Files, Debugging, etc.)
 - Final capstone project: Student Management System
 - Full QA/content audit and production-readiness hardening
 

@@ -25,6 +25,11 @@ import listMutationMethodsLesson from "@/content/lessons/variables-and-data/coll
 import tuplesAndSetsLesson from "@/content/lessons/variables-and-data/collections/tuples-and-sets.json";
 import dictionariesLesson from "@/content/lessons/variables-and-data/collections/dictionaries.json";
 import collectionsPracticeLesson from "@/content/lessons/variables-and-data/collections/collections-practice.json";
+import stringBasicsLesson from "@/content/lessons/variables-and-data/strings/string-basics.json";
+import stringFormattingLesson from "@/content/lessons/variables-and-data/strings/string-formatting.json";
+import stringMethodsLesson from "@/content/lessons/variables-and-data/strings/string-methods.json";
+import stringSearchAndParseLesson from "@/content/lessons/variables-and-data/strings/string-search-and-parse.json";
+import stringsPracticeLesson from "@/content/lessons/variables-and-data/strings/strings-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -101,6 +106,14 @@ const LESSONS: Record<string, LessonDocument> = {
   "variables-and-data/collections/dictionaries": dictionariesLesson as LessonDocument,
   "variables-and-data/collections/collections-practice":
     collectionsPracticeLesson as LessonDocument,
+  "variables-and-data/strings/string-basics": stringBasicsLesson as LessonDocument,
+  "variables-and-data/strings/string-formatting":
+    stringFormattingLesson as LessonDocument,
+  "variables-and-data/strings/string-methods": stringMethodsLesson as LessonDocument,
+  "variables-and-data/strings/string-search-and-parse":
+    stringSearchAndParseLesson as LessonDocument,
+  "variables-and-data/strings/strings-practice":
+    stringsPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

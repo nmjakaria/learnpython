@@ -292,6 +292,49 @@
               "status": "published"
             }
           ]
+        },
+        {
+          "slug": "functions",
+          "title": "অধ্যায় ৮ · ফাংশন (Functions)",
+          "description": "Function তৈরি ও call, parameter ও argument, return value, scope, ভালো function design এবং একীভূত অনুশীলন।",
+          "order": 7,
+          "lessons": [
+            {
+              "slug": "function-basics",
+              "title": "পাঠ ১ · Function কী এবং কেন?",
+              "order": 1,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "parameters-and-arguments",
+              "title": "পাঠ ২ · Parameters ও Arguments",
+              "order": 2,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "return-values",
+              "title": "পাঠ ৩ · Return Value",
+              "order": 3,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "scope-and-function-design",
+              "title": "পাঠ ৪ · Scope, Parameters ও Function Design",
+              "order": 4,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "functions-practice",
+              "title": "পাঠ ৫ · Functions Practice ও Problem Solving",
+              "order": 5,
+              "estimatedMinutes": 34,
+              "status": "published"
+            }
+          ]
         }
       ]
     }

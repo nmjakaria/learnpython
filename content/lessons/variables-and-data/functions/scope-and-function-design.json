@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "slug": "scope-and-function-design",
+  "title": "পাঠ ৪ · Scope, Parameters ও Function Design",
+  "subtitle": "Local variable, scope-এর মৌলিক ধারণা, global-এর উপর নির্ভরতা কমানো ও ভালো function ডিজাইনের নিয়ম",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ২ · Parameters ও Arguments",
+    "পাঠ ৩ · Return Value"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "আগের পাঠে দেখেছেন parameter function-এর ভেতরের local variable; return দিয়ে ফল ফেরত পাঠানোও শিখেছেন। এখন একটি গুরুত্বপূর্ণ প্রশ্ন: function-এর ভেতরে তৈরি variable-এর দেখা কোথায় পাওয়া যায়, আর কোথায় পাওয়া যায় না? এই ধারণার নাম scope।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা local variable ও বাইরের variable-এর পার্থক্য, একই নাম ভিন্ন জায়গায় ব্যবহার করলে কী হয়, global variable-এর উপর নির্ভরতা কেন এড়ানো উচিত, এবং কীভাবে parameter ও return ব্যবহার করে পরিষ্কার ও পুনর্ব্যবহারযোগ্য function ডিজাইন করা যায় তা শিখব। Python-এর সম্পূর্ণ scope model নয় — নতুনদের দরকারি মৌলিক ধারণাটুকুই এখানে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Function-এর ভেতরে তৈরি variable হলো local variable — সেটি শুধু সেই function-এর ভেতরে চেনা যায়। বাইরের data দরকার হলে parameter দিয়ে পাঠান, আর ফল বাইরে দরকার হলে return দিয়ে ফেরত দিন; বাইরের variable-এর উপর ভরসা করবেন না।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Local variable কী এবং তা কোথায় ব্যবহার করা যায় তা বুঝতে।",
+            "একই নামের variable function-এর ভেতরে ও বাইরে আলাদা হতে পারে — তা বুঝতে।",
+            "Parameter ও local variable-এর সম্পর্ক বুঝতে।",
+            "বাইরের বা global variable-এর উপর নির্ভর না করে parameter দিয়ে data পাঠাতে।",
+            "ভালো function-এর বৈশিষ্ট্য — পরিষ্কার নাম, এক দায়িত্ব ও দরকারি return — চিনতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি function-এর ভেতরে ও বাইরে কোন কোন variable আছে তা আলাদা করে দেখুন। কোনো variable function-এর ভেতরে তৈরি নাকি বাইরে থেকে আসছে — এই প্রশ্নটি করলেই scope পরিষ্কার হবে।"
+        }
+      ]
+    },
+    {
+      "id": "local-variables",
+      "title": "Local Variable: Function-এর ভেতরের Variable",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function-এর ভেতরে আপনি যে variable তৈরি করেন (assignment দিয়ে), সেটি সেই function-এর local variable। Function চলার সময় সেটি তৈরি হয়, function শেষ হলে সাধারণত আর থাকে না। তাই function-এর বাইরে সেই নাম লিখলে Python সেটি চেনে না — NameError দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "local_variable.py",
+          "code": "def greet():\n    message = \"হ্যালো\"\n    print(message)\n\ngreet()\nprint(\"Function শেষ\")",
+          "expectedOutput": "হ্যালো\nFunction শেষ",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "greet() call করলে ভেতরে message তৈরি হয় ও \"হ্যালো\" প্রিন্ট হয়; function শেষ হলে message-এর অস্তিত্বও শেষ। এরপর top-level print(\"Function শেষ\") চলে, কারণ সেটি message-এর উপর নির্ভর করে না।"
+        },
+        {
+          "type": "paragraph",
+          "text": "এখন নিচের কোডটি দেখুন — এখানে message function-এর ভেতরে তৈরি হয়েছে, কিন্তু বাইরে print(message) করা হয়েছে। এটি চললে NameError হয়, কারণ local variable function-এর বাইরে পাওয়া যায় না। কোডটি ইচ্ছাকৃতভাবে ভুল।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "local_variable_error.py",
+          "code": "def greet():\n    message = \"হ্যালো\"\n    print(message)\n\ngreet()\nprint(message)",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "greet() ঠিকভাবে \"হ্যালো\" প্রিন্ট করবে, কিন্তু শেষ লাইনে print(message) লিখলে NameError: name 'message' is not defined আসে। Function-এর ভেতরের local variable-কে বাইরে থেকে পড়তে বা বদলাতে চাওয়া যাবে না।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Local variable শুধু নিজের function-এর ভেতরে বৈধ",
+          "text": "Function-এর ভেতরে তৈরি variable-এর নাম বাইরে লিখলে NameError হয়। বাইরে মান দরকার হলে return দিয়ে ফেরত দিন — local variable-কে সরাসরি বাইরে ব্যবহার করার চেষ্টা করবেন না।"
+        }
+      ]
+    },
+    {
+      "id": "same-name-scopes",
+      "title": "একই নাম, আলাদা Scope",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একই নামের variable function-এর ভেতরে আর বাইরে আলাদাভাবে থাকতে পারে। Function-এর ভেতরে ওই নামে assignment করলে সেটি function-এর নিজের local variable তৈরি করে — বাইরের একই নামের variable-কে বদলায় না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "same_name_scopes.py",
+          "code": "message = \"বাইরের message\"\n\ndef greet():\n    message = \"ভেতরের message\"\n    print(message)\n\ngreet()\nprint(message)",
+          "expectedOutput": "ভেতরের message\nবাইরের message",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "বাইরে message-এর মান \"বাইরের message\"। greet() call করলে function-এর ভেতরে নতুন local message তৈরি হয় যার মান \"ভেতরের message\"; সেটি প্রিন্ট হয়। Function শেষ হলে ভেতরের message চলে যায়; তাই শেষে বাইরের print(message) আবার \"বাইরের message\" দেখায়। দুটি একই নাম হলেও দুটি আলাদা variable।"
+        },
+        {
+          "type": "trace",
+          "title": "same_name_scopes.py চলার ধাপ",
+          "columns": [
+            "ধাপ",
+            "কোথায়",
+            "message-এর মান",
+            "প্রিন্ট হয়"
+          ],
+          "rows": [
+            [
+              "১",
+              "বাইরে (top-level)",
+              "বাইরের message",
+              "—"
+            ],
+            [
+              "২",
+              "greet()-এর ভেতরে (local)",
+              "ভেতরের message",
+              "ভেতরের message"
+            ],
+            [
+              "৩",
+              "greet() শেষ, আবার বাইরে",
+              "বাইরের message",
+              "বাইরের message"
+            ]
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "def test(): x = 10; print(x) — test() call করার পর বাইরে print(x) লিখলে কী হবে?",
+          "options": [
+            "10 প্রিন্ট হবে",
+            "NameError হবে, কারণ x local variable",
+            "None প্রিন্ট হবে",
+            "0 প্রিন্ট হবে"
+          ],
+          "correctIndex": 1,
+          "explanation": "x তৈরি হয়েছে test()-এর ভেতরে, তাই সেটি local variable। Function-এর বাইরে x চেনা যায় না, তাই print(x) NameError দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "parameter-scope",
+      "title": "Parameter-ও Local Variable",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "পাঠ ২-এ parameter-কে function-এর local variable বলা হয়েছে। Function-এর body-তে parameter-এর মান বদলালে সেটি শুধু ওই local variable-এর মান বদলায় — এই উদাহরণে caller-এর পাঠানো value variable-এর মান বদলায় না। নিচে show() parameter number-এর মান বদলায়, কিন্তু বাইরের value অপরিবর্তিত থাকে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "parameter_scope.py",
+          "code": "def show(number):\n    number = number + 100\n    print(\"ভেতরে:\", number)\n\nvalue = 10\nshow(value)\nprint(\"বাইরে:\", value)",
+          "expectedOutput": "ভেতরে: 110\nবাইরে: 10",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "show(value) call করলে value-এর মান 10 কপি হয়ে parameter number-এ বসে; body-তে number হয় 110, তাই ভেতরে 110 প্রিন্ট হয়। বাইরের value তখনো 10, কারণ number আর value দুটি আলাদা variable। Function-এর ফল বাইরে দরকার হলে সেটি return করে বাইরে variable-এ রাখতে হয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Parameter নাম যা-ই হোক, সেটি function-এর নিজের variable",
+          "text": "Caller-এর variable আর parameter একই জিনিস নয় — মান কপি হয়ে আসে। তাই parameter-এর নাম বদলে দিলেও বাইরের একই নামের variable সাধারণত বদলায় না।"
+        }
+      ]
+    },
+    {
+      "id": "avoid-global",
+      "title": "বাইরের/Global Variable-এর উপর নির্ভরতা এড়ান",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function-এর বাইরে top-level-এ তৈরি variable-কে অনেকে global variable বলে। Python-এ function-এর ভেতরে সেই বাইরের variable-এর মান পড়া গেলেও এটি ভালো অভ্যাস নয় — কারণ তখন function-টি বাইরের অবস্থার উপর নির্ভরশীল হয়ে পড়ে এবং অন্য জায়গায় ব্যবহার করলে বা মান বদলালে ফল বদলে যায়। কে কোথা থেকে মান বদলাচ্ছে তা বোঝা কঠিন হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "global_dependence.py",
+          "code": "total = 100\n\ndef show_total():\n    print(\"মোট:\", total)\n\nshow_total()\nshow_total()",
+          "expectedOutput": "মোট: 100\nমোট: 100",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে show_total() function-এর ভেতরে total তৈরি হয়নি; সে বাইরের global total-এর উপর নির্ভর করছে। তাই যতবার call করা হয়, একই 100 দেখায়; অন্য মান দেখাতে হলে বাইরের total বদলাতে হয় — function-টি নিজে থেকে ভিন্ন মান নিতে পারে না।"
+        },
+        {
+          "type": "paragraph",
+          "text": "ভালো উপায় হলো যেই মান দরকার সেটি parameter দিয়ে পাঠানো। নিচের উদাহরণে show_total(total) প্রতিটি call-এ নিজের argument নেয়; ফলে একই function ভিন্ন ভিন্ন মান নিয়ে কাজ করে, বাইরের কোনো variable-এর উপর নির্ভর করতে হয় না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "pass_by_parameter.py",
+          "code": "def show_total(total):\n    print(\"মোট:\", total)\n\nshow_total(100)\nshow_total(250)\nshow_total(75)",
+          "expectedOutput": "মোট: 100\nমোট: 250\nমোট: 75",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখন show_total(total)-এর total হলো parameter (function-এর local variable); প্রতিটি call-এ argument থেকে তার মান আসে। তাই 100, 250, 75 — যেকোনো মান দিয়ে একই function কাজ করে। Function-এর ফল বাইরে দরকার হলে return দিয়ে ফেরত দিন; বাইরের variable বদলানোর জন্য global-এর উপর ভরসা করবেন না।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "global নিয়ে এখন ভাববেন না",
+          "text": "Python-এ global কীওয়ার্ড দিয়ে function-এর ভেতর থেকে বাইরের variable বদলানো যায়; কিন্তু নতুনদের জন্য এটি সাধারণত দরকার হয় না এবং কোড বোঝা কঠিন করে। দরকারি মান parameter-এ নিন, ফল return-এ ফেরত দিন।"
+        }
+      ]
+    },
+    {
+      "id": "function-design",
+      "title": "ভালো Function ডিজাইনের সহজ নিয়ম",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function শুধু কাজ করলেই হয় না — পড়তে ও পুনর্ব্যবহার করতে সহজ হতে হয়। কয়েকটি সহজ নিয়ম মনে রাখুন: অর্থপূর্ণ নাম দিন (greet(name) দেখেই বোঝা যায় কাজ; f1(x) বোঝায় না); একটি function-এর একটিই পরিষ্কার দায়িত্ব রাখুন; একই কাজ বারবার করলে function বানান; দরকারি ফল return করুন; আর অপ্রয়োজনীয় side effect (বাইরের কিছু বদলানো বা অকারণে প্রিন্ট করা) কমান।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "clear_function_design.py",
+          "code": "def calculate_total(price, quantity):\n    return price * quantity\n\ndef format_receipt(item, price, quantity):\n    total = calculate_total(price, quantity)\n    return f\"{item}: {quantity} x {price} = {total} টাকা\"\n\nprint(format_receipt(\"খাতা\", 45, 4))\nprint(format_receipt(\"কলম\", 20, 5))",
+          "expectedOutput": "খাতা: 4 x 45 = 180 টাকা\nকলম: 5 x 20 = 100 টাকা",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "calculate_total(price, quantity) শুধু মোট দাম হিসাব করে return করে — নামই বলে দেয় কাজ। format_receipt(item, price, quantity) সেই function-কে ডেকে মোট দাম নেয় এবং পাঠযোগ্য রসিদের লাইন তৈরি করে return করে। একটির দায়িত্ব হিসাব, অন্যটির দায়িত্ব লেখা সাজানো — দুটোই ছোট, পরিষ্কার নামের ও পুনর্ব্যবহারযোগ্য। বাইরের কোনো variable-এর উপর নির্ভর করতে হয়নি।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "নাম দেখেই কাজ বোঝা উচিত",
+          "text": "Function-এর নাম যদি calculate_total, get_grade, count_vowels-এর মতো হয়, তবে body না পড়েই বোঝা যায় সে কী করে। অস্পষ্ট নাম (যেমন work() বা do_it()) পরে নিজের কাছেই ধাঁধা হয়ে যায়।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Local variable বাইরে ব্যবহার করতে চাওয়া: function-এর ভেতরে তৈরি message বাইরে print(message) করলে NameError হয়; মান দরকার হলে return করুন।",
+            "একই নামের ভেতরের ও বাইরের variable-কে একই ভাবা: function-এর ভেতরে message = ... লিখলে সেটি local; বাইরের message বদলায় না।",
+            "Parameter বদলালে caller-এর variable বদলে যাবে ভাবা: parameter function-এর নিজের local variable; উপরের উদাহরণে number বদলালেও বাইরের value 10-ই থাকে।",
+            "বাইরের বা global variable-এর উপর নির্ভর করা: function অন্য জায়গায় পুনর্ব্যবহার করা কঠিন হয়; মান parameter দিয়ে পাঠান, ফল return করুন।",
+            "Function-এর নাম অস্পষ্ট রাখা: f(), process() বা data() কাজ বোঝায় না; calculate_total, get_grade-এর মতো নাম দিন।",
+            "একটি function-এ অনেক অসম্পর্কিত কাজ ঠেসে দেওয়া: হিসাব, প্রিন্ট ও অন্য কাজ এক function-এ করলে ভুল খুঁজতে ও পুনর্ব্যবহার করতে কষ্ট হয়; ছোট ছোট দায়িত্বে ভাগ করুন।",
+            "দরকারি ফল return না করে শুধু print করা: অন্য হিসাবে ব্যবহার করতে গেলে None নিয়ে সমস্যা হয়; ফল দরকার হলে return করুন।",
+            "অকারণ side effect: কাজের বাইরে বাইরের variable বদলানো বা অতিরিক্ত প্রিন্ট করলে output আঁচ করা কঠিন হয়।",
+            "global কীওয়ার্ড ব্যবহার করে বাইরের variable বদলানো: নতুনদের এটি প্রায়ই দরকার হয় না; parameter ও return ব্যবহার করাই পরিষ্কার।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "Local variable বাইরে ব্যবহার করছি না তো? বাইরের data দরকার? parameter দিয়েছি? ফল দরকার? return করেছি? Function-এর নাম কি কাজ বলে? একটি function-এ কি একটি স্পষ্ট দায়িত্ব আছে? এই প্রশ্নগুলো যাচাই করুন।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: Scope ও Function Design অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · Local Variable ব্যবহার",
+          "description": "show_price() function-এর ভেতরে local variable price = 120 ও discount = 20 তৈরি করে f-string দিয়ে \"দাম: {price - discount}\" প্রিন্ট করুন। Function-টি দুবার call করুন।",
+          "difficulty": "basic",
+          "starterCode": "def show_price():\n    price = 120\n    discount = 20\n    print(f\"দাম: {price - discount}\")\n\nshow_price()\nshow_price()",
+          "hints": [
+            "price ও discount শুধু show_price()-এর ভেতরে তৈরি করুন।",
+            "Function-এর ভেতরে f-string দিয়ে price - discount প্রিন্ট করুন।"
+          ],
+          "checklist": [
+            "দাম: 100 দুইবার প্রিন্ট হয়েছে",
+            "price ও discount function-এর ভেতরে local variable হিসেবে আছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · একই নাম, আলাদা Scope",
+          "description": "বাইরে title = \"Python\" নিন। show_topic() function-এর ভেতরে title = \"Functions\" দিয়ে সেটি প্রিন্ট করুন। Function call করার পর বাইরের title প্রিন্ট করুন এবং দুটি মান আলাদা কিনা দেখুন।",
+          "difficulty": "basic",
+          "starterCode": "title = \"Python\"\n\ndef show_topic():\n    title = \"Functions\"\n    print(title)\n\nshow_topic()\nprint(title)",
+          "hints": [
+            "Function-এর ভেতরের title একটি local variable।",
+            "Function call শেষ হলে বাইরের title তখনো আগের মানেই থাকবে।"
+          ],
+          "checklist": [
+            "প্রথমে Functions প্রিন্ট হয়েছে",
+            "এরপর Python প্রিন্ট হয়েছে",
+            "ভেতরের assignment বাইরের title বদলায়নি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Global-এর বদলে Parameter",
+          "description": "show_total(price, quantity) function বানান যা f-string দিয়ে \"মোট: {price * quantity} টাকা\" প্রিন্ট করে। (45, 4) ও (20, 5) দিয়ে call করুন — বাইরের কোনো variable ব্যবহার করবেন না।",
+          "difficulty": "intermediate",
+          "starterCode": "def show_total(price, quantity):\n    print(f\"মোট: {price * quantity} টাকা\")\n\nshow_total(45, 4)\nshow_total(20, 5)",
+          "hints": [
+            "দরকারি মান দুটি parameter দিয়ে নিন — বাইরে total বানানোর দরকার নেই।",
+            "f-string-এর ভেতরে price * quantity হিসাব করুন।"
+          ],
+          "checklist": [
+            "মোট: 180 টাকা প্রিন্ট হয়েছে",
+            "মোট: 100 টাকা প্রিন্ট হয়েছে",
+            "কোনো বাইরের variable ব্যবহার করা হয়নি"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Function Design: হিসাব ও ফরম্যাট আলাদা",
+          "description": "দুটি ছোট function বানান — calculate_average(total, count) যা total / count ফেরত দেয়, আর format_average(subject, total, count) যা calculate_average() ডেকে f-string দিয়ে \"{subject} গড়: {average}\" ফেরত দেয়। (\"গণিত\", 240, 3) ও (\"ইংরেজি\", 180, 2) দিয়ে format_average() call করে ফল প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def calculate_average(total, count):\n    return total / count\n\ndef format_average(subject, total, count):\n    average = calculate_average(total, count)\n    return f\"{subject} গড়: {average}\"\n\nprint(format_average(\"গণিত\", 240, 3))\nprint(format_average(\"ইংরেজি\", 180, 2))",
+          "hints": [
+            "calculate_average() শুধু গড় হিসাব করে return করবে।",
+            "format_average() প্রথমে average = calculate_average(total, count) নেবে, তারপর f-string দিয়ে লেখা return করবে।"
+          ],
+          "checklist": [
+            "গণিত গড়: 80.0 প্রিন্ট হয়েছে",
+            "ইংরেজি গড়: 90.0 প্রিন্ট হয়েছে",
+            "হিসাব করা আর লেখা সাজানো আলাদা দুটি function-এ হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Function-এর ভেতরে তৈরি variable হলো local variable; সেটি শুধু সেই function-এর ভেতরে ব্যবহার করা যায়, বাইরে NameError হয়।",
+    "একই নামের variable function-এর ভেতরে ও বাইরে আলাদা হতে পারে; ভেতরের assignment বাইরের variable বদলায় না।",
+    "Parameter-ও function-এর local variable; parameter বদলালে caller-এর পাঠানো variable সাধারণত বদলায় না।",
+    "বাইরের বা global variable-এর উপর নির্ভর না করে দরকারি মান parameter দিয়ে পাঠান এবং ফল return করুন।",
+    "Beginner-দের global কীওয়ার্ড ব্যবহারের অভ্যাস করা উচিত নয়; parameter ও return-ই পরিষ্কার উপায়।",
+    "ভালো function-এর নাম অর্থপূর্ণ, দায়িত্ব ছোট ও স্পষ্ট, ফল দরকার হলে return করা হয় এবং অপ্রয়োজনীয় side effect থাকে না।"
+  ],
+  "tasks": [
+    "একটি function-এর ভেতরে local variable তৈরি করে বাইরে প্রিন্ট করার চেষ্টা করুন; NameError দেখে কারণ বোঝার চেষ্টা করুন",
+    "একই নামের variable ভেতরে ও বাইরে রেখে দুটি মান আলাদা হয় কিনা পরীক্ষা করুন",
+    "বাইরের variable পড়া একটি function লিখে তারপর সেটিকে parameter দিয়ে ঠিক করুন",
+    "নিজের লেখা একটি function-এর নাম, দায়িত্ব ও return ভালো design নিয়ম মেনে ঠিক করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "বাইরে message = \"বাইরে\" নেওয়া হলো। function f()-এর ভেতরে message = \"ভেতরে\" ও print(message) আছে। f() call করার পর আবার print(message) করলে output কী হবে?",
+      "options": [
+        "ভেতরে তারপর ভেতরে",
+        "বাইরে তারপর বাইরে",
+        "ভেতরে তারপর বাইরে",
+        "NameError"
+      ],
+      "correctIndex": 2,
+      "explanation": "f()-এর ভেতরের message একটি local variable, তাই প্রথমে \"ভেতরে\" প্রিন্ট হয়। Function শেষ হলে বাইরের message আগের মতোই \"বাইরে\" থাকে, তাই দ্বিতীয় print-এ \"বাইরে\" আসে।"
+    },
+    {
+      "type": "quiz",
+      "question": "Function-এর দরকারি ফল বাইরে ব্যবহার করতে চাইলে সবচেয়ে ভালো উপায় কোনটি?",
+      "options": [
+        "বাইরের global variable বদলানো",
+        "ফলটি return করা",
+        "শুধু print() করা",
+        "global কীওয়ার্ড ব্যবহার করা"
+      ],
+      "correctIndex": 1,
+      "explanation": "return দিয়ে ফেরত দেওয়া মান caller variable-এ রেখে নিরাপদে ব্যবহার করা যায়; বাইরের global variable বদলানো বা শুধু print() করা ভালো উপায় নয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "ভালো function ডিজাইনের বৈশিষ্ট্য কোনটি?",
+      "options": [
+        "অস্পষ্ট ছোট নাম দেওয়া",
+        "একটি function-এ যত সম্ভব অনেক অসম্পর্কিত কাজ দেওয়া",
+        "অর্থপূর্ণ নাম, ছোট ও স্পষ্ট দায়িত্ব এবং দরকারে return",
+        "সব কাজ বাইরের global variable-এর উপর নির্ভর করে করা"
+      ],
+      "correctIndex": 2,
+      "explanation": "ভালো function-এর নাম কাজ বোঝায়, দায়িত্ব ছোট ও স্পষ্ট হয়, দরকারি ফল return করা হয় এবং বাইরের global variable-এর উপর নির্ভরতা কম থাকে।"
+    }
+  ],
+  "status": "published"
+}

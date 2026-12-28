@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "slug": "functions-practice",
+  "title": "পাঠ ৫ · Functions Practice ও Problem Solving",
+  "subtitle": "Parameters, return, condition, loop, string ও collection একসাথে — ছোট function-এ ভাগ করে বড় সমস্যা সমাধান",
+  "estimatedMinutes": 34,
+  "prerequisites": [
+    "পাঠ ১ · Function কী এবং কেন?",
+    "পাঠ ২ · Parameters ও Arguments",
+    "পাঠ ৩ · Return Value",
+    "পাঠ ৪ · Scope, Parameters ও Function Design"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত function তৈরি, parameter ও argument, return, scope এবং ভালো ডিজাইনের নিয়ম শিখেছেন। বাস্তব প্রোগ্রামে একটি বড় সমস্যাকে ছোট ছোট function-এ ভাগ করে সমাধান করা হয় — প্রতিটি function একটু কাজ করে, আর তারা একসাথে মিলে সম্পূর্ণ ফল তৈরি করে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আগের সব অধ্যায়ের ধারণা — condition, loop, list, dictionary, string, input — function-এর সাথে মিলিয়ে দেখব: জোড়-বিজোড় যাচাই, grade বের করা, মোট দাম হিসাব, vowel গণনা, list থেকে সর্বোচ্চ মান খোঁজা, এবং ছোট function-গুলোকে একসাথে ডেকে শিক্ষার্থী ফলাফল সারসংক্ষেপ তৈরি করব। শেষে একটি বড় একীভূত চ্যালেঞ্জ নিজে সমাধান করবেন।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "ভালো সমস্যা সমাধানের ধাপ: সমস্যাকে ছোট ছোট কাজে ভাগ করুন → প্রতিটি কাজের জন্য একটি ছোট function বানান → দরকারি মান parameter-এ নিন আর ফল return করুন → বড় function বা main code থেকে ছোট function-গুলোকে ধাপে ধাপে ডাকুন।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Condition ও return মিলিয়ে is_even() ও get_grade()-এর মতো helper function বানাতে।",
+            "Loop ও collection দিয়ে calculate_total(), find_maximum()-এর মতো function লিখতে।",
+            "String প্রসেসিংয়ের জন্য count_vowels()-এর মতো পুনর্ব্যবহারযোগ্য function বানাতে।",
+            "ছোট function থেকে ফেরত পাওয়া ফল আরেক function-এ ব্যবহার করে কাজের ধারা (composition) তৈরি করতে।",
+            "input() থেকে নেওয়া মান function-এ পাঠিয়ে সম্পূর্ণ ফলাফল সারসংক্ষেপ তৈরি করতে।",
+            "Chapter 8-এর ধারণাগুলো দিয়ে একটি একীভূত চ্যালেঞ্জ সমাধান করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি function আলাদাভাবে লিখে ছোট ছোট input দিয়ে পরীক্ষা করুন — একটি function ঠিকমতো কাজ করলেই পরের function-এ যান। শেষে সবগুলো একসাথে জুড়ে বড় চ্যালেঞ্জটি সমাধান করুন।"
+        }
+      ]
+    },
+    {
+      "id": "number-helpers",
+      "title": "সংখ্যার Helper Function: is_even, get_grade, calculate_total",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ছোট ছোট সিদ্ধান্ত ও হিসাবের জন্য helper function বানালে একই যুক্তি বারবার লিখতে হয় না। নিচে তিনটি function: is_even(number) bool ফেরত দেয়, get_grade(score) early return দিয়ে grade ঠিক করে, আর calculate_total(price, quantity) গুণফল ফেরত দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "number_helpers.py",
+          "code": "def is_even(number):\n    return number % 2 == 0\n\ndef get_grade(score):\n    if score >= 80:\n        return \"A\"\n    if score >= 70:\n        return \"B\"\n    if score >= 60:\n        return \"C\"\n    return \"F\"\n\ndef calculate_total(price, quantity):\n    return price * quantity\n\nprint(is_even(14))\nprint(is_even(9))\nprint(get_grade(85))\nprint(get_grade(72))\nprint(get_grade(40))\nprint(calculate_total(45, 4))",
+          "expectedOutput": "True\nFalse\nA\nB\nF\n180",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "is_even(14) → 14 % 2 == 0 → True; is_even(9) → False। get_grade(85) প্রথম শর্ত score >= 80 মিলে \"A\" ফেরত দেয়; 72 → \"B\"; 40 কোনো শর্তেই মেলে না, তাই শেষ return \"F\"। calculate_total(45, 4) 180 ফেরত দেয়। প্রতিটি function ছোট, একটি স্পষ্ট কাজ করে এবং দরকারি ফল return করে — তাই অন্য জায়গায় সহজে ব্যবহার করা যায়।"
+        },
+        {
+          "type": "quiz",
+          "question": "is_even(number) function number % 2 == 0 return করে। is_even(7) কী ফেরত দেবে?",
+          "options": [
+            "True",
+            "False",
+            "7",
+            "None"
+          ],
+          "correctIndex": 1,
+          "explanation": "7 % 2 = 1, তাই 1 == 0 তুলনাটি False। তাই is_even(7) False ফেরত দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "text-helpers",
+      "title": "পুনর্ব্যবহারযোগ্য Text Helper: Vowel গণনা ও শব্দ পরিষ্কার",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chapter 7-এ শেখা string method আর loop দিয়ে এমন helper বানানো যায় যা যেকোনো লেখার উপর কাজ করে। count_vowels(text) প্রতিটি character নিয়ে তার lower version vowel কিনা দেখে গণনা করে এবং শেষে ফল return করে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "count_vowels_function.py",
+          "code": "def count_vowels(text):\n    vowels = 0\n    for ch in text:\n        if ch.lower() in \"aeiou\":\n            vowels += 1\n    return vowels\n\nprint(count_vowels(\"Python is fun\"))\nprint(count_vowels(\"EDUCATION\"))\nprint(count_vowels(\"sky\"))",
+          "expectedOutput": "3\n5\n0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "Loop প্রতিটি character নেয়; ch.lower() in \"aeiou\" মিললে vowels += 1 হয়; শেষে return vowels। \"Python is fun\"-এ o, i, u — 3টি vowel; বড় হাতের \"EDUCATION\"-এ E, U, A, I, O — 5টি; \"sky\"-তে 0। Functionটি যেকোনো লেখার উপর কাজ করে, কারণ লেখা parameter হিসেবে আসে — নির্দিষ্ট কোনো string-এর উপর নির্ভর করে না।"
+        },
+        {
+          "type": "paragraph",
+          "text": "এখন আরেকটি ছোট helper দেখুন। clean_word(text) দুই পাশের ফাঁকা জায়গা সরিয়ে ছোট হাতের করে; starts_with_vowel(text) সেই clean_word()-কে ডেকে প্রথম character vowel কিনা জানায়। অর্থাৎ এক function আরেক function-এর ফেরত পাওয়া ফল ব্যবহার করছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "text_helpers.py",
+          "code": "def clean_word(text):\n    return text.strip().lower()\n\ndef starts_with_vowel(text):\n    clean = clean_word(text)\n    if len(clean) == 0:\n        return False\n    return clean[0] in \"aeiou\"\n\nprint(clean_word(\"  Python  \"))\nprint(starts_with_vowel(\"  Apple  \"))\nprint(starts_with_vowel(\"  Banana  \"))\nprint(starts_with_vowel(\"   \"))",
+          "expectedOutput": "python\nTrue\nFalse\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "clean_word(\"  Python  \") → \"python\"। starts_with_vowel(\"  Apple  \") আগে clean_word() ডাকে → \"apple\", তারপর প্রথম character \"a\" vowel কি না দেখে True দেয়। \"  Banana  \" → \"banana\" → False। খালি বা শুধু ফাঁকা জায়গার লেখায় len(clean) == 0 হলে index করার আগেই False ফেরত দেওয়া হয়েছে — এতে IndexError এড়ানো যায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "ছোট helper = সহজ পরীক্ষা",
+          "text": "একটি function যদি একটিমাত্র পরিষ্কার কাজ করে, তবে সেটি আলাদাভাবে পরীক্ষা করা সহজ। ভুল হলে ঠিক কোন function-এ ভুল হচ্ছে তা দ্রুত বোঝা যায়।"
+        }
+      ]
+    },
+    {
+      "id": "collection-helper",
+      "title": "List নিয়ে Helper: find_maximum",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Chapter 5-এ loop দিয়ে সর্বোচ্চ মান খোঁজা শিখেছেন; Chapter 6-এ শিখেছেন list indexing। এখন সেটিকে function বানালে যেকোনো সংখ্যার list-এ ব্যবহার করা যায়। ধাপ: প্রথম উপাদানকে সাময়িক maximum ধরা, তারপর প্রতিটি উপাদানের সাথে তুলনা করে বড় পেলে maximum বদলানো, শেষে সেটি return করা। খালি list-এ প্রথম উপাদান নেই, তাই আগেই None ফেরত দেওয়া হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "find_maximum_function.py",
+          "code": "def find_maximum(numbers):\n    if len(numbers) == 0:\n        return None\n    maximum = numbers[0]\n    for number in numbers:\n        if number > maximum:\n            maximum = number\n    return maximum\n\nprint(find_maximum([45, 82, 67, 90, 58]))\nprint(find_maximum([12, 5, 30]))\nprint(find_maximum([]))",
+          "expectedOutput": "90\n30\nNone",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "find_maximum([45, 82, 67, 90, 58])-এর ধাপ",
+          "columns": [
+            "Loop-এর উপাদান",
+            "তুলনা number > maximum",
+            "maximum"
+          ],
+          "rows": [
+            [
+              "শুরুতে",
+              "—",
+              "45"
+            ],
+            [
+              "82",
+              "82 > 45 → True",
+              "82"
+            ],
+            [
+              "67",
+              "67 > 82 → False",
+              "82"
+            ],
+            [
+              "90",
+              "90 > 82 → True",
+              "90"
+            ],
+            [
+              "58",
+              "58 > 90 → False",
+              "90"
+            ],
+            [
+              "শেষ",
+              "return maximum",
+              "90"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "[45, 82, 67, 90, 58]-এ maximum শুরুতে 45; 82 বড় → 82; 67 বড় নয়; 90 বড় → 90; 58 বড় নয়; শেষে 90 return। [12, 5, 30] → 30; খালি list → len(numbers) == 0 মিলে None। Functionটি নির্দিষ্ট কোনো list-এর উপর নির্ভর করে না, parameter থেকে list নেয় — তাই যতবার দরকার ততবার ভিন্ন list দিয়ে call করা যায়।"
+        }
+      ]
+    },
+    {
+      "id": "composition",
+      "title": "ছোট Function জুড়ে বড় কাজ: Student Summary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন কয়েকটি ছোট function-কে একসাথে জুড়ে দেখি। get_grade(score) grade ঠিক করে, is_pass(score) উত্তীর্ণ কিনা জানায়, আর format_summary(name, score) দুটো function-এর ফল নিয়ে একটি পাঠযোগ্য বাক্য return করে। এখানে বড় function-টি নিজে হিসাবের নিয়ম লিখছে না — ছোট function-কে ডাকছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "student_summary.py",
+          "code": "def get_grade(score):\n    if score >= 80:\n        return \"A\"\n    if score >= 70:\n        return \"B\"\n    if score >= 60:\n        return \"C\"\n    return \"F\"\n\ndef is_pass(score):\n    return score >= 60\n\ndef format_summary(name, score):\n    grade = get_grade(score)\n    if is_pass(score):\n        status = \"উত্তীর্ণ\"\n    else:\n        status = \"অনুত্তীর্ণ\"\n    return f\"{name}: {score} নম্বর, ফলাফল {grade} ({status})\"\n\nprint(format_summary(\"রহিম\", 85))\nprint(format_summary(\"করিম\", 72))\nprint(format_summary(\"মিনা\", 48))",
+          "expectedOutput": "রহিম: 85 নম্বর, ফলাফল A (উত্তীর্ণ)\nকরিম: 72 নম্বর, ফলাফল B (উত্তীর্ণ)\nমিনা: 48 নম্বর, ফলাফল F (অনুত্তীর্ণ)",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "format_summary(\"রহিম\", 85)-এ get_grade(85) → \"A\", is_pass(85) → True, তাই status হয় \"উত্তীর্ণ\" এবং ফল হয় \"রহিম: 85 নম্বর, ফলাফল A (উত্তীর্ণ)\"। 72-এর ক্ষেত্রে grade \"B\" কিন্তু এখনো উত্তীর্ণ (60 বা বেশি); 48-এর ক্ষেত্রে grade \"F\" ও অনুত্তীর্ণ। একটি function অন্য function-কে ডাকলে একই নিয়ম দুবার না লিখেই কাজ শেষ হয়।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৮.২ · ছোট function-এর ধারা: সিদ্ধান্ত → সাজানো → output",
+          "content": "[ score ]\n    |\n    v\n[ get_grade(score) ] ──▶ \"A\" / \"B\" / \"C\" / \"F\"\n    |\n    v\n[ format_summary(name, score) ] ──▶ \"রহিম: 85 নম্বর, ফলাফল A (উত্তীর্ণ)\"\n    |\n    v\n[ print(...) ] ──▶ পর্দায় output"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Function-এর ফল আরেক Function-এ পাঠানো",
+          "text": "একটি function-এর return করা মান সরাসরি আরেক function-এর argument হিসেবে দিতে পারেন, যেমন format_summary()-এর ভেতরে grade = get_grade(score)। তবে ধাপগুলো যেন পড়তে সহজ থাকে — দরকার হলে মাঝে variable-এ রেখে ধাপে ধাপে লিখুন।"
+        }
+      ]
+    },
+    {
+      "id": "input-integration",
+      "title": "input() থেকে মান নিয়ে Function চালানো",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "বাস্তব প্রোগ্রামে ব্যবহারকারীর কাছ থেকে input() দিয়ে মান নিয়ে সেই মান function-এ পাঠানো হয়। মনে রাখবেন input() সবসময় string দেয়; নম্বরের হিসাব করতে হলে int() দিয়ে বদলাতে হবে। নিচের প্রোগ্রামে নাম ও নম্বর নিয়ে get_grade() ও format_result() ব্যবহার করা হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "input_result_summary.py",
+          "code": "def get_grade(score):\n    if score >= 80:\n        return \"A\"\n    if score >= 70:\n        return \"B\"\n    if score >= 60:\n        return \"C\"\n    return \"F\"\n\ndef format_result(name, score):\n    grade = get_grade(score)\n    return f\"{name}: {score} নম্বর, গ্রেড {grade}\"\n\nprint(\"শিক্ষার্থীর নাম:\")\nname = input()\nprint(\"নম্বর:\")\nscore = int(input())\nprint(format_result(name, score))",
+          "expectedOutput": "শিক্ষার্থীর নাম:\nনম্বর:\nরহিম: 85 নম্বর, গ্রেড A",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "উপরের output-টি পরীক্ষার সময় নাম হিসেবে রহিম এবং নম্বর হিসেবে 85 দিলে আসে। প্রথমে prompt প্রিন্ট হয়, তারপর input() ব্যবহারকারীর লেখা নেয়। score = int(input()) string-কে সংখ্যা বানায়; format_result(name, score) grade বের করে সুন্দর বাক্য ফেরত দেয়, যা print() দিয়ে দেখানো হয়। Function-এর ফল return না হলে এভাবে সরাসরি print()-এ ব্যবহার করা যেত না।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "input()-এর ফল সরাসরি হিসাবে দেবেন না",
+          "text": "input() থেকে পাওয়া মান string; তাই score = input() করে score >= 80 তুলনা করলে TypeError হয়। হিসাব বা তুলনার আগে int(input()) বা int() দিয়ে সংখ্যায় বদলান।"
+        }
+      ]
+    },
+    {
+      "id": "decomposition-steps",
+      "title": "বড় সমস্যা ভাগ করে সমাধান করার ধাপ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের ধাপগুলো যেকোনো ছোট প্রোগ্রামিং সমস্যায় কাজে লাগে — বিশেষ করে যেখানে একসাথে হিসাব, শর্ত, loop ও লেখা সাজানো দরকার।"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "সমস্যাটি পড়ে বোঝা: ইনপুট কী, আউটপুট কী হওয়া উচিত।",
+            "কাজগুলো ছোট ছোট ধাপে ভাগ করা — যেমন হিসাব, শর্ত পরীক্ষা, লেখা সাজানো।",
+            "প্রতিটি ধাপের জন্য ছোট function ও তার নাম ঠিক করা (calculate_total, get_grade, format_report)।",
+            "প্রতিটি function আলাদাভাবে লিখে ছোট ছোট মান দিয়ে পরীক্ষা করা।",
+            "Function-গুলোর ফল একসাথে জুড়ে চূড়ান্ত output তৈরি করা।",
+            "প্রান্তিক ক্ষেত্র (খালি list, ভুল নম্বর, খালি লেখা) নিয়ে ভাবা।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Chapters 1–8-এর বাইরে কিছু লাগবে না",
+          "text": "এই পাঠের সব সমাধান variable, condition, loop, list, dictionary, string, input আর function দিয়েই সম্ভব — recursion, class বা module দরকার নেই।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-review",
+      "title": "Chapter 8-এর সাধারণ ভুল এক নজরে",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Function তৈরি করে call না করা বা parentheses না দেওয়া: body চলে না; কিছুই প্রিন্ট হয় না।",
+            "Function call-এর সময় আবার def লেখা বা def-এর আগে call করা: NameError বা ভুল syntax হয়; আগে def চালু হতে হবে।",
+            "Parameter আর argument গুলিয়ে ফেলা: definition-এর নাম parameter, call-এর মান argument।",
+            "Argument সংখ্যা বা ক্রম ভুল: কম বা বেশি হলে TypeError, ক্রম উল্টালে error ছাড়াই ভুল ফল আসে।",
+            "Default parameter-কে non-default parameter-এর আগে বসানো: SyntaxError হয়; default parameter শেষে রাখুন।",
+            "Return দরকার হলেও print() করা: ফল variable-এ None আসে; পরে হিসাব করলে TypeError হয়।",
+            "Return করা মান কোথাও না রাখা বা return-এর পরের কোড চালু থাকবে ভাবা: return সঙ্গে সঙ্গে function শেষ করে দেয়।",
+            "Local variable বাইরে ব্যবহার করতে চাওয়া: NameError হয়; ফল দরকার হলে return করুন।",
+            "বাইরের বা global variable-এর উপর নির্ভর করা: function পুনর্ব্যবহার করা কঠিন হয়; parameter ও return ব্যবহার করুন।",
+            "Function-এর নাম অস্পষ্ট রাখা বা এক function-এ অনেক অসম্পর্কিত কাজ করা: পড়তে ও ঠিক করতে কষ্ট হয়; ছোট ও স্পষ্ট দায়িত্ব দিন।",
+            "input() থেকে পাওয়া মানকে সংখ্যা না বদলে হিসাব করা: int() বা float() দিয়ে বদলান; নাহলে TypeError হয়।",
+            "Loop-এর ভেতরেই return দিলে শুধু একটি iteration চলবে ভাবা: return পুরো function শেষ করে দেয়।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Function ঠিকমতো কাজ করছে কি না দেখার প্রশ্ন",
+          "text": "Function-এর নাম কি কাজ বলে? কয়টি parameter, কয়টি argument? দরকারি মান return হচ্ছে কি? Local variable বাইরে ব্যবহার করছি না তো? ছোট ছোট input দিয়ে আলাদাভাবে পরীক্ষা করেছি? ভুল output-এর জন্য কোন function দায়ী তা আলাদা করে দেখা যাচ্ছে কি?"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: একীভূত অনুশীলন ও চ্যালেঞ্জ",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · is_even ও count_even",
+          "description": "is_even(number) লিখুন যা জোড় হলে True নাহলে False ফেরত দেয়। তারপর count_even(numbers) লিখুন যা list-এর প্রতিটি সংখ্যার জন্য is_even() ডেকে জোড় সংখ্যার গণনা ফেরত দেয়। is_even(10), is_even(7) ও count_even([2, 5, 8, 11, 14, 17]) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def is_even(number):\n    return number % 2 == 0\n\ndef count_even(numbers):\n    count = 0\n    for number in numbers:\n        if is_even(number):\n            count += 1\n    return count\n\nprint(is_even(10))\nprint(is_even(7))\nprint(count_even([2, 5, 8, 11, 14, 17]))",
+          "hints": [
+            "is_even(number) শুধু number % 2 == 0 return করবে।",
+            "count_even(numbers)-এ count = 0 নিয়ে loop-এ if is_even(number): count += 1 করুন, শেষে return count।",
+            "[2, 5, 8, 11, 14, 17]-এ জোড় সংখ্যা 2, 8, 14 — মোট 3টি।"
+          ],
+          "checklist": [
+            "is_even(10) থেকে True প্রিন্ট হয়েছে",
+            "is_even(7) থেকে False প্রিন্ট হয়েছে",
+            "count_even([2, 5, 8, 11, 14, 17]) থেকে 3 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · calculate_total দিয়ে রসিদের লাইন",
+          "description": "calculate_total(price, quantity) লিখুন যা price * quantity ফেরত দেয়। তারপর format_line(item, price, quantity) লিখুন যা calculate_total() ডেকে \"{item}: {total} টাকা\" ফেরত দেয়। (\"খাতা\", 45, 4), (\"কলম\", 20, 5) ও (\"পেন্সিল\", 12, 10) দিয়ে format_line() call করে প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def calculate_total(price, quantity):\n    return price * quantity\n\ndef format_line(item, price, quantity):\n    total = calculate_total(price, quantity)\n    return f\"{item}: {total} টাকা\"\n\nprint(format_line(\"খাতা\", 45, 4))\nprint(format_line(\"কলম\", 20, 5))\nprint(format_line(\"পেন্সিল\", 12, 10))",
+          "hints": [
+            "calculate_total(price, quantity) শুধু গুণফল return করবে।",
+            "format_line()-এ total = calculate_total(price, quantity) নিয়ে f-string দিয়ে লেখা return করুন।"
+          ],
+          "checklist": [
+            "খাতা: 180 টাকা প্রিন্ট হয়েছে",
+            "কলম: 100 টাকা প্রিন্ট হয়েছে",
+            "পেন্সিল: 120 টাকা প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · get_grade ও count_vowels Helper",
+          "description": "get_grade(score) লিখুন (80 বা বেশি → \"A\", 70 বা বেশি → \"B\", 60 বা বেশি → \"C\", নাহলে \"F\") এবং count_vowels(text) লিখুন যা vowel সংখ্যা ফেরত দেয়। 85, 72, 65, 40 দিয়ে get_grade() এবং \"Python is fun\", \"EDUCATION\", \"sky\" দিয়ে count_vowels() call করে ফল প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def get_grade(score):\n    if score >= 80:\n        return \"A\"\n    if score >= 70:\n        return \"B\"\n    if score >= 60:\n        return \"C\"\n    return \"F\"\n\ndef count_vowels(text):\n    vowels = 0\n    for ch in text:\n        if ch.lower() in \"aeiou\":\n            vowels += 1\n    return vowels\n\nprint(get_grade(85))\nprint(get_grade(72))\nprint(get_grade(65))\nprint(get_grade(40))\nprint(count_vowels(\"Python is fun\"))\nprint(count_vowels(\"EDUCATION\"))\nprint(count_vowels(\"sky\"))",
+          "hints": [
+            "get_grade()-এ early return ব্যবহার করুন — 80, 70, 60-এর শর্ত ধাপে ধাপে।",
+            "count_vowels()-এ ch.lower() in \"aeiou\" মিললে vowels += 1 করুন, শেষে return vowels।",
+            "বড় হাতের অক্ষরও ch.lower() দিয়ে মিলবে; \"EDUCATION\"-এ 5টি vowel।"
+          ],
+          "checklist": [
+            "get_grade() থেকে A, B, C, F প্রিন্ট হয়েছে",
+            "count_vowels(\"Python is fun\") থেকে 3 প্রিন্ট হয়েছে",
+            "count_vowels(\"EDUCATION\") থেকে 5 এবং count_vowels(\"sky\") থেকে 0 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · শিক্ষার্থী ফলাফল সারসংক্ষেপ",
+          "description": "students list-এ চারজন শিক্ষার্থীর dictionary আছে; প্রতিটিতে name ও marks (তিনটি নম্বরের list) আছে। কয়েকটি ছোট function মিলিয়ে ফলাফল সারসংক্ষেপ তৈরি করুন: (১) clean_name(name) — নামের দুই পাশের বাড়তি ফাঁকা জায়গা সরিয়ে ফেরত দেবে। (২) calculate_total(marks) — loop দিয়ে সব নম্বরের যোগফল ফেরত দেবে। (৩) calculate_average(marks) — calculate_total() ডেকে গড় ফেরত দেবে; খালি list হলে 0.0 ফেরত দেবে। (৪) get_grade(average) — 80 বা বেশি হলে \"A\", 70 বা বেশি হলে \"B\", 60 বা বেশি হলে \"C\", নাহলে \"F\"। (৫) is_pass(average) — average 60 বা বেশি হলে True, নাহলে False। (৬) build_report(student) — উপরের functionগুলো ডেকে f-string দিয়ে \"{name}: মোট {total}, গড় {average}, গ্রেড {grade} ({status})\" আকারে একটি লাইন ফেরত দেবে; status হবে \"উত্তীর্ণ\" বা \"অনুত্তীর্ণ\"। (৭) find_top_student(students) — সব শিক্ষার্থীর গড় তুলনা করে সবচেয়ে বেশি গড়ের শিক্ষার্থীর জন্য \"{name} (গড় {average})\" ফেরত দেবে (সমান হলে প্রথমজনই থাকবে)। (৮) count_passed(students) — কতজন উত্তীর্ণ তা গণনা করে ফেরত দেবে। শেষে \"=== শিক্ষার্থী ফলাফল সারসংক্ষেপ ===\" শিরোনামের নিচে প্রতিটি শিক্ষার্থীর report, তারপর \"সেরা শিক্ষার্থী: ...\" এবং \"উত্তীর্ণ: ... / ...\" আকারে সারসংক্ষেপ প্রিন্ট করুন।",
+          "difficulty": "advanced",
+          "starterCode": "students = [\n    {\"name\": \"  রহিম  \", \"marks\": [80, 75, 85]},\n    {\"name\": \"করিম\", \"marks\": [60, 66, 69]},\n    {\"name\": \"মিনা\", \"marks\": [95, 88, 90]},\n    {\"name\": \"  জামাল\", \"marks\": [40, 50, 45]},\n]\n\ndef clean_name(name):\n    return name.strip()\n\ndef calculate_total(marks):\n    total = 0\n    for mark in marks:\n        total += mark\n    return total\n\ndef calculate_average(marks):\n    if len(marks) == 0:\n        return 0.0\n    return calculate_total(marks) / len(marks)\n\ndef get_grade(average):\n    if average >= 80:\n        return \"A\"\n    if average >= 70:\n        return \"B\"\n    if average >= 60:\n        return \"C\"\n    return \"F\"\n\ndef is_pass(average):\n    return average >= 60\n\ndef build_report(student):\n    name = clean_name(student[\"name\"])\n    marks = student[\"marks\"]\n    total = calculate_total(marks)\n    average = calculate_average(marks)\n    grade = get_grade(average)\n    if is_pass(average):\n        status = \"উত্তীর্ণ\"\n    else:\n        status = \"অনুত্তীর্ণ\"\n    return f\"{name}: মোট {total}, গড় {average}, গ্রেড {grade} ({status})\"\n\ndef find_top_student(students):\n    top_name = \"\"\n    top_average = -1.0\n    for student in students:\n        average = calculate_average(student[\"marks\"])\n        if average > top_average:\n            top_average = average\n            top_name = clean_name(student[\"name\"])\n    return f\"{top_name} (গড় {top_average})\"\n\ndef count_passed(students):\n    count = 0\n    for student in students:\n        average = calculate_average(student[\"marks\"])\n        if is_pass(average):\n            count += 1\n    return count\n\nprint(\"=== শিক্ষার্থী ফলাফল সারসংক্ষেপ ===\")\nfor student in students:\n    print(build_report(student))\n\nprint(f\"সেরা শিক্ষার্থী: {find_top_student(students)}\")\nprint(f\"উত্তীর্ণ: {count_passed(students)} / {len(students)}\")",
+          "hints": [
+            "প্রতিটি কাজের জন্য আলাদা ছোট function বানান — এক function-এ সব লিখে ফেলবেন না।",
+            "calculate_total(marks)-এ total = 0 নিয়ে for mark in marks: loop-এ total += mark করুন, শেষে return total।",
+            "calculate_average(marks)-এ আগে len(marks) == 0 দেখে 0.0 ফেরত দিন; নাহলে calculate_total(marks) / len(marks) return করুন।",
+            "get_grade(average)-এ 80, 70, 60-এর শর্ত ধাপে ধাপে if দিয়ে লিখুন; শেষে return \"F\"। is_pass(average) শুধু average >= 60 return করবে।",
+            "build_report(student)-এ name = clean_name(student[\"name\"]) ও marks = student[\"marks\"] নিন; total, average, grade বের করে if is_pass(average): status = \"উত্তীর্ণ\" else: status = \"অনুত্তীর্ণ\" লিখুন; শেষে f-string দিয়ে লাইনটি return করুন।",
+            "find_top_student(students)-এ top_name = \"\" ও top_average = -1.0 নিন; প্রতিটি student-এর average = calculate_average(student[\"marks\"]) বের করে average > top_average হলে দুটোই বদলান; শেষে f-string দিয়ে \"{top_name} (গড় {top_average})\" return করুন।",
+            "count_passed(students)-এ count = 0 নিয়ে প্রতিটির average-এর জন্য is_pass(average) True হলে count += 1 করুন; শেষে return count।",
+            "শেষে for student in students: loop-এ print(build_report(student)) করুন, তারপর সেরা শিক্ষার্থী ও উত্তীর্ণ সংখ্যা প্রিন্ট করুন।"
+          ],
+          "checklist": [
+            "=== শিক্ষার্থী ফলাফল সারসংক্ষেপ === প্রিন্ট হয়েছে",
+            "রহিম: মোট 240, গড় 80.0, গ্রেড A (উত্তীর্ণ) প্রিন্ট হয়েছে",
+            "করিম: মোট 195, গড় 65.0, গ্রেড C (উত্তীর্ণ) প্রিন্ট হয়েছে",
+            "মিনা: মোট 273, গড় 91.0, গ্রেড A (উত্তীর্ণ) প্রিন্ট হয়েছে",
+            "জামাল: মোট 135, গড় 45.0, গ্রেড F (অনুত্তীর্ণ) প্রিন্ট হয়েছে",
+            "সেরা শিক্ষার্থী: মিনা (গড় 91.0) প্রিন্ট হয়েছে",
+            "উত্তীর্ণ: 3 / 4 প্রিন্ট হয়েছে",
+            "প্রতিটি কাজের জন্য আলাদা ছোট function ব্যবহার করা হয়েছে (clean_name, calculate_total, calculate_average, get_grade, is_pass, build_report, find_top_student, count_passed)"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Helper function ছোট, একটি স্পষ্ট কাজ করে এবং দরকারি ফল return করে — যেমন is_even(), get_grade(), calculate_total()।",
+    "Condition ও early return দিয়ে grade-এর মতো সিদ্ধান্ত function বানানো যায়।",
+    "Loop ও collection দিয়ে list-এর মোট, গড় বা সর্বোচ্চ মান বের করা function-এ পরিণত করা যায়; খালি list-এর মতো প্রান্তিক ক্ষেত্র ভাবতে হবে।",
+    "String helper (count_vowels, clean_word) যেকোনো লেখায় কাজ করে, কারণ লেখা parameter হিসেবে আসে।",
+    "ছোট function-এর return করা মান আরেক function-এ পাঠিয়ে কাজের ধারা তৈরি করা যায় — যেমন get_grade() → format_summary()।",
+    "input() থেকে নেওয়া মান int() বা float() দিয়ে বদলে function-এ পাঠিয়ে সম্পূর্ণ ফলাফল তৈরি করা যায়।",
+    "বড় সমস্যা ছোট ছোট function-এ ভাগ করলে কোড পড়তে, পরীক্ষা করতে ও ঠিক করতে সহজ হয়।"
+  ],
+  "tasks": [
+    "is_even() ও count_even() লিখে কয়েকটি list-এ পরীক্ষা করুন",
+    "calculate_total() ও format_line() দিয়ে একটি ছোট রসিদ তৈরি করুন",
+    "count_vowels()-কে এমনভাবে লিখুন যাতে বড়-ছোট হাতের অক্ষর দুটোই গণনা হয়",
+    "একটি খালি list ও একটি খালি string দিয়ে নিজের function-গুলোর প্রান্তিক আচরণ পরীক্ষা করুন",
+    "চ্যালেঞ্জটি নিজে সমাধান করে প্রতিটি প্রিন্ট checklist-এর সাথে মিলিয়ে নিন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "find_maximum(numbers) function-এ maximum শুরুতে numbers[0] ধরা হয় এবং loop-এ বড় মান পেলে maximum বদলানো হয়। find_maximum([4, 9, 2, 7]) কী ফেরত দেবে?",
+      "options": [
+        "4",
+        "7",
+        "9",
+        "2"
+      ],
+      "correctIndex": 2,
+      "explanation": "maximum শুরুতে 4; 9 > 4 হলে maximum 9; 2 ও 7 কেউ 9-এর চেয়ে বড় নয়; শেষে 9 ফেরত আসে।"
+    },
+    {
+      "type": "quiz",
+      "question": "get_grade(score)-এ 80 বা বেশি হলে \"A\", 70 বা বেশি হলে \"B\", 60 বা বেশি হলে \"C\", নাহলে \"F\"। score = 72 হলে কোন grade আসবে?",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "F"
+      ],
+      "correctIndex": 1,
+      "explanation": "72 < 80 তাই A নয়; 72 >= 70 তাই B ফেরত আসে।"
+    },
+    {
+      "type": "quiz",
+      "question": "একটি ছোট function-এর ফল আরেকটি function-এ ব্যবহার করতে সবচেয়ে উপযুক্ত উপায় কোনটি?",
+      "options": [
+        "ফলটি print() করে আবার হিসাব করা",
+        "প্রথম function-এর return করা মানটি দ্বিতীয় function-এর argument হিসেবে দেওয়া",
+        "বাইরের global variable-এর উপর নির্ভর করা",
+        "দুটি function-কে একটিই বড় function-এ মিলিয়ে ফেলা"
+      ],
+      "correctIndex": 1,
+      "explanation": "প্রথম function return করা মান দ্বিতীয় function-এর argument হিসেবে দিলে ছোট function-গুলো ধাপে ধাপে জুড়ে কাজ করতে পারে — এটাই সহজ composition।"
+    }
+  ],
+  "status": "published"
+}

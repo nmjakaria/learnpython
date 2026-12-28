@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "slug": "parameters-and-arguments",
+  "title": "পাঠ ২ · Parameters ও Arguments",
+  "subtitle": "Parameter, argument, positional argument, একাধিক parameter, default parameter ও local parameter variable",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ১ · Function কী এবং কেন?",
+    "পাঠ ৩ · input() ও Type Conversion"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "আগের পাঠের greet() function সবসময় একই বার্তা দেখাত। কিন্তু বাস্তব প্রোগ্রামে একই function-কে একবার \"রহিম\"-কে greetings দেখাতে হবে, আরেকবার \"করিম\"-কে। প্রতিবার আলাদা function লিখলে function-এর সুবিধাই থাকে না। Parameter দিয়ে function-কে বলা যায় কোন মান নিয়ে কাজ করতে হবে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা শিখব parameter ও argument কী এবং এদের পার্থক্য, positional argument-এর ক্রম, একাধিক parameter, ডিফল্ট মান দেওয়া default parameter, এবং parameter যে function-এর ভেতরের local variable হিসেবে কাজ করে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Parameter হলো function definition-এর parentheses-এ লেখা variable; argument হলো call-এর সময় দেওয়া প্রকৃত মান। Call করলে argument ক্রমানুসারে parameter-এ বসে, তারপর function-এর body চলে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Parameter আর argument-এর পার্থক্য পরিষ্কারভাবে ব্যাখ্যা করতে।",
+            "এক parameter ও একাধিক parameter দিয়ে function তৈরি ও call করতে।",
+            "Positional argument-এর ক্রম কেন গুরুত্বপূর্ণ তা বুঝতে।",
+            "Default parameter দিয়ে argument না দিলে কী হয় তা বুঝতে।",
+            "Parameter function-এর ভেতরের local variable হিসেবে কাজ করে — তা বুঝতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "def লাইনের parentheses-এর ভেতরের নামগুলো খুঁজে দেখুন (parameter), আর call-এর parentheses-এর ভেতরের মানগুলো খুঁজে দেখুন (argument)। দুটো আলাদা করে চিহ্নিত করলে ভুল কমবে।"
+        }
+      ]
+    },
+    {
+      "id": "why-parameters",
+      "title": "কেন Parameter দরকার?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আগের পাঠের greet() সবসময় একই বার্তা দেখাত। কিন্তু আমরা চাই একই function একবার \"রহিম\"-কে আরেকবার \"করিম\"-কে greetings দেখাবে। প্রতিবার আলাদা function লিখলে কোড বাড়ে আর function-এর সুবিধাই থাকে না। Parameter দিয়ে function-কে বলা যায় কোন মান নিয়ে কাজ করবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "greet_with_name.py",
+          "code": "def greet(name):\n    print(f\"হ্যালো, {name}!\")\n\ngreet(\"রহিম\")\ngreet(\"করিম\")",
+          "expectedOutput": "হ্যালো, রহিম!\nহ্যালো, করিম!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে def greet(name): — এর name হলো parameter। greet(\"রহিম\") call করলে name-এ \"রহিম\" বসে এবং body চলে: \"হ্যালো, রহিম!\"। greet(\"করিম\") call করলে name-এ \"করিম\" বসে: \"হ্যালো, করিম!\"। একই function, ভিন্ন argument — তাই ভিন্ন output।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Parameter ছাড়াও function কাজ করে",
+          "text": "আগের পাঠের greet()-এ parentheses খালি ছিল, কারণ তার কোনো parameter লাগত না। Parameter তখনই দরকার যখন একই function-কে বিভিন্ন মান নিয়ে কাজ করাতে চান।"
+        }
+      ]
+    },
+    {
+      "id": "parameter-vs-argument",
+      "title": "Parameter না Argument? পার্থক্য কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "দুটো শব্দ প্রায়ই একসাথে ব্যবহৃত হয়, কিন্তু অর্থ আলাদা। Parameter হলো function definition-এ যে নাম দেওয়া হয় — সেটি function-এর ভেতরের একটি variable-এর নাম। Argument হলো call-এর সময় সেই জায়গায় পাঠানো প্রকৃত মান।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "parameter_argument_demo.py",
+          "code": "def introduce(name, city):\n    print(f\"আমি {name}, থাকি {city}-তে।\")\n\nintroduce(\"রহিম\", \"ঢাকা\")\nintroduce(\"মিনা\", \"খুলনা\")",
+          "expectedOutput": "আমি রহিম, থাকি ঢাকা-তে।\nআমি মিনা, থাকি খুলনা-তে।",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "def introduce(name, city): — এখানে name ও city দুটোই parameter। প্রথম call introduce(\"রহিম\", \"ঢাকা\")-এ \"রহিম\" ও \"ঢাকা\" হলো argument; তারা ক্রমানুসারে name ও city-তে বসে। দ্বিতীয় call-এ ভিন্ন argument দেওয়া হয়েছে, তাই একই body আবার ভিন্ন মান নিয়ে চলে।"
+        },
+        {
+          "type": "trace",
+          "title": "প্রথম ও দ্বিতীয় call-এ argument থেকে parameter-এ মান বসা",
+          "columns": [
+            "Parameter",
+            "প্রথম call-এর argument",
+            "দ্বিতীয় call-এর argument"
+          ],
+          "rows": [
+            [
+              "name",
+              "\"রহিম\"",
+              "\"মিনা\""
+            ],
+            [
+              "city",
+              "\"ঢাকা\"",
+              "\"খুলনা\""
+            ]
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "def greet(name): print(f\"হ্যালো, {name}!\") — এখানে name কী এবং greet(\"রহিম\")-এ \"রহিম\" কী?",
+          "options": [
+            "name হলো argument, \"রহিম\" হলো parameter",
+            "name হলো parameter, \"রহিম\" হলো argument",
+            "দুটোই parameter",
+            "দুটোই argument"
+          ],
+          "correctIndex": 1,
+          "explanation": "Definition-এর parentheses-এর ভেতরের নামটি হলো parameter (name), আর call-এর সময় পাঠানো প্রকৃত মানটি হলো argument (\"রহিম\")।"
+        }
+      ]
+    },
+    {
+      "id": "multiple-parameters",
+      "title": "একাধিক Parameter ও Positional Argument-এর ক্রম",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি function-এ একাধিক parameter থাকলে কমা দিয়ে আলাদা করা হয়। Call করার সময় argument-গুলোকে positional argument বলা হয় — অর্থাৎ প্রথম argument প্রথম parameter-এ, দ্বিতীয়টি দ্বিতীয়টিতে, এভাবে ক্রমানুসারে বসে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "subtract_order.py",
+          "code": "def subtract(a, b):\n    print(a - b)\n\nsubtract(10, 3)\nsubtract(3, 10)",
+          "expectedOutput": "7\n-7",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম call-এ a=10, b=3 → 10 - 3 = 7। দ্বিতীয় call-এ a=3, b=10 → 3 - 10 = -7। Argument-এর ক্রম বদলালে ফলাফলও বদলে যায়। সংখ্যার বদলে string হলেও একই নিয়ম: def show_location(city, country) এ \"ঢাকা\", \"বাংলাদেশ\" দিলে city প্রথমে আর country পরে বসে; উল্টো দিলে অর্থ বদলে যাবে।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সংখ্যা ও ক্রম — দুটোই মিলতে হবে",
+          "text": "দুটি parameter থাকলে call-এ দুটি argument দিতে হবে; একটি কম বা বেশি দিলে TypeError হয়। আর ক্রম উল্টে গেলে error না দিয়ে ভুল ফল আসতে পারে — এটি আরও বিপজ্জনক, কারণ প্রোগ্রাম চলবে কিন্তু উত্তর ভুল হবে।"
+        }
+      ]
+    },
+    {
+      "id": "default-parameters",
+      "title": "Default Parameter: Argument না দিলে ডিফল্ট মান",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "কোনো parameter-এর জন্য ডিফল্ট মান দিতে চাইলে definition-এ name=\"অতিথি\" এভাবে লিখতে হয়। তখন call-এ সেই argument না দিলে ডিফল্ট মান ব্যবহৃত হয়; argument দিলে সেটি ডিফল্টকে বদলে দেয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "default_parameter.py",
+          "code": "def greet(name=\"অতিথি\"):\n    print(f\"স্বাগতম, {name}!\")\n\ngreet()\ngreet(\"রহিম\")\ngreet(\"করিম\")",
+          "expectedOutput": "স্বাগতম, অতিথি!\nস্বাগতম, রহিম!\nস্বাগতম, করিম!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "greet() call-এ কোনো argument দেওয়া হয়নি, তাই name=\"অতিথি\" ডিফল্ট মান নেওয়া হয়েছে। greet(\"রহিম\")-এ argument দেওয়া আছে, তাই ডিফল্ট নয় — \"রহিম\" বসেছে। মনে রাখবেন, ডিফল্ট parameter সাধারণত non-default parameter-এর পরে বসাতে হয়; যেমন def show(city, country=\"বাংলাদেশ\"): ঠিক, কিন্তু def show(city=\"ঢাকা\", country): লিখলে SyntaxError হয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "ডিফল্ট মান সব call-এর জন্য নয়",
+          "text": "Default মান শুধু তখনই ব্যবহৃত হয় যখন সেই argument দেওয়া হয় না। Argument দিলে সেটিই ব্যবহৃত হয়। তাই greet(\"রহিম\")-এ \"অতিথি\" আর আসে না।"
+        }
+      ]
+    },
+    {
+      "id": "parameter-local",
+      "title": "Parameter হলো Function-এর Local Variable",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function-এর parentheses-এ লেখা প্রতিটি parameter আসলে সেই function-এর ভেতরের একটি local variable। Function চলাকালীন parameter-এ argument-এর মান বসে; body-তে parameter-কে সাধারণ variable-এর মতোই পড়া যায়, দরকারে নতুন মানও দেওয়া যায়। Function শেষ হলে parameter আর থাকে না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "parameter_is_local.py",
+          "code": "def change(number):\n    number = number + 10\n    print(\"ভেতরে:\", number)\n\nvalue = 5\nchange(value)\nprint(\"বাইরে:\", value)",
+          "expectedOutput": "ভেতরে: 15\nবাইরে: 5",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "change(value) call করলে value-এর মান 5 parameter number-এ যায়; body-তে number = number + 10 করায় number হয় 15, তাই ভেতরে 15 প্রিন্ট হয়। কিন্তু বাইরের value তখনো 5 — কারণ number function-এর নিজের local variable, আর number বদলালে caller-এর value বদলায় না। Scope নিয়ে বিস্তারিত পরের পাঠে শিখবেন।"
+        },
+        {
+          "type": "callout",
+          "variant": "key-point",
+          "title": "Parameter = function-এর ভেতরের local variable",
+          "text": "Call-এর argument থেকে মান এসে parameter-এ বসে, কিন্তু function-এর ভেতরে parameter বদলালে বাইরের variable সাধারণত বদলায় না। Parameter-এর নাম function-এর ভেতরেই সীমাবদ্ধ।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "সবচেয়ে সাধারণ ভুল হলো function যতগুলো parameter নেয় তার চেয়ে কম বা বেশি argument দেওয়া। নিচের কোডটি ইচ্ছাকৃতভাবে ভুল — add() দুটি parameter নেয় কিন্তু call-এ শুধু একটি argument দেওয়া হয়েছে, তাই TypeError হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "wrong_argument_count.py",
+          "code": "def add(a, b):\n    print(a + b)\n\nadd(5)",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "TypeError message বলে add() দুটি positional argument দরকার কিন্তু একটি দেওয়া হয়েছে। আরেকটি ভুল হলো argument-এর ক্রম উল্টে ফেলা — subtract(3, 10) লিখলে error হয় না, কিন্তু ফল আসে -7। তাই call করার আগে parameter-এর ক্রম মিলিয়ে নিন।"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Parameter আর argument গুলিয়ে ফেলা: definition-এর নাম parameter, call-এর মান argument।",
+            "Argument সংখ্যা ভুল: parameter দুটি হলে argument দুটি দিতে হবে; কম বা বেশি দিলে TypeError হয়।",
+            "Argument-এর ক্রম উল্টে ফেলা: def subtract(a, b) এ subtract(3, 10) দিলে error ছাড়াই ভুল ফল -7 আসে।",
+            "Default parameter-কে non-default parameter-এর আগে বসানো: def greet(name=\"অতিথি\", age): SyntaxError দেয়; default parameter শেষে রাখুন।",
+            "Parameter-কে call-এর বাইরে ব্যবহার করতে চাওয়া: parameter শুধু function-এর ভেতরে চেনা যায়; বাইরে name লিখলে NameError হয়।",
+            "Argument ছাড়াই call করা: দরকারি parameter থাকলে খালি greet() দিলে TypeError হয়; argument দিন বা default মান দিন।",
+            "Parameter-এর মান call-এর argument বদলাবে ভাবা: function-এর ভেতরে parameter বদলালেও বাইরের variable সাধারণত বদলায় না।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "Function কয়টি parameter নেয়? আমি কয়টি argument দিয়েছি? Argument-এর ক্রম parameter-এর ক্রমের সাথে মিলছে? Default মান দরকার কি না? এই প্রশ্নগুলো মিলিয়ে নিলে ভুলের বড় অংশ এড়ানো যায়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: Parameters ও Arguments অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · নাম নিয়ে Greeting",
+          "description": "greet(name) function তৈরি করুন যা f-string দিয়ে \"হ্যালো, {name}!\" প্রিন্ট করে। তারপর \"রহিম\", \"করিম\" ও \"মিনা\" argument দিয়ে তিনবার call করুন।",
+          "difficulty": "basic",
+          "starterCode": "def greet(name):\n    print(f\"হ্যালো, {name}!\")\n\ngreet(\"রহিম\")\ngreet(\"করিম\")\ngreet(\"মিনা\")",
+          "hints": [
+            "definition-এ greet(name) লিখুন — name হলো parameter।",
+            "প্রতিটি call-এ একটি নাম argument হিসেবে দিন।"
+          ],
+          "checklist": [
+            "হ্যালো, রহিম! প্রিন্ট হয়েছে",
+            "হ্যালো, করিম! প্রিন্ট হয়েছে",
+            "হ্যালো, মিনা! প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · যোগ ও গুণ",
+          "description": "add(a, b) function বানান যা a + b প্রিন্ট করে, আর multiply(a, b) function বানান যা a * b প্রিন্ট করে। add(12, 8) ও multiply(12, 8) call করুন।",
+          "difficulty": "basic",
+          "starterCode": "def add(a, b):\n    print(a + b)\n\ndef multiply(a, b):\n    print(a * b)\n\nadd(12, 8)\nmultiply(12, 8)",
+          "hints": [
+            "প্রতিটি function-এ দুটি parameter নিন।",
+            "add-এ + আর multiply-এ * ব্যবহার করুন।"
+          ],
+          "checklist": [
+            "add(12, 8) থেকে 20 প্রিন্ট হয়েছে",
+            "multiply(12, 8) থেকে 96 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Argument-এর ক্রম",
+          "description": "show_location(city, country) function লিখুন যা f-string দিয়ে \"{city}, {country}\" প্রিন্ট করে। প্রথমে (\"ঢাকা\", \"বাংলাদেশ\") এবং তারপর (\"বাংলাদেশ\", \"ঢাকা\") দিয়ে call করে ক্রমের পার্থক্য দেখুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def show_location(city, country):\n    print(f\"{city}, {country}\")\n\nshow_location(\"ঢাকা\", \"বাংলাদেশ\")\nshow_location(\"বাংলাদেশ\", \"ঢাকা\")",
+          "hints": [
+            "প্রথম parameter city-তে প্রথম argument আর country-তে দ্বিতীয় argument বসবে।",
+            "দ্বিতীয় call-এ argument দুটির ক্রম উল্টে দিন।"
+          ],
+          "checklist": [
+            "ঢাকা, বাংলাদেশ প্রিন্ট হয়েছে",
+            "বাংলাদেশ, ঢাকা প্রিন্ট হয়েছে",
+            "ক্রম বদলালে output বদলেছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Default Parameter দিয়ে অর্ডার",
+          "description": "order_item(item, quantity=1) function বানান যা f-string দিয়ে \"{item} x {quantity}\" প্রিন্ট করে। order_item(\"কলম\", 3), order_item(\"খাতা\") ও order_item(\"পেন্সিল\", 2) call করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def order_item(item, quantity=1):\n    print(f\"{item} x {quantity}\")\n\norder_item(\"কলম\", 3)\norder_item(\"খাতা\")\norder_item(\"পেন্সিল\", 2)",
+          "hints": [
+            "quantity parameter-এর জন্য ডিফল্ট মান 1 দিন।",
+            "দ্বিতীয় call-এ argument না দিলে ডিফল্ট মান ব্যবহৃত হবে।"
+          ],
+          "checklist": [
+            "কলম x 3 প্রিন্ট হয়েছে",
+            "খাতা x 1 প্রিন্ট হয়েছে",
+            "পেন্সিল x 2 প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Parameter হলো function definition-এর parentheses-এ লেখা variable; argument হলো call-এর সময় দেওয়া প্রকৃত মান।",
+    "greet(\"রহিম\") call-এ \"রহিম\" argument, আর def greet(name): এ name parameter।",
+    "Positional argument ক্রমানুসারে parameter-এ বসে; ক্রম বদলালে ফল বদলাতে পারে, এমনকি error ছাড়াই ভুল ফল আসতে পারে।",
+    "একাধিক parameter কমা দিয়ে লেখা হয়; argument সংখ্যা parameter সংখ্যার সাথে মিলতে হবে, নাহলে TypeError হয়।",
+    "Default parameter argument না দিলে ব্যবহৃত হয়; argument দিলে সেটি বদলে দেয়; default parameter শেষে রাখতে হয়।",
+    "Parameter function-এর ভেতরের local variable; function-এর ভেতরে parameter বদলালেও বাইরের variable সাধারণত অপরিবর্তিত থাকে।"
+  ],
+  "tasks": [
+    "নিজের নাম ও শহর নেওয়ার একটি function বানিয়ে দুবার ভিন্ন argument দিয়ে call করুন",
+    "একটি function বানিয়ে argument-এর ক্রম বদলে ফল কীভাবে বদলায় দেখুন",
+    "default parameter দিয়ে একটি function বানিয়ে argument সহ ও ছাড়া call করুন",
+    "ইচ্ছাকৃতভাবে কম argument দিয়ে TypeError দেখুন, তারপর ঠিক করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "def add(a, b): print(a + b) — add(4, 6) call করলে a ও b-তে কী বসবে?",
+      "options": [
+        "a=4, b=6",
+        "a=6, b=4",
+        "a=\"4\", b=\"6\"",
+        "a ও b খালি থাকবে"
+      ],
+      "correctIndex": 0,
+      "explanation": "Positional argument ক্রমানুসারে বসে: প্রথম argument 4 প্রথম parameter a-তে, দ্বিতীয় argument 6 দ্বিতীয় parameter b-তে।"
+    },
+    {
+      "type": "quiz",
+      "question": "def greet(name=\"অতিথি\"): print(name) — greet() call করলে কী প্রিন্ট হবে?",
+      "options": [
+        "name",
+        "অতিথি",
+        "খালি লাইন",
+        "TypeError"
+      ],
+      "correctIndex": 1,
+      "explanation": "Argument না দেওয়ায় name parameter-এর ডিফল্ট মান \"অতিথি\" ব্যবহৃত হয়, তাই অতিথি প্রিন্ট হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "def show(a, b): print(a - b) — show(10, 2) এবং show(2, 10)-এর output কী?",
+      "options": [
+        "8 এবং 8",
+        "8 এবং -8",
+        "-8 এবং 8",
+        "দুটোতেই TypeError"
+      ],
+      "correctIndex": 1,
+      "explanation": "show(10, 2)-এ a=10, b=2 → 10 - 2 = 8; show(2, 10)-এ a=2, b=10 → 2 - 10 = -8। Argument-এর ক্রম বদলালে ফল বদলায়।"
+    }
+  ],
+  "status": "published"
+}

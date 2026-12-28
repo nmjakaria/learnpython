@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "slug": "function-basics",
+  "title": "পাঠ ১ · Function কী এবং কেন?",
+  "subtitle": "Function তৈরি, def, body, indentation ও function call — সংজ্ঞা আর ডাকার পার্থক্য",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ৩ · প্রথম Python প্রোগ্রাম: print()",
+    "পাঠ ৫ · Loop-এর সাধারণ ভুল ও অনুশীলন",
+    "পাঠ ৫ · String Practice ও সাধারণ ভুল"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "একই কয়েকটি লাইন যদি আপনার প্রোগ্রামে বারবার লিখতে হয়, তবে একটি জায়গায় পরিবর্তন করতে হলে সব জায়গায় হাত দিতে হয় — ভুলের সুযোগও বাড়ে। Function এই সমস্যার সহজ সমাধান: একই নির্দেশের দলকে একটি নাম দিয়ে একবার লিখে রাখা যায়, তারপর নাম ধরে যতবার দরকার ততবার চালানো যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা শিখব function কী এবং কেন দরকার, built-in function আর user-defined function-এর পার্থক্য, def দিয়ে কীভাবে function তৈরি হয়, এবং function definition আর function call-এর গুরুত্বপূর্ণ পার্থক্য। সবচেয়ে বেশি মনোযোগ দেব এই কথায়: def দিয়ে function তৈরি করলেই তার ভেতরের কাজ চলে না — call করলে চলে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই অধ্যায়ের মূল ধারণা",
+      "text": "Function হলো একটি নাম দেওয়া code block, যা def দিয়ে তৈরি করা হয় এবং name() লিখে call করে চালানো হয়। Definition লেখার সময় body চলে না; call করার সময় body-র নির্দেশগুলো উপর থেকে নিচে চলে। একই function-কে একাধিকবার call করা যায়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Function কী এবং কেন দরকার তা ব্যাখ্যা করতে।",
+            "Built-in function ও user-defined function-এর পার্থক্য চিনতে।",
+            "def, function name, parentheses, colon ও indented body দিয়ে function তৈরি করতে।",
+            "Function definition আর function call-এর পার্থক্য বুঝতে।",
+            "একই function-কে একাধিকবার call করে পুনরাবৃত্ত কাজ সহজ করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি উদাহরণে আগে ভাবুন def লাইনটি execution-এ কী করে, তারপর call লাইনটি কী করে। নিজে একটি ছোট function লিখে কমপক্ষে দুইবার call করুন এবং আউটপুট মিলিয়ে দেখুন।"
+        }
+      ]
+    },
+    {
+      "id": "what-is-function",
+      "title": "Function কী এবং কেন দরকার?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function হলো একটি নাম দেওয়া নির্দেশের দল। একবার লিখে রেখে নাম ধরে যতবার দরকার ততবার চালানো যায়। বড় প্রোগ্রামকে ছোট ছোট অংশে ভাগ করাও সহজ হয়, আর নাম দেখেই বোঝা যায় কাজটা কী।"
+        },
+        {
+          "type": "paragraph",
+          "text": "কেন দরকার? ধরুন একটি স্বাগতম বার্তা আপনার প্রোগ্রামের তিন জায়গায় দেখাতে হবে। তিন জায়গায় print() লিখে রাখলে পরে বার্তা বদলাতে চাইলে তিন জায়গাতেই হাত দিতে হবে। Function ব্যবহার করলে একবার লিখলেই হয়; পরে সব call-এ সেই একই কাজ হবে। এটাই function-এর মূল সুবিধা — একবার লিখুন, বারবার ব্যবহার করুন।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "function_definition_call.py",
+          "code": "def greet():\n    print(\"স্বাগতম!\")\n\nprint(\"Function তৈরির পরে এই লাইনটি চলবে।\")\ngreet()\ngreet()",
+          "expectedOutput": "Function তৈরির পরে এই লাইনটি চলবে।\nস্বাগতম!\nস্বাগতম!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "def greet(): ... লিখলে Python শুধু মনে রাখে greet নামের function-টি কী কাজ করে; ভেতরের print(\"স্বাগতম!\") তখনই চলে না। তাই দ্বিতীয় লাইনের print(\"Function তৈরির পরে এই লাইনটি চলবে।\") আগে চলে। এরপর greet() লিখলে function-এর body চলে এবং \"স্বাগতম!\" প্রিন্ট হয়। দ্বিতীয় greet() আবার একই body চালায়, তাই \"স্বাগতম!\" আরেকবার আসে।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "তৈরি করা আর চালানো আলাদা কাজ",
+          "text": "def দিয়ে function লেখা রেসিপি লেখার মতো, আর name() দিয়ে call করা রেসিপি দেখে রান্না করার মতো। রেসিপি লিখলেই খাবার তৈরি হয় না; রান্না করতে ডাকতে হয়। তেমনি function তৈরি করলেই body চলে না; call করতে হয়।"
+        }
+      ]
+    },
+    {
+      "id": "builtin-vs-user-defined",
+      "title": "Built-in Function ও User-Defined Function",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন পর্যন্ত আপনি print(), len(), type(), input(), int() — এগুলো ব্যবহার করেছেন। এগুলো Python-এর তৈরি built-in function; এগুলো ব্যবহার করার জন্য def দিয়ে লিখতে হয় না। আর আপনি নিজে def দিয়ে যে function বানান, সেটি user-defined function।"
+        },
+        {
+          "type": "trace",
+          "title": "Built-in ও User-Defined Function-এর তুলনা",
+          "columns": [
+            "বিষয়",
+            "Built-in Function",
+            "User-Defined Function"
+          ],
+          "rows": [
+            [
+              "কে তৈরি করে",
+              "Python",
+              "আপনি নিজে"
+            ],
+            [
+              "def দিয়ে লিখতে হয়?",
+              "না",
+              "হ্যাঁ"
+            ],
+            [
+              "উদাহরণ",
+              "print(), len(), type(), int()",
+              "greet(), show_header() (নিজের বানানো)"
+            ],
+            [
+              "কোথা থেকে পাওয়া যায়",
+              "Python-এ আগে থেকেই আছে",
+              "def দিয়ে তৈরি করার পরে"
+            ]
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "builtin_vs_user_defined.py",
+          "code": "def cheer():\n    print(\"Python শিখছি!\")\n\nprint(len(\"Python\"))\nprint(type(42))\ncheer()",
+          "expectedOutput": "6\n<class 'int'>\nPython শিখছি!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে print(), len(), type() — সবই built-in function; আর cheer() আপনার বানানো user-defined function। দুটোই parentheses দিয়ে call করা হয়। পার্থক্য হলো built-in function Python-এ আগে থেকেই আছে, আর user-defined function আপনার প্রোগ্রামের নির্দিষ্ট কাজের জন্য আপনি নিজে তৈরি করেছেন।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "এখন যতটুকু দরকার ততটুকুই",
+          "text": "Python-এ আরও অনেক built-in function আছে, কিন্তু এখন সেগুলো মুখস্থ করার দরকার নেই। print(), len(), type(), input(), int() — যেগুলো এতদিন ব্যবহার করছেন সেগুলোই এই অধ্যায়ের জন্য যথেষ্ট।"
+        }
+      ]
+    },
+    {
+      "id": "defining-function",
+      "title": "def দিয়ে Function তৈরি করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python-এ user-defined function তৈরি শুরু হয় def কীওয়ার্ড দিয়ে। গঠনটি হলো: def তারপর function-এর নাম, একটি জোড়া parentheses () এবং লাইনের শেষে colon :। এর পরের লাইনে indented (সাধারণত চারটি space দিয়ে) body লেখা হয়। Body-র প্রতিটি লাইন একই স্তরে থাকতে হবে।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৮.১ · একটি function definition-এর অংশগুলো",
+          "content": "① def show_header():\n②     print(\"=== Python শিখি ===\")\n③     print(\"আজকের পাঠ: Functions\")\n④     print(\"=\" * 20)\n⑤ show_header()\n\n① def + নাম + () + :\n②–④ indented body (৪টি space)\n⑤ function call (indentation ছাড়া)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "show_header.py",
+          "code": "def show_header():\n    print(\"=== Python শিখি ===\")\n    print(\"আজকের পাঠ: Functions\")\n    print(\"=\" * 20)\n\nshow_header()",
+          "expectedOutput": "=== Python শিখি ===\nআজকের পাঠ: Functions\n====================",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে def লাইনটি Python-কে বলে show_header নামের function তৈরি করো। Body-র তিনটি print indented, তাই সেগুলো function-এর অংশ। শেষ লাইনে show_header() call করলে তিনটি print উপর থেকে নিচে চলে। খেয়াল করুন, function call লেখার সময় def লেখা হয় না — শুধু name() লিখতে হয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Colon ও indentation ভুলবেন না",
+          "text": "Function-এর নামের পরে () এবং লাইনের শেষে colon : অবশ্যই থাকতে হবে। Body-র প্রতিটি লাইন def-এর চেয়ে ভেতরে ও একই স্তরে থাকতে হবে। Colon বাদ দিলে SyntaxError হয়, আর indentation না মিললে IndentationError হয়।"
+        }
+      ]
+    },
+    {
+      "id": "definition-vs-call",
+      "title": "Definition না Call? কখন Body চলে",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Definition আর call গুলিয়ে ফেলা beginner-দের সবচেয়ে সাধারণ ভুল। def ...: দিয়ে যা তৈরি হয় তা কেবল একটি নির্দেশনা — body তখনই চলে যখন name() দিয়ে call করা হয়। তাই আগের উদাহরণে def-এর পরে লেখা top-level print আগে চলেছিল, আর body-র print চলেছিল greet() call করার পরে।"
+        },
+        {
+          "type": "trace",
+          "title": "function_definition_call.py চালানোর ধাপ",
+          "columns": [
+            "ধাপ",
+            "লাইন",
+            "কী ঘটে",
+            "প্রিন্ট হয়"
+          ],
+          "rows": [
+            [
+              "১",
+              "def greet(): ...",
+              "greet নামের function তৈরি হয়; body এখনো চলে না",
+              "কিছুই না"
+            ],
+            [
+              "২",
+              "print(\"Function তৈরির পরে...\")",
+              "Top-level print চলে",
+              "Function তৈরির পরে এই লাইনটি চলবে।"
+            ],
+            [
+              "৩",
+              "greet()",
+              "greet-এর body চলে",
+              "স্বাগতম!"
+            ],
+            [
+              "৪",
+              "greet()",
+              "আবার body চলে",
+              "স্বাগতম!"
+            ]
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "def hello(): print(\"হ্যালো\") লেখা আছে, কিন্তু কোথাও hello() দিয়ে call করা হয়নি। শুধু print(\"শুরু\") চালালে output কী হবে?",
+          "options": [
+            "শুরু",
+            "হ্যালো",
+            "শুরু তারপর হ্যালো",
+            "কিছুই না"
+          ],
+          "correctIndex": 0,
+          "explanation": "def শুধু function তৈরি করে, body চালায় না। hello() call না থাকায় \"হ্যালো\" প্রিন্ট হয় না; শুধু print(\"শুরু\")-এর \"শুরু\" আসে।"
+        },
+        {
+          "type": "callout",
+          "variant": "key-point",
+          "title": "মনে রাখুন",
+          "text": "def = function তৈরি করা; name() = function চালানো। Call না করলে body কখনো চলে না, আর def-এর body চলে শুধু call-এর সময়ই।"
+        }
+      ]
+    },
+    {
+      "id": "calling-multiple-times",
+      "title": "একই Function একাধিকবার Call করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function-এর বড় সুবিধা হলো একবার লিখে যতবার দরকার ততবার call করা যায়। প্রতিবার call করলে body-র নির্দেশগুলো নতুন করে উপর থেকে নিচে চলে। নিচের উদাহরণে line() ও cheer() — দুটি function তৈরি করে শুরু, মাঝে ও শেষে বারবার call করা হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "call_multiple_times.py",
+          "code": "def line():\n    print(\"-\" * 15)\n\ndef cheer():\n    print(\"চালিয়ে যাও!\")\n\nline()\ncheer()\nline()\ncheer()\nline()",
+          "expectedOutput": "---------------\nচালিয়ে যাও!\n---------------\nচালিয়ে যাও!\n---------------",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "line() প্রতিবার ১৫টি ড্যাশ প্রিন্ট করে, আর cheer() প্রতিবার \"চালিয়ে যাও!\" দেখায়। Function-এর body-তে কোনো loop নেই, তবুও একাধিক call-এর কারণে একই কাজ বারবার হয়েছে। কোনো কাজ দুই বা তার বেশি জায়গায় দরকার হলে copy-paste না করে function বানিয়ে বারবার call করাই ভালো।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "একবার লিখুন, বারবার ডাকুন",
+          "text": "একই কোড কপি-পেস্ট করতে ইচ্ছা করলে থামুন এবং ভাবুন — এটি একটি function-এ রেখে call করলে কি সহজ হবে? এতে ভবিষ্যতে পরিবর্তন করতেও এক জায়গাতেই হাত দিলেই হবে।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function নিয়ে শুরুতে যে ভুলগুলো হয় তার একটি হলো call না করা বা parentheses বাদ দেওয়া। নিচের উদাহরণে greet() call না করে শুধু greet লেখা হয়েছে; parentheses ছাড়া Python function-কে চালায় না, শুধু function-টির দিকে ইশারা করে। তাই কোনো output আসে না এবং error-ও হয় না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_call_demo.py",
+          "code": "def greet():\n    print(\"স্বাগতম!\")\n\ngreet",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে greet লিখলে কোনো error হয় না, কিন্তু body-র print চলে না। চালাতে হলে greet() লিখতে হবে — parentheses সহ। আরেকটি গুরুত্বপূর্ণ ভুল হলো def-এর আগেই call করে ফেলা। Python উপরে থেকে নিচে চলে; তাই greet() লাইনটি def greet(): লাইনের আগে থাকলে function তখনো তৈরি হয়নি, ফলে NameError হয়। নিচের কোডটি ইচ্ছাকৃতভাবে ভুল।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "call_before_definition_error.py",
+          "code": "greet()\n\ndef greet():\n    print(\"স্বাগতম!\")",
+          "editable": false
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Function তৈরি করে call না করা: def greet(): ... লিখে greet() না লিখলে body চলে না।",
+            "Parentheses না দেওয়া: greet() নয়, greet লিখলে function চলে না; কোনো error ছাড়াই কিছুই হয় না।",
+            "Colon না দেওয়া: def greet() লিখে লাইনের শেষে : বাদ দিলে SyntaxError হয়; def greet(): সঠিক গঠন।",
+            "Body-র indentation ভুল: body-র প্রতিটি লাইন def-এর তুলনায় ভেতরে ও একই স্তরে হতে হবে; নাহলে IndentationError বা ভুল behavior হয়।",
+            "def-এর আগেই call করা: Python উপরে থেকে নিচে চলে; call-এর আগে def চালু হতে হবে, নাহলে NameError হয়।",
+            "Function call-এর সময় আবার def লেখা: def greet(): নয়, call-এর সময় শুধু greet() লিখতে হয়।",
+            "Function name ভুল বানানে লেখা: def greet() বানিয়ে gret() call করলে NameError হয়; নাম মিলিয়ে নিন।",
+            "Function-এর নামের জায়গায় built-in নাম ব্যবহার করা: যেমন def print(): লিখলে পরে print() নিয়ে বিভ্রান্তি হয়; অর্থপূর্ণ ও আলাদা নাম দিন।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "def আছে? নামের পরে () আছে? লাইনের শেষে : আছে? Body indented ও একই স্তরে আছে? Call করার সময় name() লিখেছি? Call-এর আগে def চালু হয়েছে? এই প্রশ্নগুলো যাচাই করলে ভুলের বড় অংশ এড়ানো যায়।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: Function Basics অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · প্রথম Function ও দুইবার Call",
+          "description": "say_hello() নামের একটি function তৈরি করুন যা \"হ্যালো, Python!\" প্রিন্ট করে। Function-টি তৈরি করার পরে দুবার call করুন।",
+          "difficulty": "basic",
+          "starterCode": "def say_hello():\n    print(\"হ্যালো, Python!\")\n\nsay_hello()\nsay_hello()",
+          "hints": [
+            "def দিয়ে function তৈরি করুন এবং body-র print ভেতরে indented রাখুন।",
+            "প্রতিবার call করতে say_hello() লিখুন — def নয়।"
+          ],
+          "checklist": [
+            "say_hello() নামের function তৈরি হয়েছে",
+            "হ্যালো, Python! দুইবার প্রিন্ট হয়েছে",
+            "Function body-র print indented আছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · Definition না Call?",
+          "description": "show_message() function \"Python practice শুরু\" প্রিন্ট করে। প্রথমে \"প্রস্তুত\" প্রিন্ট করুন, তারপর show_message() দুবার call করুন, শেষে \"সম্পন্ন\" প্রিন্ট করুন। Definition কোথায় আর call কোথায় — খেয়াল করুন।",
+          "difficulty": "basic",
+          "starterCode": "def show_message():\n    print(\"Python practice শুরু\")\n\nprint(\"প্রস্তুত\")\nshow_message()\nshow_message()\nprint(\"সম্পন্ন\")",
+          "hints": [
+            "Function definition আগে রাখুন, তারপর top-level print ও call লিখুন।",
+            "show_message() দুবার লিখলে body-র লাইন দুবার চলবে।"
+          ],
+          "checklist": [
+            "প্রস্তুত প্রথমে প্রিন্ট হয়েছে",
+            "Python practice শুরু দুইবার প্রিন্ট হয়েছে",
+            "সম্পন্ন শেষে প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Built-in ও User-Defined Function",
+          "description": "show_info() নামের একটি user-defined function তৈরি করুন যেটি len(\"functions\") ও type(10)-এর ফল প্রিন্ট করে। Function-টি call করুন এবং তার পরে print(\"শেষ\") চালান।",
+          "difficulty": "basic",
+          "starterCode": "def show_info():\n    print(len(\"functions\"))\n    print(type(10))\n\nshow_info()\nprint(\"শেষ\")",
+          "hints": [
+            "show_info()-এর body-তে দুটি print রাখুন।",
+            "len() ও type() built-in function — parentheses দিয়ে call করতে হয়।"
+          ],
+          "checklist": [
+            "9 প্রিন্ট হয়েছে",
+            "<class 'int'> প্রিন্ট হয়েছে",
+            "শেষ প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · দুইটি Function, একাধিক Call",
+          "description": "start() function \"শুরু\" প্রিন্ট করবে আর finish() function \"শেষ\" প্রিন্ট করবে। Function দুটি তৈরি করে start(), finish(), start(), finish() — এই ক্রমে call করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def start():\n    print(\"শুরু\")\n\ndef finish():\n    print(\"শেষ\")\n\nstart()\nfinish()\nstart()\nfinish()",
+          "hints": [
+            "প্রতিটি function-এর body-তে একটি করে print রাখুন।",
+            "Call-এর ক্রম অনুযায়ীই output আসবে।"
+          ],
+          "checklist": [
+            "শুরু ও শেষ প্রথম জোড়া প্রিন্ট হয়েছে",
+            "তারপর আবার শুরু ও শেষ প্রিন্ট হয়েছে",
+            "মোট চারটি লাইন output এসেছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Function হলো নাম দেওয়া একটি reusable code block; def দিয়ে তৈরি করা হয় এবং name() দিয়ে call করা হয়।",
+    "print(), len(), type(), input(), int()-এর মতো built-in function Python-এ আগে থেকেই আছে; user-defined function আপনি def দিয়ে বানান।",
+    "def name(): লিখলে body-তে indented নির্দেশ থাকে; def নিজে body চালায় না।",
+    "Function চালাতে হলে name() দিয়ে call করতে হয়; একই function একাধিকবার call করা যায়।",
+    "def = function তৈরি করা, আর call = body চালানো — দুটো আলাদা কাজ।",
+    "Call না করলে বা parentheses না দিলে body চলে না; def-এর আগে call করলে NameError হয়।"
+  ],
+  "tasks": [
+    "নিজের পছন্দের একটি বার্তা প্রিন্ট করার function লিখে দুবার call করুন",
+    "একটি function লিখে বোঝার চেষ্টা করুন def লাইনের পরে body কেন সঙ্গে সঙ্গে চলে না",
+    "ইচ্ছাকৃতভাবে call না করে ও parentheses বাদ দিয়ে output ও error-এর পার্থক্য দেখুন",
+    "দুটি ছোট function বানিয়ে পালা করে কয়েকবার call করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "Function definition-এর body কখন চালু হয়?",
+      "options": [
+        "def লাইনটি লেখা মাত্র",
+        "Function-টিকে name() দিয়ে call করলে",
+        "প্রোগ্রাম শেষ হলে",
+        "শুধু প্রথমবার call করলে"
+      ],
+      "correctIndex": 1,
+      "explanation": "def দিয়ে function তৈরি হলে body তখনো চলে না; name() দিয়ে call করার সময়ই body-র নির্দেশগুলো চলে।"
+    },
+    {
+      "type": "quiz",
+      "question": "def greet(): print(\"হ্যালো\") — এই লাইনটি চালানোর সঙ্গে সঙ্গে কী হয়?",
+      "options": [
+        "\"হ্যালো\" সঙ্গে সঙ্গে প্রিন্ট হয়",
+        "শুধু greet নামের function তৈরি হয়, কিছু প্রিন্ট হয় না",
+        "SyntaxError হয়",
+        "hello নামের একটি variable তৈরি হয়"
+      ],
+      "correctIndex": 1,
+      "explanation": "def শুধু function তৈরি করে; body-র print চলে না যতক্ষণ greet() দিয়ে call না করা হয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোনটি user-defined function-এর সঠিক গঠন?",
+      "options": [
+        "function greet():",
+        "def greet():",
+        "def greet",
+        "def greet();"
+      ],
+      "correctIndex": 1,
+      "explanation": "Python-এ function তৈরি শুরু হয় def দিয়ে, তারপর নাম, (), এবং লাইনের শেষে : থাকে — def greet():।"
+    }
+  ],
+  "status": "published"
+}

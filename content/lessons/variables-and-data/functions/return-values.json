@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "slug": "return-values",
+  "title": "পাঠ ৩ · Return Value",
+  "subtitle": "return দিয়ে মান ফেরত দেওয়া, ফল variable ও expression-এ ব্যবহার, print vs return, early return ও None",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ১ · Function কী এবং কেন?",
+    "পাঠ ২ · Parameters ও Arguments"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এতদিন function-এর ভেতরে print() দিয়ে output দেখিয়েছেন। কিন্তু অনেক সময় function-এর কাজ শুধু দেখানো নয় — একটি মান হিসাব করে সেটি caller-এর কাছে ফেরত দিতে হয়, যাতে সেই মান পরে অন্য হিসাবে, variable-এ বা decision-এ ব্যবহার করা যায়। এই কাজটিই করে return।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে শিখব return কীভাবে মান ফেরত দেয়, ফেরত পাওয়া মান variable-এ রাখা ও expression-এ ব্যবহার করা, print() আর return-এর মৌলিক পার্থক্য, এবং function থেকে কী কী ধরনের মান ফেরত দেওয়া যায়। সাথে দেখব return না থাকলে function কী ফেরত দেয় এবং early return কীভাবে কাজ করে।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "print() শুধু পর্দায় দেখায়; return মানটি caller-এর কাছে ফেরত পাঠায়। result = add(10, 20) কাজ করে কেবল তখনই যখন add() return দিয়ে মান ফেরত দেয় — শুধু print() করলে result হয় None।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "return দিয়ে হিসাব করা মান caller-এর কাছে ফেরত পাঠাতে।",
+            "ফেরত পাওয়া মান variable-এ রাখা ও expression-এ ব্যবহার করতে।",
+            "print() আর return-এর পার্থক্য ব্যাখ্যা করতে।",
+            "সংখ্যা, string ও bool মান ফেরত দিতে ও early return ব্যবহার করতে।",
+            "Function-এ return না থাকলে সেটি None ফেরত দেয় — তা বুঝতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি উদাহরণে ভাবুন — function-এর মান শুধু দেখানো হচ্ছে, নাকি ফেরত দেওয়া হচ্ছে? return-এর ফল কোথায় রাখা হয়েছে সেদিকেও খেয়াল করুন।"
+        }
+      ]
+    },
+    {
+      "id": "return-basics",
+      "title": "return দিয়ে মান ফেরত দেওয়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function-এর ভেতরে return লেখার পর যে মান বা expression থাকে, Python সেটি হিসাব করে function-কে থামিয়ে সেই মানটি caller-এর কাছে ফেরত দেয়। Caller সেই মানটি variable-এ রাখতে পারে, print() করতে পারে, বা অন্য হিসাবে ব্যবহার করতে পারে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "add_return.py",
+          "code": "def add(a, b):\n    return a + b\n\nresult = add(10, 20)\nprint(result)\nprint(add(5, 7) * 2)\nprint(add(1, 2) + add(3, 4))",
+          "expectedOutput": "30\n24\n10",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "add(10, 20) call করলে a=10, b=20 নিয়ে a + b হিসাব হয় 30; return সেটি ফেরত দেয়, আর result variable-এ 30 রাখা হয়। দ্বিতীয় লাইনে add(5, 7) → 12, তারপর 12 * 2 = 24। তৃতীয় লাইনে দুটি call: add(1, 2) = 3, add(3, 4) = 7, যোগ 10। return-এর মান সরাসরি expression-এ ব্যবহার করা যায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "return নিজে থেকে প্রিন্ট করে না",
+          "text": "return a + b লিখলে মানটি ফেরত আসে, পর্দায় দেখা যায় না। Output দেখতে চাইলে সেই মানটি print() করতে হবে — যেমন print(add(2, 3)) বা result = add(2, 3); print(result)।"
+        }
+      ]
+    },
+    {
+      "id": "print-vs-return",
+      "title": "print() না return? গুরুত্বপূর্ণ পার্থক্য",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "print() পর্দায় একটি লেখা দেখায় এবং শেষে None ফেরত দেয়; return একটি মান caller-এর কাছে ফেরত পাঠায়। দেখতে দুটো function একই output দিতে পারে, কিন্তু return করা function-এর ফল দিয়ে পরে হিসাব করা যায়; শুধু print করা function-এর ফল দিয়ে যায় না।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "print_vs_return.py",
+          "code": "def add_print(a, b):\n    print(a + b)\n\ndef add_return(a, b):\n    return a + b\n\nadd_print(10, 20)\nresult = add_return(10, 20)\nprint(result)\nprint(result + 5)\nprint(add_print(10, 20))",
+          "expectedOutput": "30\n30\n35\n30\nNone",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথমে add_print(10, 20) শুধু 30 প্রিন্ট করে। add_return(10, 20) থেকে 30 ফেরত আসে, যা result-এ রাখা হয়; তাই print(result) 30 দেখায় এবং result + 5 = 35 হিসাব করা যায়। শেষ লাইনে add_print(10, 20)-এর ভেতরের print 30 দেখায়, কিন্তু function নিজে কিছু ফেরত দেয় না, তাই বাইরের print() None দেখায় — একই কারণে আগে একটি 30 তারপর None এসেছে।"
+        },
+        {
+          "type": "trace",
+          "title": "add_print বনাম add_return",
+          "columns": [
+            "বিষয়",
+            "add_print(10, 20)",
+            "add_return(10, 20)"
+          ],
+          "rows": [
+            [
+              "Function-এর ভেতরে কী হয়",
+              "30 প্রিন্ট করে",
+              "30 হিসাব করে return দেয়"
+            ],
+            [
+              "Direct call-এ output",
+              "পর্দায় 30",
+              "পর্দায় কিছুই না"
+            ],
+            [
+              "result = call()-এর পর result-এর মান",
+              "None",
+              "30"
+            ],
+            [
+              "result + 5 করা যায়?",
+              "না (TypeError)",
+              "হ্যাঁ (35)"
+            ]
+          ]
+        },
+        {
+          "type": "quiz",
+          "question": "def add(a, b): print(a + b) — result = add(2, 3) করার পর result-এর মান কত?",
+          "options": [
+            "5",
+            "0",
+            "None",
+            "একটি error"
+          ],
+          "correctIndex": 2,
+          "explanation": "add() ভেতরে 5 প্রিন্ট করলেও কোনো মান return করে না; return না থাকলে function None ফেরত দেয়, তাই result-এর মান None।"
+        }
+      ]
+    },
+    {
+      "id": "no-return-none",
+      "title": "Return না থাকলে কী ফেরত আসে? None",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Function-এ return না থাকলে (বা শুধু return লেখা থাকলে) Python তার বদলে None ফেরত দেয়। None মানে \"কোনো নির্দিষ্ট মান নেই\"; type() দিয়ে দেখলে তার ধরন NoneType।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "no_return_demo.py",
+          "code": "def show_total(a, b):\n    print(a + b)\n\nvalue = show_total(3, 4)\nprint(value)\nprint(type(value))",
+          "expectedOutput": "7\nNone\n<class 'NoneType'>",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "show_total(3, 4) ভেতরে 7 প্রিন্ট করে, কিন্তু return না থাকায় value-এ আসে None। তাই print(value) None দেখায় আর type(value) দেয় <class 'NoneType'>। শুধু প্রিন্ট করা function-এর ফল দিয়ে হিসাব করতে গেলে এই None নিয়েই কাজ করা হয়, ফলে প্রায়ই TypeError হয় — যেমন None + 5।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "শুধু print করা মানে return করা নয়",
+          "text": "Function-এর ভেতরে print() থাকলেই সেটি কিছু ফেরত দেয় না। Function থেকে মান দরকার হলে return লিখতে হবে; নাহলে caller শুধু None পাবে।"
+        }
+      ]
+    },
+    {
+      "id": "return-types",
+      "title": "কী কী ধরনের মান ফেরত দেওয়া যায়",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "return-এর পরে যেকোনো expression দেওয়া যায় — তার ফল যেকোনো ধরনের হতে পারে: সংখ্যা (int/float), string, bool, list ইত্যাদি। Function যা হিসাব বা সিদ্ধান্ত নেয়, তা return দিয়ে বের করে দেওয়া ভালো; তখন caller সেটি যেভাবে দরকার ব্যবহার করতে পারে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "return_types.py",
+          "code": "def is_adult(age):\n    return age >= 18\n\ndef make_label(name):\n    return f\"শিক্ষার্থী: {name}\"\n\ndef half(amount):\n    return amount / 2\n\nprint(is_adult(20))\nprint(is_adult(15))\nprint(make_label(\"রহিম\"))\nprint(half(100))",
+          "expectedOutput": "True\nFalse\nশিক্ষার্থী: রহিম\n50.0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "is_adult(age) তুলনার ফল (bool) ফেরত দেয়, তাই print(is_adult(20)) True আর 15-এর জন্য False দেখায়। make_label(name) f-string দিয়ে তৈরি string ফেরত দেয়। half(amount) ভাগের ফল (float) ফেরত দেয়। return কোনো নির্দিষ্ট data type-এ সীমাবদ্ধ নয়।"
+        }
+      ]
+    },
+    {
+      "id": "using-result",
+      "title": "Return করা মান Expression ও Decision-এ ব্যবহার",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "return-এর সবচেয়ে বড় সুবিধা হলো ফেরত পাওয়া মানকে দরকারমতো ব্যবহার করা যায় — নতুন variable-এ রাখা, গণিতে যোগ করা, condition-এ যাচাই করা, বা অন্য function-কে পাঠানো। নিচের উদাহরণে square() একটি সংখ্যার বর্গ ফেরত দেয়, আর সেই ফল দিয়ে ক্ষেত্রফল ও যোগের হিসাব করা হয়েছে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "square_area.py",
+          "code": "def square(number):\n    return number * number\n\nside = 6\narea = square(side)\n\nprint(f\"বর্গক্ষেত্রের ক্ষেত্রফল: {area}\")\nprint(f\"দুই বর্গের যোগ: {square(3) + square(4)}\")\nprint(f\"পরের বর্গ: {square(side + 1)}\")",
+          "expectedOutput": "বর্গক্ষেত্রের ক্ষেত্রফল: 36\nদুই বর্গের যোগ: 25\nপরের বর্গ: 49",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "square(6) 36 ফেরত দেয়, যা area variable-এ রাখা হয়; f-string-এ {area} বসে। square(3) + square(4) → 9 + 16 = 25; expression-এর ভেতরে function call সরাসরি বসানো যায়। square(side + 1) → square(7) → 49: argument হিসাব করেও পাঠানো যায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Return-এর ফল একটি মান",
+          "text": "return করা মান যতবার দরকার ততবার ব্যবহার করা যায়, আর expression-এর যেকোনো জায়গায় বসানো যায়। print() শুধু একবার পর্দায় দেখায়; পরে সেই মান আর ফেরত পাওয়া যায় না।"
+        }
+      ]
+    },
+    {
+      "id": "early-return",
+      "title": "Early Return: শর্ত মিললেই Function শেষ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "কোনো শর্ত মিললে সঙ্গে সঙ্গে function থেকে বেরিয়ে ফল ফেরত দিতে চাইলে if-এর ভেতরে return লিখতে পারি। return চলার সঙ্গে সঙ্গে function-এর কাজ শেষ হয়ে যায় — তার নিচের লাইনগুলো আর চলে না, এমনকি loop-এর ভেতরে থাকলেও পুরো function শেষ হয়। একাধিক if-return দিয়ে ধাপে ধাপে সিদ্ধান্ত নেওয়া যায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "grade_early_return.py",
+          "code": "def get_grade(score):\n    if score < 0 or score > 100:\n        return \"অবৈধ নম্বর\"\n    if score >= 80:\n        return \"A\"\n    if score >= 70:\n        return \"B\"\n    if score >= 60:\n        return \"C\"\n    return \"F\"\n\nprint(get_grade(120))\nprint(get_grade(85))\nprint(get_grade(72))\nprint(get_grade(65))\nprint(get_grade(40))",
+          "expectedOutput": "অবৈধ নম্বর\nA\nB\nC\nF",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "get_grade(120)-এ প্রথম শর্ত score < 0 or score > 100 মিলে return \"অবৈধ নম্বর\" চলে এবং function সেখানেই শেষ। get_grade(85)-এ প্রথম শর্ত মেলে না, দ্বিতীয় শর্ত score >= 80 মেলে, তাই \"A\" ফেরত আসে; নিচের if-গুলো আর চলে না। 72 → B, 65 → C, 40 → শেষের return \"F\"। শেষের return-টি কোনো if-এর ভেতরে নয় — কারণ উপরের কোনো শর্ত না মিললে অবশ্যই \"F\" ফেরত দিতে হবে।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Return-এর পরে একই function-এর কোড চলবে না",
+          "text": "return \"A\"-এর পরে সেই function-এ আরও লাইন লিখলেও সেগুলো কখনো চলে না; Python সেখানে পৌঁছানোর আগেই function শেষ হয়ে যায়। তাই return-এর পর অপ্রয়োজনীয় লাইন লিখবেন না।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes",
+      "title": "সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "সবচেয়ে সাধারণ ভুল হলো result দরকার হলেও return না লিখে শুধু print() করা, অথবা return-এর ফল কোথাও না রাখা। নিচের কোডে add() শুধু প্রিন্ট করে, কিছু ফেরত দেয় না; তাই result None হয় এবং result + 5 করতে গেলে TypeError হয়। কোডটি ইচ্ছাকৃতভাবে ভুল।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_return_error.py",
+          "code": "def add(a, b):\n    print(a + b)\n\nresult = add(10, 20)\nprint(result + 5)",
+          "editable": false
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "return না লিখে শুধু print() করা: result = add(10, 20) করলে result হয় None; পরে হিসাব করলে TypeError হয়।",
+            "Return করা মান কোথাও না রাখা বা ব্যবহার না করা: add(2, 3) একা লিখলে ভেতরে হিসাব হলেও কিছু প্রিন্ট হয় না; print(add(2, 3)) বা result = add(2, 3) করতে হয়।",
+            "return-এর সাথে print() মিশিয়ে ফেলা: return print(a + b) লিখলে return হয় None; return a + b লিখে বাইরে print() করুন।",
+            "return-এর পরে আরও কোড চালু থাকবে ভাবা: return চলার সঙ্গে সঙ্গে function শেষ; পরের লাইনগুলো চলে না।",
+            "Loop-এর ভেতরে return দিলে শুধু একটি iteration চলে ভাবা: return পুরো function-ই শেষ করে দেয়, loop-সহ।",
+            "Return করা string আর সংখ্যা গুলিয়ে ফেলা: string return করে তার সাথে সংখ্যা + করলে TypeError হয়; দরকারে int()/float()/str() দিয়ে ধরন মিলিয়ে নিন।",
+            "ব্যবহারকারীর ফেরত মান না রেখে হারিয়ে ফেলা: ফেরত মান variable-এ রেখে বা সরাসরি print()/expression-এ ব্যবহার করতে হয়।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "কোড লেখার আগে দ্রুত যাচাই",
+          "text": "Function থেকে মান দরকার? তাহলে return লিখেছি কি? ফেরত মান কোথায় রাখছি? print() আর return গুলিয়ে ফেলিনি তো? return-এর পর কোনো অপ্রয়োজনীয় লাইন আছে কি? এই প্রশ্নগুলো যাচাই করুন।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: Return Value অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · বর্গ ও দ্বিগুণ Return",
+          "description": "square(number) function লিখুন যা number * number ফেরত দেয়, আর double(number) লিখুন যা number * 2 ফেরত দেয়। square(5), double(12) এবং square(3) + double(4) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def square(number):\n    return number * number\n\ndef double(number):\n    return number * 2\n\nprint(square(5))\nprint(double(12))\nprint(square(3) + double(4))",
+          "hints": [
+            "প্রতিটি function-এ print() নয়, return লিখুন।",
+            "শেষ লাইনে দুটি function call-এর ফেরত পাওয়া মান যোগ হবে।"
+          ],
+          "checklist": [
+            "square(5) থেকে 25 প্রিন্ট হয়েছে",
+            "double(12) থেকে 24 প্রিন্ট হয়েছে",
+            "square(3) + double(4) থেকে 17 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · জোড় নাকি বিজোড়? (is_even)",
+          "description": "is_even(number) function বানান যা number জোড় হলে True, নাহলে False ফেরত দেয়। 10, 7 ও 0 দিয়ে call করে ফল প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def is_even(number):\n    return number % 2 == 0\n\nprint(is_even(10))\nprint(is_even(7))\nprint(is_even(0))",
+          "hints": [
+            "জোড় সংখ্যার ভাগশেষ 0 হয়: number % 2 == 0 তুলনার ফল bool।",
+            "return-এর পরে তুলনাটি লিখলে True বা False ফেরত আসবে।"
+          ],
+          "checklist": [
+            "is_even(10) থেকে True প্রিন্ট হয়েছে",
+            "is_even(7) থেকে False প্রিন্ট হয়েছে",
+            "is_even(0) থেকে True প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Return করা মান দিয়ে হিসাব",
+          "description": "area(width, height) function লিখুন যা width * height ফেরত দেয়। area(5, 4)-এর ফল room-এ রেখে room, room * 2 এবং area(3, 6) + area(2, 2) প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def area(width, height):\n    return width * height\n\nroom = area(5, 4)\nprint(room)\nprint(room * 2)\nprint(area(3, 6) + area(2, 2))",
+          "hints": [
+            "room = area(5, 4) দিয়ে ফেরত পাওয়া মান variable-এ রাখুন।",
+            "room এখন একটি সংখ্যা, তাই room * 2 হিসাব করা যায়।",
+            "শেষ লাইনে দুটি area() call-এর ফল যোগ হবে।"
+          ],
+          "checklist": [
+            "room থেকে 20 প্রিন্ট হয়েছে",
+            "room * 2 থেকে 40 প্রিন্ট হয়েছে",
+            "area(3, 6) + area(2, 2) থেকে 22 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Early Return দিয়ে ফলাফল",
+          "description": "get_result(score) function বানান: score 0-এর কম বা 100-এর বেশি হলে \"অবৈধ\" ফেরত দেবে; 80 বা বেশি হলে \"A\"; 60 বা বেশি হলে \"B\"; নাহলে \"F\" (early return ব্যবহার করুন)। 120, 85, 65 ও 40 দিয়ে call করে ফল প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def get_result(score):\n    if score < 0 or score > 100:\n        return \"অবৈধ\"\n    if score >= 80:\n        return \"A\"\n    if score >= 60:\n        return \"B\"\n    return \"F\"\n\nprint(get_result(120))\nprint(get_result(85))\nprint(get_result(65))\nprint(get_result(40))",
+          "hints": [
+            "প্রথমেই score < 0 or score > 100 যাচাই করে অবৈধ ক্ষেত্র আলাদা করুন।",
+            "প্রতিটি শর্তের ভেতরে return দিলে পরের if-গুলো শুধু তখনই চলবে যখন আগের শর্ত মেলেনি।",
+            "শেষে কোনো if ছাড়াই return \"F\" রাখুন।"
+          ],
+          "checklist": [
+            "get_result(120) থেকে অবৈধ প্রিন্ট হয়েছে",
+            "get_result(85) থেকে A প্রিন্ট হয়েছে",
+            "get_result(65) থেকে B এবং get_result(40) থেকে F প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "return একটি মান হিসাব করে function থেকে caller-এর কাছে ফেরত দেয় এবং সঙ্গে সঙ্গে function শেষ করে।",
+    "ফেরত পাওয়া মান variable-এ রাখা যায়, print() করা যায়, expression বা condition-এ ব্যবহার করা যায়।",
+    "print() শুধু পর্দায় দেখায় এবং নিজে None ফেরত দেয়; return মান ফেরত দেয় বলে পরের হিসাবে লাগে।",
+    "return না থাকলে function None ফেরত দেয়; type(None) হলো <class 'NoneType'>।",
+    "return দিয়ে সংখ্যা, string, bool-সহ যেকোনো ধরনের মান ফেরত দেওয়া যায়।",
+    "Early return শর্ত মিললেই function শেষ করে দেয়; return-এর পরে লেখা লাইন আর চলে না।"
+  ],
+  "tasks": [
+    "এমন একটি function বানান যা দুটি সংখ্যার যোগফল return করে, তারপর সেই ফল দিয়ে গুণ করুন",
+    "একই হিসাব print() করা ও return করা দুই version লিখে ফল কোথায় থাকে তা তুলনা করুন",
+    "এমন একটি function বানান যা return করে না; তার ফল প্রিন্ট করে None দেখুন",
+    "if/elif/return দিয়ে একটি grade function বানিয়ে কয়েকটি নম্বর দিয়ে পরীক্ষা করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "double(n) function n * 2 return করে। print(double(6) + 1) কী প্রিন্ট করবে?",
+      "options": [
+        "12",
+        "13",
+        "14",
+        "একটি error"
+      ],
+      "correctIndex": 1,
+      "explanation": "double(6) 12 ফেরত দেয়; তারপর 12 + 1 = 13 প্রিন্ট হয়। return করা মান সরাসরি expression-এ ব্যবহার করা যায়।"
+    },
+    {
+      "type": "quiz",
+      "question": "return-এর প্রধান কাজ কোনটি?",
+      "options": [
+        "মান পর্দায় দেখানো",
+        "মান caller-এর কাছে ফেরত পাঠানো",
+        "Function মুছে ফেলা",
+        "Loop চালিয়ে যাওয়া"
+      ],
+      "correctIndex": 1,
+      "explanation": "return মানটি পর্দায় দেখায় না; মানটি caller-এর কাছে ফেরত পাঠায় এবং function শেষ করে। পর্দায় দেখানোর কাজ print()-এর।"
+    },
+    {
+      "type": "quiz",
+      "question": "check(n) function-এ n > 0 হলে \"ধনাত্মক\" return করে, নাহলে শেষের return \"অধনাত্মক\" চলে। check(-5) কী ফেরত দেবে?",
+      "options": [
+        "\"ধনাত্মক\"",
+        "\"অধনাত্মক\"",
+        "None",
+        "কোনো মান নয়"
+      ],
+      "correctIndex": 1,
+      "explanation": "-5 > 0 শর্তটি False, তাই if-এর ভেতরের return চলে না; তারপর নিচের return \"অধনাত্মক\" চলে।"
+    }
+  ],
+  "status": "published"
+}

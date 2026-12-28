@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "slug": "recursion-basics",
+  "title": "পাঠ ১ · Recursion কী? Base Case ও Recursive Case",
+  "subtitle": "নিজেকে ডাকা function, থামার শর্ত base case এবং ছোট সমস্যার দিকে এগোনো recursive case",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ১ · Function কী এবং কেন?",
+    "পাঠ ৩ · Return Value",
+    "পাঠ ৪ · Scope, Parameters ও Function Design"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "একটি ছোট বাক্সের ভেতরে আরেকটি বাক্স, তার ভেতরে আরেকটি — এভাবে কয়েক ধাপ গেলে শেষ বাক্সে গিয়ে থামতে হয়। Recursion-ও ঠিক এমন: একটি function তার নিজের কাজের ছোট সংস্করণ করতে নিজেকে আবার call করে। প্রতিবার call-এ সমস্যাটি একটু ছোট হয়, আর একদম ছোট হয়ে গেলে থামার একটি শর্ত থাকে।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা শিখব recursion কী, একটি recursive function-এর দুটি অপরিহার্য অংশ — base case ও recursive case — এবং কীভাবে একটি function নিজেকে ডেকে ছোট ছোট ধাপে হিসাব শেষ করে। এরপর countdown, যোগফল ও factorial-এর মতো সহজ উদাহরণ দিয়ে দেখব, recursion থেকে ফেরার সময় ফল কীভাবে তৈরি হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই অধ্যায়ের মূল ধারণা",
+      "text": "Recursion হলো এমন একটি function, যা নিজেকে call করে। তাকে অবশ্যই থামার একটি base case থাকতে হবে এবং প্রতিটি recursive call-এ সমস্যাটি base case-এর দিকে ছোট হতে হবে। নাহলে function থামবেই না।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Recursion কী এবং সাধারণ loop থেকে এটি কীভাবে আলাদা তা ব্যাখ্যা করতে।",
+            "একটি recursive function-এ base case ও recursive case চিনতে।",
+            "Recursive call প্রতিবার সমস্যাটিকে base case-এর দিকে ছোট করে — এই নিয়ম মেনে function লিখতে।",
+            "Recursive function-এর return করা ফল ব্যবহার করে যোগফল ও factorial হিসাব করতে।",
+            "Recursive call-এর আগে ও পরে থাকা code কোন ক্রমে চলে তা বুঝতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি উদাহরণ ছোট সংখ্যা দিয়ে হাতে trace করুন। প্রথমে ভাবুন কোনটি base case, তারপর দেখুন recursive call কোন ছোট সমস্যায় পৌঁছায়। ছোট উদাহরণে recursion-এর ধারা স্পষ্ট হলে বড় উদাহরণ সহজ লাগবে।"
+        }
+      ]
+    },
+    {
+      "id": "what-is-recursion",
+      "title": "Recursion কী? নিজেকে ডাকা Function",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "সাধারণভাবে একটি function অন্য একটি function-কে call করে। Recursion-এ একটি function তার নিজের body-র ভেতর থেকে নিজের নাম ধরে আবার call করে। যেমন ধরুন countdown(number) নামের একটি function সংখ্যা প্রিন্ট করে, তারপর একই কাজ ছোট সংখ্যার জন্য নিজেকে ডাকে।"
+        },
+        {
+          "type": "paragraph",
+          "text": "এই ধারণাটি কাজ করে কারণ বড় সমস্যার ভেতরে একই ধরনের ছোট সমস্যা লুকিয়ে থাকে। ৫ থেকে ১ পর্যন্ত প্রিন্ট করা সমস্যার ছোট সংস্করণ হলো ৪ থেকে ১ পর্যন্ত প্রিন্ট করা; সেটির ছোট সংস্করণ ৩ থেকে ১ পর্যন্ত — এভাবে ০-তে পৌঁছে থেমে যেতে হয়। থামার এই নির্দিষ্ট অবস্থাকেই বলে base case, আর নিজেকে ছোট সমস্যার জন্য ডাকাকে বলে recursive case।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৯.১ · Recursion-এর দুই অংশ: থামার শর্ত ও ছোট করার ধাপ",
+          "content": "[ countdown(3) ]\n       |\n       v\n  number == 0 ? ---- হ্যাঁ ----> base case: থামো\n       |\n      না\n       v\n  number প্রিন্ট করো\n  countdown(number - 1)  <-- recursive case: সমস্যা ছোট করো"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Recursion আর loop কি একই কাজ করে?",
+          "text": "অনেক সমস্যা recursion ও loop দুটো উপায়েই সমাধান করা যায়। Loop একই কাজ ধাপে ধাপে পুনরাবৃত্তি করে; recursion একই কাজকে ছোট ছোট উপ-সমস্যায় ভাগ করে function call দিয়ে সমাধান করে। কোনটি বেশি মানানসই তা পরের পাঠগুলোতে দেখব।"
+        }
+      ]
+    },
+    {
+      "id": "base-and-recursive-case",
+      "title": "প্রথম Recursive Function: Base Case ও Recursive Case",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের countdown(number) function-টি দেখুন। প্রথমে if number == 0 শর্তটি পরীক্ষা করা হয়। সংখ্যাটি ০ হলে ০ প্রিন্ট করে return — এটাই base case। অন্যথায় number প্রিন্ট করে countdown(number - 1) ডাকা হয় — এটাই recursive case। প্রতিটি call-এ number এক করে কমে, তাই শেষে ০-তে পৌঁছে function থামে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "countdown.py",
+          "code": "def countdown(number):\n    if number == 0:\n        print(0)\n        return\n    print(number)\n    countdown(number - 1)\n\ncountdown(5)\nprint(\"শেষ!\")",
+          "expectedOutput": "5\n4\n3\n2\n1\n0\nশেষ!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "countdown(5) প্রথমে 5 প্রিন্ট করে countdown(4) ডাকে; সেটি 4 প্রিন্ট করে countdown(3) ডাকে; এভাবে countdown(0) এসে 0 প্রিন্ট করে return করে। এরপর আগের প্রতিটি call-ও কাজ শেষ করে ফিরে আসে। শেষে মূল প্রোগ্রামের print(\"শেষ!\") চলে। খেয়াল করুন, base case-এ return না থাকলেও function সেখানেই শেষ হতো; তবে return লিখলে ইচ্ছাটি স্পষ্ট বোঝা যায় এবং recursive case-এ যাওয়া আটকে যায়।"
+        },
+        {
+          "type": "quiz",
+          "question": "একটি recursive function-এর base case-এর মূল কাজ কী?",
+          "options": [
+            "নিজেকে আরেকবার বড় ইনপুট দিয়ে ডাকা",
+            "এমন একটি শর্ত যেখানে পৌঁছে recursion থেমে যায় এবং ফল ফেরত আসে বা function শেষ হয়",
+            "সব recursive call মুছে ফেলা",
+            "Loop-কে recursion-এ বদলে দেওয়া"
+          ],
+          "correctIndex": 1,
+          "explanation": "Base case হলো থামার শর্ত। সেখানে পৌঁছালে আর নতুন recursive call হয় না, ফলে function একের পর এক ফিরে আসতে পারে। Base case না থাকলে recursion কখনো থামে না।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Base case থাকলেই যথেষ্ট নয়",
+          "text": "Recursive case-এ প্রতিবার ইনপুট base case-এর দিকে এগোতে হবে। যেমন countdown(number - 1)-এ number কমছে, তাই ০-তে পৌঁছাবে। যদি countdown(number + 1) লেখা হয়, তাহলে base case-এর শর্ত থাকলেও সেটি কখনো মিলবে না এবং RecursionError হবে।"
+        }
+      ]
+    },
+    {
+      "id": "sum-to-intro",
+      "title": "Recursive Return: sum_to(number)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recursion শুধু প্রিন্ট করার জন্য নয় — return দিয়ে ফলও তৈরি করা যায়। ১ থেকে number পর্যন্ত যোগফল বের করার একটি recursive নিয়ম হলো: number == 0 হলে যোগফল 0 (base case); নাহলে number-এর সাথে sum_to(number - 1)-এর ফল যোগ করা (recursive case)। এখানে sum_to(number - 1) ছোট সমস্যার সমাধান দেয়, আর আমরা সেটির সাথে number যোগ করে বড় সমস্যার সমাধান পাই।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "sum_to_intro.py",
+          "code": "def sum_to(number):\n    if number == 0:\n        return 0\n    return number + sum_to(number - 1)\n\nprint(sum_to(5))\nprint(sum_to(1))\nprint(sum_to(0))",
+          "expectedOutput": "15\n1\n0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "sum_to(5) → 5 + sum_to(4) → 5 + (4 + sum_to(3)) → 5 + (4 + (3 + sum_to(2))) → 5 + (4 + (3 + (2 + sum_to(1)))) → 5 + (4 + (3 + (2 + (1 + sum_to(0)))))। sum_to(0) return করে 0, তারপর যোগফলগুলো উল্টো দিকে তৈরি হয়: 1, 3, 6, 10, 15। sum_to(0)-এ সরাসরি base case মেলে 0 ফেরত আসে; sum_to(1)-এ 1 + 0 = 1।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "ছোট সমস্যার ফলকে বিশ্বাস করুন",
+          "text": "Recursive function লেখার সময় প্রতিবার পুরো ধারা মাথায় না রেখে ভাবুন: base case সঠিক ফল দেয়, এবং recursive call ছোট সমস্যার সঠিক ফল নিয়ে আসে। তারপর সেই ফলকে কীভাবে ব্যবহার করে বড় সমস্যার উত্তর বানাবেন সেটি লিখুন।"
+        }
+      ]
+    },
+    {
+      "id": "factorial-intro",
+      "title": "আরেকটি উদাহরণ: Factorial",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Factorial(n) মানে 1 × 2 × 3 × ... × n, আর 0! = 1 ধরা হয়। Recursive নিয়ম: factorial(0) হলে 1; নাহলে n × factorial(n - 1)। এখানে base case হলো n == 0, আর recursive case হলো n * factorial(n - 1)। n কমতে কমতে ০-তে পৌঁছায়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "factorial_intro.py",
+          "code": "def factorial(number):\n    if number == 0:\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))\nprint(factorial(3))\nprint(factorial(0))",
+          "expectedOutput": "120\n6\n1",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "factorial(5) → 5 * factorial(4) → 5 * (4 * factorial(3)) → ... → 5 * 4 * 3 * 2 * 1 * factorial(0) → 5 * 4 * 3 * 2 * 1 * 1 = 120। factorial(0) সরাসরি 1 দেয়; factorial(3) → 3 * 2 * 1 * 1 = 6। এখানে base case 1 না দিয়ে 0 দিলে আরও স্পষ্ট হয়, কারণ 0! = 1 এবং n - 1 ধাপে ০-তে পৌঁছায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "গণিতের নিয়ম আর কোডের শর্ত আলাদা",
+          "text": "Factorial-এ 0 এবং 1 দুটোর ফলই 1, তাই অনেকে base case হিসেবে number == 1 বা number == 0 লিখে ফেলেন। দুটোই 0 ও ধনাত্মক পূর্ণসংখ্যার জন্য কাজ করে, তবে number == 0 লিখলে 0 ইনপুটও সরাসরি base case-এ পড়ে।"
+        }
+      ]
+    },
+    {
+      "id": "unwinding",
+      "title": "Recursive Call-এর আগে ও পরে: Unwinding",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি recursive function-এ recursive call-এর আগের code call-এর পথে (winding) চলে, আর call-এর পরের code ফিরে আসার পথে (unwinding) চলে। নিচের উদাহরণে প্রথমে count_up(3) → count_up(2) → count_up(1) → count_up(0) নেমে যায়। Base case 0 প্রিন্ট করে ফিরলে, প্রতিটি call-এর পরের print(number) উল্টো ক্রমে 1, 2, 3 চলে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "count_up_unwinding.py",
+          "code": "def count_up(number):\n    if number == 0:\n        print(0)\n        return\n    count_up(number - 1)\n    print(number)\n\ncount_up(3)\nprint(\"শেষ\")",
+          "expectedOutput": "0\n1\n2\n3\nশেষ",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "count_up(3)-এর নেমে যাওয়া ও ফিরে আসা",
+          "columns": [
+            "ধাপ",
+            "যে call চলছে",
+            "কোন লাইন এখন চলবে",
+            "পর্দায় output"
+          ],
+          "rows": [
+            [
+              "১",
+              "count_up(3)",
+              "count_up(2) ডাকা",
+              "—"
+            ],
+            [
+              "২",
+              "count_up(2)",
+              "count_up(1) ডাকা",
+              "—"
+            ],
+            [
+              "৩",
+              "count_up(1)",
+              "count_up(0) ডাকা",
+              "—"
+            ],
+            [
+              "৪",
+              "count_up(0)",
+              "base case: print(0), return",
+              "0"
+            ],
+            [
+              "৫",
+              "count_up(1)",
+              "call-এর পরের print(1)",
+              "1"
+            ],
+            [
+              "৬",
+              "count_up(2)",
+              "call-এর পরের print(2)",
+              "2"
+            ],
+            [
+              "৭",
+              "count_up(3)",
+              "call-এর পরের print(3)",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "এই ক্রমটি মনে রাখা খুব জরুরি: recursive call-এর আগের print নেমে যাওয়ার সময় চলে, আর পরের print ফিরে আসার সময় চলে। countdown()-এ print(number) ছিল recursive call-এর আগে, তাই সংখ্যা বড় থেকে ছোট এসেছে; count_up()-এ print(number) আছে recursive call-এর পরে, তাই সংখ্যা ছোট থেকে বড় আসছে।"
+        },
+        {
+          "type": "callout",
+          "variant": "key-point",
+          "title": "Recursion-এর দুটি যাত্রা",
+          "text": "প্রতিটি recursive call-এর দুটি অংশ থাকে: base case-এর দিকে নামার সময় call-এর আগের কাজ, আর base case থেকে ফেরার সময় call-এর পরের কাজ। ফল return করা হলে ফেরার পথেই হিসাবগুলো জোড়া লাগে।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-basics",
+      "title": "শুরুতেই যে ভুলগুলো এড়াতে হবে",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Base case না লেখা: function থামার কোনো উপায় থাকে না, শেষে RecursionError হয়।",
+            "Base case থাকলেও শর্তটি কখনো মিলতে পারে না: যেমন জোড়-বিজোড় যাচাইয়ে ৫ থেকে বারবার ২ বিয়োগ করলে ০-তে পৌঁছায় না।",
+            "Recursive call-কে ছোট না করা: একই ইনপুট বা বড় ইনপুট দিয়ে ডাকলে base case-এ পৌঁছানো যায় না।",
+            "Recursive call-এর ফল return না করা: ভেতরে হিসাব হলেও বাইরে None আসতে পারে।",
+            "Recursive call-এর আগে-পরে print-এর অবস্থান গুলিয়ে ফেলা: output-এর ক্রম উল্টে যায়।",
+            "Base case-এর জন্য ঋণাত্মক ইনপুট না ভাবা: number == 0 শর্তে ঋণাত্মক সংখ্যা কখনো ০ হয় না; এই পাঠের উদাহরণগুলো অঋণাত্মক সংখ্যার জন্য।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Recursion লেখার আগে তিনটি প্রশ্ন",
+          "text": "১) সবচেয়ে ছোট সমস্যায় (base case) উত্তর কী? ২) প্রতিটি recursive call-এ সমস্যা কীভাবে ছোট হচ্ছে? ৩) ছোট সমস্যার return করা ফল দিয়ে বড় সমস্যার ফল কীভাবে বানাব? তিনটি প্রশ্নের উত্তর স্পষ্ট হলেই code লেখা শুরু করুন।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · countdown()",
+          "description": "countdown(number) নামের recursive function লিখুন যা number প্রিন্ট করে তারপর countdown(number - 1) ডাকে; number == 0 হলে 0 প্রিন্ট করে থেমে যায়। countdown(4) এবং countdown(0) call করে output দেখুন।",
+          "difficulty": "basic",
+          "starterCode": "def countdown(number):\n    if number == 0:\n        print(0)\n        return\n    print(number)\n    countdown(number - 1)\n\ncountdown(4)\nprint(\"---\")\ncountdown(0)",
+          "hints": [
+            "Base case হবে number == 0; সেখানে 0 প্রিন্ট করে return করুন।",
+            "Recursive case-এ number প্রিন্ট করে countdown(number - 1) ডাকুন।"
+          ],
+          "checklist": [
+            "countdown(4) থেকে 4, 3, 2, 1, 0 প্রিন্ট হয়েছে",
+            "countdown(0) থেকে শুধু 0 প্রিন্ট হয়েছে",
+            "দুটি call-এর মাঝে --- প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · print_ascending()",
+          "description": "print_ascending(number) লিখুন যা 1 থেকে number পর্যন্ত সংখ্যাগুলো বাড়তে থাকা ক্রমে প্রিন্ট করে। Base case number == 0 হলে কিছু না করে return করবে; recursive case-এ আগে print_ascending(number - 1) ডেকে তারপর number প্রিন্ট করবে। print_ascending(4) ও print_ascending(1) চালিয়ে দেখুন।",
+          "difficulty": "basic",
+          "starterCode": "def print_ascending(number):\n    if number == 0:\n        return\n    print_ascending(number - 1)\n    print(number)\n\nprint_ascending(4)\nprint(\"---\")\nprint_ascending(1)",
+          "hints": [
+            "Recursive call-এর পরে print(number) রাখলে ফেরার পথে সংখ্যা বাড়তে থাকা ক্রমে আসে।",
+            "number == 0 হলে return করুন — কিছু প্রিন্ট করবেন না।"
+          ],
+          "checklist": [
+            "print_ascending(4) থেকে 1, 2, 3, 4 আলাদা লাইনে প্রিন্ট হয়েছে",
+            "print_ascending(1) থেকে 1 প্রিন্ট হয়েছে",
+            "print_ascending(0)-এর জন্য কোনো output নেই"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Recursive sum_to()",
+          "description": "sum_to(number) লিখুন যা 1 থেকে number পর্যন্ত সব পূর্ণসংখ্যার যোগফল return করে। number == 0 হলে 0 return করবে; নাহলে number + sum_to(number - 1) return করবে। sum_to(5), sum_to(10) ও sum_to(0) প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def sum_to(number):\n    if number == 0:\n        return 0\n    return number + sum_to(number - 1)\n\nprint(sum_to(5))\nprint(sum_to(10))\nprint(sum_to(0))",
+          "hints": [
+            "Base case sum_to(0) → 0, কারণ 1 থেকে 0 পর্যন্ত যোগ করার কিছু নেই।",
+            "Recursive case-এ number-এর সাথে sum_to(number - 1)-এর ফল যোগ করুন।",
+            "sum_to(10) = 1 + 2 + ... + 10 = 55।"
+          ],
+          "checklist": [
+            "sum_to(5) থেকে 15 প্রিন্ট হয়েছে",
+            "sum_to(10) থেকে 55 প্রিন্ট হয়েছে",
+            "sum_to(0) থেকে 0 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Recursive factorial()",
+          "description": "factorial(number) লিখুন যা number! return করে। 0! = 1, তাই number == 0 হলে 1 return করুন; নাহলে number * factorial(number - 1) return করুন। factorial(5), factorial(6) ও factorial(0) প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def factorial(number):\n    if number == 0:\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(5))\nprint(factorial(6))\nprint(factorial(0))",
+          "hints": [
+            "Base case number == 0 → 1। এটিই 0! -এর মান।",
+            "Recursive case: return number * factorial(number - 1)।",
+            "factorial(6) = 6 * 120 = 720।"
+          ],
+          "checklist": [
+            "factorial(5) থেকে 120 প্রিন্ট হয়েছে",
+            "factorial(6) থেকে 720 প্রিন্ট হয়েছে",
+            "factorial(0) থেকে 1 প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Recursion হলো এমন একটি function, যা নিজেকে call করে; বড় সমস্যাকে একই ধরনের ছোট সমস্যায় ভাগ করে সমাধান করে।",
+    "প্রতিটি recursive function-এ base case (থামার শর্ত) এবং recursive case (ছোট সমস্যার জন্য নিজেকে ডাকা) থাকতে হবে।",
+    "Recursive call প্রতিবার ইনপুটকে base case-এর দিকে ছোট করবে; নাহলে RecursionError হবে।",
+    "sum_to() ও factorial()-এর মতো return করা recursive function ছোট সমস্যার ফল নিয়ে বড় সমস্যার ফল তৈরি করে।",
+    "Recursive call-এর আগের code নামার সময় এবং পরের code ফিরে আসার সময় চলে — countdown ও count_up-এর মধ্যে এটিই মূল পার্থক্য।",
+    "Recursive result return না করলে বাইরে None আসতে পারে; তাই হিসাবের ফল return করতে হবে।"
+  ],
+  "tasks": [
+    "countdown(5) হাতে trace করে দেখুন কোন call কোন ক্রমে চলে",
+    "count_up(3)-এর output কেন 0, 1, 2, 3 হয় তা ব্যাখ্যা করুন",
+    "sum_to(5) ও factorial(5)-এর recursive ধারা কাগজে লিখুন",
+    "একটি recursive function লিখে তার base case ও recursive case আলাদা করে চিহ্নিত করুন",
+    "নিজের লেখা function-এ base case না মিললে কী হতে পারে তা ছোট ইনপুট দিয়ে যাচাই করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "sum_to(number) function-এ number == 0 হলে 0 return হয়, নাহলে number + sum_to(number - 1) return হয়। sum_to(4) কত ফেরত দেবে?",
+      "options": [
+        "4",
+        "9",
+        "10",
+        "24"
+      ],
+      "correctIndex": 2,
+      "explanation": "sum_to(4) = 4 + sum_to(3) = 4 + (3 + 2 + 1 + 0) = 10।"
+    },
+    {
+      "type": "quiz",
+      "question": "factorial(number) function-এ number == 0 হলে 1 return হয়, নাহলে number * factorial(number - 1) return হয়। factorial(4) কত ফেরত দেবে?",
+      "options": [
+        "4",
+        "12",
+        "24",
+        "120"
+      ],
+      "correctIndex": 2,
+      "explanation": "factorial(4) = 4 × 3 × 2 × 1 × 1 = 24।"
+    },
+    {
+      "type": "quiz",
+      "question": "count_up(number) function-এ recursive call count_up(number - 1)-এর পরে print(number) আছে এবং base case number == 0-এ 0 প্রিন্ট হয়। count_up(3) চালালে output কোনটি হবে?",
+      "options": [
+        "3, 2, 1, 0",
+        "0, 1, 2, 3",
+        "1, 2, 3, 0",
+        "0, 3, 2, 1"
+      ],
+      "correctIndex": 1,
+      "explanation": "আগে base case পর্যন্ত নেমে 0 প্রিন্ট হয়; তারপর ফেরার পথে প্রতিটি call-এর print(number) চলে, তাই 0, 1, 2, 3।"
+    }
+  ],
+  "status": "published"
+}

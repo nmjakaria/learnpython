@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "slug": "recursive-thinking",
+  "title": "পাঠ ৩ · Recursive Thinking: সমস্যাকে ছোট করা",
+  "subtitle": "Base case, ছোট উপ-সমস্যা আর ছোট ফল জোড়া দিয়ে অঙ্ক, string ও sorted list-এর সমস্যা সমাধান",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ১ · Recursion কী? Base Case ও Recursive Case",
+    "পাঠ ২ · Call Stack ও Recursion Trace",
+    "পাঠ ৩ · List Indexing ও Slicing",
+    "পাঠ ৪ · String Methods ও Slicing"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Recursion শেখার আসল মজা শুরু হয় যখন আমরা নতুন সমস্যায় নিজে থেকে ভাবতে পারি: এই সমস্যার সবচেয়ে ছোট সংস্করণ কী? সেটি থেকে এক ধাপ বড় সংস্করণ কীভাবে বানানো যায়? এই দুই প্রশ্নের উত্তর পেলেই recursive সমাধানের কাঠামো তৈরি হয়ে যায়।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা একটি recursive চিন্তার পদ্ধতি শিখব, তারপর সংখ্যার অঙ্ক যোগ, ঘাত, string উল্টানো, palindrome যাচাই, অঙ্ক গণনা এবং sorted list-এ binary search — এই ছয়টি সমস্যায় পদ্ধতিটি প্রয়োগ করব। প্রতিটি সমস্যায় আলাদা করে দেখব base case কী, কোন অংশটি ছোট উপ-সমস্যা, আর ছোট ফল থেকে পুরো ফল কীভাবে তৈরি হয়।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Recursive সমাধান লেখার তিন ধাপ: (১) সবচেয়ে ছোট সমস্যার উত্তর ঠিক করা (base case), (২) বড় সমস্যাকে একই ধরনের ছোট সমস্যায় নামিয়ে আনা (recursive case), (৩) ছোট সমস্যার ফল নিয়ে বড় সমস্যার ফল বানানো (combine)।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "একটি নতুন সমস্যাকে recursive চিন্তার তিন ধাপে ভাগ করতে।",
+            "অঙ্কভিত্তিক সমস্যায় number % 10 ও number // 10 ব্যবহার করে সংখ্যাকে ছোট করতে।",
+            "String-এর প্রথম বা শেষ character নিয়ে recursive সমাধান লিখতে।",
+            "Palindrome যাচাইয়ের recursive যুক্তি ব্যাখ্যা করতে।",
+            "Sorted list-এ recursive binary search-এর base case ও ছোট করার ধাপ বুঝতে।",
+            "একই সমস্যার recursive ও iterative সমাধানের মধ্যে তুলনা করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি সমস্যায় আগে নিজে জিজ্ঞাসা করুন: সবচেয়ে ছোট ইনপুটে কী হবে? তারপর দেখুন একটি ধাপ বড় ইনপুটকে কীভাবে সেই ছোট ইনপুটে নামিয়ে আনা যায়। কোড দেখার আগে নিজের উত্তর ভাবার চেষ্টা করুন।"
+        }
+      ]
+    },
+    {
+      "id": "recursive-thinking-method",
+      "title": "Recursive Thinking-এর তিন ধাপ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recursive সমাধান খুঁজতে গিয়ে অনেকে পুরো call stack মাথায় রাখতে গিয়ে আটকে যান। সহজ উপায় হলো তিনটি প্রশ্নের উত্তর আলাদা করে লেখা: (১) Base case — কোন ইনপুটে আর ছোট করার দরকার নেই এবং উত্তর সরাসরি কী? (২) ছোট সমস্যা — একই ধরনের কোন ছোট ইনপুট দিয়ে recursive call করব? (৩) Combine — recursive call-এর ফল নিয়ে কী হিসাব করে বড় সমস্যার ফল বানাব?"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৯.৪ · Recursive সমাধানের তিন ধাপ",
+          "content": "┌──────────────────────────┐\n│ ১. Base case কী?         │\n│    সবচেয়ে ছোট ইনপুটে     │\n│    সরাসরি উত্তর দাও      │\n└────────────┬─────────────┘\n             │\n             v\n┌──────────────────────────┐\n│ ২. ছোট সমস্যা কী?        │\n│    একই function-কে ছোট   │\n│    ইনপুট দিয়ে ডাকো       │\n└────────────┬─────────────┘\n             │\n             v\n┌──────────────────────────┐\n│ ৩. Combine কীভাবে?       │\n│    ছোট ফল + এক ধাপ কাজ   │\n│    = বড় সমস্যার ফল       │\n└──────────────────────────┘"
+        },
+        {
+          "type": "paragraph",
+          "text": "উদাহরণ হিসেবে 472-এর অঙ্কগুলোর যোগফল ভাবুন। সবচেয়ে ছোট ক্ষেত্রে সংখ্যাটি 0 হলে যোগফল 0। বড় সংখ্যাকে ছোট করতে শেষ অঙ্কটি (number % 10) আলাদা করে বাকি সংখ্যা (number // 10) নিয়ে recursive call করা যায়। তারপর শেষ অঙ্কের সাথে ছোট সংখ্যার যোগফল যোগ করলেই পুরো যোগফল। এই তিনটি প্রশ্নের উত্তরই নিচের সমাধানের কাঠামো।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Recursive চিন্তা = induction-এর মতো",
+          "text": "গণিতে যেভাবে প্রথম ক্ষেত্র প্রমাণ করে একটি ধাপ থেকে পরের ধাপে যাওয়া হয়, recursion-এও তেমনি base case সঠিক হলে এবং প্রতিটি ছোট সমস্যার সঠিক ফল থেকে বড় সমস্যার ফল ঠিকভাবে তৈরি হলে পুরো সমাধান সঠিক হয়।"
+        }
+      ]
+    },
+    {
+      "id": "sum-digits",
+      "title": "অঙ্কের যোগফল: sum_digits(number)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "number % 10 দিয়ে শেষ অঙ্কটি পাওয়া যায়, আর number // 10 দিয়ে শেষ অঙ্কটি বাদ দিয়ে বাকি সংখ্যা। যেমন 472 % 10 = 2 এবং 472 // 10 = 47। তাই sum_digits(472) = 2 + sum_digits(47)। এভাবে সংখ্যা ছোট হতে হতে এক অঙ্কে পৌঁছায়; সবচেয়ে ছোট ক্ষেত্রেnumber == 0 হলে যোগফল 0।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "sum_digits.py",
+          "code": "def sum_digits(number):\n    if number == 0:\n        return 0\n    return number % 10 + sum_digits(number // 10)\n\nprint(sum_digits(472))\nprint(sum_digits(999))\nprint(sum_digits(0))\nprint(sum_digits(506))",
+          "expectedOutput": "13\n27\n0\n11",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "472 → 2 + sum_digits(47) → 2 + (7 + sum_digits(4)) → 2 + (7 + (4 + sum_digits(0))) → 2 + 7 + 4 + 0 = 13। 999 → 9 + 9 + 9 = 27; 0 সরাসরি base case-এ 0; 506 → 6 + 0 + 5 = 11। এখানে recursive call-এর ইনপুট number // 10, যা প্রতিবার প্রায় দশ গুণ ছোট হয় — তাই খুব দ্রুত base case-এ পৌঁছায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "শূন্য ও ঋণাত্মক সংখ্যা",
+          "text": "এই sum_digits() অঋণাত্মক পূর্ণসংখ্যার জন্য লেখা। 0 ইনপুটে সরাসরি 0 ফেরে, কারণ number == 0 শর্তটি মেলে। ঋণাত্মক সংখ্যার ক্ষেত্রে number // 10 কখনো 0-তে পৌঁছাবে না, তাই আলাদা নিয়ম লাগবে — এই পাঠে আমরা অঋণাত্মক সংখ্যার মধ্যেই থাকব।"
+        }
+      ]
+    },
+    {
+      "id": "recursive-power",
+      "title": "ঘাত নির্ণয়: power(base, exponent)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "base-এর exponent ঘাত মানে base-কে exponent বার গুণ করা। Recursive দৃষ্টিতে: exponent == 0 হলে ফল 1 (base case); নাহলে base × power(base, exponent - 1)। এখানে exponent এক করে কমে, তাই প্রতিবার সমস্যা ছোট হয় এবং শেষে 0-তে পৌঁছে 1 ফেরে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "recursive_power.py",
+          "code": "def power(base, exponent):\n    if exponent == 0:\n        return 1\n    return base * power(base, exponent - 1)\n\nprint(power(2, 5))\nprint(power(5, 0))\nprint(power(3, 4))\nprint(power(10, 3))",
+          "expectedOutput": "32\n1\n81\n1000",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "power(2, 5) → 2 × power(2, 4) → 2 × 2 × power(2, 3) → ... → 2 × 2 × 2 × 2 × 2 × power(2, 0) = 32। power(5, 0) সরাসরি 1; power(3, 4) → 3 × 3 × 3 × 3 × 1 = 81; power(10, 3) → 1000। এখানে base case ও recursive case দুটোই এক লাইনে স্পষ্ট: 0 ঘাতে থামা, নাহলে একটি base গুণ করে exponent কমানো।"
+        },
+        {
+          "type": "callout",
+          "variant": "deep-dive",
+          "title": "একই সমস্যার দ্রুততর recursive ভাব",
+          "text": "power(base, exponent)-এ exponent জোড় হলে power(base, exponent // 2)-এর ফলকে বর্গ করলেই কাজ হয়; যেমন power(2, 8) = power(2, 4) × power(2, 4)। এতে call সংখ্যা অনেক কমে। তবে সেই উন্নত রূপটি বুঝতে আগে সাধারণ রূপটি ভালোভাবে আয়ত্ত করা দরকার — এখানে আমাদের লক্ষ্য recursion-এর মূল কাঠামো শেখা।"
+        }
+      ]
+    },
+    {
+      "id": "reverse-and-palindrome",
+      "title": "String উল্টানো ও Palindrome যাচাই",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "String-এর ক্ষেত্রে এক ধাপ ছোট করার সহজ উপায় হলো প্রথম character আলাদা করে বাকি string নেওয়া — text[1:]। reverse_text(text) লিখতে পারি: খালি string হলে খালি string (base case); নাহলে বাকি string উল্টে তার শেষে প্রথম character যোগ করা। অর্থাৎ reverse_text(\"abc\") = reverse_text(\"bc\") + \"a\" = \"cb\" + \"a\" = \"cba\"।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "reverse_text.py",
+          "code": "def reverse_text(text):\n    if text == \"\":\n        return \"\"\n    return reverse_text(text[1:]) + text[0]\n\nprint(reverse_text(\"Python\"))\nprint(reverse_text(\"recursion\"))\nprint(reverse_text(\"abc\"))\nprint(reverse_text(\"a\"))",
+          "expectedOutput": "nohtyP\nnoisrucer\ncba\na",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "reverse_text(\"Python\") → reverse_text(\"ython\") + \"P\" → ... → reverse_text(\"\") + \"n\" + \"o\" + \"h\" + \"t\" + \"y\" + \"P\" = \"nohtyP\"। \"recursion\" → \"noisrucer\"; \"abc\" → \"cba\"; এক অক্ষরের \"a\" → reverse_text(\"\") + \"a\" = \"a\"। খালি string base case হিসেবে খালি string দেয়, তাই recursion থামে।"
+        },
+        {
+          "type": "paragraph",
+          "text": "একই ধারণা দিয়ে palindrome — অর্থাৎ সামনে থেকে আর পিছন থেকে পড়লে একই এমন string — যাচাই করা যায়। একটি string palindrome হবে যদি তার প্রথম ও শেষ character সমান হয় এবং মাঝের অংশটিও palindrome হয়। মাঝের অংশ text[1:-1] দিয়ে পাওয়া যায়। এক বা শূন্য characterের string সবসময় palindrome, তাই len(text) <= 1 হলে True ফেরত দিই।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "is_palindrome.py",
+          "code": "def is_palindrome(text):\n    if len(text) <= 1:\n        return True\n    if text[0] != text[-1]:\n        return False\n    return is_palindrome(text[1:-1])\n\nprint(is_palindrome(\"level\"))\nprint(is_palindrome(\"python\"))\nprint(is_palindrome(\"madam\"))\nprint(is_palindrome(\"a\"))\nprint(is_palindrome(\"\"))",
+          "expectedOutput": "True\nFalse\nTrue\nTrue\nTrue",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "is_palindrome(\"level\")-এ প্রথম ও শেষ অক্ষর l == l, তাই মাঝের \"eve\" নিয়ে recursive call; সেখানে e == e, তারপর \"v\" মাত্র এক অক্ষর — base case True দেয়। ফলে পুরো ফল True। \"python\"-এ p != n, তাই সঙ্গে সঙ্গে False। \"madam\" ও \"a\" True; খালি string-ও True, কারণ তাকে উল্টালেও একই থাকে।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "একাধিক base case",
+          "text": "is_palindrome()-এ একাধিক শর্ত দিয়ে থামার পথ তৈরি হয়েছে: len(text) <= 1 হলে True, আর প্রথম-শেষ অক্ষর না মিললে False। Recursive function-এ একাধিক base case থাকতে পারে — প্রতিটি এমন ক্ষেত্র ধরে যেখানে আর ছোট করার দরকার নেই বা উত্তর সরাসরি জানা যায়।"
+        }
+      ]
+    },
+    {
+      "id": "count-digits-recursive",
+      "title": "অঙ্ক গণনা: count_digits(number)",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি সংখ্যায় কতটি অঙ্ক আছে তা recursion দিয়ে গণনা করা যায়। এক অঙ্কের সংখ্যা (0 থেকে 9) হলে অঙ্ক সংখ্যা 1 — এটাই base case। বড় সংখ্যার ক্ষেত্রে শেষ অঙ্কটি বাদ দিলে (number // 10) বাকি সংখ্যার অঙ্ক সংখ্যার সাথে 1 যোগ করলে মোট অঙ্ক সংখ্যা পাওয়া যায়। যেমন count_digits(472) = 1 + count_digits(47)।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "count_digits_recursive.py",
+          "code": "def count_digits(number):\n    if number < 10:\n        return 1\n    return 1 + count_digits(number // 10)\n\nprint(count_digits(472))\nprint(count_digits(1000))\nprint(count_digits(0))\nprint(count_digits(7))",
+          "expectedOutput": "3\n4\n1\n1",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "count_digits(472) → 1 + count_digits(47) → 1 + (1 + count_digits(4)) → 1 + 1 + count_digits(4); এখন 4 < 10 তাই base case 1 দেয় → মোট 3। count_digits(1000) → 4; 0 ও 7 এক অঙ্কের সংখ্যা, তাই দুটোই 1 দেয়। এখানে base case number < 10 হওয়ায় 0-ও সঠিকভাবে 1 অঙ্ক হিসেবে গণনা হয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "একই সমস্যা, ভিন্ন base case",
+          "text": "sum_digits()-এ base case ছিল number == 0, আর count_digits()-এ number < 10। দুটোই সঠিক, কারণ সমস্যার ধরন আলাদা: 0-এর অঙ্কযোগফল 0, কিন্তু 0-কে লেখা হয় একটি অঙ্ক দিয়ে। তাই base case সবসময় সমস্যার অর্থ থেকে ঠিক করতে হবে, মুখস্থ থেকে নয়।"
+        }
+      ]
+    },
+    {
+      "id": "binary-search-recursive",
+      "title": "Sorted List-এ Binary Search",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি sorted (ছোট থেকে বড় সাজানো) list-এ কোনো সংখ্যা আছে কি না দ্রুত খুঁজতে binary search মাঝের উপাদানের সাথে target তুলনা করে। মিললে True; target ছোট হলে বাম অর্ধে খুঁজতে হবে, বড় হলে ডান অর্ধে। খালি list-এ কিছু খুঁজে পাওয়া যায় না, তাই False — এটাই base case। প্রতিবার list প্রায় অর্ধেক হয়ে যায়, তাই ধাপের সংখ্যা খুব কম।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "binary_search_recursive.py",
+          "code": "def binary_search(numbers, target):\n    if len(numbers) == 0:\n        return False\n    middle = len(numbers) // 2\n    if numbers[middle] == target:\n        return True\n    if target < numbers[middle]:\n        return binary_search(numbers[:middle], target)\n    return binary_search(numbers[middle + 1:], target)\n\nnumbers = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]\nprint(binary_search(numbers, 23))\nprint(binary_search(numbers, 7))\nprint(binary_search(numbers, 2))\nprint(binary_search(numbers, 91))\nprint(binary_search([], 5))",
+          "expectedOutput": "True\nFalse\nTrue\nTrue\nFalse",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "numbers-এ 10টি উপাদান, middle = 5, numbers[5] = 23। target 23 হলে সঙ্গে সঙ্গে True। target 7 < 23 হলে বাম দিকের [2, 5, 8, 12, 16] নিয়ে আবার খোঁজা হয়; সেখানে middle = 2, মান 8; 7 < 8 হলে [2, 5]; middle = 1, মান 5; 7 > 5 হলে ডান দিকের [] পাওয়া যায় — base case False। target 91 > 23 হলে ডান দিকের অর্ধে গিয়ে শেষে পাওয়া যায় True। খালি list-এ সরাসরি False।"
+        },
+        {
+          "type": "quiz",
+          "question": "binary_search(numbers, target) function-এ len(numbers) == 0 হলে False return করা হয়। এর মূল কারণ কী?",
+          "options": [
+            "খালি list-এ target খোঁজার মতো কোনো উপাদানই নেই",
+            "খালি list সবসময় sorted থাকে না",
+            "Binary search কেবল positive সংখ্যায় কাজ করে",
+            "len(numbers) == 0 হলে list-টি উল্টে যেতে হবে"
+          ],
+          "correctIndex": 0,
+          "explanation": "খালি list-এ কোনো উপাদান নেই, তাই target সেখানে থাকতে পারে না। এই কারণেই len(numbers) == 0 হলো থামার ও False ফেরত দেওয়ার base case।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Binary search-এর পূর্বশর্ত",
+          "text": "এই binary search কেবল sorted list-এ সঠিক ফল দেয়। List সাজানো না থাকলে মাঝের মানের সাথে তুলনা করে বাম বা ডান দিক বেছে নেওয়ার যুক্তি ভেঙে যায় এবং ভুল False আসতে পারে। List sorted না হলে আগে sort করতে হবে অথবা সাধারণ linear search ব্যবহার করতে হবে।"
+        }
+      ]
+    },
+    {
+      "id": "choosing-subproblem",
+      "title": "ছোট উপ-সমস্যা বেছে নেওয়ার কৌশল",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নতুন সমস্যায় recursive সমাধান খুঁজতে গিয়ে প্রথমে দেখুন ইনপুটকে কোন দিক থেকে ছোট করা যায়। সংখ্যা হলে শেষ অঙ্ক বা এক অঙ্ক সরানো যায়; string হলে প্রথম বা শেষ character সরানো যায়; list হলে প্রথম/শেষ উপাদান সরানো যায়; আর sorted list হলে অর্ধেক বাদ দেওয়া যায়। যত ছোট ধাপে সমস্যা নামে, তত দ্রুত base case-এ পৌঁছায়।"
+        },
+        {
+          "type": "trace",
+          "title": "একই ইনপুট, ভিন্ন ছোট করার ধাপ",
+          "columns": [
+            "সমস্যা",
+            "ছোট করার ধাপ",
+            "Base case",
+            "Combine"
+          ],
+          "rows": [
+            [
+              "sum_digits(472)",
+              "number // 10 → 47",
+              "number == 0 → 0",
+              "number % 10 + ছোট ফল"
+            ],
+            [
+              "reverse_text(\"abc\")",
+              "text[1:] → \"bc\"",
+              "text == \"\" → \"\"",
+              "ছোট ফল + text[0]"
+            ],
+            [
+              "count_digits(472)",
+              "number // 10 → 47",
+              "number < 10 → 1",
+              "1 + ছোট ফল"
+            ],
+            [
+              "binary_search(numbers, 7)",
+              "লক্ষ্যহীন অর্ধেক বাদ",
+              "len(numbers) == 0 → False",
+              "সরাসরি recursive ফল"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "key-point",
+          "title": "সব recursion-এ combine থাকে না",
+          "text": "কিছু recursive function-এ ছোট সমস্যার ফল সরাসরি ব্যবহার করা হয়, আলাদা যোগ বা গুণ করতে হয় না — যেমন binary_search() বা is_palindrome()-এর শর্ত। আবার কোথাও ছোট ফল নিয়ে যোগ, গুণ বা string জোড়া দিতে হয়। সমস্যার গঠনই বলে দেবে combine দরকার কি না।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · sum_digits()",
+          "description": "sum_digits(number) recursive function লিখুন যা একটি অঋণাত্মক পূর্ণসংখ্যার সব অঙ্কের যোগফল return করে। number == 0 হলে 0 return করুন; নাহলে number % 10 + sum_digits(number // 10) return করুন। sum_digits(472), sum_digits(9999), sum_digits(506) ও sum_digits(0) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def sum_digits(number):\n    if number == 0:\n        return 0\n    return number % 10 + sum_digits(number // 10)\n\nprint(sum_digits(472))\nprint(sum_digits(9999))\nprint(sum_digits(506))\nprint(sum_digits(0))",
+          "hints": [
+            "number % 10 শেষ অঙ্ক দেয়, number // 10 শেষ অঙ্ক বাদ দেয়।",
+            "Base case number == 0 হলে 0; নাহলে শেষ অঙ্কের সাথে বাকি সংখ্যার যোগফল যোগ করুন।",
+            "472 → 2 + 7 + 4 = 13; 9999 → 9 + 9 + 9 + 9 = 36।"
+          ],
+          "checklist": [
+            "sum_digits(472) থেকে 13 প্রিন্ট হয়েছে",
+            "sum_digits(9999) থেকে 36 প্রিন্ট হয়েছে",
+            "sum_digits(506) থেকে 11 এবং sum_digits(0) থেকে 0 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · count_digits()",
+          "description": "count_digits(number) recursive function লিখুন যা একটি অঋণাত্মক পূর্ণসংখ্যায় কতটি অঙ্ক আছে তা return করে। number < 10 হলে 1 return করুন; নাহলে 1 + count_digits(number // 10) return করুন। count_digits(472), count_digits(1000), count_digits(0) ও count_digits(7) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def count_digits(number):\n    if number < 10:\n        return 1\n    return 1 + count_digits(number // 10)\n\nprint(count_digits(472))\nprint(count_digits(1000))\nprint(count_digits(0))\nprint(count_digits(7))",
+          "hints": [
+            "এক অঙ্কের সংখ্যা (0–9) হলে অঙ্ক সংখ্যা 1 — এটাই base case।",
+            "Recursive case-এ শেষ অঙ্ক বাদ দিয়ে number // 10 পাঠান এবং 1 যোগ করুন।",
+            "count_digits(1000) → 1 + 1 + 1 + 1 = 4; 0 → 1; 7 → 1।"
+          ],
+          "checklist": [
+            "count_digits(472) থেকে 3 প্রিন্ট হয়েছে",
+            "count_digits(1000) থেকে 4 প্রিন্ট হয়েছে",
+            "count_digits(0) ও count_digits(7) দুটো থেকেই 1 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · reverse_text()",
+          "description": "reverse_text(text) recursive function লিখুন যা একটি string উল্টে নতুন string return করে। text == \"\" হলে \"\" return করুন; নাহলে reverse_text(text[1:]) + text[0] return করুন। reverse_text(\"Python\"), reverse_text(\"abc\") ও reverse_text(\"\") == \"\" প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def reverse_text(text):\n    if text == \"\":\n        return \"\"\n    return reverse_text(text[1:]) + text[0]\n\nprint(reverse_text(\"Python\"))\nprint(reverse_text(\"abc\"))\nprint(reverse_text(\"\") == \"\")",
+          "hints": [
+            "text[1:] প্রথম অক্ষর বাদে বাকি string দেয়; সেটি উল্টে শেষে text[0] যোগ করুন।",
+            "Base case খালি string → খালি string।",
+            "\"Python\" → \"nohtyP\"; \"abc\" → \"cba\"।"
+          ],
+          "checklist": [
+            "reverse_text(\"Python\") থেকে nohtyP প্রিন্ট হয়েছে",
+            "reverse_text(\"abc\") থেকে cba প্রিন্ট হয়েছে",
+            "reverse_text(\"\") == \"\" থেকে True প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Recursive Binary Search",
+          "description": "sorted list-এ কোনো target আছে কি না জানতে binary_search(numbers, target) recursive function লিখুন। খালি list হলে False return করুন। নাহলে middle = len(numbers) // 2 নিয়ে numbers[middle] == target হলে True; target ছোট হলে numbers[:middle] নিয়ে, বড় হলে numbers[middle + 1:] নিয়ে recursive call করুন। numbers = [3, 7, 11, 15, 19, 24, 30, 42] দিয়ে 19, 5, 42 ও 3 খুঁজে ফল প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def binary_search(numbers, target):\n    if len(numbers) == 0:\n        return False\n    middle = len(numbers) // 2\n    if numbers[middle] == target:\n        return True\n    if target < numbers[middle]:\n        return binary_search(numbers[:middle], target)\n    return binary_search(numbers[middle + 1:], target)\n\nnumbers = [3, 7, 11, 15, 19, 24, 30, 42]\nprint(binary_search(numbers, 19))\nprint(binary_search(numbers, 5))\nprint(binary_search(numbers, 42))\nprint(binary_search(numbers, 3))",
+          "hints": [
+            "Base case len(numbers) == 0 → False; খালি list-এ খোঁজা শেষ।",
+            "মাঝের উপাদানের সাথে মিললে True; target ছোট হলে বাম অর্ধেক, বড় হলে ডান অর্ধেক নিয়ে recursive call করুন।",
+            "numbers[middle + 1:] লেখার কারণ মাঝের উপাদানটি ইতিমধ্যে পরীক্ষা করা হয়েছে।"
+          ],
+          "checklist": [
+            "19 খুঁজে True প্রিন্ট হয়েছে",
+            "5 খুঁজে False প্রিন্ট হয়েছে",
+            "42 ও 3 খুঁজে True প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Recursive চিন্তার তিন ধাপ: base case ঠিক করা, সমস্যাকে ছোট উপ-সমস্যায় নামানো, আর ছোট ফল থেকে বড় ফল তৈরি করা।",
+    "সংখ্যার শেষ অঙ্ক number % 10 দিয়ে এবং বাকি সংখ্যা number // 10 দিয়ে পাওয়া যায়; এভাবে অঙ্কভিত্তিক recursion সহজ হয়।",
+    "power(base, exponent)-এ exponent == 0 base case এবং base * power(base, exponent - 1) recursive case।",
+    "String-এ text[1:] বা text[:-1] দিয়ে এক ধাপে সমস্যা ছোট করা যায়; reverse_text ও is_palindrome এই ধারণা ব্যবহার করে।",
+    "একাধিক base case থাকতে পারে, যেমন is_palindrome()-এ এক অক্ষরের string True আর প্রথম-শেষ অক্ষর না মিললে False।",
+    "Binary search sorted list-এর মাঝের উপাদানের সাথে তুলনা করে অর্ধেক list বাদ দেয়; খালি list-এ False return করে।"
+  ],
+  "tasks": [
+    "sum_digits(9875)-এর recursive ধারা ধাপে ধাপে লিখুন",
+    "power(2, 5)-এর call ও return ধারা কাগজে দেখান",
+    "reverse_text(\"abc\") ও is_palindrome(\"level\")-এর ধারা পাশাপাশি লিখে তুলনা করুন",
+    "count_digits(1000)-এ base case কেন number < 10 তা ব্যাখ্যা করুন",
+    "binary_search()-এ target 5 খুঁজলে list কীভাবে ছোট হতে থাকে তা trace করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "sum_digits(number) function-এ number == 0 হলে 0 return হয়, নাহলে number % 10 + sum_digits(number // 10) return হয়। sum_digits(506) কত ফেরত দেবে?",
+      "options": [
+        "5",
+        "11",
+        "56",
+        "506"
+      ],
+      "correctIndex": 1,
+      "explanation": "506 % 10 = 6 এবং 506 // 10 = 50; আবার 50 % 10 = 0 ও 50 // 10 = 5; শেষে 5 // 10 = 0। তাই 6 + 0 + 5 + 0 = 11।"
+    },
+    {
+      "type": "quiz",
+      "question": "power(base, exponent) function-এ exponent == 0 হলে 1 return হয়, নাহলে base * power(base, exponent - 1) return হয়। power(3, 3) কত ফেরত দেবে?",
+      "options": [
+        "9",
+        "12",
+        "27",
+        "81"
+      ],
+      "correctIndex": 2,
+      "explanation": "power(3, 3) = 3 × power(3, 2) = 3 × 3 × power(3, 1) = 3 × 3 × 3 × power(3, 0) = 3 × 3 × 3 × 1 = 27।"
+    },
+    {
+      "type": "quiz",
+      "question": "is_palindrome(\"racecar\") কত ফেরত দেবে? Function-এ len(text) <= 1 হলে True, text[0] != text[-1] হলে False, নাহলে is_palindrome(text[1:-1]) return হয়।",
+      "options": [
+        "True",
+        "False",
+        "\"racecar\"",
+        "None"
+      ],
+      "correctIndex": 0,
+      "explanation": "racecar-এ প্রথম ও শেষ অক্ষর r == r; মাঝের aceca-ও palindrome, তারপর cec, তারপর e — শেষে এক অক্ষরের base case True দেয়। তাই ফল True।"
+    }
+  ],
+  "status": "published"
+}

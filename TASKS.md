@@ -2,7 +2,7 @@
 
 > Legend: `[x]` completed · `[~]` in progress / partial · `[ ]` not started
 >
-> **Current phase:** Phase 0–2 completed; **Phase 3 in progress (Chapters 2–8 completed; Chapter 9+ not started)**. Do not start the next chapter/phase without explicit approval (`AGENTS.md`).
+> **Current phase:** Phase 0–2 completed; **Phase 3 in progress (Chapters 2–9 completed; Chapter 10+ not started)**. Do not start the next chapter/phase without explicit approval (`AGENTS.md`).
 
 ---
 
@@ -66,7 +66,7 @@
 
 ## Phase 3 — Curriculum Expansion `[~]`
 
-- [ ] **STOP at boundary** until explicit approval from project owner. (Chapters 2–8 done; next chapter requires explicit approval.)
+- [ ] **STOP at boundary** until explicit approval from project owner. (Chapters 2–9 done; next chapter requires explicit approval.)
 - [x] Author Chapter 2 (`variables-and-data/variables` — "অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা") using `docs/chapter-template.md`: 5 published lessons, 16 exercises (including 1 challenge), 23 quizzes with explanations, 28 verified Python code blocks with `expectedOutput` + 16 syntactically valid Python starter snippets.
 - [x] Replace `variables-intro.json` placeholder with real published lessons; update `content/curriculum.json` and `lib/content/index.ts`.
 - [x] Author Chapter 3 (`variables-and-data/operators` — "অধ্যায় ৩ · অপারেটর") using `docs/chapter-template.md`: 4 published lessons, 13 exercises (including 1 challenge), 14 quizzes with explanations, 19 verified Python code blocks with `expectedOutput` + 13 syntactically valid Python starter snippets.
@@ -75,7 +75,8 @@
 - [x] Author Chapter 6 (`variables-and-data/collections` — "অধ্যায় ৬ · কালেকশন (Collections)") using `docs/chapter-template.md`: 5 published lessons, 20 exercises (including 1 integrated challenge), 20 quizzes with explanations, 34 Python code blocks (28 runnable with `expectedOutput` + 6 static error-demonstration blocks) + 20 syntactically valid Python starter snippets.
 - [x] Author Chapter 7 (`variables-and-data/strings` — "অধ্যায় ৭ · স্ট্রিং (Strings)") using `docs/chapter-template.md`: 5 published lessons, 20 exercises (including 1 integrated challenge), 20 quizzes with explanations, 31 Python code blocks (29 runnable with `expectedOutput` + 2 static error-demonstration blocks) + 20 syntactically valid Python starter snippets.
 - [x] Author Chapter 8 (`variables-and-data/functions` — "অধ্যায় ৮ · ফাংশন (Functions)") using `docs/chapter-template.md`: 5 published lessons, 20 exercises (including 1 integrated challenge), 20 quizzes with explanations, 32 Python code blocks (27 runnable with `expectedOutput` + 5 static error/behavior demonstration blocks) + 20 syntactically valid Python starter snippets.
-- [ ] Continue remaining chapters in `docs/curriculum.md` order (next: Recursion & Algorithmic Thinking → File I/O → Debugging & Error Handling).
+- [x] Author Chapter 9 (`variables-and-data/recursion` — "অধ্যায় ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving)") using `docs/chapter-template.md`: 5 published lessons, 20 exercises (including 1 integrated advanced challenge), 20 quizzes with explanations, 30 Python code blocks (26 runnable with `expectedOutput` + 4 static error/behavior demonstration blocks) + 20 syntactically valid Python starter snippets.
+- [ ] Continue remaining chapters in `docs/curriculum.md` order (next: File I/O → Debugging & Error Handling).
 - [x] Chapter 2 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified, integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
 - [x] Chapter 3 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch2 last -> Ch3 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
 - [x] Chapter 4 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch3 last -> Ch4 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
@@ -83,7 +84,8 @@
 - [x] Chapter 6 verification complete: all 34 Python code blocks compiled; 28 runnable examples matched `expectedOutput` exactly; 6 static error demos not executed; 20 exercise starter snippets compiled and ran; exercises/quizzes/hints/challenge present; prev/next navigation verified (Ch5 last -> Ch6 first; Ch6 last has no next); Ch1–6 pages render; integrity guard passes via build; `npm run lint` + `npx tsc --noEmit` + `npm run build` pass (57 static pages).
 - [x] Chapter 7 verification complete: all 31 Python code blocks compiled; 29 runnable examples matched `expectedOutput` exactly (input-based examples verified with sample stdin); 2 static error demos not executed; 20 exercise starter snippets compiled and ran; exercises/quizzes/hints/challenge present; prev/next navigation verified (Ch6 last -> Ch7 first; Ch7 internal links; Ch7 last has no next); Ch1–7 pages render; integrity guard passes via build; `npm run lint` + `npx tsc --noEmit` + `npm run build` pass (64 static pages).
 - [x] Chapter 8 verification complete: all 32 Python code blocks compiled; 27 runnable examples matched `expectedOutput` exactly (input-based examples verified with sample stdin); 5 static demos checked for intended behavior/errors; 20 exercise starter snippets compiled and ran; exercises/quizzes/hints/challenge present; prev/next navigation verified (Ch7 last -> Ch8 first; Ch8 internal links; Ch8 last has no next); Ch1–8 pages render; integrity guard passes via build; `npm run lint` + `npx tsc --noEmit` + `npm run build` pass (71 static pages).
-- [x] Chapter 1 (`foundation/getting-started`), Chapter 2 (`variables-and-data/variables`), Chapter 3 (`variables-and-data/operators`), Chapter 4 (`variables-and-data/conditions`), Chapter 5 (`variables-and-data/loops`), Chapter 6 (`variables-and-data/collections`), and Chapter 7 (`variables-and-data/strings`) unchanged and still build/render; Chapter 8 routes/lessons render.
+- [x] Chapter 9 verification complete: all 30 Python code blocks compiled; 26 runnable examples matched `expectedOutput` exactly (input-based example verified with sample stdin); 4 static error/behavior demos checked for intended behavior (2 RecursionError, 1 None return, 1 print-instead-of-return output); 20 exercise starter snippets compiled and ran; exercises/quizzes/hints/challenge present; prev/next navigation verified (Ch8 last -> Ch9 first; Ch9 internal links; Ch9 last has no next); Ch1–9 pages render (9 chapter pages + 41 lesson pages); integrity guard passes via build; `npm run lint` + `npx tsc --noEmit` + `npm run build` pass (78 static pages).
+- [x] Chapter 1 (`foundation/getting-started`), Chapter 2 (`variables-and-data/variables`), Chapter 3 (`variables-and-data/operators`), Chapter 4 (`variables-and-data/conditions`), Chapter 5 (`variables-and-data/loops`), Chapter 6 (`variables-and-data/collections`), Chapter 7 (`variables-and-data/strings`), and Chapter 8 (`variables-and-data/functions`) unchanged and still build/render; Chapter 9 routes/lessons render.
 
 ## Phase 4 — Interactive Python Runtime `[ ]`
 

@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "slug": "recursion-practice",
+  "title": "পাঠ ৫ · Recursion Practice ও Problem Solving",
+  "subtitle": "Helper, string, অঙ্ক, input ও nested folder tree — recursion দিয়ে ছোট সমস্যা থেকে বড় চ্যালেঞ্জ",
+  "estimatedMinutes": 34,
+  "prerequisites": [
+    "পাঠ ১ · Recursion কী? Base Case ও Recursive Case",
+    "পাঠ ২ · Call Stack ও Recursion Trace",
+    "পাঠ ৩ · Recursive Thinking: সমস্যাকে ছোট করা",
+    "পাঠ ৪ · Recursion-এর সাধারণ ভুল ও Iteration বনাম Recursion"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "এখন পর্যন্ত recursion-এর base case, recursive case, call stack, recursive চিন্তার ধাপ এবং সাধারণ ভুলগুলো শিখেছেন। বাস্তব সমস্যা সমাধানের সময় এই ধারণাগুলো একসাথে কাজে লাগে: বড় সমস্যাকে ছোট function-এ ভাগ করা, প্রতিটি function-এর base case ঠিক করা, আর ছোট ফলগুলো জুড়ে সম্পূর্ণ ফল তৈরি করা।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা list, string, অঙ্ক ও nested dictionary দিয়ে কয়েকটি practical recursive function লিখব — যেমন list-এর যোগফল, জোড় সংখ্যা গণনা, vowel গণনা, digital root, input নিয়ে অঙ্কের যোগফল, এবং ফোল্ডার-ফাইলের মতো nested গঠনের মোট সাইজ ও আইটেম গণনা। শেষে একটি বড় একীভূত চ্যালেঞ্জে এই সবগুলো ধারণা একসাথে প্রয়োগ করবেন।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "বড় সমস্যাকে ছোট ছোট recursive helper-এ ভাগ করুন। প্রতিটি helper-এর base case ও recursive case স্পষ্ট রাখুন, ফল দরকার হলে return করুন, আর print করা দরকার হলে আলাদা display function রাখুন। একই ধারণা দিয়ে ফাইল-ফোল্ডারের মতো nested গঠনও সহজে সামলানো যায়।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "List ও string-এর উপর recursive helper function লিখতে ও পরীক্ষা করতে।",
+            "একাধিক recursive function একসাথে ব্যবহার করে অঙ্কভিত্তিক সমস্যা সমাধান করতে।",
+            "input() থেকে নেওয়া মান recursive function-এ পাঠিয়ে ফল তৈরি করতে।",
+            "Nested dictionary দিয়ে ফোল্ডার-ফাইলের tree গঠন বুঝে recursive function লিখতে।",
+            "একটি একীভূত চ্যালেঞ্জে total_size, count_items, count_python_files ও show_tree function মিলিয়ে রিপোর্ট তৈরি করতে।",
+            "নিজের recursive সমাধান যাচাই করার চেকলিস্ট ব্যবহার করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি function আলাদাভাবে লিখে ছোট ইনপুট দিয়ে পরীক্ষা করুন — বিশেষ করে খালি list, খালি string, এক উপাদানের list আর 0-এর মতো প্রান্তিক ইনপুট। ছোট functionগুলো ঠিকমতো কাজ করলে শেষের বড় চ্যালেঞ্জে জুড়তে সহজ হবে।"
+        }
+      ]
+    },
+    {
+      "id": "problem-solving-steps",
+      "title": "Recursive সমস্যা সমাধানের ধাপ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি নতুন সমস্যা পেলে তাড়াহুড়ো করে কোড লেখার আগে এই ধাপগুলো অনুসরণ করুন। এতে base case ভুলে যাওয়া, return না করা বা ভুল ছোট করার মতো ভুল অনেক কমে যায়।"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "সমস্যাটি পড়ে ইনপুট ও দরকারি output স্পষ্ট করা — সংখ্যা, list, string, না nested গঠন?",
+            "সবচেয়ে ছোট ইনপুটে (খালি list, খালি string, এক অঙ্ক, এক node) সরাসরি উত্তর কী হবে তা ঠিক করা — এটাই base case।",
+            "বড় ইনপুটকে একই ধরনের কোন ছোট ইনপুটে নামানো যায় তা ঠিক করা — এটাই recursive call।",
+            "ছোট সমস্যার return করা ফল নিয়ে কী যোগ, গুণ, শর্ত বা জোড়া দিতে হবে তা ঠিক করা — এটাই combine ধাপ।",
+            "ছোট ইনপুট ও প্রান্তিক ইনপুট দিয়ে function পরীক্ষা করা; output দরকার হলে print আর ফল দরকার হলে return ব্যবহার করা।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Nested গঠনে recursion বিশেষভাবে স্বাভাবিক",
+          "text": "ফোল্ডারের ভেতরে ফোল্ডার, তার ভেতরে ফাইল — এমন গঠনের গভীরতা আগে থেকে জানা যায় না। একটি node-এর children-এর জন্য একই function ডাকলে যত গভীরই হোক, প্রতিটি স্তর নিজের কাজ করে। এখানেই recursion loop-এর চেয়ে অনেক বেশি স্বাভাবিক হয়ে ওঠে।"
+        }
+      ]
+    },
+    {
+      "id": "recursive-helpers",
+      "title": "Recursive Helper: sum_list, count_even, find_max",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "প্রথমে list নিয়ে তিনটি helper দেখি। sum_list(numbers) খালি list-এ 0 দেয়, নাহলে প্রথম উপাদানের সাথে বাকি list-এর যোগফল যোগ করে। count_even(numbers) বাকি list-এর জোড় সংখ্যার গণনা নিয়ে, প্রথম উপাদান জোড় হলে তাতে 1 যোগ করে। find_max(numbers) বাকি list-এর সর্বোচ্চ মান নিয়ে প্রথম উপাদানের সাথে তুলনা করে বড়টি ফেরত দেয়; এক উপাদানের list হলে সেই উপাদানই base case।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "recursive_helpers.py",
+          "code": "def sum_list(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_list(numbers[1:])\n\ndef count_even(numbers):\n    if len(numbers) == 0:\n        return 0\n    rest = count_even(numbers[1:])\n    if numbers[0] % 2 == 0:\n        return 1 + rest\n    return rest\n\ndef find_max(numbers):\n    if len(numbers) == 1:\n        return numbers[0]\n    rest_max = find_max(numbers[1:])\n    if numbers[0] > rest_max:\n        return numbers[0]\n    return rest_max\n\nnumbers = [10, 21, 30, 45]\nprint(sum_list(numbers))\nprint(count_even(numbers))\nprint(sum_list([]))\nprint(count_even([]))\nprint(find_max(numbers))\nprint(find_max([7]))",
+          "expectedOutput": "106\n2\n0\n0\n45\n7",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "[10, 21, 30, 45]-এ sum_list → 10 + 21 + 30 + 45 + 0 = 106; count_even()-এ জোড় সংখ্যা 10 ও 30, তাই 2। খালি list-এ দুটোই base case থেকে 0 দেয়। find_max([10, 21, 30, 45]) → বাকি [21, 30, 45]-এর সর্বোচ্চ 45; 10 > 45 নয়, তাই 45 ফেরে। find_max([7]) এক উপাদানের base case, তাই 7। খেয়াল করুন, find_max() খালি list-এ ডাকা যাবে না — base case len(numbers) == 1 ধরেছে; খালি list সম্ভব হলে আলাদা শর্ত দরকার হতো।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "এক function এক কাজ",
+          "text": "sum_list, count_even, find_max — প্রতিটি আলাদা কাজ করে এবং নিজের ফল return করে। ছোট ও স্বতন্ত্র helper লেখার সুবিধা হলো প্রতিটিকে আলাদাভাবে পরীক্ষা করা যায় এবং পরে অন্য সমস্যাতেও ব্যবহার করা যায়।"
+        }
+      ]
+    },
+    {
+      "id": "recursive-vowel-count",
+      "title": "String নিয়ে Recursion: Vowel গণনা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "String-এর প্রতিটি character দেখে vowel গণনা করা যায় recursion দিয়ে। খালি string-এ কোনো vowel নেই, তাই base case 0। নাহলে প্রথম character vowel কি না দেখা হয় এবং বাকি string-এর গণনার সাথে প্রয়োজনমতো 1 যোগ করা হয়। এখানে text[0].lower() দিয়ে বড় হাতের অক্ষরকেও ছোট হাতের মতো ধরা হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "recursive_vowel_count.py",
+          "code": "def count_vowels(text):\n    if text == \"\":\n        return 0\n    rest = count_vowels(text[1:])\n    if text[0].lower() in \"aeiou\":\n        return 1 + rest\n    return rest\n\nprint(count_vowels(\"Python is fun\"))\nprint(count_vowels(\"EDUCATION\"))\nprint(count_vowels(\"sky\"))\nprint(count_vowels(\"\"))",
+          "expectedOutput": "3\n5\n0\n0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "\"Python is fun\"-এ o, i, u — মোট 3টি vowel; \"EDUCATION\"-এ E, U, A, I, O — 5টি; \"sky\"-তে 0; খালি string-এ সরাসরি base case 0। প্রতিটি call-এ text[1:] দিয়ে string এক character ছোট হচ্ছে, তাই base case-এ পৌঁছানো নিশ্চিত। এখানে rest = count_vowels(text[1:]) আগে হিসাব করে রাখলে দুটো return শাখায় একই recursive call দুবার লিখতে হয় না।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Recursive call একবারই করুন",
+          "text": "count_vowels()-এ rest ভেরিয়েবলে recursive call-এর ফল রেখে পরে শর্ত অনুযায়ী 1 + rest বা rest return করা হয়েছে। যদি if-এর ভেতরে আর else-এ আলাদাভাবে count_vowels(text[1:]) লিখতেন, তাহলে প্রতিটি শাখায় একটি করে call হতো — কাজ একই, তবে ভেরিয়েবলে রাখলে কোড পড়তে ও trace করতে সহজ হয়।"
+        }
+      ]
+    },
+    {
+      "id": "recursive-digit-analysis",
+      "title": "একাধিক Recursive Function জুড়ে: Digital Root",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি সংখ্যার সব অঙ্ক যোগ করে একটি অঙ্ক না পাওয়া পর্যন্ত আবার সেই যোগফলের অঙ্ক যোগ করলে যে এক অঙ্কের সংখ্যা পাওয়া যায় তাকে digital root বলে। যেমন 9875 → 9 + 8 + 7 + 5 = 29 → 2 + 9 = 11 → 1 + 1 = 2। এখানে দুটি recursive function একসাথে কাজ করে: sum_digits(number) অঙ্কের যোগফল দেয়, আর digital_root(number) এক অঙ্ক না হওয়া পর্যন্ত sum_digits() ডেকে নিজেকে আবার ডাকে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "recursive_digit_analysis.py",
+          "code": "def sum_digits(number):\n    if number == 0:\n        return 0\n    return number % 10 + sum_digits(number // 10)\n\ndef count_digits(number):\n    if number < 10:\n        return 1\n    return 1 + count_digits(number // 10)\n\ndef digital_root(number):\n    if number < 10:\n        return number\n    return digital_root(sum_digits(number))\n\nprint(sum_digits(472))\nprint(count_digits(472))\nprint(digital_root(9875))\nprint(digital_root(5))\nprint(digital_root(1234))",
+          "expectedOutput": "13\n3\n2\n5\n1",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "sum_digits(472) → 13 এবং count_digits(472) → 3, যা আগের পাঠের ধারণা। digital_root(9875)-এ 9875 < 10 নয়, তাই আগে sum_digits(9875) → 29; তারপর digital_root(29) → digital_root(11) → digital_root(2)। 2 < 10 হওয়ায় base case 2 ফেরত দেয়। digital_root(1234) → sum_digits → 10 → digital_root(10) → sum_digits → 1 → digital_root(1) → 1।"
+        },
+        {
+          "type": "quiz",
+          "question": "digital_root(number) function-এ number < 10 হলে number return হয়, নাহলে digital_root(sum_digits(number)) return হয়। digital_root(9875) কত return করবে?",
+          "options": [
+            "5",
+            "29",
+            "11",
+            "2"
+          ],
+          "correctIndex": 3,
+          "explanation": "প্রথমে sum_digits(9875) = 29; তারপর digital_root(29) → sum_digits(29) = 11 → digital_root(11) → sum_digits(11) = 2 → digital_root(2) base case হিসেবে 2 দেয়।"
+        }
+      ]
+    },
+    {
+      "id": "input-recursive-digit-sum",
+      "title": "Input-এর সাথে Recursion: অঙ্কের যোগফল",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "বাস্তব প্রোগ্রামে ব্যবহারকারীর কাছ থেকে input() দিয়ে সংখ্যা নিয়ে সেই সংখ্যাটি recursive function-এ পাঠানো যায়। মনে রাখবেন input() সবসময় string দেয়, তাই int(input()) দিয়ে সংখ্যায় বদলাতে হবে। নিচের প্রোগ্রামে sum_digits() একই থাকে; শুধু বাইরে থেকে সংখ্যা নিয়ে তার ফল প্রিন্ট করা হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "input_recursive_digit_sum.py",
+          "code": "def sum_digits(number):\n    if number == 0:\n        return 0\n    return number % 10 + sum_digits(number // 10)\n\nprint(\"একটি সংখ্যা দিন:\")\nnumber = int(input())\nprint(f\"ডিজিটগুলোর যোগফল: {sum_digits(number)}\")",
+          "expectedOutput": "একটি সংখ্যা দিন:\nডিজিটগুলোর যোগফল: 13",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "উপরের output-টি পরীক্ষার সময় সংখ্যা হিসেবে 472 দিলে আসে। প্রথমে prompt প্রিন্ট হয়, তারপর input() ব্যবহারকারীর লেখা নেয়; int() সেটিকে 472 সংখ্যায় বদলায়; sum_digits(472) → 13 ফেরত দেয়; শেষে f-string দিয়ে ফল প্রিন্ট হয়। sum_digits(0) দিলে base case 0 দেয়, তাই input হিসেবেও 0 সঠিকভাবে কাজ করে।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Input-এ ঋণাত্মক সংখ্যা",
+          "text": "এই sum_digits() অঋণাত্মক সংখ্যার জন্য। ব্যবহারকারী ঋণাত্মক সংখ্যা দিলে number // 10 কখনো 0-তে পৌঁছাবে না এবং RecursionError হতে পারে। বাস্তব প্রোগ্রামে ইনপুট যাচাই করে ঋণাত্মক হলে উপযুক্ত বার্তা দেখানো বা abs() ব্যবহার করা উচিত — তবে সেই সিদ্ধান্ত সমস্যার শর্ত অনুযায়ী নিতে হবে।"
+        }
+      ]
+    },
+    {
+      "id": "tree-basics",
+      "title": "Nested Dictionary Tree: Folder-এর ভেতরে Folder",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "ফোল্ডার-ফাইলের গঠন একটি tree: একটি ফোল্ডারের children থাকতে পারে, প্রতিটি child আবার ফোল্ডার বা ফাইল হতে পারে। Python-এ এই গঠন nested dictionary দিয়ে প্রকাশ করা যায়: প্রতিটি node-এর name ও size থাকে, আর ফোল্ডার হলে অতিরিক্ত children নামের list থাকে। ফাইল node-এর children থাকে না — সেটিই leaf।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৯.৬ · Nested dictionary দিয়ে ফোল্ডার tree",
+          "content": "project  (children আছে)\n├── main.py        (leaf, size 20)\n└── docs           (children আছে)\n    ├── guide.md   (leaf, size 15)\n    └── notes.md   (leaf, size 10)"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "tree_basics.py",
+          "code": "tree = {\n    \"name\": \"project\",\n    \"size\": 0,\n    \"children\": [\n        {\"name\": \"main.py\", \"size\": 20},\n        {\n            \"name\": \"docs\",\n            \"size\": 0,\n            \"children\": [\n                {\"name\": \"guide.md\", \"size\": 15},\n                {\"name\": \"notes.md\", \"size\": 10},\n            ],\n        },\n    ],\n}\n\ndef total_size(node):\n    if \"children\" not in node:\n        return node[\"size\"]\n    total = 0\n    for child in node[\"children\"]:\n        total += total_size(child)\n    return total\n\nprint(total_size(tree))\nprint(total_size({\"name\": \"single.txt\", \"size\": 12}))\nprint(tree[\"name\"])",
+          "expectedOutput": "45\n12\nproject",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "total_size(node)-এ base case হলো children নেই — অর্থাৎ node একটি ফাইল; তখন তার নিজের size return করা হয়। ফোল্ডার হলে children-এর প্রতিটি child-এর জন্য একই total_size() ডেকে যোগফল total-এ জমা করা হয়। project-এর ক্ষেত্রে main.py → 20, docs → guide.md 15 + notes.md 10 = 25, মোট 20 + 25 = 45। একা একটি ফাইল node দিলে সরাসরি 12; tree[\"name\"] → \"project\"।"
+        },
+        {
+          "type": "callout",
+          "variant": "key-point",
+          "title": "Leaf-ই base case",
+          "text": "Nested tree-তে base case খুঁজতে গিয়ে দেখুন কোন node-এর আর children নেই — সেটিই leaf। Leaf-এ সরাসরি উত্তর (নিজের size) জানা আছে; ফোল্ডারে একই function প্রতিটি child-এর জন্য ডেকে ফল যোগ করতে হয়। এটি recursion-এর সবচেয়ে স্বাভাবিক ব্যবহারগুলোর একটি।"
+        }
+      ]
+    },
+    {
+      "id": "folder-tree-report",
+      "title": "একীভূত উদাহরণ: Folder Tree Report",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন tree_basics-এর ধারণাকে আরও এগিয়ে নিয়ে চারটি function দিয়ে একটি সম্পূর্ণ রিপোর্ট তৈরি করি: total_size(node) সব ফাইলের মোট সাইজ, count_items(node) মোট node গণনা (ফোল্ডার ও ফাইলসহ), count_python_files(node) শুধু .py ফাইলের সংখ্যা, আর show_tree(node, depth=0) tree-টি indentation দিয়ে প্রিন্ট করে। প্রতিটি function একই nested গঠনের উপর recursion ব্যবহার করে, কিন্তু প্রতিটির base case ও combine আলাদা।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "folder_tree_report.py",
+          "code": "project = {\n    \"name\": \"school-project\",\n    \"size\": 0,\n    \"children\": [\n        {\n            \"name\": \"docs\",\n            \"size\": 0,\n            \"children\": [\n                {\"name\": \"guide.md\", \"size\": 12},\n                {\"name\": \"notes.md\", \"size\": 8},\n            ],\n        },\n        {\n            \"name\": \"src\",\n            \"size\": 0,\n            \"children\": [\n                {\"name\": \"main.py\", \"size\": 55},\n                {\"name\": \"helpers.py\", \"size\": 40},\n            ],\n        },\n        {\"name\": \"README.md\", \"size\": 30},\n    ],\n}\n\ndef total_size(node):\n    if \"children\" not in node:\n        return node[\"size\"]\n    total = 0\n    for child in node[\"children\"]:\n        total += total_size(child)\n    return total\n\ndef count_items(node):\n    count = 1\n    if \"children\" in node:\n        for child in node[\"children\"]:\n            count += count_items(child)\n    return count\n\ndef count_python_files(node):\n    if \"children\" not in node:\n        if node[\"name\"].endswith(\".py\"):\n            return 1\n        return 0\n    total = 0\n    for child in node[\"children\"]:\n        total += count_python_files(child)\n    return total\n\ndef show_tree(node, depth=0):\n    print(\"  \" * depth + node[\"name\"])\n    if \"children\" in node:\n        for child in node[\"children\"]:\n            show_tree(child, depth + 1)\n\nprint(\"=== প্রজেক্ট রিপোর্ট ===\")\nshow_tree(project)\nprint(f\"মোট সাইজ: {total_size(project)}\")\nprint(f\"মোট আইটেম: {count_items(project)}\")\nprint(f\"Python ফাইল: {count_python_files(project)}\")",
+          "expectedOutput": "=== প্রজেক্ট রিপোর্ট ===\nschool-project\n  docs\n    guide.md\n    notes.md\n  src\n    main.py\n    helpers.py\n  README.md\nমোট সাইজ: 145\nমোট আইটেম: 8\nPython ফাইল: 2",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "total_size(project): docs → 12 + 8 = 20, src → 55 + 40 = 95, README.md → 30, মোট 20 + 95 + 30 = 145। count_items(project): প্রতিটি node নিজে 1 গণনা করে, তাই school-project, docs, guide.md, notes.md, src, main.py, helpers.py, README.md — মোট 8। count_python_files(project): শুধু main.py ও helpers.py → 2। show_tree(project): প্রতিটি স্তরে depth এক বাড়ে, তাই ফোল্ডারের ভেতরের ফাইলগুলো বেশি ফাঁকা জায়গা নিয়ে প্রিন্ট হয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "deep-dive",
+          "title": "একই tree, চার রকম প্রশ্ন",
+          "text": "total_size, count_items, count_python_files — তিনটি function-ই একই tree-তে হাঁটে, কিন্তু base case ও combine আলাদা। show_tree() কিছু return না করে print করে, কারণ এখানে কাজটি tree দেখাানো, হিসাব নয়। বড় প্রোগ্রামে এভাবেই একই recursive কাঠামোর উপর ছোট ছোট helper বানিয়ে জটিল সমস্যা ভাগ করা হয়।"
+        }
+      ]
+    },
+    {
+      "id": "review-checklist",
+      "title": "নিজের Recursive কোড যাচাই করার চেকলিস্ট",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Base case স্পষ্টভাবে লেখা আছে কি? খালি list, খালি string, এক অক্ষর, 0 বা leaf node-এর জন্য উত্তর কী?",
+            "প্রতিটি recursive call-এ ইনপুট base case-এর দিকে ছোট হচ্ছে কি? না হলে RecursionError হবে।",
+            "Recursive case-এ ফল দরকার হলে return করা হয়েছে কি? Return না করলে None আসবে।",
+            "Print আর return গুলিয়ে ফেলা হয়নি তো? হিসাবের ফল return করুন; শুধু পর্দায় দেখানোর কাজ হলে print ব্যবহার করুন।",
+            "Recursive call-এর ফল কি ঠিক জায়গায় ব্যবহার হয়েছে — যোগ, গুণ, শর্ত, নাকি সরাসরি return?",
+            "একই হিসাব বারবার হচ্ছে কি না দেখুন; দরকার হলে memoization বা loop সহজ সমাধান হতে পারে।",
+            "ছোট, খালি ও প্রান্তিক ইনপুট দিয়ে function পরীক্ষা করেছেন কি?"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Recursion সব সমস্যার উত্তর নয়",
+          "text": "সাধারণ গণনা, flat list বা নির্দিষ্ট সংখ্যক পুনরাবৃত্তিতে loop প্রায়ই সহজ ও দ্রুত। Recursion বেছে নিন যখন সমস্যার গঠন নিজেই recursive — যেমন nested tree বা একই ধরনের ছোট উপ-সমস্যায় ভাগ হওয়া হিসাব।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: একীভূত অনুশীলন ও চ্যালেঞ্জ",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · Recursive sum_list()",
+          "description": "sum_list(numbers) recursive function লিখুন যা একটি সংখ্যার list-এর যোগফল return করে। খালি list হলে 0 return করুন; নাহলে numbers[0] + sum_list(numbers[1:]) return করুন। sum_list([10, 20, 30, 40]), sum_list([]) ও sum_list([7]) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def sum_list(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_list(numbers[1:])\n\nprint(sum_list([10, 20, 30, 40]))\nprint(sum_list([]))\nprint(sum_list([7]))",
+          "hints": [
+            "Base case len(numbers) == 0 → 0; খালি list-এর যোগফল 0।",
+            "numbers[1:] প্রথম উপাদান বাদে বাকি list দেয়; সেটির যোগফলের সাথে numbers[0] যোগ করুন।",
+            "[10, 20, 30, 40] → 10 + 20 + 30 + 40 + 0 = 100।"
+          ],
+          "checklist": [
+            "sum_list([10, 20, 30, 40]) থেকে 100 প্রিন্ট হয়েছে",
+            "sum_list([]) থেকে 0 প্রিন্ট হয়েছে",
+            "sum_list([7]) থেকে 7 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · Recursive count_even()",
+          "description": "count_even(numbers) recursive function লিখুন যা list-এর জোড় সংখ্যার গণনা return করে। খালি list হলে 0 return করুন। নাহলে বাকি list-এর গণনা rest = count_even(numbers[1:]) নিয়ে, numbers[0] % 2 == 0 হলে 1 + rest নাহলে rest return করুন। count_even([2, 5, 8, 11, 14, 17]), count_even([]) ও count_even([1, 3, 5]) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def count_even(numbers):\n    if len(numbers) == 0:\n        return 0\n    rest = count_even(numbers[1:])\n    if numbers[0] % 2 == 0:\n        return 1 + rest\n    return rest\n\nprint(count_even([2, 5, 8, 11, 14, 17]))\nprint(count_even([]))\nprint(count_even([1, 3, 5]))",
+          "hints": [
+            "Base case: খালি list → 0।",
+            "প্রতিটি ধাপে প্রথম সংখ্যাটি জোড় কি না দেখুন; জোড় হলে বাকি গণনায় 1 যোগ করুন।",
+            "[2, 5, 8, 11, 14, 17]-এ জোড় সংখ্যা 2, 8, 14 — মোট 3।"
+          ],
+          "checklist": [
+            "count_even([2, 5, 8, 11, 14, 17]) থেকে 3 প্রিন্ট হয়েছে",
+            "count_even([]) থেকে 0 প্রিন্ট হয়েছে",
+            "count_even([1, 3, 5]) থেকে 0 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Recursive is_palindrome()",
+          "description": "is_palindrome(text) recursive function লিখুন যা যাচাই করে string-টি সামনে ও পিছন থেকে একই কিনা। len(text) <= 1 হলে True; text[0] != text[-1] হলে False; নাহলে is_palindrome(text[1:-1]) return করুন। is_palindrome(\"level\"), is_palindrome(\"python\"), is_palindrome(\"madam\") ও is_palindrome(\"a\") প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def is_palindrome(text):\n    if len(text) <= 1:\n        return True\n    if text[0] != text[-1]:\n        return False\n    return is_palindrome(text[1:-1])\n\nprint(is_palindrome(\"level\"))\nprint(is_palindrome(\"python\"))\nprint(is_palindrome(\"madam\"))\nprint(is_palindrome(\"a\"))",
+          "hints": [
+            "len(text) <= 1 হলে আর তুলনা করার কিছু নেই, তাই True।",
+            "প্রথম ও শেষ অক্ষর না মিললে সঙ্গে সঙ্গে False।",
+            "মিললে text[1:-1] দিয়ে মাঝের অংশ নিয়ে recursive call করুন।"
+          ],
+          "checklist": [
+            "is_palindrome(\"level\") থেকে True প্রিন্ট হয়েছে",
+            "is_palindrome(\"python\") থেকে False প্রিন্ট হয়েছে",
+            "is_palindrome(\"madam\") ও is_palindrome(\"a\") থেকে True প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "চ্যালেঞ্জ · Folder Tree Report",
+          "description": "নিচের project dictionary-তে একটি প্রজেক্টের ফোল্ডার-ফাইল tree আছে: প্রতিটি node-এ name ও size আছে, আর ফোল্ডার হলে children list আছে; ফাইলে children নেই। চারটি recursive function লিখুন: (১) total_size(node) — children না থাকলে node[\"size\"] return করবে; নাহলে প্রতিটি child-এর total_size() যোগ করে মোট return করবে। (২) count_items(node) — প্রতিটি node নিজে 1 গণনা করবে; children থাকলে প্রতিটি child-এর count_items() যোগ করবে; মোট node সংখ্যা return করবে। (৩) count_python_files(node) — children না থাকলে name .py দিয়ে শেষ হলে 1 নাহলে 0; ফোল্ডার হলে সব child-এর যোগফল return করবে। (৪) show_tree(node, depth=0) — depth-এর সমান দুই-ফাঁকা জায়গা দিয়ে node[\"name\"] প্রিন্ট করবে; children থাকলে প্রতিটি child-কে depth + 1 দিয়ে recursive call করবে। শেষে \"=== প্রজেক্ট রিপোর্ট ===\" প্রিন্ট করে show_tree(project) ডাকুন, তারপর \"মোট সাইজ: ...\", \"মোট আইটেম: ...\" ও \"Python ফাইল: ...\" আকারে তিনটি সারসংক্ষেপ প্রিন্ট করুন।",
+          "difficulty": "advanced",
+          "starterCode": "project = {\n    \"name\": \"school-project\",\n    \"size\": 0,\n    \"children\": [\n        {\n            \"name\": \"docs\",\n            \"size\": 0,\n            \"children\": [\n                {\"name\": \"guide.md\", \"size\": 12},\n                {\"name\": \"notes.md\", \"size\": 8},\n            ],\n        },\n        {\n            \"name\": \"src\",\n            \"size\": 0,\n            \"children\": [\n                {\"name\": \"main.py\", \"size\": 55},\n                {\"name\": \"helpers.py\", \"size\": 40},\n            ],\n        },\n        {\"name\": \"README.md\", \"size\": 30},\n    ],\n}\n\ndef total_size(node):\n    if \"children\" not in node:\n        return node[\"size\"]\n    total = 0\n    for child in node[\"children\"]:\n        total += total_size(child)\n    return total\n\ndef count_items(node):\n    count = 1\n    if \"children\" in node:\n        for child in node[\"children\"]:\n            count += count_items(child)\n    return count\n\ndef count_python_files(node):\n    if \"children\" not in node:\n        if node[\"name\"].endswith(\".py\"):\n            return 1\n        return 0\n    total = 0\n    for child in node[\"children\"]:\n        total += count_python_files(child)\n    return total\n\ndef show_tree(node, depth=0):\n    print(\"  \" * depth + node[\"name\"])\n    if \"children\" in node:\n        for child in node[\"children\"]:\n            show_tree(child, depth + 1)\n\nprint(\"=== প্রজেক্ট রিপোর্ট ===\")\nshow_tree(project)\nprint(f\"মোট সাইজ: {total_size(project)}\")\nprint(f\"মোট আইটেম: {count_items(project)}\")\nprint(f\"Python ফাইল: {count_python_files(project)}\")",
+          "hints": [
+            "প্রতিটি function আলাদাভাবে লিখে ছোট tree দিয়ে পরীক্ষা করুন, তারপর চারটি একসাথে জুড়ুন।",
+            "total_size()-এ base case children না থাকা; ফোল্ডারে total = 0 নিয়ে প্রতিটি child-এর total_size() যোগ করুন।",
+            "count_items()-এ প্রতিটি node নিজে 1, তাই count = 1 দিয়ে শুরু করুন; children থাকলে প্রতিটির count_items() যোগ করুন।",
+            "count_python_files()-এ leaf-এ node[\"name\"].endswith(\".py\") দেখে 1 বা 0; ফোল্ডারে সব child-এর যোগফল।",
+            "show_tree()-এ print(\"  \" * depth + node[\"name\"]) তারপর children থাকলে প্রতিটি child-কে depth + 1 দিয়ে ডাকুন।",
+            "প্রত্যাশিত ফল: docs 20 + src 95 + README.md 30 = মোট সাইজ 145; মোট আইটেম 8; Python ফাইল 2 (main.py ও helpers.py)।"
+          ],
+          "checklist": [
+            "=== প্রজেক্ট রিপোর্ট === প্রিন্ট হয়েছে",
+            "school-project, docs, guide.md, notes.md, src, main.py, helpers.py, README.md সঠিক indentation-এ প্রিন্ট হয়েছে",
+            "মোট সাইজ: 145 প্রিন্ট হয়েছে",
+            "মোট আইটেম: 8 প্রিন্ট হয়েছে",
+            "Python ফাইল: 2 প্রিন্ট হয়েছে",
+            "চারটি কাজের জন্য আলাদা recursive function ব্যবহার করা হয়েছে (total_size, count_items, count_python_files, show_tree)"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Recursive helper ছোট ও এক কাজের হওয়া উচিত; তখন প্রতিটি helper আলাদাভাবে পরীক্ষা করা ও অন্যত্র পুনর্ব্যবহার করা সহজ হয়।",
+    "List ও string-এর recursive function-এ খালি list বা খালি string স্বাভাবিক base case; খালি ইনপুটে কী হওয়া উচিত তা আগে ঠিক করতে হবে।",
+    "একাধিক recursive function একসাথে ব্যবহার করে বড় সমস্যা ভাগ করা যায় — যেমন sum_digits() ও digital_root()।",
+    "input() থেকে পাওয়া মান int() দিয়ে সংখ্যায় বদলে recursive function-এ পাঠিয়ে ফল প্রিন্ট করা যায়।",
+    "Nested dictionary দিয়ে ফোল্ডার-ফাইলের tree তৈরি করা যায়; children না থাকা leaf node-ই স্বাভাবিক base case।",
+    "একই tree-তে total_size, count_items, count_python_files ও show_tree-এর মতো আলাদা আলাদা প্রশ্নের উত্তর recursion দিয়ে পাওয়া যায়।",
+    "প্রতিটি recursive সমাধান যাচাই করুন: base case আছে কি, ইনপুট ছোট হচ্ছে কি, ফল return হচ্ছে কি, এবং প্রান্তিক ইনপুটে সঠিক output আসছে কি।"
+  ],
+  "tasks": [
+    "sum_list(), count_even() ও find_max() খালি ও এক উপাদানের list দিয়ে পরীক্ষা করুন",
+    "count_vowels() দিয়ে বাংলা ও ইংরেজি মিশ্র একটি string-এ vowel গণনা করে দেখুন",
+    "digital_root(9875)-এর প্রতিটি ধাপ কাগজে লিখে মিলিয়ে নিন",
+    "tree_basics.py-তে আরেকটি ফাইল যোগ করে total_size() আবার যাচাই করুন",
+    "চ্যালেঞ্জটি নিজে সমাধান করে প্রতিটি প্রিন্ট checklist-এর সাথে মিলিয়ে নিন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "ফোল্ডার-ফাইলের tree-তে একটি node-এর children না থাকলে total_size(node) কী return করে?",
+      "options": [
+        "node[\"size\"]",
+        "0",
+        "1",
+        "node[\"name\"]"
+      ],
+      "correctIndex": 0,
+      "explanation": "children না থাকা মানে node-টি একটি ফাইল (leaf); তার নিজের size-ই তার মোট সাইজ। তাই base case node[\"size\"] return করে।"
+    },
+    {
+      "type": "quiz",
+      "question": "count_list(numbers) function-এ len(numbers) == 0 হলে 0 return হয়, নাহলে 1 + count_list(numbers[1:]) return হয়। count_list([4, 7, 9]) কত return করবে?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "9"
+      ],
+      "correctIndex": 1,
+      "explanation": "প্রতিটি উপাদানের জন্য 1 যোগ হয়: 1 + 1 + 1 + 0 = 3। অর্থাৎ list-এর উপাদান সংখ্যা 3।"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোন কাজটির জন্য recursion সবচেয়ে স্বাভাবিক পছন্দ?",
+      "options": [
+        "1 থেকে 100 পর্যন্ত সংখ্যা প্রিন্ট করা",
+        "ফোল্ডার-ফাইলের মতো ভেতরে ভেতরে nested tree ঘেঁটে মোট সাইজ বের করা",
+        "দুটি সংখ্যার মধ্যে বড়টি বের করা",
+        "একটি flat list-এর সব সংখ্যার যোগফল loop দিয়ে বের করা"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nested tree-র গভীরতা আগে থেকে জানা যায় না এবং প্রতিটি child একই ধরনের উপ-সমস্যা; তাই একই function দিয়ে recursion স্বাভাবিকভাবে কাজ করে। বাকি কাজগুলো সাধারণ loop বা শর্ত দিয়েই সহজ।"
+    }
+  ],
+  "status": "published"
+}

@@ -335,6 +335,49 @@
               "status": "published"
             }
           ]
+        },
+        {
+          "slug": "recursion",
+          "title": "অধ্যায় ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving)",
+          "description": "Base case ও recursive case, call stack ও recursion trace, recursive thinking, সাধারণ ভুল, iteration বনাম recursion এবং একীভূত অনুশীলন।",
+          "order": 8,
+          "lessons": [
+            {
+              "slug": "recursion-basics",
+              "title": "পাঠ ১ · Recursion কী? Base Case ও Recursive Case",
+              "order": 1,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "recursion-tracing",
+              "title": "পাঠ ২ · Call Stack ও Recursion Trace",
+              "order": 2,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "recursive-thinking",
+              "title": "পাঠ ৩ · Recursive Thinking: সমস্যাকে ছোট করা",
+              "order": 3,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "recursion-common-mistakes",
+              "title": "পাঠ ৪ · Recursion-এর সাধারণ ভুল ও Iteration বনাম Recursion",
+              "order": 4,
+              "estimatedMinutes": 30,
+              "status": "published"
+            },
+            {
+              "slug": "recursion-practice",
+              "title": "পাঠ ৫ · Recursion Practice ও Problem Solving",
+              "order": 5,
+              "estimatedMinutes": 34,
+              "status": "published"
+            }
+          ]
         }
       ]
     }

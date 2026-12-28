@@ -35,6 +35,11 @@ import parametersAndArgumentsLesson from "@/content/lessons/variables-and-data/f
 import returnValuesLesson from "@/content/lessons/variables-and-data/functions/return-values.json";
 import scopeAndFunctionDesignLesson from "@/content/lessons/variables-and-data/functions/scope-and-function-design.json";
 import functionsPracticeLesson from "@/content/lessons/variables-and-data/functions/functions-practice.json";
+import recursionBasicsLesson from "@/content/lessons/variables-and-data/recursion/recursion-basics.json";
+import recursionTracingLesson from "@/content/lessons/variables-and-data/recursion/recursion-tracing.json";
+import recursiveThinkingLesson from "@/content/lessons/variables-and-data/recursion/recursive-thinking.json";
+import recursionCommonMistakesLesson from "@/content/lessons/variables-and-data/recursion/recursion-common-mistakes.json";
+import recursionPracticeLesson from "@/content/lessons/variables-and-data/recursion/recursion-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -129,6 +134,16 @@ const LESSONS: Record<string, LessonDocument> = {
     scopeAndFunctionDesignLesson as LessonDocument,
   "variables-and-data/functions/functions-practice":
     functionsPracticeLesson as LessonDocument,
+  "variables-and-data/recursion/recursion-basics":
+    recursionBasicsLesson as LessonDocument,
+  "variables-and-data/recursion/recursion-tracing":
+    recursionTracingLesson as LessonDocument,
+  "variables-and-data/recursion/recursive-thinking":
+    recursiveThinkingLesson as LessonDocument,
+  "variables-and-data/recursion/recursion-common-mistakes":
+    recursionCommonMistakesLesson as LessonDocument,
+  "variables-and-data/recursion/recursion-practice":
+    recursionPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

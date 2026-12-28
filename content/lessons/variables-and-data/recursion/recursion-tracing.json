@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "slug": "recursion-tracing",
+  "title": "পাঠ ২ · Call Stack ও Recursion Trace",
+  "subtitle": "কোন call আগে চলে, কোনটি অপেক্ষা করে, আর base case থেকে ফেরার সময় ফল কীভাবে জোড়া লাগে",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ১ · Recursion কী? Base Case ও Recursive Case",
+    "পাঠ ৩ · Return Value",
+    "পাঠ ২ · List Indexing ও Slicing"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Recursion-এর output দেখে সহজেই বিভ্রান্তি হয়: কোডে recursive call লেখা আছে এক জায়গায়, কিন্তু চলে অনেকগুলো call একের পর এক। কোন call কোন call-কে ডাকল, কোনটি base case-এ পৌঁছাল, আর ফিরে আসার সময় কোন হিসাব আগে শেষ হলো — এসব বুঝতে সাহায্য করে call stack ও recursion trace।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা call stack কীভাবে কাজ করে, প্রতিটি call-এর জন্য কী তথ্য জমা থাকে, recursive call-এর আগের ও পরের code কোন ক্রমে চলে, এবং factorial ও string দৈর্ঘ্যের মতো উদাহরণে ফেরার পথে ফল কীভাবে তৈরি হয় তা ধাপে ধাপে দেখব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "প্রতিটি recursive call নতুন একটি call stack frame তৈরি করে। একদম base case পর্যন্ত call-গুলো নিচে নিচে জমা হয়; base case ফল দিলে সবচেয়ে শেষের call আগে শেষ হয়, তারপর আগের call — এভাবে উল্টো ক্রমে ফল জোড়া লাগে।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Call stack কী এবং প্রতিটি recursive call-এর জন্য কী তথ্য জমা থাকে তা ব্যাখ্যা করতে।",
+            "একটি recursive function-এর call-down ও return-up ধারা trace table-এ সাজাতে।",
+            "Recursive call-এর আগের ও পরের print কোন ক্রমে চলে তা আগে থেকে বলতে।",
+            "Factorial ও string length-এর মতো function-এ ফেরার পথে হিসাব কীভাবে জোড়া লাগে তা দেখাতে।",
+            "একটি recursive function-এর output দেখে ধাপে ধাপে যুক্তি দিয়ে ব্যাখ্যা করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে trace করবেন",
+          "text": "প্রতিটি call-এ ইনপুট মান, এখন কোন লাইন চলছে, আর কী ফল নিয়ে call-টি অপেক্ষা করছে — এই তিনটি জিনিস আলাদা করে লিখুন। প্রথমে base case পর্যন্ত নেমে যান, তারপর একটি একটি করে return-এর ফল উপরে তুলুন।"
+        }
+      ]
+    },
+    {
+      "id": "call-stack-basics",
+      "title": "Call Stack: Call-এর স্তূপ",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python কোনো function call করলে সেই call-এর জন্য একটি frame তৈরি করে। Frame-এ থাকে function-এর নাম, parameter-এর মান, ভেতরের local variable এবং call শেষ হলে কোথায় ফিরে যেতে হবে সেই ঠিকানা। একটি function অন্য function-কে ডাকলে নতুন frame চলমান frame-এর উপরে জমা হয়। যে frame সবার উপরে থাকে সেটিই এখন চলে; সেটি শেষ হলে সরিয়ে ফেলা হয় এবং নিচের frame আবার চালু হয়। এই স্তূপকেই বলে call stack।"
+        },
+        {
+          "type": "paragraph",
+          "text": "Recursion-এ একই function বারবার ডাকা হয়, তাই একই নামের অনেকগুলো frame একসাথে জমা থাকে — তবে প্রতিটির parameter-এর মান আলাদা। যেমন sum_to(4) চলার সময় stack-এ sum_to(4), sum_to(3), sum_to(2), sum_to(1), sum_to(0) এই পাঁচটি frame পাশাপাশি থাকতে পারে। প্রতিটি frame নিজের number-এর মান আলাদা করে মনে রাখে।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৯.২ · sum_to(4)-এর call stack: উপরে নতুন call, নিচে অপেক্ষমাণ call",
+          "content": "┌──────────────────────┐\n│ sum_to(0) → return 0 │  <-- সবার উপরে: এখন চলছে\n├──────────────────────┤\n│ sum_to(1) → 1 + ?    │\n├──────────────────────┤\n│ sum_to(2) → 2 + ?    │\n├──────────────────────┤\n│ sum_to(3) → 3 + ?    │\n├──────────────────────┤\n│ sum_to(4) → 4 + ?    │  <-- সবার নিচে: সবচেয়ে আগে শুরু\n└──────────────────────┘"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Stack কেন LIFO?",
+          "text": "Last In, First Out — শেষে ঢোকা frame আগে বের হয়। sum_to(0) সবার শেষে ঢোকে, তাই সবার আগে return করে 0; তারপর sum_to(1) নিজের 1 + 0 হিসাব শেষ করে, তারপর sum_to(2), এভাবে উপরের দিকে ফল ফিরতে থাকে।"
+        }
+      ]
+    },
+    {
+      "id": "sum-to-trace",
+      "title": "Recursion Trace: sum_to(4) ধাপে ধাপে",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Trace করার সময় প্রথমে নিচের দিকে যাওয়া call-গুলো লিখি, তারপর base case থেকে ফেরার সময় প্রতিটি frame-এর অপেক্ষমাণ হিসাব পূরণ করি। sum_to(4)-এ প্রথমে 4 + sum_to(3) হিসাব করতে গিয়ে sum_to(3)-এর ফল দরকার; তাই 4 + ... অপেক্ষা করে। এভাবে sum_to(0) পর্যন্ত গিয়ে 0 ফেরে, তারপর 1, 3, 6, 10 ফেরত আসে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "sum_to_trace.py",
+          "code": "def sum_to(number):\n    if number == 0:\n        return 0\n    return number + sum_to(number - 1)\n\nprint(sum_to(4))\nprint(sum_to(2) + sum_to(3))",
+          "expectedOutput": "10\n9",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "sum_to(4)-এর call ও return ধাপ",
+          "columns": [
+            "ধাপ",
+            "Call",
+            "অপেক্ষমাণ কাজ",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "১",
+              "sum_to(4)",
+              "4 + sum_to(3)-এর ফল",
+              "—"
+            ],
+            [
+              "২",
+              "sum_to(3)",
+              "4 + (3 + sum_to(2)-এর ফল)",
+              "—"
+            ],
+            [
+              "৩",
+              "sum_to(2)",
+              "4 + (3 + (2 + sum_to(1)-এর ফল))",
+              "—"
+            ],
+            [
+              "৪",
+              "sum_to(1)",
+              "4 + (3 + (2 + (1 + sum_to(0)-এর ফল)))",
+              "—"
+            ],
+            [
+              "৫",
+              "sum_to(0)",
+              "base case: return 0",
+              "0"
+            ],
+            [
+              "৬",
+              "sum_to(1)",
+              "1 + 0",
+              "1"
+            ],
+            [
+              "৭",
+              "sum_to(2)",
+              "2 + 1",
+              "3"
+            ],
+            [
+              "৮",
+              "sum_to(3)",
+              "3 + 3",
+              "6"
+            ],
+            [
+              "৯",
+              "sum_to(4)",
+              "4 + 6",
+              "10"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "sum_to(4) → 10। দ্বিতীয় লাইনে sum_to(2) + sum_to(3) আলাদা দুটি call: প্রথমে sum_to(2) → 2 + 1 + 0 = 3, তারপর sum_to(3) → 3 + 2 + 1 + 0 = 6, শেষে 3 + 6 = 9। একটি call শেষ হয়ে stack থেকে সরে গেলে পরের call-এর জন্য জায়গা তৈরি হয়; তাই একাধিকবার sum_to() ডাকলে প্রতিবার আলাদা করে ধারা চলে।"
+        }
+      ]
+    },
+    {
+      "id": "call-and-return-order",
+      "title": "Call-এর আগে ও পরে: Output-এর ক্রম",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recursive call-এর আগে ও পরে একই print বসালে output-এর ক্রম বদলে যায়। নিচের countdown(number) function-এ print(\"down\", number) আছে recursive call-এর আগে, আর print(\"up\", number) আছে call-এর পরে। তাই আগে 2 ও 1 নেমে গিয়ে base-এ পৌঁছায়, তারপর ফেরার পথে 1 ও 2 প্রিন্ট হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "call_and_return_order.py",
+          "code": "def countdown(number):\n    if number == 0:\n        print(\"base\")\n        return\n    print(\"down\", number)\n    countdown(number - 1)\n    print(\"up\", number)\n\ncountdown(2)",
+          "expectedOutput": "down 2\ndown 1\nbase\nup 1\nup 2",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথমে countdown(2) \"down 2\" প্রিন্ট করে countdown(1) ডাকে; সেটি \"down 1\" প্রিন্ট করে countdown(0) ডাকে; countdown(0) \"base\" প্রিন্ট করে return করে। এরপর countdown(1)-এর call-এর পরের লাইন \"up 1\" চালায় এবং শেষ হয়; তারপর countdown(2)-এর পালা এসে \"up 2\" প্রিন্ট করে। এখানে base case-এর return-এর পর আগের frame-এর বাকি লাইনগুলোই চলে, কোনো নতুন call হয় না।"
+        }
+      ]
+    },
+    {
+      "id": "indented-call-stack",
+      "title": "Indentation দিয়ে Call Stack দেখা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Call stack-এর গভীরতা বোঝাতে depth নামের একটি parameter ব্যবহার করা যায়। প্রতিবার recursive call-এ depth + 1 পাঠালে প্রতিটি স্তর দুই করে বেশি ফাঁকা জায়গা দিয়ে প্রিন্ট হয়। নিচের show_stack(number, depth=0) function-এ base case-এ পৌঁছালে depth-এর সমান ফাঁক দিয়ে \"base case\" প্রিন্ট হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "indented_call_stack.py",
+          "code": "def show_stack(number, depth=0):\n    print(\"  \" * depth + f\"show_stack({number})\")\n    if number == 0:\n        print(\"  \" * depth + \"base case\")\n        return\n    show_stack(number - 1, depth + 1)\n\nshow_stack(3)\nprint(\"---\")\nshow_stack(1)",
+          "expectedOutput": "show_stack(3)\n  show_stack(2)\n    show_stack(1)\n      show_stack(0)\n      base case\n---\nshow_stack(1)\n  show_stack(0)\n  base case",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "Output-এ প্রতিটি লাইনের বাড়তি ফাঁকা জায়গা দেখায় call কত গভীরে গেছে। show_stack(3) প্রথমে depth 0-এ প্রিন্ট হয়; তারপর show_stack(2) depth 1-এ, show_stack(1) depth 2-তে, show_stack(0) depth 3-এ। Base case-এর পর কোনো recursive call নেই, তাই function থেকে ফিরে আসে এবং print(\"---\") চলে। show_stack(1)-এর ক্ষেত্রে মাত্র দুটি স্তর: depth 0 ও depth 1।"
+        },
+        {
+          "type": "quiz",
+          "question": "show_stack(2) function চালালে নিচের কোন লাইনটি সবার আগে প্রিন্ট হবে?",
+          "options": [
+            "show_stack(2)",
+            "show_stack(1)",
+            "show_stack(0)",
+            "base case"
+          ],
+          "correctIndex": 0,
+          "explanation": "function শুরুতেই print(\"  \" * depth + f\"show_stack({number})\") চলে, তাই নিজের call-এর নামটিই সবার আগে প্রিন্ট হয় — তারপর recursive call দিয়ে গভীরে যায়।"
+        }
+      ]
+    },
+    {
+      "id": "factorial-trace",
+      "title": "Factorial-এর Return-Up Trace",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Factorial-এ recursive call-এর ফল দিয়ে গুণ করা হয়। factorial(4)-এ stack-এ factorial(4), factorial(3), factorial(2), factorial(1), factorial(0) জমা হয়। factorial(0) base case হিসেবে 1 দেয়; তারপর factorial(1) → 1 × 1 = 1, factorial(2) → 2 × 1 = 2, factorial(3) → 3 × 2 = 6, factorial(4) → 4 × 6 = 24।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "factorial_trace.py",
+          "code": "def factorial(number):\n    if number == 0:\n        return 1\n    return number * factorial(number - 1)\n\nprint(factorial(4))\nprint(factorial(1))\nprint(factorial(0))",
+          "expectedOutput": "24\n1\n1",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "factorial(4)-এর গুণগুলো ফেরার পথে সম্পন্ন হয়",
+          "columns": [
+            "ধাপ",
+            "Call",
+            "অপেক্ষমাণ গুণ",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "১",
+              "factorial(4)",
+              "4 × factorial(3)-এর ফল",
+              "—"
+            ],
+            [
+              "২",
+              "factorial(3)",
+              "3 × factorial(2)-এর ফল",
+              "—"
+            ],
+            [
+              "৩",
+              "factorial(2)",
+              "2 × factorial(1)-এর ফল",
+              "—"
+            ],
+            [
+              "৪",
+              "factorial(1)",
+              "1 × factorial(0)-এর ফল",
+              "—"
+            ],
+            [
+              "৫",
+              "factorial(0)",
+              "base case: return 1",
+              "1"
+            ],
+            [
+              "৬",
+              "factorial(1)",
+              "1 × 1",
+              "1"
+            ],
+            [
+              "৭",
+              "factorial(2)",
+              "2 × 1",
+              "2"
+            ],
+            [
+              "৮",
+              "factorial(3)",
+              "3 × 2",
+              "6"
+            ],
+            [
+              "৯",
+              "factorial(4)",
+              "4 × 6",
+              "24"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "factorial(1) ও factorial(0) দুটোই 1 দেয়, কারণ 1! = 1 এবং 0! = 1। Trace-এ খেয়াল করুন, base case পর্যন্ত পৌঁছানোর সময় কোনো গুণ হয়নি — শুধু call জমা হয়েছে। আসল গুণগুলো শুরু হয় factorial(0) থেকে 1 ফেরত আসার পর, উল্টো ক্রমে। এই কারণেই recursion-এ return-up ধাপটি এত গুরুত্বপূর্ণ।"
+        }
+      ]
+    },
+    {
+      "id": "string-length-trace",
+      "title": "String Length: প্রতিবার একটি Character কমিয়ে",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি string-এর দৈর্ঘ্য recursion দিয়ে বের করা যায়: খালি string-এর দৈর্ঘ্য 0 (base case); নাহলে প্রথম character বাদ দিয়ে বাকি string-এর দৈর্ঘ্যের সাথে 1 যোগ করলে মোট দৈর্ঘ্য পাওয়া যায়। এখানে text[1:] দিয়ে প্রথম character বাদ দেওয়া হয় — এটি Chapter 7-এ শেখা slicing।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "string_length_trace.py",
+          "code": "def text_length(text):\n    if text == \"\":\n        return 0\n    return 1 + text_length(text[1:])\n\nprint(text_length(\"Python\"))\nprint(text_length(\"recursion\"))\nprint(text_length(\"\"))",
+          "expectedOutput": "6\n9\n0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "text_length(\"Python\") → 1 + text_length(\"ython\") → 1 + (1 + text_length(\"thon\")) → ... → 1 + 1 + 1 + 1 + 1 + 1 + text_length(\"\")। base case text_length(\"\") = 0 দেয়, তাই মোট 1 + 1 + 1 + 1 + 1 + 1 + 0 = 6। \"recursion\"-এর 9টি character, তাই 9; খালি string সরাসরি base case-এ 0 দেয়। এখানে প্রতিটি recursive call-এ string এক character ছোট হচ্ছে, তাই base case-এ পৌঁছানো নিশ্চিত।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৯.৩ · text_length(\"abc\")-এর call ও return",
+          "content": "নামার পথ:\n  text_length(\"abc\")  →  1 + text_length(\"bc\")\n  text_length(\"bc\")   →  1 + text_length(\"c\")\n  text_length(\"c\")    →  1 + text_length(\"\")\n  text_length(\"\")     →  return 0        (base case)\n\nফেরার পথ:\n  text_length(\"c\")    →  1 + 0 = 1\n  text_length(\"bc\")   →  1 + 1 = 2\n  text_length(\"abc\")  →  1 + 2 = 3"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Trace করার সহজ নিয়ম",
+          "text": "প্রথমে শুধু call-গুলোর নাম ও ইনপুট নিচের দিকে লিখুন যতক্ষণ base case না মেলে। তারপর base case-এর ফল লিখে উপরের দিকে প্রতিটি call-এর অপেক্ষমাণ কাজ পূরণ করুন। এই দুই ধাপ আলাদা করলে recursion trace অনেক কম ভুল হয়।"
+        }
+      ]
+    },
+    {
+      "id": "tracing-common-mistakes",
+      "title": "Trace করার সময় সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "শুধু নেমে যাওয়ার call লিখে ফেরার পথের ফল না লিখে ফেলা: recursion-এর অর্ধেক কাজ return-up ধাপে হয়।",
+            "Base case-এর ফল ভুল ধরা: sum_to(0) = 0, factorial(0) = 1, text_length(\"\") = 0 — এগুলো মুখস্থ নয়, সমস্যার অর্থ থেকে বুঝুন।",
+            "Recursive call-এর আগের print আর পরের print একই সময়ে চলে ভাবা: আগেরটি নামার পথে, পরেরটি ফেরার পথে চলে।",
+            "একই function-এর একাধিক আলাদা call-এর frame মিলিয়ে ফেলা: যেমন sum_to(2) + sum_to(3)-এ দুটি আলাদা ধারা।",
+            "Call stack-এর গভীরতা ও ফলাফল আলাদা না করা: depth বাড়লে return-এর ফল বদলায় না, শুধু কাজের ধাপ বাড়ে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Output মুখস্থ নয়, ধারা বুঝুন",
+          "text": "একটি recursive function-এর output মুখস্থ করে ফেললে নতুন সমস্যায় সেটি কাজে লাগবে না। প্রতিবার ছোট ইনপুট নিয়ে call-down ও return-up ধারা নিজে লিখে দেখুন; কয়েকবার করলেই প্যাটার্নটি পরিষ্কার হয়ে যাবে।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · print_down_then_up()",
+          "description": "print_down_then_up(number) লিখুন যা number থেকে 0 পর্যন্ত নামতে নামতে প্রিন্ট করে, তারপর 0 থেকে আবার number পর্যন্ত উঠতে উঠতে প্রিন্ট করে। অর্থাৎ number == 0 হলে শুধু 0 প্রিন্ট করে return; নাহলে আগে number প্রিন্ট করে print_down_then_up(number - 1) ডাকবে, তারপর আবার number প্রিন্ট করবে। print_down_then_up(3) ও print_down_then_up(1) চালান।",
+          "difficulty": "basic",
+          "starterCode": "def print_down_then_up(number):\n    if number == 0:\n        print(0)\n        return\n    print(number)\n    print_down_then_up(number - 1)\n    print(number)\n\nprint_down_then_up(3)\nprint(\"---\")\nprint_down_then_up(1)",
+          "hints": [
+            "Recursive call-এর আগের print(number) নামার পথে চলে, পরের print(number) ফেরার পথে চলে।",
+            "Base case number == 0-এ 0 প্রিন্ট করে return করুন, নাহলে 0 দুবার প্রিন্ট হবে।",
+            "print_down_then_up(3) → 3, 2, 1, 0, 1, 2, 3।"
+          ],
+          "checklist": [
+            "print_down_then_up(3) থেকে 3, 2, 1, 0, 1, 2, 3 প্রিন্ট হয়েছে",
+            "print_down_then_up(1) থেকে 1, 0, 1 প্রিন্ট হয়েছে",
+            "দুটি call-এর মাঝে --- প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · Recursive List Total",
+          "description": "total_list(numbers) নামের recursive function লিখুন যা একটি সংখ্যার list-এর যোগফল return করে। খালি list হলে 0 return করবে; নাহলে numbers[0] + total_list(numbers[1:]) return করবে। total_list([10, 20, 30, 40]), total_list([]) ও total_list([7]) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def total_list(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + total_list(numbers[1:])\n\nprint(total_list([10, 20, 30, 40]))\nprint(total_list([]))\nprint(total_list([7]))",
+          "hints": [
+            "খালি list-এর যোগফল 0 — এটাই base case।",
+            "numbers[1:] প্রথম উপাদান বাদে বাকি list দেয়; সেটি নিয়ে recursive call করুন।",
+            "total_list([10, 20, 30, 40]) → 10 + 20 + 30 + 40 + 0 = 100।"
+          ],
+          "checklist": [
+            "total_list([10, 20, 30, 40]) থেকে 100 প্রিন্ট হয়েছে",
+            "total_list([]) থেকে 0 প্রিন্ট হয়েছে",
+            "total_list([7]) থেকে 7 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · reverse_print()",
+          "description": "reverse_print(text) লিখুন যা একটি string-এর characterগুলো উল্টো ক্রমে আলাদা আলাদা লাইনে প্রিন্ট করে। খালি string হলে কিছু না করে return করবে; নাহলে শেষ character text[-1] প্রিন্ট করে reverse_print(text[:-1]) ডাকবে। reverse_print(\"Python\") ও reverse_print(\"abc\") চালান।",
+          "difficulty": "intermediate",
+          "starterCode": "def reverse_print(text):\n    if text == \"\":\n        return\n    print(text[-1])\n    reverse_print(text[:-1])\n\nreverse_print(\"Python\")\nprint(\"---\")\nreverse_print(\"abc\")",
+          "hints": [
+            "text[-1] শেষ character দেয়; Chapter 7-এর negative indexing মনে করুন।",
+            "text[:-1] শেষ character বাদে বাকি string দেয়।",
+            "\"Python\"-এর শেষ অক্ষর n, তারপর o, h, t, y, P।"
+          ],
+          "checklist": [
+            "reverse_print(\"Python\") থেকে n, o, h, t, y, P আলাদা লাইনে প্রিন্ট হয়েছে",
+            "reverse_print(\"abc\") থেকে c, b, a প্রিন্ট হয়েছে",
+            "reverse_print(\"\")-এর জন্য কোনো output নেই"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Recursive power()",
+          "description": "power(base, exponent) লিখুন যা base-এর exponent ঘাত return করে (exponent অঋণাত্মক পূর্ণসংখ্যা)। exponent == 0 হলে 1 return করবে; নাহলে base * power(base, exponent - 1) return করবে। power(2, 5), power(5, 0) ও power(3, 4) প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def power(base, exponent):\n    if exponent == 0:\n        return 1\n    return base * power(base, exponent - 1)\n\nprint(power(2, 5))\nprint(power(5, 0))\nprint(power(3, 4))",
+          "hints": [
+            "যেকোনো সংখ্যার 0 ঘাত 1, তাই exponent == 0 base case-এ 1 return করুন।",
+            "Recursive case: base * power(base, exponent - 1)।",
+            "power(2, 5) → 2 × 2 × 2 × 2 × 2 × 1 = 32।"
+          ],
+          "checklist": [
+            "power(2, 5) থেকে 32 প্রিন্ট হয়েছে",
+            "power(5, 0) থেকে 1 প্রিন্ট হয়েছে",
+            "power(3, 4) থেকে 81 প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "প্রতিটি function call-এর জন্য call stack-এ একটি frame জমা হয়; সেখানে parameter, local variable ও ফেরার ঠিকানা থাকে।",
+    "Recursion-এ একই function-এর অনেক frame জমা থাকে, কিন্তু প্রতিটির ইনপুট মান আলাদা।",
+    "Base case সবার শেষে stack-এ ঢোকে এবং সবার আগে return করে; তারপর আগের frame-গুলো উল্টো ক্রমে ফল জোড়া লাগায়।",
+    "Recursive call-এর আগের code নামার পথে (call-down) এবং পরের code ফেরার পথে (return-up) চলে।",
+    "Factorial-এর গুণ ও sum_to()-এর যোগ return-up ধাপে সম্পন্ন হয়।",
+    "trace করার সময় আগে call-down লিখুন, তারপর base case থেকে return-up হিসাব পূরণ করুন।"
+  ],
+  "tasks": [
+    "sum_to(4)-এর পাঁচটি frame কাগজে এঁকে দেখান কোনটি আগে return করে",
+    "factorial(4)-এর trace table নিজে না দেখে পূরণ করার চেষ্টা করুন",
+    "call_and_return_order.py-তে print(\"up\", number) সরিয়ে output কেমন হবে ভাবুন",
+    "text_length(\"abc\")-এর call ও return ধারা দুই ভাগে লিখুন",
+    "show_stack(2) চালিয়ে প্রতিটি লাইনের depth নিজে মিলিয়ে দেখুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "sum_to(3) function-এ 3 + sum_to(2) হিসাব করার সময় sum_to(3)-এর frame কী নিয়ে অপেক্ষা করে থাকে?",
+      "options": [
+        "sum_to(2)-এর ফল ফেরত আসা পর্যন্ত 3 + ... হিসাবটি অপেক্ষা করে",
+        "sum_to(3) আর কখনো ফেরত আসে না",
+        "sum_to(3) নিজেই base case হয়ে যায়",
+        "sum_to(2) sum_to(3)-কে আবার ডেকে দেয়"
+      ],
+      "correctIndex": 0,
+      "explanation": "sum_to(3) আগে sum_to(2)-কে ডাকে; sum_to(2) ফল দেওয়ার আগ পর্যন্ত sum_to(3)-এর frame 3 + ... হিসাব নিয়ে অপেক্ষা করে।"
+    },
+    {
+      "type": "quiz",
+      "question": "factorial(4)-এর call chain-এ factorial(1) তার ফল 1 return করার পর কোন call প্রথমে নিজের গুণ সম্পন্ন করে?",
+      "options": [
+        "factorial(4)",
+        "factorial(3)",
+        "factorial(2)",
+        "factorial(0)"
+      ],
+      "correctIndex": 2,
+      "explanation": "factorial(1) return করার পর stack-এ তার ঠিক নিচের frame factorial(2) চালু হয় এবং 2 × 1 = 2 হিসাব করে।"
+    },
+    {
+      "type": "quiz",
+      "question": "text_length(text) function-এ text == \"\" হলে 0 return হয়, নাহলে 1 + text_length(text[1:]) return হয়। text_length(\"abc\") চালালে base case-সহ মোট কতবার text_length() call হয়?",
+      "options": [
+        "2 বার",
+        "3 বার",
+        "4 বার",
+        "5 বার"
+      ],
+      "correctIndex": 2,
+      "explanation": "\"abc\", \"bc\", \"c\" এবং \"\" — মোট 4টি call হয়; শেষের খালি string-টিই base case।"
+    }
+  ],
+  "status": "published"
+}

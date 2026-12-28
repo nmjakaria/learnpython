@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "slug": "recursion-common-mistakes",
+  "title": "পাঠ ৪ · Recursion-এর সাধারণ ভুল ও Iteration বনাম Recursion",
+  "subtitle": "Base case, return ও print-এর ভুল, RecursionError, আর কখন loop কখন recursion ভালো",
+  "estimatedMinutes": 30,
+  "prerequisites": [
+    "পাঠ ১ · Recursion কী? Base Case ও Recursive Case",
+    "পাঠ ২ · Call Stack ও Recursion Trace",
+    "পাঠ ৩ · Recursive Thinking: সমস্যাকে ছোট করা",
+    "পাঠ ৩ · Return Value"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Recursion-এর ধারণা ছোট হলেও শুরুতে কয়েকটি ভুল খুব সহজেই হয়: base case লিখতে ভুলে যাওয়া, base case এমনভাবে লেখা যেখানে পৌঁছানো যায় না, recursive call-এর ফল return না করা, বা return-এর বদলে print করে ফেলা। এই ভুলগুলোর প্রতিটির পরিণতি আলাদা — কখনো RecursionError, কখনো None, আবার কখনো ভুল output।"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা এই সাধারণ ভুলগুলোর প্রতিটি ছোট উদাহরণে দেখব এবং বুঝব কীভাবে ঠিক করতে হয়। এরপর recursion ও iteration (loop)-এর তুলনা করব: কোন কাজে loop বেশি মানানসই, কোন কাজে recursion স্বাভাবিক, আর একই Fibonacci সমস্যায় memoization নামের সহজ কৌশলে recursion-কে কীভাবে অনেক দ্রুত করা যায় তা দেখব।"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Recursion সঠিক হতে তিনটি জিনিস লাগে: (১) base case আছে এবং সেখানে পৌঁছানো যায়, (২) প্রতিটি recursive call সমস্যাকে ছোট করে, (৩) recursive ফলকে সঠিকভাবে ব্যবহার করে return করা হয়। আর সমাধান বাছাইয়ের সময় সহজতা ও পঠনযোগ্যতাই প্রধান বিবেচনা।"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Base case না থাকলে বা base case-এ পৌঁছানো না গেলে কী হয় তা ব্যাখ্যা করতে।",
+            "Recursive call-এর ফল return না করলে কেন None আসে তা চিনতে।",
+            "Print আর return-এর পার্থক্য recursion-এর প্রেক্ষাপটে ব্যাখ্যা করতে।",
+            "Recursion ও iteration-এর সুবিধা-অসুবিধা তুলনা করে উপযুক্ত পদ্ধতি বেছে নিতে।",
+            "Naive Fibonacci-তে একই হিসাব বারবার হওয়ার সমস্যা এবং memoization দিয়ে তার সমাধান বুঝতে।",
+            "একই সমস্যার recursive ও loop-ভিত্তিক সমাধান লিখে ফলাফল তুলনা করতে।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "ভুলের উদাহরণগুলো দেখে থামবেন না — প্রতিটিতে প্রথমে নিজে ভাবুন কোডটি চালালে কী হবে। তারপর ব্যাখ্যা মিলিয়ে দেখুন। ভুল চিনতে পারলে নিজের কোড লেখার সময় সেগুলো এড়ানো সহজ হয়।"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-overview",
+      "title": "Recursion-এর সাধারণ ভুল এক নজরে",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Base case না লেখা: function কখনো থামে না, শেষে RecursionError হয়।",
+            "Base case থাকলেও সেখানে পৌঁছানো না যাওয়া: ইনপুট base case-এর শর্তে না পৌঁছে ঘুরতে থাকে।",
+            "Recursive call-এর ফল return না করা: ভেতরের হিসাব বাইরে আসে না, function None দেয়।",
+            "Return-এর বদলে print করা: output পর্দায় দেখা যায়, কিন্তু function-এর ফল হিসেবে কিছু পাওয়া যায় না।",
+            "ভুল base case মান: যেমন 0-এর factorial 1, কিন্তু 1-এর factorial-ও 1; সমস্যার অর্থ না বুঝে শর্ত বসানো।",
+            "Recursive call না করে শুধু function-এর নাম লেখা বা parentheses না দেওয়া: function চলে না, কিছুই হয় না।",
+            "খুব গভীর recursion: Python-এর recursion depth-এর সীমা পার হলে RecursionError হয়; সব সমস্যায় recursion দরকার নেই।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "দুই ধরনের ভুল দুই ধরনের পরিণতি",
+          "text": "Base case না থাকলে বা না পৌঁছালে RecursionError হয় — প্রোগ্রাম চলেই না। আর return না করে print করলে প্রোগ্রাম চলতে পারে, কিন্তু function-এর return মান None হয় — ফলে পরের হিসাবে ভুল বা TypeError হতে পারে। তাই error না এলেই কোড সঠিক নয়।"
+        }
+      ]
+    },
+    {
+      "id": "missing-base-case",
+      "title": "ভুল ১ · Base Case নেই",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের descend(number) function-টি প্রতিবার number এক বাড়িয়ে নিজেকে আবার ডাকে। এখানে থামার কোনো শর্তই নেই। Python একটি নির্দিষ্ট গভীরতার পর আর নতুন call নিতে পারে না এবং RecursionError: maximum recursion depth exceeded error দেয়। এই কোডটি তাই ইচ্ছাকৃতভাবে ভুল উদাহরণ — চালালে প্রোগ্রাম থেমে যাবে।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_base_case.py",
+          "code": "def descend(number):\n    return descend(number + 1)\n\nprint(descend(1))",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "Recursion-এর base case হলো প্রোগ্রামের থামার একমাত্র উপায়। প্রতিটি recursive function লেখার সময় প্রথমেই লিখে ফেলুন কোন শর্তে আর recursive call হবে না। এখানে যেমন base case হতে পারত if number == 5: return number — তখন descend(1) থেকে descend(5)-এ গিয়ে থামত। বাস্তব সমস্যায় base case হবে সমস্যার সবচেয়ে ছোট সংস্করণ।"
+        },
+        {
+          "type": "quiz",
+          "question": "নিচের function-এ মূল সমস্যা কী? def count(number): print(number); return count(number + 1)",
+          "options": [
+            "Base case নেই, তাই recursion কখনো থামে না",
+            "Print() recursion-এ ব্যবহার করা যায় না",
+            "Return-এর পর print() লেখা উচিত",
+            "number + 1 এর বদলে number - 1 লেখা উচিত ছিল"
+          ],
+          "correctIndex": 0,
+          "explanation": "function-টিতে থামার কোনো শর্ত নেই; প্রতিবার number বেড়ে যায় এবং শেষে RecursionError হয়। number কমানো বা বাড়ানো যাই হোক, base case ছাড়া recursion থামবে না।"
+        }
+      ]
+    },
+    {
+      "id": "base-case-not-reached",
+      "title": "ভুল ২ · Base Case আছে, কিন্তু পৌঁছানো যায় না",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Base case লিখলেই সমস্যা শেষ নয় — প্রতিটি সম্ভাব্য ইনপুট থেকে সেখানে পৌঁছানো যেতে হবে। নিচের is_even(number) function-এ number == 0 হলে True ফেরত দেওয়ার base case আছে, আর recursive call-এ number থেকে 2 বিয়োগ করা হয়। জোড় সংখ্যায় এটি কাজ করে: 4 → 2 → 0 → True। কিন্তু 5 দিলে 5 → 3 → 1 → -1 → -3 → ... কখনো 0-তে পৌঁছায় না, শেষে RecursionError হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "base_case_not_reached.py",
+          "code": "def is_even(number):\n    if number == 0:\n        return True\n    return is_even(number - 2)\n\nprint(is_even(5))",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "সমাধানের উপায় দুটি: (১) base case এমনভাবে লেখা যেন সব ইনপুট সেখানে পৌঁছায় — যেমন if number < 2: return number == 0; তাহলে 1 → -1 নয়, বরং 1 < 2 হওয়ায় সরাসরি 1 == 0 → False। অথবা (২) number % 2 == 0 দিয়ে সরাসরি যাচাই করা, যা এই কাজের জন্য আরও সহজ। Recursive function লেখার সময় ছোট, বড়, জোড়, বিজোড় — বিভিন্ন ইনপুটে base case-এ পৌঁছায় কি না পরীক্ষা করুন।"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "Base case-এ পৌঁছানোর প্রমাণ",
+          "text": "প্রতিটি recursive call-এ ইনপুট কি base case-এর দিকে একঘেয়ে এগোচ্ছে? sum_to()-তে number কমছে, count_digits()-এ number // 10 ছোট হচ্ছে, text_length()-এ string ছোট হচ্ছে। যদি ইনপুট কখনো কমেই না বা base case-এর শর্ত এড়িয়ে যায়, তাহলে recursion থামবে না।"
+        }
+      ]
+    },
+    {
+      "id": "missing-return-in-recursion",
+      "title": "ভুল ৩ · Recursive Call-এর ফল Return না করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "নিচের sum_to(number) function-এ base case ঠিক আছে এবং recursive call-ও ঠিক জায়গায় আছে। কিন্তু recursive case-এ return লেখা হয়নি — শুধু sum_to(number - 1) ডাকা হয়েছে। Python function-এর শেষ লাইনে return না থাকলে function স্বয়ংক্রিয়ভাবে None ফেরত দেয়। তাই sum_to(5) ভেতরের call-গুলো শেষ করলেও বাইরে print(sum_to(5)) দেখায় None; base case sum_to(0) হলে অবশ্য সরাসরি 0 আসত।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_return_in_recursion.py",
+          "code": "def sum_to(number):\n    if number == 0:\n        return 0\n    sum_to(number - 1)\n\nprint(sum_to(5))",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "সঠিক কোডটি হবে return number + sum_to(number - 1)। খেয়াল করুন, Python এখানে কোনো error দেয় না — তাই এই ভুল ধরা পড়তে দেরি হতে পারে। Recursive function থেকে ফল দরকার হলে প্রতিটি recursive case-এ return আছে কি না ভালো করে দেখুন। বিশেষত base case-এ return আছে, কিন্তু recursive case-এ নেই — এমন ভুল খুব সাধারণ।"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Return না থাকলে None",
+          "text": "যে function কোনো মান return করে না, তাকে print() করলে None দেখায়। Recursive call-এর ফল নিয়ে আরও হিসাব করতে হলে অবশ্যই return দিয়ে সেটি ফেরত পাঠাতে হবে; নাহলে পরের ধাপে None নিয়ে যোগ-গুণ করতে গিয়ে TypeError হতে পারে।"
+        }
+      ]
+    },
+    {
+      "id": "print-instead-of-return",
+      "title": "ভুল ৪ · Return-এর বদলে Print",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Print আর return দুটো আলাদা কাজ: print() কিছু পর্দায় দেখায়, আর return function-এর ফল হিসেবে মান ফেরত দেয়। নিচের factorial(number) function-এ প্রতিটি স্তরে হিসাব করে print(result) করা হয়েছে, কিন্তু return result করা হয়নি। ফলে 2, 6, 24 পর্দায় দেখা যায়, আর সবশেষে print(factorial(4)) দেখায় None।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "print_instead_of_return.py",
+          "code": "def factorial(number):\n    if number <= 1:\n        return 1\n    factorial(number - 1)\n    result = 1\n    for value in range(1, number + 1):\n        result *= value\n    print(result)\n\nprint(factorial(4))",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "উপরের উদাহরণে factorial(number - 1) call-এর return মান ব্যবহার না করে আবার loop দিয়ে হিসাব করা হয়েছে, যাতে print-এর আচরণ পরিষ্কার বোঝা যায়। বাস্তব recursive factorial-এ দরকার return number * factorial(number - 1) — তখন প্রতিটি স্তর নিজের ফল return করে এবং সবশেষে বাইরে 24 পাওয়া যায়। Print করলে মানটি শুধু দেখা যায়; অন্য জায়গায় হিসাবে ব্যবহার করা যায় না।"
+        },
+        {
+          "type": "callout",
+          "variant": "key-point",
+          "title": "কখন print, কখন return?",
+          "text": "যদি function-এর ফল দিয়ে পরে আরও হিসাব করতে হয়, তবে return করুন। যদি কাজটিই শুধু পর্দায় কিছু দেখানো হয়, তবে print() ঠিক আছে — যেমন countdown() বা show_tree()। Recursive Helper function-এ সাধারণত return দরকার হয়, আর report বা display function-এ print() থাকতে পারে।"
+        }
+      ]
+    },
+    {
+      "id": "recursion-vs-iteration",
+      "title": "Recursion বনাম Iteration: কখন কোনটি?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Iteration হলো loop দিয়ে একই কাজ বারবার করা; recursion হলো function নিজেকে ছোট সমস্যার জন্য ডাকা। অনেক সমস্যায় দুটোই সম্ভব — যেমন factorial, list-এর যোগফল, countdown। কিন্তু দুটোর মধ্যে বেছে নেওয়ার সময় কয়েকটি বিষয় বিবেচনা করা উচিত।"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ৯.৫ · সিদ্ধান্তের সহজ ছবি",
+          "content": "            সমস্যাটি কি স্বাভাবিকভাবেই ভেতরে ভেতরে\n            একই ধরনের ছোট সমস্যায় ভাগ হয়?\n            (ফোল্ডার-ফাইল, tree, divide & conquer)\n                      │\n         ┌────────────┴────────────┐\n        হ্যাঁ                        না\n         │                          │\n         v                          v\nRecursion স্বাভাবিক          সাধারণ loop-ই সহজ\n(বিশেষত nested গঠনে)        (গণনা, যোগফল, flat list)"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Recursion বেশি মানানসই: ফোল্ডার-ফাইলের মতো nested গঠন, tree traversal, বা যেখানে সমস্যার সংজ্ঞাই নিজের ছোট সংস্করণ দিয়ে লেখা।",
+            "Iteration বেশি মানানসই: সাধারণ গণনা, নির্দিষ্ট সংখ্যক পুনরাবৃত্তি, flat list-এর যোগফল বা সর্বোচ্চ মান — যেখানে loop পড়তে সহজ ও দ্রুত।",
+            "Recursion-এর খরচ: প্রতিটি call-এর জন্য frame তৈরি হয়, তাই একই কাজ loop-এর চেয়ে ধীর হতে পারে এবং Python-এ recursion depth-এর সীমা থাকে (সাধারণত প্রায় 1000)।",
+            "Iteration-এর সুবিধা: অনেক বড় ইনপুটেও depth-এর সমস্যা নেই এবং সাধারণত কম memory লাগে।",
+            "সবচেয়ে ভালো পদ্ধতি সেইটি, যেটি সঠিক ফল দেয় এবং অন্য মানুষ সহজে পড়তে পারে — দুটোই সহজ হলে loop বেছে নেওয়া নিরাপদ।"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Recursion মানেই খারাপ নয়",
+          "text": "Tree বা nested folder-এর মতো গঠনে loop দিয়ে সমাধান করতে গেলে আলাদা stack বা জটিল bookkeeping লাগে। সেখানে recursion কোডকে সমস্যার সংজ্ঞার সাথে মিলিয়ে ছোট ও পরিষ্কার করে। তাই শুধু 'loop দ্রুত' বলে সব জায়গায় loop বেছে নেওয়াও ঠিক নয় — গঠন ও পঠনযোগ্যতা দুটোই দেখুন।"
+        }
+      ]
+    },
+    {
+      "id": "fibonacci-naive",
+      "title": "একই কাজ বারবার: Naive Fibonacci",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fibonacci সংখ্যার ক্রম: 0, 1, 1, 2, 3, 5, 8, ... প্রথম দুটি সংখ্যা 0 ও 1, আর প্রতিটি পরের সংখ্যা আগের দুটির যোগফল। Recursive সংজ্ঞা সরাসরি কোডে বসালে fibonacci(n) = fibonacci(n - 1) + fibonacci(n - 2), আর base case n <= 1 হলে n।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fibonacci_naive.py",
+          "code": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n\nprint(fibonacci(0))\nprint(fibonacci(1))\nprint(fibonacci(7))\nprint(fibonacci(10))",
+          "expectedOutput": "0\n1\n13\n55",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "ছোট n-এ এটি ঠিকই কাজ করে: fibonacci(7) → 13, fibonacci(10) → 55। কিন্তু খেয়াল করুন, fibonacci(5) হিসাব করতে fibonacci(4) ও fibonacci(3) ডাকা হয়; fibonacci(4)-এর ভেতরেও আবার fibonacci(3) ডাকা হয়। অর্থাৎ একই fibonacci(3) দুইবার, fibonacci(2) তিনবার — n বড় হলে একই হিসাব অনেকবার হয়ে কাজের পরিমাণ বিস্ফোরণের মতো বাড়ে। fibonacci(40) চালালে অনেক সময় লাগবে।"
+        },
+        {
+          "type": "trace",
+          "title": "fibonacci(5)-এ একই Call বারবার",
+          "columns": [
+            "Call",
+            "কোথা থেকে ডাকা হয়েছে",
+            "ফল",
+            "মন্তব্য"
+          ],
+          "rows": [
+            [
+              "fibonacci(5)",
+              "মূল প্রোগ্রাম",
+              "5",
+              "fibonacci(4) + fibonacci(3)"
+            ],
+            [
+              "fibonacci(4)",
+              "fibonacci(5)-এর বাম দিক",
+              "3",
+              "fibonacci(3) + fibonacci(2)"
+            ],
+            [
+              "fibonacci(3)",
+              "fibonacci(4)-এর বাম দিক",
+              "2",
+              "ইতিমধ্যে একবার হিসাব হয়েছে"
+            ],
+            [
+              "fibonacci(3)",
+              "fibonacci(5)-এর ডান দিক",
+              "2",
+              "একই হিসাব আবার!"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Recursion ধীর হতে পারে",
+          "text": "Naive Fibonacci-তে recursion-এর কারণেই সমস্যা নয় — কারণ প্রতিটি ছোট সমস্যার ফল সংরক্ষণ না করে একই হিসাব বারবার করা হচ্ছে। নিচে দেখব, ফলগুলো একটি dict-এ মনে রাখলেই একই recursion অনেক দ্রুত হয়ে যায়।"
+        }
+      ]
+    },
+    {
+      "id": "fibonacci-memo",
+      "title": "Memoization: হিসাব করা ফল মনে রাখা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Memoization-এর ধারণা খুব সরল: যে ছোট সমস্যার ফল একবার হিসাব করে ফেলেছি, সেটি একটি dictionary-তে সংরক্ষণ করি। আবার একই ইনপুট এলে নতুন করে হিসাব না করে সংরক্ষণ করা ফলটি সঙ্গে সঙ্গে return করি। Fibonacci-তে memo নামের dict-এ memo[n] = ফল রাখা হয়, আর পরের বার n in memo হলে সরাসরি memo[n] ফেরত দেওয়া হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "fibonacci_memo.py",
+          "code": "def fibonacci(n, memo=None):\n    if memo is None:\n        memo = {}\n    if n <= 1:\n        return n\n    if n in memo:\n        return memo[n]\n    memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo)\n    return memo[n]\n\nprint(fibonacci(10))\nprint(fibonacci(30))\nprint(fibonacci(50))",
+          "expectedOutput": "55\n832040\n12586269025",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "fibonacci(10) → 55, fibonacci(30) → 832040, fibonacci(50) → 12586269025 — কোনোটি ছাড়াই দ্রুত ফিরে আসে। কারণ Fibonacci(30)-এর প্রতিটি মান 2 থেকে 30 পর্যন্ত মাত্র একবার হিসাব হয়; পরেরবার memo থেকে সরাসরি পাওয়া যায়। memo=None default parameter-এর কারণ, যাতে প্রতিটি নতুন top-level call নিজের আলাদা খালি dict পায় এবং আগের call-এর ফল ভুলভাবে মিশে না যায়।"
+        },
+        {
+          "type": "callout",
+          "variant": "deep-dive",
+          "title": "এটি Dynamic Programming-এর প্রথম ধাপ",
+          "text": "ছোট সমস্যার ফল সংরক্ষণ করে পুনর্ব্যবহার করাকে বলে memoization — এটি dynamic programming-এর একটি সহজ রূপ। এখানে আমাদের লক্ষ্য শুধু memoization-এর ধারণা বোঝা; বড় DP সমস্যা বা জটিল optimization এই অধ্যায়ের বিষয় নয়।"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "memo ছাড়া recursive call কীভাবে কাজ করে?",
+          "text": "প্রতিটি recursive call-এ memo পাঠানো হয়, তাই সব স্তর একই dictionary ভাগ করে নেয়। কোনো স্তর নতুন ফল পেলে memo[n]-এ লিখে রাখে; অন্য কোনো স্তর একই n চাইলে সেই মান পেয়ে যায়। Dictionary-তে key হিসেবে সংখ্যা ও value হিসেবে ফল রাখা Chapter 6-এ শেখা dict-এর সরাসরি প্রয়োগ।"
+        }
+      ]
+    },
+    {
+      "id": "iteration-vs-recursion-examples",
+      "title": "একই সমস্যা, দুই সমাধান: পাশাপাশি তুলনা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এবার তিনটি পরিচিত সমস্যার recursive ও loop-ভিত্তিক সমাধান পাশাপাশি দেখি। প্রথমে factorial: দুটো function-ই একই ফল দেয়, কিন্তু একটিতে function call দিয়ে গুণ জমা হয় আর অন্যটিতে loop-এ একটি accumulator variable ব্যবহৃত হয়।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "factorial_recursive_vs_loop.py",
+          "code": "def factorial_recursive(number):\n    if number == 0:\n        return 1\n    return number * factorial_recursive(number - 1)\n\ndef factorial_loop(number):\n    result = 1\n    for value in range(1, number + 1):\n        result *= value\n    return result\n\nprint(factorial_recursive(5))\nprint(factorial_loop(5))\nprint(factorial_recursive(0))\nprint(factorial_loop(0))",
+          "expectedOutput": "120\n120\n1\n1",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "factorial_recursive(5) → 5 × 4 × 3 × 2 × 1 × 1 = 120; factorial_loop(5)-এ result শুরুতে 1, তারপর 1, 2, 3, 4, 5 দিয়ে গুণ হয়ে 120। 0-এর ক্ষেত্রে recursive version সরাসরি base case 1 দেয়, আর loop version-এ range(1, 1) খালি হওয়ায় result 1-ই থাকে। ছোট সংখ্যায় দুটোই সমান ভালো; বড় সংখ্যায় loop-এ call-এর খরচ নেই।"
+        },
+        {
+          "type": "paragraph",
+          "text": "একইভাবে list-এর যোগফল: recursive সংস্করণ প্রথম উপাদানের সাথে বাকি list-এর যোগফল যোগ করে; loop সংস্করণ প্রতিটি উপাদান একটি accumulator-এ যোগ করে। খেয়াল করুন, recursive সংস্করণে numbers[1:] প্রতিবার নতুন list তৈরি করে, যা বড় list-এ বাড়তি খরচ; loop-এ সেই খরচ নেই।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "sum_list_recursive_vs_loop.py",
+          "code": "def sum_recursive(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_recursive(numbers[1:])\n\ndef sum_loop(numbers):\n    total = 0\n    for number in numbers:\n        total += number\n    return total\n\nnumbers = [10, 20, 30, 40]\nprint(sum_recursive(numbers))\nprint(sum_loop(numbers))\nprint(sum_recursive([]))\nprint(sum_loop([]))",
+          "expectedOutput": "100\n100\n0\n0",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "sum_recursive([10, 20, 30, 40]) → 10 + 20 + 30 + 40 + 0 = 100; খালি list-এ base case 0। sum_loop() একই ফল দেয় এবং খালি list-এ total 0-ই থাকে। শেষ উদাহরণ countdown: এখানে কাজটি শুধু প্রিন্ট করা, তাই loop আর recursion দুটোই সহজ।"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "countdown_loop_vs_recursion.py",
+          "code": "def countdown_recursive(number):\n    if number == 0:\n        print(\"শুরু!\")\n        return\n    print(number)\n    countdown_recursive(number - 1)\n\ndef countdown_loop(number):\n    while number > 0:\n        print(number)\n        number -= 1\n    print(\"শুরু!\")\n\ncountdown_recursive(3)\nprint(\"---\")\ncountdown_loop(3)",
+          "expectedOutput": "3\n2\n1\nশুরু!\n---\n3\n2\n1\nশুরু!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "countdown_recursive(3) ও countdown_loop(3) একই output দেয়: 3, 2, 1, শুরু!। Recursive সংস্করণে base case number == 0-এ শুরু! প্রিন্ট করে থামে; loop সংস্করণে while number > 0 শেষ হলে শুরু! প্রিন্ট হয়। এখানে loop সংস্করণটি একটু সরাসরি মনে হতে পারে, কারণ কাজটি শুধু একটি সংখ্যা কমিয়ে প্রিন্ট করা — এতে recursive চিন্তার দরকার নেই।"
+        },
+        {
+          "type": "callout",
+          "variant": "key-point",
+          "title": "কোনটি বেছে নেবেন?",
+          "text": "প্রথমে সমস্যার গঠন দেখুন: এটি কি স্বাভাবিকভাবেই নিজের ভেতরে একই ধরনের ছোট সমস্যা ধারণ করে? যদি না করে, loop দিয়েই সহজ সমাধান লিখুন। যদি করে, recursion কোডকে পরিষ্কার করতে পারে — তবে depth ও বারবার হিসাবের খরচের দিকে খেয়াল রাখুন।"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · Factorial: Recursion বনাম Loop",
+          "description": "factorial_recursive(number) ও factorial_loop(number) দুটি function লিখুন। প্রথমটি recursive হবে: number == 0 হলে 1, নাহলে number * factorial_recursive(number - 1)। দ্বিতীয়টি for loop দিয়ে 1 থেকে number পর্যন্ত গুণ করবে। factorial_recursive(5), factorial_loop(5), factorial_recursive(0) ও factorial_loop(0) প্রিন্ট করুন।",
+          "difficulty": "basic",
+          "starterCode": "def factorial_recursive(number):\n    if number == 0:\n        return 1\n    return number * factorial_recursive(number - 1)\n\ndef factorial_loop(number):\n    result = 1\n    for value in range(1, number + 1):\n        result *= value\n    return result\n\nprint(factorial_recursive(5))\nprint(factorial_loop(5))\nprint(factorial_recursive(0))\nprint(factorial_loop(0))",
+          "hints": [
+            "Recursive version-এ base case number == 0 → 1।",
+            "Loop version-এ result = 1 নিয়ে range(1, number + 1)-এর প্রতিটি মান দিয়ে result *= value করুন।",
+            "0-এর জন্য range(1, 1) খালি, তাই loop version 1 দেয়।"
+          ],
+          "checklist": [
+            "factorial_recursive(5) ও factorial_loop(5) দুটো থেকেই 120 প্রিন্ট হয়েছে",
+            "factorial_recursive(0) ও factorial_loop(0) দুটো থেকেই 1 প্রিন্ট হয়েছে",
+            "দুটি আলাদা function ব্যবহার করা হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · List Sum: Recursion বনাম Loop",
+          "description": "sum_recursive(numbers) ও sum_loop(numbers) লিখুন; দুটোই সংখ্যার list-এর যোগফল return করবে। sum_recursive() খালি list-এ 0 return করবে, নাহলে numbers[0] + sum_recursive(numbers[1:])। sum_loop() for loop দিয়ে total বাড়াবে। [10, 20, 30, 40] ও [] দিয়ে দুটি function-ই পরীক্ষা করুন।",
+          "difficulty": "basic",
+          "starterCode": "def sum_recursive(numbers):\n    if len(numbers) == 0:\n        return 0\n    return numbers[0] + sum_recursive(numbers[1:])\n\ndef sum_loop(numbers):\n    total = 0\n    for number in numbers:\n        total += number\n    return total\n\nnumbers = [10, 20, 30, 40]\nprint(sum_recursive(numbers))\nprint(sum_loop(numbers))\nprint(sum_recursive([]))\nprint(sum_loop([]))",
+          "hints": [
+            "Recursive base case: len(numbers) == 0 হলে 0।",
+            "Recursive case: numbers[0] + sum_recursive(numbers[1:])।",
+            "Loop version-এ total = 0 নিয়ে প্রতিটি number যোগ করুন, শেষে return total।"
+          ],
+          "checklist": [
+            "[10, 20, 30, 40]-এর জন্য দুটি function থেকেই 100 প্রিন্ট হয়েছে",
+            "খালি list-এর জন্য দুটি function থেকেই 0 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Naive Fibonacci",
+          "description": "fibonacci(n) recursive function লিখুন: n <= 1 হলে n return করবে, নাহলে fibonacci(n - 1) + fibonacci(n - 2) return করবে। fibonacci(0), fibonacci(1), fibonacci(7) ও fibonacci(10) প্রিন্ট করুন।",
+          "difficulty": "intermediate",
+          "starterCode": "def fibonacci(n):\n    if n <= 1:\n        return n\n    return fibonacci(n - 1) + fibonacci(n - 2)\n\nprint(fibonacci(0))\nprint(fibonacci(1))\nprint(fibonacci(7))\nprint(fibonacci(10))",
+          "hints": [
+            "Base case n <= 1 → n; তাই fibonacci(0) = 0, fibonacci(1) = 1।",
+            "Recursive case: fibonacci(n - 1) + fibonacci(n - 2)।",
+            "ক্রমটি 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55 — fibonacci(7) = 13, fibonacci(10) = 55।"
+          ],
+          "checklist": [
+            "fibonacci(0) থেকে 0 ও fibonacci(1) থেকে 1 প্রিন্ট হয়েছে",
+            "fibonacci(7) থেকে 13 প্রিন্ট হয়েছে",
+            "fibonacci(10) থেকে 55 প্রিন্ট হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Memoized Fibonacci",
+          "description": "fibonacci(n, memo=None) লিখুন যা memoization ব্যবহার করে দ্রুত Fibonacci সংখ্যা বের করে। memo None হলে {} দিন; n <= 1 হলে n return করুন; n in memo হলে memo[n] return করুন; নাহলে fibonacci(n - 1, memo) + fibonacci(n - 2, memo) হিসাব করে memo[n]-এ রাখুন এবং return করুন। fibonacci(10), fibonacci(30) ও fibonacci(50) প্রিন্ট করুন।",
+          "difficulty": "advanced",
+          "starterCode": "def fibonacci(n, memo=None):\n    if memo is None:\n        memo = {}\n    if n <= 1:\n        return n\n    if n in memo:\n        return memo[n]\n    memo[n] = fibonacci(n - 1, memo) + fibonacci(n - 2, memo)\n    return memo[n]\n\nprint(fibonacci(10))\nprint(fibonacci(30))\nprint(fibonacci(50))",
+          "hints": [
+            "প্রতিটি recursive call-এ memo পাঠাতে ভুলবেন না — নাহলে সব call আলাদা dict পাবে এবং memo-র সুবিধা থাকবে না।",
+            "n in memo দিয়ে আগে দেখা হয়েছে কি না পরীক্ষা করুন; থাকলে নতুন করে হিসাব না করে সরাসরি return করুন।",
+            "fibonacci(30) = 832040, fibonacci(50) = 12586269025।"
+          ],
+          "checklist": [
+            "fibonacci(10) থেকে 55 প্রিন্ট হয়েছে",
+            "fibonacci(30) থেকে 832040 প্রিন্ট হয়েছে",
+            "fibonacci(50) থেকে 12586269025 প্রিন্ট হয়েছে",
+            "memo ছাড়াও function-টি সঠিক ফল দেয় (memo=None default আছে)"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Base case না থাকলে বা base case-এ পৌঁছানো না গেলে recursion কখনো থামে না এবং RecursionError হয়।",
+    "Recursive call-এর ফল return না করলে function None দেয়; Python তখন কোনো error নাও দিতে পারে, তাই নিজে যাচাই করতে হবে।",
+    "Return হলো function-এর ফল, আর print() শুধু পর্দায় দেখায় — ফল দিয়ে পরে হিসাব করতে হলে return লাগবে।",
+    "Nested বা self-similar গঠনে recursion স্বাভাবিক; সাধারণ গণনা ও flat list-এ loop সাধারণত সহজ ও দ্রুত।",
+    "Python-এ recursion depth-এর সীমা আছে, তাই খুব গভীর recursion-এ RecursionError হতে পারে।",
+    "Naive Fibonacci-তে একই উপ-সমস্যা বারবার হিসাব হয়; memoization dict-এ ফল সংরক্ষণ করে সেই পুনরাবৃত্তি এড়ায়।",
+    "একই সমস্যার recursive ও iterative সমাধান দুইই লেখা যায় — সঠিকতা, পঠনযোগ্যতা ও খরচ বিবেচনা করে বেছে নিতে হয়।"
+  ],
+  "tasks": [
+    "চারটি ভুলের উদাহরণ নিজে চালিয়ে দেখুন কোনটিতে RecursionError আর কোনটিতে None আসে",
+    "missing_return_in_recursion.py ঠিক করে sum_to(5)-এর সঠিক output দেখুন",
+    "print_instead_of_return.py-কে return ব্যবহার করে ঠিক করুন",
+    "fibonacci(10) naive ও memoized দুটো version দিয়ে চালিয়ে সময়ের পার্থক্য অনুভব করুন",
+    "factorial, list sum ও countdown-এর recursive ও loop version পাশাপাশি লিখে তুলনা করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "একটি recursive function-এ base case না থাকলে সাধারণত কী ঘটে?",
+      "options": [
+        "Function সবসময় 0 return করে",
+        "Recursion কখনো থামে না, শেষে RecursionError হয়",
+        "Python নিজে থেকে একটি base case যোগ করে দেয়",
+        "Loop-এ রূপান্তরিত হয়ে কাজ শেষ করে"
+      ],
+      "correctIndex": 1,
+      "explanation": "base case-ই থামার শর্ত; সেটি না থাকলে call-এর সংখ্যা বাড়তেই থাকে এবং Python recursion depth-এর সীমা পার হলে RecursionError দেয়।"
+    },
+    {
+      "type": "quiz",
+      "question": "sum_to(number) function-এ base case ঠিক আছে, কিন্তু recursive case-এ return number + sum_to(number - 1)-এর বদলে শুধু sum_to(number - 1) লেখা আছে। sum_to(5) কী return করবে?",
+      "options": [
+        "15",
+        "0",
+        "None",
+        "RecursionError"
+      ],
+      "correctIndex": 2,
+      "explanation": "recursive case-এ return না থাকায় sum_to(5) function শেষে পৌঁছে স্বয়ংক্রিয়ভাবে None ফেরত দেয়; ভেতরের recursive call-এর ফল বাইরে আসে না।"
+    },
+    {
+      "type": "quiz",
+      "question": "Naive Fibonacci-র তুলনায় memoized Fibonacci দ্রুত কাজ করে কেন?",
+      "options": [
+        "এটি প্রতিটি call-এ কম recursion depth ব্যবহার করে",
+        "এটি আগে হিসাব করা ছোট সমস্যার ফল dict-এ সংরক্ষণ করে আবার ব্যবহার করে",
+        "এটি loop ব্যবহার করে recursion এড়িয়ে যায়",
+        "এটি বড় সংখ্যার জন্য Python-এর সীমা বাড়িয়ে নেয়"
+      ],
+      "correctIndex": 1,
+      "explanation": "memoization একই ইনপুটের ফল একবার হিসাব করে dict-এ রাখে; পরে একই n এলে নতুন করে হিসাব না করে সরাসরি সংরক্ষিত ফল দেয়।"
+    }
+  ],
+  "status": "published"
+}

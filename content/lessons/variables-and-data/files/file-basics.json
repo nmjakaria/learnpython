@@ -1,0 +1,426 @@
+{
+  "schemaVersion": 1,
+  "slug": "file-basics",
+  "title": "পাঠ ১ · File ও with open(): ফাইল খোলা, পড়া ও বন্ধ করা",
+  "subtitle": "Program বন্ধ হলেও data থেকে যায় — text file খোলা, mode বোঝা, content পড়া এবং with open() দিয়ে নিরাপদে বন্ধ করা",
+  "estimatedMinutes": 26,
+  "prerequisites": [
+    "পাঠ ৩ · String Methods",
+    "পাঠ ১ · Function কী এবং কেন?",
+    "পাঠ ৩ · Return Value"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "ধরা যাক একটি হিসাবের প্রোগ্রাম অনেক তথ্য তৈরি করল, কিন্তু প্রোগ্রাম বন্ধ করার সঙ্গে সঙ্গে সব হারিয়ে গেল৤ কারণ variable-এর মান memory-তে থাকে, আর প্রোগ্রাম শেষ হলে সেই memory মুছে যায়৤ File হলো disk-এ রাখা এমন জায়গা যেখানে data প্রোগ্রাম বন্ধ করলেও থেকে যায়৤ ছবি, গান, নোট বা প্রোগ্রামের কোড — সবই file-এর উদাহরণ; এই অধ্যায়ে আমরা মূলত text file নিয়ে কাজ করব৤"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে শিখব text file কীভাবে খুলি, with open() কেন ব্যবহার করি, mode কীভাবে বেছে নিই, read(), readline() ও readlines() দিয়ে content কীভাবে পড়ি এবং for loop দিয়ে line ধরে ধরে file পড়ি৤ সঙ্গে শিখব encoding=\"utf-8\" কেন বাংলা লেখার জন্য গুরুত্বপূর্ণ৤"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই অধ্যায়ের মূল ধারণা",
+      "text": "with open(...) as file: ব্লকের ভেতরে file নিয়ে কাজ করুন; ব্লক শেষ হলে Python নিজেই file বন্ধ করে দেয়৤ File পড়ার আগে mode ও encoding ঠিক করা জরুরি — সাধারণ text file-এর জন্য encoding=\"utf-8\" ব্যবহার করলে বাংলা লেখা নিরাপদে পড়া ও লেখা যায়৤"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই অধ্যায়ে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "File ও persistence-এর ধারণা ব্যাখ্যা করতে৤",
+            "with open() দিয়ে file খোলা এবং ব্লক শেষ হলে স্বয়ংক্রিয়ভাবে বন্ধ হওয়ার সুবিধা বুঝতে৤",
+            "\"r\", \"w\" ও \"a\" mode-এর পার্থক্য চিনতে৤",
+            "read(), readline(), readlines() ও for loop দিয়ে file-এর বিষয়বস্তু পড়তে৤",
+            "encoding=\"utf-8\" কেন দরকার তা ব্যাখ্যা করতে৤"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি উদাহরণ শুরুতে নিজের জন্য একটি file তৈরি করে, তারপর সেটি পড়ে — তাই উদাহরণগুলো আলাদাভাবে চালালেই চলবে৤ প্রতিটি open() লাইনে দেখুন কোন mode ব্যবহার হচ্ছে এবং কোন কাজ করা হচ্ছে৤ File নিয়ে পরীক্ষা করার সময় একটি আলাদা folder ব্যবহার করলে বুঝতে সহজ হয় কোন file তৈরি হচ্ছে৤"
+        }
+      ]
+    },
+    {
+      "id": "why-files",
+      "title": "File কেন দরকার? Memory বনাম Disk",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python প্রোগ্রাম চলার সময় variable, list ও dict সবই memory-তে থাকে৤ প্রোগ্রাম শেষ হতেই সেগুলো মুছে যায়৤ কিন্তু অনেক সময় আমাদের তথ্য পরের বার চালানোর জন্যও রেখে দিতে হয় — যেমন নোট, স্কোর, বা তালিকা৤ File এই কাজটিই করে: data disk-এ লেখা থাকে, তাই প্রোগ্রাম বন্ধ করলেও সেটি টিকে থাকে৤ একে বলে persistence বা data সংরক্ষণ৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "একটি text file আসলে line-এর একটি ধারা৤ প্রতিটি line-এর শেষে সাধারণত একটি newline character থাকে, যদিও সেটি চোখে দেখা যায় না৤ File-এর নাম দেওয়া হয় যেমন notes.txt বা scores.txt; শুধু নাম দিলে Python বর্তমান folder-এ সেই file খোঁজে৤ বড় প্রজেক্টে folder সহ path দেওয়া হয়, যেমন data/notes.txt — তবে সেই folder আগে থেকে থাকতে হবে৤"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Memory: প্রোগ্রাম চলার সময় দ্রুত কাজ করে, কিন্তু প্রোগ্রাম শেষ হলে data হারায়৤",
+            "File: disk-এ থাকে, প্রোগ্রাম বন্ধ হলেও data টিকে থাকে; পড়তে ও লিখতে একটু বেশি ধাপ লাগে৤",
+            "Text file: মানুষের পড়ার মতো অক্ষর ও line ধারণ করে; আমরা এই অধ্যায়ে text file নিয়েই কাজ করব৤"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "Relative path মানে কী?",
+          "text": "notes.txt-এর মতো শুধু নাম দিলে file-এর অবস্থান ধরা হয় প্রোগ্রামটি যে folder থেকে চালানো হচ্ছে সেখান থেকে৤ তাই একই কোড অন্য folder থেকে চালালে file অন্য জায়গায় তৈরি বা খোঁজা হতে পারে৤ এই অধ্যায়ের উদাহরণগুলো চলাকালীন একটি কাজের folder ধরে নেওয়া হয়েছে৤"
+        }
+      ]
+    },
+    {
+      "id": "open-and-close",
+      "title": "with open(): File খোলা ও নিরাপদে বন্ধ করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python-এ file খুলতে open() function ব্যবহার করা হয়৤ এর প্রথম argument file-এর নাম, আর দ্বিতীয় argument mode — অর্থাৎ file-টি পড়ার জন্য না লেখার জন্য খুলছি৤ open() একটি file object দেয়, যার উপর read() বা write() চালানো যায়৤ কিন্তু কাজ শেষে file বন্ধ করাও জরুরি; নাহলে লেখা data ঠিকমতো disk-এ না যেতে পারে বা অন্য প্রোগ্রাম file খুলতে না পারে৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "সবচেয়ে নিরাপদ ও প্রচলিত উপায় হলো with open(...) as file: ব্যবহার করা৤ এর ভেতরের indented অংশে file নিয়ে কাজ করা হয়৤ ব্লকটি শেষ হলেই Python নিজে থেকে file.close() চালিয়ে দেয় — এমনকি ভেতরে কোনো error হলেও file বন্ধ হয়৤ নিচের উদাহরণে প্রথমে notes.txt-এ একটি বাংলা line লেখা হচ্ছে, তারপর সেটি আবার পড়া হচ্ছে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "write_and_read.py",
+          "code": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python শিখছি\\n\")\n\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    content = file.read()\n    print(content.strip())\n\nprint(\"File পড়া শেষ!\")",
+          "expectedOutput": "Python শিখছি\nFile পড়া শেষ!",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম with ব্লকে notes.txt file-টি write mode-এ খোলা হয়েছে এবং তাতে Python শিখছি লেখার শেষে newline দেওয়া হয়েছে৤ ব্লক শেষ হলে file বন্ধ হয়ে যায়৤ দ্বিতীয় with ব্লকে একই file-টি read mode-এ খোলা হয়েছে, read() পুরো content একটি string হিসেবে এনেছে, strip() শেষের newline সরিয়েছে এবং print() সেটি দেখিয়েছে৤ শেষ লাইনটি ব্লকের বাইরে, তাই সেটি সবার শেষে চলে৤"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ১০.১ · with open() ব্লকের জীবনচক্র: খোলা → কাজ → স্বয়ংক্রিয়ভাবে বন্ধ",
+          "content": "┌───────────────────────────────────┐\n│ with open(...) as file:           │  (file খোলা হলো)\n│     কাজ: read() বা write()       │\n└───────────────┬───────────────────┘\n                │ indented ব্লক শেষ\n                v\n       Python নিজেই file বন্ধ করে দেয়"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "with_auto_close.py",
+          "code": "with open(\"sample.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"প্রথম লাইন\\nদ্বিতীয় লাইন\\n\")\n    print(\"ভেতরে closed:\", file.closed)\n\nprint(\"বাইরে closed:\", file.closed)",
+          "expectedOutput": "ভেতরে closed: False\nবাইরে closed: True",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "with ব্লকের ভেতরে file.closed দেখায় False, কারণ file তখনো খোলা আছে এবং লেখা চলছে৤ ব্লকটি শেষ হয়ে বাইরে আসার পর file.closed দেখায় True — Python file-টি বন্ধ করে দিয়েছে৤ এই আচরণটিই with open()-এর প্রধান সুবিধা: কাজ শেষে file বন্ধ করার কথা আলাদা করে মনে রাখতে হয় না৤"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "বাংলা লেখা ও encoding",
+          "text": "দ্বিতীয় argument-এ mode দেওয়া হয়, আর keyword argument encoding=\"utf-8\" নিশ্চিত করে file-এর অক্ষরগুলো Unicode হিসেবে লেখা ও পড়া হচ্ছে৤ বাংলার মতো অক্ষরের জন্য এটি বিশেষভাবে জরুরি; লেখার সময় ও পড়ার সময় একই encoding ব্যবহার করুন, নাহলে বাংলা অক্ষর ভেঙে যেতে পারে বা error আসতে পারে৤"
+        }
+      ]
+    },
+    {
+      "id": "open-modes",
+      "title": "File Mode: r, w ও a",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mode ঠিক করে দেয় file-টি দিয়ে আমরা কী করতে পারব৤ তিনটি সবচেয়ে দরকারি text mode হলো \"r\", \"w\" এবং \"a\"৤ mode না দিলে Python স্বাভাবিকভাবে \"r\" ধরে নেয়, অর্থাৎ শুধু পড়ার জন্য খোলে৤"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "\"r\" (read): file পড়ার জন্য খোলে৤ File না থাকলে FileNotFoundError হয়; file-টি পরিবর্তন করা যায় না৤",
+            "\"w\" (write): লেখার জন্য খোলে৤ File না থাকলে নতুন তৈরি করে; আগে থেকে থাকলে তার সব পুরনো content মুছে দিয়ে নতুন করে লেখা শুরু করে৤",
+            "\"a\" (append): লেখার জন্য খোলে, কিন্তু আগের content মুছে দেয় না — নতুন লেখা file-এর শেষে যোগ করে৤ File না থাকলে নতুন তৈরি করে৤"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "নিচের উদাহরণে একই file প্রথমে write mode-এ লেখা হয়, তারপর read mode-এ পড়া হয়৤ খেয়াল করুন, লেখা ও পড়ার জন্য আলাদা দুটি with ব্লক ব্যবহার করা হয়েছে — একটি mode দিয়ে একই সঙ্গে লেখা ও পড়ার চেষ্টা না করে আলাদা ব্লকে কাজ করলে নিয়ম পরিষ্কার থাকে৤"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Mode ভুল হলে বড় ক্ষতি হতে পারে",
+          "text": "একটি পুরনো file খুলে \"w\" mode ব্যবহার করলে সঙ্গে সঙ্গে তার সব লেখা মুছে যায়৤ তাই শুধু পড়তে হলে \"r\", শেষে যোগ করতে হলে \"a\", আর সত্যিই নতুন করে শুরু করতে হলে তবেই \"w\" ব্যবহার করুন৤ \"r\" mode-এ লেখার চেষ্টা করলে error আসবে৤"
+        }
+      ]
+    },
+    {
+      "id": "reading-file",
+      "title": "File পড়ার উপায়: read(), readline(), readlines()",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "File থেকে content পড়ার তিনটি সাধারণ উপায় আছে৤ read() পুরো file-কে একটি string হিসেবে return করে৤ readline() একবারে একটি line পড়ে return করে, যার শেষে সাধারণত newline থাকে৤ readlines() সব line পড়ে একটি list বানায়, যেখানে প্রতিটি উপাদান একটি line৤ নিচের উদাহরণে fruits.txt-এ তিনটি ফল লেখা হয়েছে এবং তিনভাবে পড়া হয়েছে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "read_methods.py",
+          "code": "with open(\"fruits.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"আপেল\\nকলা\\nআম\\n\")\n\nwith open(\"fruits.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.readline().strip())\n    print(file.readline().strip())\n\nwith open(\"fruits.txt\", \"r\", encoding=\"utf-8\") as file:\n    lines = file.readlines()\n    print(len(lines))\n    print(lines[0].strip())\n    print(lines[-1].strip())",
+          "expectedOutput": "আপেল\nকলা\n3\nআপেল\nআম",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম with ব্লকে একই read ব্লকের ভেতরে দুটি readline() ডাকা হয়েছে: প্রথমটি আপেল পড়ে, দ্বিতীয়টি কলা পড়ে৤ দ্বিতীয় with ব্লকে file আবার শুরু থেকে খোলা হয়েছে, তাই readlines() তিনটি line-এর list দেয়৤ len(lines) = 3; lines[0] আপেল, lines[-1] শেষ line আম — দুটোতেই strip() দিয়ে newline সরানো হয়েছে৤"
+        },
+        {
+          "type": "quiz",
+          "question": "file.readlines() কোন ধরনের মান return করে?",
+          "options": [
+            "একটি list, যেখানে প্রতিটি উপাদান file-এর একটি line (সাধারণত newline সহ)",
+            "একটি string, যেখানে সব line জোড়া আছে",
+            "একটি int, যা file-এর মোট line সংখ্যা",
+            "একটি dict, যেখানে line নম্বর key"
+          ],
+          "correctIndex": 0,
+          "explanation": "readlines() file-এর সব line পড়ে একটি list বানায়৤ প্রতিটি line-এ শেষের newline character থাকে, তাই প্রিন্ট বা তুলনার আগে strip() ব্যবহার করা সুবিধাজনক৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "একটি file object মাথায় রাখে সে এখন file-এর কোন জায়গায় আছে — একে file pointer বলে৤ একবার read() দিয়ে পুরো file পড়া শেষ হলে pointer file-এর শেষে চলে যায়৤ তখন আবার read() করলে আর কিছু পাওয়া যায় না, খালি string আসে৤ আবার শুরু থেকে পড়তে চাইলে file-টি নতুন করে open করতে হয়৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "read_twice.py",
+          "code": "with open(\"colors.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"red\\ngreen\\nblue\\n\")\n\nwith open(\"colors.txt\", \"r\", encoding=\"utf-8\") as file:\n    first = file.read()\n    second = file.read()\n    print(len(first.splitlines()))\n    print(second == \"\")\n\nwith open(\"colors.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.readline().strip())",
+          "expectedOutput": "3\nTrue\nred",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম read() তিনটি line পড়ে নেয়, তাই first-এ তিনটি line-এর content আসে এবং splitlines() দিয়ে তার line সংখ্যা 3 পাওয়া যায়৤ দ্বিতীয় read() ডাকলে pointer ইতিমধ্যে শেষে, তাই second হয় খালি string — second == \"\" → True৤ এরপর file নতুন করে খুললে readline() আবার শুরু থেকে পড়ে red দেয়৤"
+        }
+      ]
+    },
+    {
+      "id": "loop-through-file",
+      "title": "for Loop দিয়ে Line ধরে ধরে পড়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "বড় file একবারে read() করে পুরোটা memory-তে নেওয়ার দরকার নেই; একটি file object-কে সরাসরি for loop-এ চালালে প্রতিবার একটি করে line পাওয়া যায়৤ প্রতিটি line-এর শেষে newline থাকে, তাই line.strip() করে পরিষ্কার করা এবং খালি line হলে সেটি এড়িয়ে যাওয়া ভালো অভ্যাস৤ নিচের উদাহরণে tasks.txt-এর প্রতিটি কাজ নম্বর দিয়ে প্রিন্ট করা হচ্ছে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "read_lines_loop.py",
+          "code": "with open(\"tasks.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"পড়া শেষ করা\\nকোড লেখা\\nপরীক্ষা করা\\n\")\n\nwith open(\"tasks.txt\", \"r\", encoding=\"utf-8\") as file:\n    count = 0\n    for line in file:\n        text = line.strip()\n        if text != \"\":\n            count += 1\n            print(f\"{count}. {text}\")",
+          "expectedOutput": "1. পড়া শেষ করা\n2. কোড লেখা\n3. পরীক্ষা করা",
+          "editable": true
+        },
+        {
+          "type": "trace",
+          "title": "read_lines_loop.py-এর ধাপে ধাপে পাঠ",
+          "columns": [
+            "ধাপ",
+            "line-এর মান",
+            "strip()-এর পরে",
+            "count",
+            "Output"
+          ],
+          "rows": [
+            [
+              "১",
+              "\"পড়া শেষ করা\\n\"",
+              "\"পড়া শেষ করা\"",
+              "1",
+              "1. পড়া শেষ করা"
+            ],
+            [
+              "২",
+              "\"কোড লেখা\\n\"",
+              "\"কোড লেখা\"",
+              "2",
+              "2. কোড লেখা"
+            ],
+            [
+              "৩",
+              "\"পরীক্ষা করা\\n\"",
+              "\"পরীক্ষা করা\"",
+              "3",
+              "3. পরীক্ষা করা"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Loop-এর প্রথম iteration-এ line-এর মান \"পড়া শেষ করা\\n\"; strip() newline সরিয়ে দেয়; text খালি নয় তাই count 1 হয়ে output আসে 1. পড়া শেষ করা৤ একইভাবে দ্বিতীয় ও তৃতীয় iteration-এ count 2 ও 3 হয়৤ File-এর শেষে পৌঁছালে loop নিজে থেকেই শেষ হয় — আলাদা করে কোনো শর্ত লিখতে হয় না৤"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "readlines() না করে সরাসরি loop",
+          "text": "যদি একবারে সব line মেমোরিতে না রেখে একটির পর একটি প্রসেস করাই যথেষ্ট হয়, তবে for line in file: ব্যবহার করাই সরাসরি ও পরিষ্কার উপায়৤ File থেকে পড়া প্রতিটি line-এর শেষে newline থাকে, তাই line.strip() দিয়ে সেটি সরিয়ে নেওয়া ভালো অভ্যাস৤"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-basics",
+      "title": "File নিয়ে শুরুর সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "encoding=\"utf-8\" না দেওয়া: বাংলা বা অন্য Unicode লেখা ভুলভাবে পড়া/লেখার ঝুঁকি থাকে; সবসময় লেখা ও পড়ার সময় একই encoding দিন৤",
+            "with open()-এর indentation ভুল করা: যে লাইনগুলো file নিয়ে কাজ করে সেগুলো অবশ্যই with ব্লকের ভেতরে থাকতে হবে, নাহলে file বন্ধ হওয়ার পর সেগুলো চালানোর চেষ্টা হতে পারে বা file object আর পাওয়া যাবে না৤",
+            "read() দুবার ডাকা: প্রথমবারের পর pointer শেষে চলে যায়, তাই দ্বিতীয়বার খালি string আসে; আবার পড়তে file নতুন করে খুলুন৤",
+            "strip() না করা: line-এর শেষের newline প্রিন্টে বাড়তি খালি লাইন বা তুলনায় অমিল তৈরি করে৤",
+            "পুরনো file \"w\" mode-এ খোলা: আগের সব লেখা মুছে যায়; না মুছতে চাইলে \"a\" ব্যবহার করুন৤",
+            "ভুল path দেওয়া: relative path বর্তমান কাজের folder ধরে খোঁজে; file না থাকলে \"r\" mode-এ FileNotFoundError হয়৤"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "File না থাকলে কী হয়?",
+          "text": "\"r\" mode-এ এমন file খুলতে গেলে যা নেই, Python FileNotFoundError দেয়৤ প্রথমবার প্রোগ্রাম চালানোর সময় এটি স্বাভাবিক হতে পারে৤ এই error নিরাপদে সামলানোর উপায় শেষ পাঠে শিখব; ততক্ষণ উদাহরণে আগে file তৈরি করে নেওয়া হয়েছে৤"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · File-এ একটি লাইন লেখা ও পড়া",
+          "description": "message.txt নামের file \"w\" mode-এ খুলে \"আমি Python শিখছি\\n\" লিখুন৤ তারপর একই file \"r\" mode-এ খুলে read() দিয়ে content পড়ে strip() করে প্রিন্ট করুন৤",
+          "difficulty": "basic",
+          "starterCode": "with open(\"message.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"আমি Python শিখছি\\n\")\n\nwith open(\"message.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read().strip())",
+          "hints": [
+            "লেখার সময় mode \"w\" এবং পড়ার সময় mode \"r\" দিন — দুটি আলাদা with ব্লক ব্যবহার করুন৤",
+            "প্রতিটি open()-এ encoding=\"utf-8\" দিতে ভুলবেন না৤",
+            "read() পুরো file একটি string দেয়; শেষের newline সরাতে strip() ব্যবহার করুন৤"
+          ],
+          "checklist": [
+            "message.txt file-এ লেখা হয়েছে",
+            "read() দিয়ে পড়া content থেকে \"আমি Python শিখছি\" প্রিন্ট হয়েছে",
+            "দুটি আলাদা with open() ব্লক ব্যবহার করা হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · তিনটি লাইন লিখে readlines() দিয়ে পড়া",
+          "description": "books.txt file-এ তিনটি বইয়ের নাম আলাদা আলাদা লাইনে লিখুন: \"Python Basics\", \"File ও JSON\", \"Problem Solving\"৤ তারপর file-টি পড়ে readlines() দিয়ে list নিন, মোট line সংখ্যা এবং প্রতিটি line strip() করে প্রিন্ট করুন৤",
+          "difficulty": "basic",
+          "starterCode": "with open(\"books.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Python Basics\\nFile ও JSON\\nProblem Solving\\n\")\n\nwith open(\"books.txt\", \"r\", encoding=\"utf-8\") as file:\n    lines = file.readlines()\n\nprint(\"মোট লাইন:\", len(lines))\nfor line in lines:\n    print(line.strip())",
+          "hints": [
+            "প্রতিটি বইয়ের নামের শেষে \\n দিয়ে নতুন line শুরু করুন৤",
+            "readlines() একটি list দেয়; len(lines) মোট line সংখ্যা দেয়৤",
+            "Loop-এ প্রতিটি line-এর newline সরাতে line.strip() ব্যবহার করুন৤"
+          ],
+          "checklist": [
+            "মোট লাইন: 3 প্রিন্ট হয়েছে",
+            "Python Basics, File ও JSON ও Problem Solving আলাদা লাইনে প্রিন্ট হয়েছে",
+            "readlines() ব্যবহার করে list পাওয়া গেছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · for Loop দিয়ে File-এর প্রতি লাইন",
+          "description": "cities.txt file-এ \"ঢাকা\", \"চট্টগ্রাম\", \"সিলেট\" তিনটি line-এ লিখুন৤ তারপর file-টি read mode-এ খুলে for loop দিয়ে line ধরে ধরে পড়ুন, খালি নয় এমন line-এর জন্য count বাড়িয়ে \"1: ঢাকা\" আকারে প্রিন্ট করুন৤",
+          "difficulty": "intermediate",
+          "starterCode": "with open(\"cities.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"ঢাকা\\nচট্টগ্রাম\\nসিলেট\\n\")\n\nwith open(\"cities.txt\", \"r\", encoding=\"utf-8\") as file:\n    count = 0\n    for line in file:\n        text = line.strip()\n        if text != \"\":\n            count += 1\n            print(f\"{count}: {text}\")",
+          "hints": [
+            "for line in file: সরাসরি file object-এর উপর loop চালালে প্রতিবার একটি line পাওয়া যায়৤",
+            "line-এর newline সরাতে text = line.strip() নিন; text != \"\" হলে count বাড়ান৤",
+            "f-string দিয়ে count ও text জোড়া দিয়ে প্রিন্ট করুন৤"
+          ],
+          "checklist": [
+            "1: ঢাকা প্রিন্ট হয়েছে",
+            "2: চট্টগ্রাম প্রিন্ট হয়েছে",
+            "3: সিলেট প্রিন্ট হয়েছে",
+            "for loop দিয়ে সরাসরি file পড়া হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · with ব্লকের ভেতরে ও বাইরে File বন্ধ",
+          "description": "check.txt file \"w\" mode-এ খুলে তাতে \"with ব্লকের ভেতরে লেখা\\n\" লিখুন৤ with ব্লকের ভেতরে file.closed প্রিন্ট করুন, তারপর ব্লকের বাইরে আবার file.closed প্রিন্ট করুন৤ শেষে file-টি read mode-এ খুলে লেখা content strip() করে প্রিন্ট করুন৤",
+          "difficulty": "basic",
+          "starterCode": "with open(\"check.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"with ব্লকের ভেতরে লেখা\\n\")\n    print(\"with ভেতরে closed:\", file.closed)\n\nprint(\"with বাইরে closed:\", file.closed)\n\nwith open(\"check.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read().strip())",
+          "hints": [
+            "file.closed একটি True/False মান দেয়: file খোলা থাকলে False, বন্ধ হলে True৤",
+            "with ব্লকের ভেতরের print অবশ্যই indented থাকবে; বাইরের print indentation ছাড়া লিখুন৤",
+            "শেষে file নতুন করে \"r\" mode-এ খুলে content পড়ুন৤"
+          ],
+          "checklist": [
+            "with ভেতরে closed: False প্রিন্ট হয়েছে",
+            "with বাইরে closed: True প্রিন্ট হয়েছে",
+            "with ব্লকের ভেতরে লেখা প্রিন্ট হয়েছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "Variable-এর data memory-তে থাকে এবং প্রোগ্রাম শেষ হলে হারিয়ে যায়; file-এর data disk-এ থেকে যায়, তাই persistence-এর জন্য file দরকার৤",
+    "with open(...) as file: ব্লক শেষ হলে Python নিজেই file বন্ধ করে দেয় — এমনকি ভেতরে error হলেও৤",
+    "\"r\" mode পড়ার জন্য, \"w\" mode নতুন করে লেখার জন্য (আগের লেখা মুছে যায়), আর \"a\" mode আগের লেখার শেষে যোগ করার জন্য (file না থাকলে দুটোই নতুন file তৈরি করে)৤",
+    "read() পুরো file একটি string দেয়, readline() একবারে একটি line দেয়, আর readlines() সব line-এর list দেয়৤",
+    "File pointer একবার পড়া শেষ হলে শেষে চলে যায়; আবার read() করলে খালি string আসে, নতুন করে পড়তে file আবার খুলতে হয়৤",
+    "for line in file: দিয়ে একটির পর একটি line পড়া যায়; প্রতিটি line-এর newline সরাতে line.strip() ব্যবহার করুন৤",
+    "বাংলা লেখা নিরাপদে পড়া ও লেখার জন্য open()-এ encoding=\"utf-8\" ব্যবহার করুন, এবং লেখা-পড়ার দুই জায়গায় একই encoding রাখুন৤"
+  ],
+  "tasks": [
+    "notes.txt-এ নিজের নাম ও আজকের শেখা topic লিখে আবার পড়ে দেখুন",
+    "একটি file-এ তিনটি line লিখে read(), readline(), readlines() তিন উপায়ে পড়ার চেষ্টা করুন",
+    "একই file \"w\" ও \"a\" mode-এ খুলে পার্থক্য নিজে দেখুন",
+    "একটি file দুইবার read() করে দেখুন দ্বিতীয়বার কী আসে এবং কেন",
+    "read_lines_loop.py-তে আরেকটি কাজ যোগ করে line সংখ্যা ও output মিলিয়ে নিন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "with open(...) as file: ব্যবহারের প্রধান সুবিধা কী?",
+      "options": [
+        "File স্বয়ংক্রিয়ভাবে বন্ধ হয়, এমনকি ভেতরের কাজে error হলেও",
+        "File-এর সব content নিজে থেকে প্রিন্ট হয়ে যায়",
+        "File সবসময় নতুন করে তৈরি হয়",
+        "write() নিজে থেকে newline যোগ করে"
+      ],
+      "correctIndex": 0,
+      "explanation": "with open() একটি context manager; ব্লক শেষ হলে বা ভেতরে error হলে Python নিশ্চিতভাবে file বন্ধ করে৤ এতে file হাতছাড়া হয়ে খোলা থেকে যায় না৤"
+    },
+    {
+      "type": "quiz",
+      "question": "\"r\" mode-এ যে file এখনো তৈরি হয়নি সেটি খুলতে গেলে কী হয়?",
+      "options": [
+        "একটি খালি file তৈরি হয়",
+        "FileNotFoundError হয়",
+        "সবসময় খালি string পাওয়া যায়",
+        "File নিজে থেকে \"w\" mode-এ বদলে যায়"
+      ],
+      "correctIndex": 1,
+      "explanation": "\"r\" mode কেবল পড়ার জন্য এবং সেটি file তৈরি করে না৤ File না থাকলে Python FileNotFoundError দিয়ে জানায় যে file-টি খুঁজে পাওয়া যায়নি৤"
+    },
+    {
+      "type": "quiz",
+      "question": "বাংলা লেখাযুক্ত text file নির্ভরযোগ্যভাবে পড়া ও লেখার জন্য open()-এ কোনটি দেওয়া উচিত?",
+      "options": [
+        "encoding=\"utf-8\"",
+        "language=\"bengali\"",
+        "mode=\"text\"",
+        "newline=True"
+      ],
+      "correctIndex": 0,
+      "explanation": "encoding=\"utf-8\" দিলে Unicode অক্ষর সঠিকভাবে লেখা ও পড়া যায়, তাই বাংলা লেখা নিরাপদ থাকে৤ লেখা ও পড়ার সময় একই encoding ব্যবহার করা জরুরি৤"
+    }
+  ],
+  "status": "published"
+}

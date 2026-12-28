@@ -14,16 +14,17 @@ A Bengali-language, beginner-friendly Python learning platform built with Next.j
 | Phase 3 — Curriculum Expansion | 🚧 In progress |
 | Chapter 1 — শুরুর পথ (`foundation/getting-started`) | ✅ Complete |
 | Chapter 2 — ভ্যারিয়েবল ও ডেটা (`variables-and-data/variables`) | ✅ Complete |
-| Chapter 3 — অপারেটর (`variables-and-data/operators`) | ✅ Complete |
-| Chapter 4 — শর্ত (Conditions) (`variables-and-data/conditions`) | ✅ Complete |
-| Chapter 5 — লুপ (Loops) (`variables-and-data/loops`) | ✅ Complete |
-| Chapter 6 — কালেকশন (Collections) (`variables-and-data/collections`) | ✅ Complete |
-| Chapter 7 — স্ট্রিং (Strings) (`variables-and-data/strings`) | ✅ Complete |
-| Chapter 8 — ফাংশন (Functions) (`variables-and-data/functions`) | ✅ Complete |
-| Chapter 9 — রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) (`variables-and-data/recursion`) | ✅ Complete |
-| Chapter 10+ | ⛔ Not yet implemented |
+| Chapter 3 — অপারেটর (`operators/operators`) | ✅ Complete |
+| Chapter 4 — শর্ত (Conditions) (`conditions/conditions`) | ✅ Complete |
+| Chapter 5 — লুপ (Loops) (`loops/loops`) | ✅ Complete |
+| Chapter 6 — কালেকশন (Collections) (`collections/collections`) | ✅ Complete |
+| Chapter 7 — স্ট্রিং (Strings) (`strings/strings`) | ✅ Complete |
+| Chapter 8 — ফাংশন (Functions) (`functions/functions`) | ✅ Complete |
+| Chapter 9 — রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) (`recursion/recursion`) | ✅ Complete |
+| Chapter 10 — ফাইল ও ডেটা সংরক্ষণ (Files & Data Persistence) (`files/files`) | ✅ Complete |
+| Chapter 11+ | ⛔ Not yet implemented |
 
-**Current learning content:** 9 completed chapters, 41 published lessons, 146 exercises (including challenges), 163 quizzes with explanations, and 223 Python code blocks (203 runnable examples verified by output + 20 static error/behavior demonstrations, plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure.
+**Current learning content:** 10 completed chapters, 46 published lessons, 166 exercises (including challenges), 183 quizzes with explanations, and 253 Python code blocks (225 runnable examples verified by output + 28 static error/behavior demonstrations, plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure. Curriculum hierarchy has been corrected so Chapters 2–10 are separate pedagogical modules (one module per chapter) while preserving Chapter 1–9 lesson content and backward-compatible old deep-link redirects.
 
 Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, remaining chapters, and the final capstone project are **not implemented yet**.
 
@@ -33,13 +34,14 @@ Planned platform features such as interactive Python execution, auto-grading, ri
 |---|---|---:|---|---|
 | অধ্যায় ১ · শুরুর পথ | মডিউল ১ · ভিত্তি (Foundation) | 3 | Programming কী/কেন, Python কেন, setup/`python --version`/`.py` run, `print()`, string, comment, common beginner mistakes | ✅ Published |
 | অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | Variable, assignment, naming rules, `int`/`float`/`str`/`bool`, `type()`, `input()`, type conversion, basic arithmetic, common mistakes, integrated practice | ✅ Published |
-| অধ্যায় ৩ · অপারেটর | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 4 | Arithmetic (`//`, `%`, `**`), comparison (`==`, `!=`, `>`, `<`, `>=`, `<=`), logical (`and`, `or`, `not`), assignment (`+=` etc.), precedence, expression reading | ✅ Published |
-| অধ্যায় ৪ · শর্ত (Conditions) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 4 | `if`, `else`, `elif`, indentation/code blocks, condition tracing, `and`/`or`/`not` in decisions, simple nested conditions, common mistakes | ✅ Published |
-| অধ্যায় ৫ · লুপ (Loops) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | `while`, `for`, `range()`, loop tracing, `break`, `continue`, simple nested loops, counting/accumulator patterns, common loop mistakes | ✅ Published |
-| অধ্যায় ৬ · কালেকশন (Collections) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | List indexing/slicing, list mutation methods (`append`, `insert`, `remove`, `pop`), tuples & sets, dictionaries (`key: value`, `in`, `items()`), choosing the right collection, integrated practice | ✅ Published |
-| অধ্যায় ৭ · স্ট্রিং (Strings) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | String creation, indexing/negative indexing, slicing, concatenation/repetition, f-strings and `input()`, string methods (`lower`, `upper`, `strip`, `replace`, `split`, `join`, `startswith`, `endswith`), searching/checking/parsing, immutability, common mistakes, integrated practice | ✅ Published |
-| অধ্যায় ৮ · ফাংশন (Functions) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | Function definition vs call, parameters & arguments, positional and default parameters, `return` vs `print()`, early return, local scope, avoiding global reliance and clean function design, integrated practice | ✅ Published |
-| অধ্যায় ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) | মডিউল ২ · ভ্যারিয়েবল ও ডেটা (Variables & Data) | 5 | Recursion basics (base case & recursive case), call stack & recursion tracing, recursive thinking, common recursion mistakes, recursion vs iteration and gentle memoization, integrated practice with nested folder-tree report | ✅ Published |
+| অধ্যায় ৩ · অপারেটর | মডিউল ৩ · অপারেটর (Operators) | 4 | Arithmetic (`//`, `%`, `**`), comparison (`==`, `!=`, `>`, `<`, `>=`, `<=`), logical (`and`, `or`, `not`), assignment (`+=` etc.), precedence, expression reading | ✅ Published |
+| অধ্যায় ৪ · শর্ত (Conditions) | মডিউল ৪ · শর্ত (Conditions) | 4 | `if`, `else`, `elif`, indentation/code blocks, condition tracing, `and`/`or`/`not` in decisions, simple nested conditions, common mistakes | ✅ Published |
+| অধ্যায় ৫ · লুপ (Loops) | মডিউল ৫ · লুপ (Loops) | 5 | `while`, `for`, `range()`, loop tracing, `break`, `continue`, simple nested loops, counting/accumulator patterns, common loop mistakes | ✅ Published |
+| অধ্যায় ৬ · কালেকশন (Collections) | মডিউল ৬ · কালেকশন (Collections) | 5 | List indexing/slicing, list mutation methods (`append`, `insert`, `remove`, `pop`), tuples & sets, dictionaries (`key: value`, `in`, `items()`), choosing the right collection, integrated practice | ✅ Published |
+| অধ্যায় ৭ · স্ট্রিং (Strings) | মডিউল ৭ · স্ট্রিং (Strings) | 5 | String creation, indexing/negative indexing, slicing, concatenation/repetition, f-strings and `input()`, string methods (`lower`, `upper`, `strip`, `replace`, `split`, `join`, `startswith`, `endswith`), searching/checking/parsing, immutability, common mistakes, integrated practice | ✅ Published |
+| অধ্যায় ৮ · ফাংশন (Functions) | মডিউল ৮ · ফাংশন (Functions) | 5 | Function definition vs call, parameters & arguments, positional and default parameters, `return` vs `print()`, early return, local scope, avoiding global reliance and clean function design, integrated practice | ✅ Published |
+| অধ্যায় ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) | মডিউল ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) | 5 | Recursion basics (base case & recursive case), call stack & recursion tracing, recursive thinking, common recursion mistakes, recursion vs iteration and gentle memoization, integrated practice with nested folder-tree report | ✅ Published |
+| অধ্যায় ১০ · ফাইল ও ডেটা সংরক্ষণ (Files & Data Persistence) | মডিউল ১০ · ফাইল ও এরর (Files & Errors) | 5 | `with open()`, read/write/append, line processing, CSV-like parsing, JSON save/load (`json.dump`/`json.load`), missing file handling with `FileNotFoundError` default, integrated Student Records persistence challenge | ✅ Published |
 
 ## What the platform includes today
 

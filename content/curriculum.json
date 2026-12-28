@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "বাংলায় Python Programming শিখি",
   "tagline": "ধাপে ধাপে, উদাহরণ থেকে practice, প্রজেক্ট পর্যন্ত",
   "modules": [
@@ -46,7 +46,7 @@
       "slug": "variables-and-data",
       "title": "মডিউল ২ · ভ্যারিয়েবল ও ডেটা",
       "titleEn": "Variables & Data",
-      "description": "ভ্যারিয়েবল, ডেটা টাইপ, ইনপুট-আউটপুট ও টাইপ রূপান্তর।",
+      "description": "ভ্যারিয়েবল, ডেটা টাইপ, input, টাইপ কনভার্সন এবং নামকরণের নিয়ম।",
       "order": 2,
       "chapters": [
         {
@@ -91,7 +91,16 @@
               "status": "published"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "slug": "operators",
+      "title": "মডিউল ৩ · অপারেটর",
+      "titleEn": "Operators",
+      "description": "গাণিতিক, তুলনা, লজিক্যাল ও assignment operator দিয়ে হিসাব ও সিদ্ধান্তের ভিত্তি।",
+      "order": 3,
+      "chapters": [
         {
           "slug": "operators",
           "title": "অধ্যায় ৩ · অপারেটর",
@@ -127,7 +136,16 @@
               "status": "published"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "slug": "conditions",
+      "title": "মডিউল ৪ · শর্ত",
+      "titleEn": "Conditions",
+      "description": "if/elif/else দিয়ে প্রোগ্রামে সিদ্ধান্ত নেওয়া এবং শর্তের প্রবাহ বোঝা।",
+      "order": 4,
+      "chapters": [
         {
           "slug": "conditions",
           "title": "অধ্যায় ৪ · শর্ত (Conditions)",
@@ -163,7 +181,16 @@
               "status": "published"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "slug": "loops",
+      "title": "মডিউল ৫ · লুপ",
+      "titleEn": "Loops",
+      "description": "while, for, range, break/continue এবং nested loop দিয়ে পুনরাবৃত্ত কাজ করা।",
+      "order": 5,
+      "chapters": [
         {
           "slug": "loops",
           "title": "অধ্যায় ৫ · লুপ (Loops)",
@@ -206,7 +233,16 @@
               "status": "published"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "slug": "collections",
+      "title": "মডিউল ৬ · কালেকশন",
+      "titleEn": "Collections",
+      "description": "list, dict, tuple এবং set দিয়ে একসাথে অনেক ডেটা রাখা ও ব্যবহার করা।",
+      "order": 6,
+      "chapters": [
         {
           "slug": "collections",
           "title": "অধ্যায় ৬ · কালেকশন (Collections)",
@@ -249,7 +285,16 @@
               "status": "published"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "slug": "strings",
+      "title": "মডিউল ৭ · স্ট্রিং",
+      "titleEn": "Strings",
+      "description": "text নিয়ে কাজ: indexing, slicing, methods এবং practical string processing।",
+      "order": 7,
+      "chapters": [
         {
           "slug": "strings",
           "title": "অধ্যায় ৭ · স্ট্রিং (Strings)",
@@ -292,7 +337,16 @@
               "status": "published"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "slug": "functions",
+      "title": "মডিউল ৮ · ফাংশন",
+      "titleEn": "Functions",
+      "description": "কোডকে পুনর্ব্যবহারযোগ্য অংশে ভাগ করা: parameter, return, scope এবং ছোট সমস্যা সমাধান।",
+      "order": 8,
+      "chapters": [
         {
           "slug": "functions",
           "title": "অধ্যায় ৮ · ফাংশন (Functions)",
@@ -335,7 +389,16 @@
               "status": "published"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "slug": "recursion",
+      "title": "মডিউল ৯ · রিকার্শন ও সমস্যা সমাধান",
+      "titleEn": "Recursion & Problem Solving",
+      "description": "নিজেকে ডাকা function, base case, call stack, recursive thinking এবং loop-এর সাথে তুলনা।",
+      "order": 9,
+      "chapters": [
         {
           "slug": "recursion",
           "title": "অধ্যায় ৯ · রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving)",
@@ -373,6 +436,58 @@
             {
               "slug": "recursion-practice",
               "title": "পাঠ ৫ · Recursion Practice ও Problem Solving",
+              "order": 5,
+              "estimatedMinutes": 34,
+              "status": "published"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "files",
+      "title": "মডিউল ১০ · ফাইল ও এরর",
+      "titleEn": "Files & Errors",
+      "description": "ফাইল পড়া/লেখা, JSON দিয়ে data সংরক্ষণ, missing file সামলানো এবং সাধারণ file error বোঝা।",
+      "order": 10,
+      "chapters": [
+        {
+          "slug": "files",
+          "title": "অধ্যায় ১০ · ফাইল ও ডেটা সংরক্ষণ",
+          "description": "with open(), read/write/append, text ও JSON persistence, এবং missing file handling।",
+          "order": 10,
+          "lessons": [
+            {
+              "slug": "file-basics",
+              "title": "পাঠ ১ · File ও with open(): ফাইল খোলা, পড়া ও বন্ধ করা",
+              "order": 1,
+              "estimatedMinutes": 26,
+              "status": "published"
+            },
+            {
+              "slug": "writing-and-appending",
+              "title": "পাঠ ২ · File-এ লেখা: Write, Append ও নতুন লাইন",
+              "order": 2,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "reading-and-parsing",
+              "title": "পাঠ ৩ · File থেকে Data পড়া ও Process করা",
+              "order": 3,
+              "estimatedMinutes": 28,
+              "status": "published"
+            },
+            {
+              "slug": "json-persistence",
+              "title": "পাঠ ৪ · JSON দিয়ে Structure সংরক্ষণ",
+              "order": 4,
+              "estimatedMinutes": 30,
+              "status": "published"
+            },
+            {
+              "slug": "files-practice",
+              "title": "পাঠ ৫ · Missing File, সাধারণ ভুল ও একীভূত অনুশীলন",
               "order": 5,
               "estimatedMinutes": 34,
               "status": "published"

@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 1,
+  "slug": "writing-and-appending",
+  "title": "পাঠ ২ · File-এ লেখা: Write, Append ও নতুন লাইন",
+  "subtitle": "write() দিয়ে লেখা, নতুন লাইন নিজে যোগ করা, পুরনো file মুছে নতুন করে লেখা এবং append mode-এ শেষে যোগ করা",
+  "estimatedMinutes": 28,
+  "prerequisites": [
+    "পাঠ ১ · File ও with open(): ফাইল খোলা, পড়া ও বন্ধ করা",
+    "পাঠ ৩ · String Methods",
+    "পাঠ ১ · Function কী এবং কেন?"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "আগের পাঠে শিখেছি কীভাবে file খুলে পড়া যায়৤ কিন্তু অনেক সময় আমাদের উল্টো কাজটি করতে হয়: প্রোগ্রামের ফল, নোট, লগ বা তালিকা file-এ লিখে রাখতে হয়, যাতে পরে সেটি আবার পড়া যায়৤ Python-এ লেখার মূল কাজটি করে file.write() method, আর file খোলার সময় mode ঠিক করে দিই আমরা আগের লেখা মুছব না কি রাখব৤"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই পাঠে আমরা write() দিয়ে নতুন file-এ লেখা, একাধিক write() call-এর ব্যবহার, নতুন লাইনের জন্য \\n নিজে যোগ করা, \\\"w\\\" mode দিয়ে পুরনো content মুছে নতুন করে লেখা, \\\"a\\\" mode দিয়ে আগের content-এর শেষে যোগ করা এবং writelines() দিয়ে একাধিক line লেখা শিখব৤ সঙ্গে দেখব write() কী return করে এবং ভুল ধরনের মান দিলে কী সমস্যা হয়৤"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "write() কেবল string লেখে এবং নিজে থেকে newline যোগ করে না — নতুন line শুরু করতে হলে string-এর শেষে \\n দিতে হয়৤ \\\"w\\\" mode আগের সব লেখা মুছে নতুন করে শুরু করে, আর \\\"a\\\" mode আগের লেখা রেখে শেষে যোগ করে৤"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই পাঠে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "file.write() দিয়ে string লেখা এবং তার return value বোঝা৤",
+            "নতুন line তৈরি করতে \\n কেন নিজে যোগ করতে হয় তা ব্যাখ্যা করতে৤",
+            "\\\"w\\\" ও \\\"a\\\" mode-এর পার্থক্য এবং কখন কোনটি ব্যবহার করতে হয় তা চিনতে৤",
+            "writelines() দিয়ে একাধিক line লেখা এবং সেখানে newline-এর ভূমিকা বুঝতে৤",
+            "write() method-এ ভুল ধরনের মান দিলে কী error হয় তা চিনতে৤"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রতিটি উদাহরণ নিজেই একটি ছোট file তৈরি করে, তারপর সেটি read mode-এ খুলে ফল দেখায়৤ কোড চালানোর পর নিজের folder-এ তৈরি file-গুলো খুলে দেখুন — write mode ও append mode-এর পার্থক্য তখন আরও স্পষ্ট হবে৤"
+        }
+      ]
+    },
+    {
+      "id": "write-basics",
+      "title": "write() দিয়ে লেখা ও নতুন লাইন",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "File-এ লিখতে হলে file-টিকে \\\"w\\\" mode-এ খুলতে হয়৤ তারপর file.write() method-এ একটি string দিলে সেটি file-এ লেখা হয়৤ খেয়াল রাখতে হবে, write() নিজে থেকে শেষে কোনো newline যোগ করে না৤ তাই পরের লেখাটি নতুন line-এ শুরু করতে হলে string-এর শেষে \\n দিতে হবে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "write_new_file.py",
+          "code": "with open(\"diary.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"প্রথম দিন: Python file শিখলাম৤\\n\")\n\nwith open(\"diary.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read().strip())",
+          "expectedOutput": "প্রথম দিন: Python file শিখলাম৤",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে diary.txt আগে থেকে না থাকলেও \\\"w\\\" mode নিজেই নতুন file তৈরি করে৤ write() দিয়ে বাক্যের শেষে \\n দেওয়া হয়েছে, তাই file-এ একটি সম্পূর্ণ line তৈরি হলো৤ পরে read mode-এ file খুলে read() দিয়ে পুরো content নেওয়া হয়েছে; strip() শেষের newline সরিয়ে print()-এ পরিষ্কার একটি line দেখিয়েছে৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "write() একটি সংখ্যাও return করে — কতটি অক্ষর লেখা হলো তার হিসাব৤ একাধিক write() call করলে প্রতিটি call আগের লেখার ঠিক পরেই নতুন লেখা যোগ করে, আলাদা line তৈরি করে না৤ নিচের উদাহরণে তিনটি write() call করা হয়েছে এবং প্রতিটির return value সংরক্ষণ করা হয়েছে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "write_multiple_lines.py",
+          "code": "with open(\"counts.txt\", \"w\", encoding=\"utf-8\") as file:\n    first = file.write(\"Python \")\n    second = file.write(\"File\\n\")\n    third = file.write(\"নতুন লাইন শুরু\\n\")\n\nprint(\"লেখা অক্ষর:\", first, second, third)\n\nwith open(\"counts.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read().strip())",
+          "expectedOutput": "লেখা অক্ষর: 7 5 15\nPython File\nনতুন লাইন শুরু",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম write() লেখে Python ও একটি space — মোট 7 অক্ষর৤ দ্বিতীয় write() লেখে File ও newline — মোট 5 অক্ষর; newline না থাকলে Python File একই line-এ বসে যেত৤ তৃতীয় write() নতুন line-এ বাংলা লেখা ও newline যোগ করে এবং তার return value 15৤ শেষে file পড়লে দুইটি line পাওয়া যায়: Python File এবং নতুন লাইন শুরু৤"
+        },
+        {
+          "type": "quiz",
+          "question": "file.write() কি নিজে থেকে শেষে newline যোগ করে?",
+          "options": [
+            "হ্যাঁ, প্রতিটি write()-এর পরে newline যোগ হয়",
+            "না, নতুন line-এ যেতে হলে string-এর শেষে \\n নিজে দিতে হয়",
+            "শুধু বাংলা লেখার ক্ষেত্রে newline যোগ হয়",
+            "শুধু \\\"a\\\" mode-এ newline যোগ হয়"
+          ],
+          "correctIndex": 1,
+          "explanation": "write() যা দেওয়া হয় ঠিক তাই লেখে; নতুন line নিজে থেকে যোগ করে না৤ তাই নতুন line-এ যেতে চাইলে string-এর শেষে \\n দিতে হয়৤"
+        }
+      ]
+    },
+    {
+      "id": "write-vs-append",
+      "title": "\\\"w\\\" বনাম \\\"a\\\": মুছে লেখা না শেষে যোগ করা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "একটি file-এ প্রথমে কিছু লিখে পরে তার শেষে আরও লেখা যোগ করতে চাই — এটাই সবচেয়ে সাধারণ কাজ৤ এর জন্য \\\"a\\\" mode ব্যবহার করা হয়, যার পুরো নাম append৤ \\\"a\\\" mode file না থাকলে নতুন তৈরি করে, আর থাকলে আগের content একটুও না মুছে একদম শেষে নতুন লেখা যোগ করে৤ বিপরীতে \\\"w\\\" mode file খোলার সঙ্গে সঙ্গেই তার পুরনো সব content মুছে ফেলে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "append_mode.py",
+          "code": "with open(\"log.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"সকাল: প্রোগ্রাম চালু\\n\")\n\nwith open(\"log.txt\", \"a\", encoding=\"utf-8\") as file:\n    file.write(\"দুপুর: নতুন বিষয় শিখলাম\\n\")\n    file.write(\"বিকাল: অনুশীলন করলাম\\n\")\n\nwith open(\"log.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read().strip())",
+          "expectedOutput": "সকাল: প্রোগ্রাম চালু\nদুপুর: নতুন বিষয় শিখলাম\nবিকাল: অনুশীলন করলাম",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথম with ব্লক log.txt নতুন করে তৈরি করে সকালের line লেখে৤ দ্বিতীয় with ব্লক একই file \\\"a\\\" mode-এ খোলে; আগের সকালের line মুছে যায় না, বরং দুপুর ও বিকালের line তার নিচে যোগ হয়৤ শেষ with ব্লকে file পড়লে তিনটি line-ই দেখা যায়৤ প্রতিটি line-এর শেষে \\n দেওয়া হয়েছে, তাই তিনটি আলাদা line হয়েছে৤"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ১০.২ · \\\"w\\\" mode পুরনো লেখা মুছে দেয়, \\\"a\\\" mode শেষে যোগ করে",
+          "content": "┌─────────────────────────────────────────────┐\n│  \\\"w\\\" mode: পুরনো সব মুছে নতুন করে লেখা      │\n│  আগের file ──→ (সব মুছে যায়) ──→ নতুন লেখা  │\n└─────────────────────────────────────────────┘\n\n┌─────────────────────────────────────────────┐\n│  \\\"a\\\" mode: পুরনো লেখা রেখে শেষে যোগ করা     │\n│  আগের file ──→ আগের লেখা + নতুন লেখা        │\n└─────────────────────────────────────────────┘"
+        },
+        {
+          "type": "trace",
+          "title": "append_mode.py-তে log.txt কীভাবে বদলায়",
+          "columns": [
+            "ধাপ",
+            "কাজ",
+            "File-এ কী হলো",
+            "মোট line"
+          ],
+          "rows": [
+            [
+              "১",
+              "\\\"w\\\" দিয়ে খোলা",
+              "আগের সব মুছে নতুন file তৈরি",
+              "0"
+            ],
+            [
+              "২",
+              "সকালের line লেখা",
+              "সকাল: প্রোগ্রাম চালু যোগ হলো",
+              "1"
+            ],
+            [
+              "৩",
+              "\\\"a\\\" দিয়ে খোলা",
+              "কিছুই মুছল না",
+              "1"
+            ],
+            [
+              "৪",
+              "দুপুরের line লেখা",
+              "দুপুর: নতুন বিষয় শিখলাম যোগ হলো",
+              "2"
+            ],
+            [
+              "৫",
+              "বিকালের line লেখা",
+              "বিকাল: অনুশীলন করলাম যোগ হলো",
+              "3"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Trace টি খেয়াল করুন: \\\"w\\\" mode প্রথমে file-কে খালি করে দেয়, তাই মোট line 0 থেকে শুরু হয়৤ \\\"a\\\" mode খোলার সময় কিছুই মুছে যায় না, তাই আগের 1টি line-ই থাকে এবং নতুন দুটি line যোগ হয়ে মোট 3টি হয়৤ এই কারণেই পুরনো তথ্য রেখে নতুন তথ্য যোগ করতে হলে সবসময় \\\"a\\\" mode ব্যবহার করতে হয়৤"
+        }
+      ]
+    },
+    {
+      "id": "overwrite-warning",
+      "title": "\\\"w\\\" mode-এর বিপদ: পুরনো তথ্য মুছে যাওয়া",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "\\\"w\\\" mode-এর কাজ হলো file-কে একদম শুরু থেকে নতুন করে লেখা৤ তাই আগে থেকে কিছু লেখা থাকলে সেটি আর ফিরে পাওয়া যায় না৤ নিচের উদাহরণে প্রথমে দুটি line লেখা হয়, তারপর একই file আবার \\\"w\\\" mode-এ খুলে শুধু একটি নতুন line লেখা হয়৤ ফলাফলে প্রথমবারের দুইটি line-ই হারিয়ে যায়৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "write_mode_overwrite.py",
+          "code": "with open(\"overwrite.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"পুরনো তথ্য\\n\")\n    file.write(\"এই লাইনটি মুছে যাবে\\n\")\n\nwith open(\"overwrite.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(\"প্রথমবার:\")\n    print(file.read().strip())\n\nwith open(\"overwrite.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"নতুন তথ্য\\n\")\n\nwith open(\"overwrite.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(\"দ্বিতীয়বার:\")\n    print(file.read().strip())",
+          "expectedOutput": "প্রথমবার:\nপুরনো তথ্য\nএই লাইনটি মুছে যাবে\nদ্বিতীয়বার:\nনতুন তথ্য",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথমবার পড়ার সময় file-এ দুইটি line ছিল৤ দ্বিতীয় with ব্লকে \\\"w\\\" mode ব্যবহার করার সঙ্গে সঙ্গে সেই দুইটি line মুছে গেল এবং শুধু নতুন তথ্য রইল৤ তাই কোনো পুরনো file-এ নতুন line যোগ করতে চাইলে \\\"w\\\" নয়, \\\"a\\\" ব্যবহার করতে হবে৤ আর যদি সত্যিই পুরো file নতুন করে লিখতে হয়, তখনই \\\"w\\\" ব্যবহার করা উচিত৤"
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "\\\"w\\\" mode ব্যবহারের আগে ভাবুন",
+          "text": "\\\"w\\\" mode দিয়ে কোনো file খোলার আগে নিশ্চিত হোন যে তার পুরনো content মুছে দিলেও সমস্যা নেই৤ শুধু নতুন line যোগ করতে হলে \\\"a\\\" ব্যবহার করুন৤ পরীক্ষামূলক কোডে গুরুত্বপূর্ণ file \\\"w\\\" mode-এ না খোলাই নিরাপদ৤"
+        }
+      ]
+    },
+    {
+      "id": "writelines",
+      "title": "writelines() দিয়ে একাধিক Line লেখা",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "অনেক সময় আমাদের কাছে string-এর একটি list থাকে, যার প্রতিটি উপাদান একটি করে line হিসেবে file-এ লিখতে হয়৤ তখন file.writelines() method ব্যবহার করা সুবিধাজনক৤ তবে নাম writelines হলেও এটি নিজে থেকে প্রতিটি উপাদানের শেষে newline যোগ করে না — list-এর প্রতিটি string-এ newline আগে থেকেই থাকতে হবে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "write_lines_method.py",
+          "code": "topics = [\"File খোলা\", \"File-এ লেখা\", \"File পড়া\"]\n\nwith open(\"topics.txt\", \"w\", encoding=\"utf-8\") as file:\n    lines = []\n    for topic in topics:\n        lines.append(topic + \"\\n\")\n    file.writelines(lines)\n\nwith open(\"topics.txt\", \"r\", encoding=\"utf-8\") as file:\n    count = 0\n    for line in file:\n        count += 1\n        print(f\"{count}. {line.strip()}\")",
+          "expectedOutput": "1. File খোলা\n2. File-এ লেখা\n3. File পড়া",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে topics list-এর প্রতিটি বিষয়ের শেষে \\n যোগ করে নতুন lines list বানানো হয়েছে৤ writelines(lines) সেই সব string একসঙ্গে file-এ লিখে দিয়েছে৤ শেষে file-টি line ধরে ধরে পড়ে count বাড়িয়ে নম্বরসহ প্রিন্ট করা হয়েছে৤ যদি lines list-এ \\n না থাকত, তবে তিনটি বিষয় একই line-এ জোড়া লেগে যেত৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "write() দিয়ে loop চালিয়েও একই কাজ করা যায়: প্রতিটি topic + \\n আলাদা করে file.write() করা৤ writelines() শুধু সেই কাজটিকে একটু সংক্ষিপ্ত করে৤ কোনটি ব্যবহার করবেন সেটি আপনার সুবিধার বিষয়; তবে newline-এর দায়িত্ব সবসময় আপনারই৤"
+        }
+      ]
+    },
+    {
+      "id": "write-type-error",
+      "title": "write() ভুল ধরনের মান দিলে কী হয়?",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "file.write() শুধু string নেয়৤ ভুল করে list, int বা অন্য কোনো ধরনের মান দিলে Python TypeError দিয়ে জানায়৤ নিচের কোডটি ইচ্ছাকৃতভাবে ভুল দেখানো হয়েছে — এখানে list সরাসরি write() কে দেওয়া হয়েছে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "write_list_error.py",
+          "code": "with open(\"numbers.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write([\"প্রথম\", \"দ্বিতীয়\"])",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে write() একটি list পেয়েছে, কিন্তু তার দরকার ছিল string৤ তাই প্রোগ্রাম TypeError নিয়ে থেমে যায় এবং file-এ কিছুই লেখা হয় না৤ সমাধান দুটি: হয় list-এর প্রতিটি উপাদানকে loop দিয়ে আলাদা write() করুন, নয়তো আগে থেকে newline যোগ করা string-এর list বানিয়ে writelines() ব্যবহার করুন৤ সংখ্যা লিখতে হলে str(number) দিয়ে string-এ রূপান্তর করে নিতে হবে৤"
+        },
+        {
+          "type": "callout",
+          "variant": "note",
+          "title": "কেন এই error গুরুত্বপূর্ণ",
+          "text": "write()-এ সবসময় string দিতে হবে — এটি মনে রাখলে list বা সংখ্যা সরাসরি লেখার ভুল এড়ানো যায়৤ এই error-এর বার্তা ও সমাধান সম্পর্কে আরও বিস্তারিত পরের অধ্যায়ে debugging-এর সময় জানবেন৤"
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-writing",
+      "title": "লেখার সময় সাধারণ ভুল",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "\\n না দেওয়া: একাধিক write() করলে সব লেখা একই line-এ জোড়া লেগে যায়৤",
+            "পুরনো file \\\"w\\\" mode-এ খোলা: আগের সব content মুছে যায়; যোগ করতে চাইলে \\\"a\\\" ব্যবহার করুন৤",
+            "string ছাড়া অন্য ধরনের মান সরাসরি write() করা: TypeError হয়; আগে str() বা loop ব্যবহার করুন৤",
+            "writelines()-এ newline না থাকা: সব উপাদান এক line-এ মিলে যায়; প্রতিটি string-এ \\n দিন৤",
+            "encoding=\\\"utf-8\\\" না দেওয়া: বাংলা লেখা ভুলভাবে লেখা বা পড়ার ঝুঁকি থাকে৤",
+            "লেখার পর সঙ্গে সঙ্গে পড়তে চাওয়া: একই \\\"w\\\" বা \\\"a\\\" mode-এ পড়া যায় না; পড়ার জন্য আলাদা with ব্লকে \\\"r\\\" mode ব্যবহার করুন৤"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "নিজের অভ্যাস তৈরি করুন",
+          "text": "লেখার সময় প্রতিবার তিনটি প্রশ্ন করুন: file-টি নতুন করে লিখছি না কি শেষে যোগ করছি? প্রতিটি line-এর শেষে \\n দিয়েছি কি? লেখার পর সেটি পড়ে দেখার জন্য আলাদা \\\"r\\\" mode-এর with ব্লক লিখেছি কি? এই তিনটি অভ্যাস বেশিরভাগ ভুল আটকে দেয়৤"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · write() দিয়ে তিনটি লাইন লেখা",
+          "description": "plan.txt নামের file \\\"w\\\" mode-এ খুলে তিনটি line লিখুন: \\\"সকালে পড়া\\\", \\\"দুপুরে কোড\\\", \\\"রাতে অনুশীলন\\\"৤ প্রতিটি line-এর শেষে \\n দিন৤ তারপর file-টি পড়ে প্রতিটি line প্রিন্ট করুন৤",
+          "difficulty": "basic",
+          "starterCode": "with open(\"plan.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"সকালে পড়া\\n\")\n    file.write(\"দুপুরে কোড\\n\")\n    file.write(\"রাতে অনুশীলন\\n\")\n\nwith open(\"plan.txt\", \"r\", encoding=\"utf-8\") as file:\n    for line in file:\n        print(line.strip())",
+          "hints": [
+            "প্রতিটি file.write() call-এ string-এর শেষে \\n দিতে ভুলবেন না৤",
+            "লেখার জন্য \\\"w\\\" mode এবং পড়ার জন্য আলাদা with ব্লকে \\\"r\\\" mode ব্যবহার করুন৤",
+            "পড়ার সময় line.strip() দিয়ে newline সরিয়ে প্রিন্ট করুন৤"
+          ],
+          "checklist": [
+            "plan.txt file-এ তিনটি line লেখা হয়েছে",
+            "সকালে পড়া, দুপুরে কোড ও রাতে অনুশীলন আলাদা line-এ প্রিন্ট হয়েছে",
+            "প্রতিটি line-এর শেষে \\n ব্যবহার করা হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · append mode দিয়ে log-এ নতুন line যোগ",
+          "description": "log.txt-এ প্রথমে \\\"প্রোগ্রাম শুরু\\n\\\" লিখুন \\\"w\\\" mode-এ৤ তারপর একই file \\\"a\\\" mode-এ খুলে \\\"কাজ শেষ\\n\\\" যোগ করুন৤ শেষে file-টি পড়ে দেখান যে দুটি line-ই আছে৤",
+          "difficulty": "basic",
+          "starterCode": "with open(\"log.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"প্রোগ্রাম শুরু\\n\")\n\nwith open(\"log.txt\", \"a\", encoding=\"utf-8\") as file:\n    file.write(\"কাজ শেষ\\n\")\n\nwith open(\"log.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read().strip())",
+          "hints": [
+            "প্রথম with ব্লকে \\\"w\\\" mode, দ্বিতীয় with ব্লকে \\\"a\\\" mode দিন৤",
+            "\\\"a\\\" mode আগের line মুছে দেয় না, তাই প্রোগ্রাম শুরু line-টি থেকে যাবে৤",
+            "শেষে \\\"r\\\" mode-এ read() করে strip() করে প্রিন্ট করুন৤"
+          ],
+          "checklist": [
+            "log.txt-এ প্রোগ্রাম শুরু ও কাজ শেষ দুটি line আছে",
+            "প্রিন্টে প্রথম line প্রোগ্রাম শুরু এবং দ্বিতীয় line কাজ শেষ দেখা গেছে",
+            "দ্বিতীয় লেখার জন্য \\\"a\\\" mode ব্যবহার করা হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · writelines() দিয়ে তালিকা লেখা",
+          "description": "fruits.txt-এ fruits = [\\\"আপেল\\\", \\\"কলা\\\", \\\"আম\\\"] তালিকার প্রতিটি ফল আলাদা line-এ লিখুন৤ প্রথমে প্রতিটি ফলের শেষে \\n যোগ করে একটি list বানান, তারপর writelines() দিয়ে লিখুন৤ শেষে file পড়ে নম্বরসহ প্রিন্ট করুন৤",
+          "difficulty": "intermediate",
+          "starterCode": "fruits = [\"আপেল\", \"কলা\", \"আম\"]\n\nwith open(\"fruits.txt\", \"w\", encoding=\"utf-8\") as file:\n    lines = []\n    for fruit in fruits:\n        lines.append(fruit + \"\\n\")\n    file.writelines(lines)\n\nwith open(\"fruits.txt\", \"r\", encoding=\"utf-8\") as file:\n    count = 0\n    for line in file:\n        count += 1\n        print(f\"{count}. {line.strip()}\")",
+          "hints": [
+            "writelines() নিজে থেকে newline যোগ করে না, তাই প্রতিটি string-এ \\n দিতে হবে৤",
+            "lines list বানানোর জন্য loop-এ lines.append(fruit + \"\\n\") করুন৤",
+            "পড়ার সময় count বাড়িয়ে f-string দিয়ে নম্বর ও line.strip() প্রিন্ট করুন৤"
+          ],
+          "checklist": [
+            "fruits.txt-এ তিনটি ফল আলাদা line-এ লেখা হয়েছে",
+            "1. আপেল, 2. কলা, 3. আম প্রিন্ট হয়েছে",
+            "writelines() ব্যবহার করে লেখা হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · \\\"w\\\" ও \\\"a\\\"-এর পার্থক্য নিজে দেখুন",
+          "description": "demo.txt-এ প্রথমে \\\"পুরনো line\\n\\\" লেখুন এবং পড়ে প্রিন্ট করুন৤ তারপর একই file \\\"a\\\" mode-এ খুলে \\\"যোগ করা line\\n\\\" লিখে পড়ে প্রিন্ট করুন৤ সবশেষে \\\"w\\\" mode-এ শুধু \\\"নতুন করে শুরু\\n\\\" লিখে পড়ে প্রিন্ট করুন৤",
+          "difficulty": "intermediate",
+          "starterCode": "with open(\"demo.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"পুরনো line\\n\")\n\nwith open(\"demo.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(\"প্রথম:\", file.read().strip())\n\nwith open(\"demo.txt\", \"a\", encoding=\"utf-8\") as file:\n    file.write(\"যোগ করা line\\n\")\n\nwith open(\"demo.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(\"দ্বিতীয়:\", file.read().strip())\n\nwith open(\"demo.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"নতুন করে শুরু\\n\")\n\nwith open(\"demo.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(\"তৃতীয়:\", file.read().strip())",
+          "hints": [
+            "প্রথম ধাপে \\\"w\\\" mode নতুন file তৈরি করে পুরনো line লেখে৤",
+            "দ্বিতীয় ধাপে \\\"a\\\" mode আগের line রেখে যোগ করা line যোগ করে৤",
+            "তৃতীয় ধাপে আবার \\\"w\\\" mode খোলার সঙ্গে সঙ্গে আগের সব line মুছে যায়৤"
+          ],
+          "checklist": [
+            "প্রথম প্রিন্টে শুধু পুরনো line দেখা গেছে",
+            "দ্বিতীয় প্রিন্টে পুরনো line ও যোগ করা line দুটোই দেখা গেছে",
+            "তৃতীয় প্রিন্টে শুধু নতুন করে শুরু দেখা গেছে"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "file.write() একটি string নেয় এবং file-এ লেখে; এটি নিজে থেকে newline যোগ করে না, তাই নতুন line-এর জন্য \\n দিতে হয়৤",
+    "write() কতটি অক্ষর লেখা হলো তার সংখ্যা return করে; একাধিক write() call পরপর একই line-এ যোগ হতে থাকে৤",
+    "\\\"w\\\" mode file খোলার সঙ্গে সঙ্গে আগের সব content মুছে নতুন করে লেখা শুরু করে; file না থাকলে নতুন তৈরি করে৤",
+    "\\\"a\\\" mode আগের content না মুছে file-এর শেষে নতুন লেখা যোগ করে; file না থাকলে নতুন তৈরি করে৤",
+    "writelines() string-এর list লেখে, কিন্তু প্রতিটি উপাদানের শেষে newline নিজে যোগ করে না — list-এর প্রতিটি string-এ \\n আগে থেকে থাকতে হবে৤",
+    "write()-এ string ছাড়া অন্য ধরনের মান (যেমন list) দিলে TypeError হয়; str() বা loop দিয়ে string-এ রূপান্তর করতে হয়৤",
+    "লেখার সময় সবসময় encoding=\\\"utf-8\\\" দিন এবং পড়ার জন্য আলাদা \\\"r\\\" mode-এর with ব্লক ব্যবহার করুন৤"
+  ],
+  "tasks": [
+    "diary.txt-এ নিজের সম্পর্কে তিনটি line লিখে আবার পড়ে দেখুন",
+    "একই file-এ \\\"w\\\" ও \\\"a\\\" mode ব্যবহার করে পার্থক্যটি নিজের চোখে দেখুন",
+    "write() কেন নিজে থেকে newline যোগ করে না তা একটি ছোট উদাহরণ দিয়ে পরীক্ষা করুন",
+    "একটি list-এর প্রতিটি উপাদান writelines() দিয়ে file-এ লিখে নম্বরসহ পড়ে দেখুন",
+    "ইচ্ছাকৃতভাবে write()-এ একটি list দিয়ে TypeError দেখে তার সমাধান করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "একটি পুরনো file-এর শেষে নতুন line যোগ করতে চাইলে কোন mode ব্যবহার করা উচিত?",
+      "options": [
+        "\\\"r\\\"",
+        "\\\"w\\\"",
+        "\\\"a\\\"",
+        "কোনো mode দরকার নেই"
+      ],
+      "correctIndex": 2,
+      "explanation": "\\\"a\\\" (append) mode আগের content মুছে না করে file-এর শেষে নতুন লেখা যোগ করে৤ \\\"w\\\" mode ব্যবহার করলে আগের সব লেখা মুছে যেত৤"
+    },
+    {
+      "type": "quiz",
+      "question": "file.write(\\\"Python\\\") call-টি সাধারণত কী return করে?",
+      "options": [
+        "লেখা অক্ষরের সংখ্যা",
+        "পুরো file-এর content",
+        "সবসময় True",
+        "কিছুই return করে না"
+      ],
+      "correctIndex": 0,
+      "explanation": "write() লেখা অক্ষরের সংখ্যা return করে৤ এই সংখ্যা কাজে লাগতে পারে, তবে মূল কাজটি হলো string-টি file-এ লেখা৤"
+    },
+    {
+      "type": "quiz",
+      "question": "নিচের কোনটি write() method-এ সরাসরি দিলে TypeError হবে?",
+      "options": [
+        "\\\"হ্যালো\\\\n\\\"",
+        "\\\"Python\\\"",
+        "str(42) + \\\"\\\\n\\\"",
+        "[\\\"প্রথম\\\", \\\"দ্বিতীয়\\\"]"
+      ],
+      "correctIndex": 3,
+      "explanation": "write() শুধু string নেয়৤ list সরাসরি দিলে TypeError হয়; list-এর উপাদানগুলো loop দিয়ে আলাদা আলাদা write() করতে হয় বা writelines() ব্যবহার করতে হয়৤"
+    }
+  ],
+  "status": "published"
+}

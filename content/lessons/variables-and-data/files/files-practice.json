@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "slug": "files-practice",
+  "title": "পাঠ ৫ · Missing File, সাধারণ ভুল ও একীভূত অনুশীলন",
+  "subtitle": "File না থাকলে কী হয়, FileNotFoundError সামলানো, file কাজের সাধারণ ভুল, এবং Student Records JSON persistence চ্যালেঞ্জ",
+  "estimatedMinutes": 34,
+  "prerequisites": [
+    "পাঠ ১ · File ও with open(): ফাইল খোলা, পড়া ও বন্ধ করা",
+    "পাঠ ২ · File-এ লেখা: Write, Append ও নতুন লাইন",
+    "পাঠ ৩ · File থেকে Data পড়া ও Process করা",
+    "পাঠ ৪ · JSON দিয়ে Structure সংরক্ষণ"
+  ],
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "বাস্তব প্রোগ্রামে file সবসময় আগেভাগে তৈরি থাকে না৤ প্রথমবার প্রোগ্রাম চালালে data file হয়তো নেই, আবার ভুল নাম বা ভুল folder দিয়েও file খোলা হতে পারে৤ তাই file নিয়ে কাজ করার সময় শুধু পড়া/লেখা জানলেই যথেষ্ট নয় — file না থাকলে প্রোগ্রামকে সুন্দরভাবে সামলানোও দরকার৤"
+    },
+    {
+      "type": "paragraph",
+      "text": "এই শেষ পাঠে আমরা FileNotFoundError চিনব, missing file-এর ক্ষেত্রে নিরাপদ default ব্যবহার করব, file নিয়ে করা সাধারণ ভুলগুলো ঝালিয়ে নেব, এবং শেষে Student Records সংরক্ষণ করার একটি একীভূত challenge সমাধান করব যেখানে পড়া, আপডেট, JSON সংরক্ষণ এবং summary সব একসাথে থাকবে৤"
+    },
+    {
+      "type": "callout",
+      "variant": "key-point",
+      "title": "এই পাঠের মূল ধারণা",
+      "text": "Missing file একটি স্বাভাবিক পরিস্থিতি হতে পারে৤ এই অধ্যায়ে আমরা শুধু file handling-এর প্রয়োজনীয় অংশ হিসেবে FileNotFoundError চিনব এবং নিরাপদ default মান ব্যবহার করব৤ broader debugging ও traceback বিশ্লেষণ পরের অধ্যায়ের বিষয়৤"
+    }
+  ],
+  "sections": [
+    {
+      "id": "learning-objectives",
+      "title": "এই পাঠে যা শিখবেন",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "FileNotFoundError কখন হয় তা চিনতে৤",
+            "Missing file-এর জন্য নিরাপদ default data ব্যবহার করতে৤",
+            "File কাজের সাধারণ ভুল দ্রুত শনাক্ত করতে৤",
+            "Text/JSON file পড়া, আপডেট করা এবং আবার সংরক্ষণ করা একসাথে প্রয়োগ করতে৤",
+            "একটি ছোট Student Records persistence flow তৈরি করতে৤"
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "কীভাবে পড়বেন",
+          "text": "প্রথমে error-টা বুঝুন, তারপর default মান দিয়ে প্রোগ্রাম চালু রাখার কৌশল দেখুন৤ শেষে challenge-এ ছোট ছোট ধাপ মিলিয়ে একটি পূর্ণ flow বানানো হয়েছে — প্রতিটি ধাপ আলাদা করে পড়লে সহজ লাগবে৤"
+        }
+      ]
+    },
+    {
+      "id": "missing-file",
+      "title": "Missing File ও FileNotFoundError",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "read mode (\"r\") দিয়ে এমন file খুলতে চাইলে যা এখনো তৈরি হয়নি, Python FileNotFoundError দেয়৤ এটি মানে Python বলা ফাইলটি খুঁজে পাইনি৤ file-এর নাম ভুল হলেও, folder/path ভুল হলেও একই ধরনের সমস্যা হতে পারে৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_file_read.py",
+          "code": "with open(\"missing_notes.txt\", \"r\", encoding=\"utf-8\") as file:\n    content = file.read()",
+          "editable": false
+        },
+        {
+          "type": "paragraph",
+          "text": "এই কোডটি ইচ্ছাকৃতভাবে একটি না থাকা file খুলতে চায়, তাই FileNotFoundError দেখায়৤ এই error দেখলেই বুঝতে হবে read mode-এ খোলার আগে file-টি আসলে আছে কিনা, নাম ঠিক আছে কিনা, এবং প্রোগ্রামটি সঠিক folder থেকে চালানো হচ্ছে কিনা৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "কিন্তু অনেক সময় file না থাকাটা error নয় — এটি প্রথমবার চালানোর স্বাভাবিক অবস্থা৤ যেমন প্রথমবার student record পড়তে গেলে students.json নাও থাকতে পারে৤ সেই ক্ষেত্রে আমরা একটি নিরাপদ default মান ধরতে পারি, যেমন খালি list৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "missing_file_default_dict.py",
+          "code": "import json\n\nfilename = \"profile.json\"\n\ntry:\n    with open(filename, \"r\", encoding=\"utf-8\") as file:\n        profile = json.load(file)\nexcept FileNotFoundError:\n    profile = {\"name\": \"অজানা\", \"score\": 0}\n\nprint(profile[\"name\"])\nprint(profile[\"score\"])",
+          "expectedOutput": "অজানা\n0",
+          "editable": true
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "safe_default_missing.py",
+          "code": "import json\n\nfilename = \"students.json\"\n\ntry:\n    with open(filename, \"r\", encoding=\"utf-8\") as file:\n        students = json.load(file)\nexcept FileNotFoundError:\n    students = []\n\nprint(\"record সংখ্যা:\", len(students))\nprint(students)",
+          "expectedOutput": "record সংখ্যা: 0\n[]",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এখানে students.json না থাকলে FileNotFoundError হয়, এবং except FileNotFoundError ব্লক সেটিকে ধরে students = [] করে দেয়৤ ফলে প্রোগ্রাম থেমে যায় না; বরং খালি তালিকা নিয়ে পরের কাজ চালিয়ে যাওয়া যায়৤ এটি missing file handling-এর একটি ছোট ও practical রূপ৤"
+        },
+        {
+          "type": "quiz",
+          "question": "প্রথমবার চালানো প্রোগ্রামে data file না থাকলে কোন কৌশলটি উপযোগী হতে পারে?",
+          "options": [
+            "সবসময় error লুকিয়ে ফেলা",
+            "FileNotFoundError হলে একটি নিরাপদ default মান ব্যবহার করা",
+            "file-এর নাম বারবার বদলানো",
+            "read mode-এর বদলে সবসময় random mode ব্যবহার করা"
+          ],
+          "correctIndex": 1,
+          "explanation": "Missing file স্বাভাবিক হলে FileNotFoundError ধরে খালি list বা খালি dict-এর মতো নিরাপদ default মান নেওয়া যায়৤ এতে প্রোগ্রাম প্রথম রান থেকেও কাজ করতে পারে৤"
+        }
+      ]
+    },
+    {
+      "id": "load-save-pattern",
+      "title": "Load → Update → Save Pattern",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "File-based ছোট প্রোগ্রামে একটি সাধারণ pattern হলো: আগে file থেকে data load করা, তারপর memory-তে data আপডেট করা, শেষে আবার file-এ save করা৤ missing file হলে load ধাপে default নেওয়া যায়৤"
+        },
+        {
+          "type": "diagram",
+          "caption": "চিত্র ১০.৪ · Missing file সহ load-update-save প্রবাহ",
+          "content": "┌──────────────┐    না থাকলে     ┌──────────────┐\n│ data file    │ ───────────────→│ default data │\n│ আছে?         │                 │ যেমন []      │\n└──────┬───────┘                 └──────┬───────┘\n       │ আছে                            │\n       v                                v\n  json.load()                    memory-তে data\n       └──────────────┬─────────────────┘\n                      v\n               data আপডেট করুন\n                      v\n               json.dump() দিয়ে save"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "load_update_save.py",
+          "code": "import json\n\nfilename = \"notes_data.json\"\n\ntry:\n    with open(filename, \"r\", encoding=\"utf-8\") as file:\n        notes = json.load(file)\nexcept FileNotFoundError:\n    notes = []\n\nnotes.append(\"Python file শেখা হলো\")\n\nwith open(filename, \"w\", encoding=\"utf-8\") as file:\n    json.dump(notes, file, ensure_ascii=False)\n\nwith open(filename, \"r\", encoding=\"utf-8\") as file:\n    saved = json.load(file)\n\nprint(saved)",
+          "expectedOutput": "['Python file শেখা হলো']",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "প্রথমবার file না থাকায় notes শুরু হয়েছে খালি list থেকে৤ তারপর একটি note যোগ করে file-এ save করা হয়েছে৤ শেষে আবার পড়ে নিশ্চিত করা হয়েছে৤ পরেরবার চালালে load ধাপে file পাওয়া যাবে এবং আগের data থেকে কাজ শুরু হবে৤"
+        },
+        {
+          "type": "trace",
+          "title": "load_update_save.py-এর প্রথম রান",
+          "columns": [
+            "ধাপ",
+            "অবস্থা",
+            "ফল"
+          ],
+          "rows": [
+            [
+              "১",
+              "notes_data.json খোঁজা",
+              "file নেই, FileNotFoundError"
+            ],
+            [
+              "২",
+              "except ব্লক",
+              "notes = []"
+            ],
+            [
+              "৩",
+              "append",
+              "notes = [\"Python file শেখা হলো\"]"
+            ],
+            [
+              "৪",
+              "json.dump()",
+              "file-এ সংরক্ষণ"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-mistakes-files",
+      "title": "File নিয়ে সাধারণ ভুলের ঝালাই",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "ভুল mode ব্যবহার: পড়ার জন্য \"r\", নতুন করে লেখার জন্য \"w\", শেষে যোগ করতে \"a\"৤",
+            "\"w\" mode দিয়ে পুরনো দরকারি file মুছে ফেলা: append বা update pattern দরকার কিনা আগে ভাবুন৤",
+            "encoding=\\\"utf-8\\\" না দেওয়া: বাংলা text ভেঙে যেতে পারে৤",
+            "write()-এ non-string দেওয়া: string বা JSON format ব্যবহার করুন৤",
+            "file থেকে পড়া সংখ্যাকে int/float-এ না বদলানো: string হিসাবের জন্য উপযুক্ত নয়৤",
+            "ভাঙা JSON file পড়া: JSONDecodeError হতে পারে; file format ঠিক রাখুন৤",
+            "missing file-কে স্বাভাবিক অবস্থা হিসেবে ধরতে না পারা: প্রয়োজনে FileNotFoundError ধরে default নিন৤",
+            "লেখার পর যাচাই না করা: save করার পরে আবার পড়ে দেখা ভালো অভ্যাস৤"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "safe_report_flow.py",
+          "code": "import json\n\nfilename = \"data.json\"\ntry:\n    with open(filename, \"r\", encoding=\"utf-8\") as file:\n        numbers = json.load(file)\nexcept FileNotFoundError:\n    numbers = []\n\nnumbers.append(10)\nnumbers.append(20)\n\nwith open(filename, \"w\", encoding=\"utf-8\") as file:\n    json.dump(numbers, file)\n\nwith open(filename, \"r\", encoding=\"utf-8\") as file:\n    saved = json.load(file)\n\nprint(saved)\nprint(sum(saved))",
+          "expectedOutput": "[10, 20]\n30",
+          "editable": true
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "সব error একভাবে ধরা উচিত নয়",
+          "text": "এখানে আমরা শুধু missing file পরিস্থিতিতে FileNotFoundError ধরেছি, কারণ সেটি এই অধ্যায়ের scope৤ অন্য error গোপন করলে আসল সমস্যার কারণ বোঝা কঠিন হয়৤ error বোঝা ও debug করার সাধারণ কৌশল পরের অধ্যায়ে আসবে৤"
+        }
+      ]
+    },
+    {
+      "id": "integrated-challenge",
+      "title": "একীভূত চ্যালেঞ্জ: Student Records Persistence",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "এখন আমরা একটি ছোট কিন্তু বাস্তবধর্মী flow বানাব৤ লক্ষ্য: students.json থেকে data load করা; file না থাকলে খালি list দিয়ে শুরু করা; কয়েকটি student record যোগ/আপডেট করা; আবার JSON file-এ save করা; শেষে summary বের করা৤"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "filename": "student_records_challenge.py",
+          "code": "import json\n\nfilename = \"students.json\"\n\ntry:\n    with open(filename, \"r\", encoding=\"utf-8\") as file:\n        students = json.load(file)\nexcept FileNotFoundError:\n    students = []\n\nstudents.append({\"name\": \"নাদিয়া\", \"score\": 87})\nstudents.append({\"name\": \"রহিম\", \"score\": 91})\nstudents.append({\"name\": \"করিম\", \"score\": 54})\n\nwith open(filename, \"w\", encoding=\"utf-8\") as file:\n    json.dump(students, file, ensure_ascii=False, indent=2)\n\nwith open(filename, \"r\", encoding=\"utf-8\") as file:\n    students = json.load(file)\n\nfor student in students:\n    if student[\"name\"] == \"করিম\":\n        student[\"score\"] = 65\n\nwith open(filename, \"w\", encoding=\"utf-8\") as file:\n    json.dump(students, file, ensure_ascii=False, indent=2)\n\nwith open(filename, \"r\", encoding=\"utf-8\") as file:\n    final_students = json.load(file)\n\ntotal = 0\npassed_count = 0\ntop_student = final_students[0]\n\nfor student in final_students:\n    score = student[\"score\"]\n    total += score\n    if score >= 80:\n        passed_count += 1\n    if score > top_student[\"score\"]:\n        top_student = student\n\naverage = total / len(final_students)\n\nprint(\"মোট শিক্ষার্থী:\", len(final_students))\nprint(\"মোট নম্বর:\", total)\nprint(\"গড়:\", average)\nprint(\"৮০ বা তার বেশি:\", passed_count)\nprint(\"সেরা:\", top_student[\"name\"], top_student[\"score\"])",
+          "expectedOutput": "মোট শিক্ষার্থী: 3\nমোট নম্বর: 243\nগড়: 81.0\n৮০ বা তার বেশি: 2\nসেরা: রহিম 91",
+          "editable": true
+        },
+        {
+          "type": "paragraph",
+          "text": "এই প্রোগ্রামে প্রথমে missing file হলে খালি list নেওয়া হয়েছে৤ তারপর তিনটি record যোগ করে save করা হয়েছে৤ পরে আবার file পড়ে করিম-এর score 54 থেকে 65 করা হয়েছে এবং আপডেট করা data save করা হয়েছে৤ শেষ load-এর পর মোট, গড়, ৮০ বা তার বেশি পাওয়া student সংখ্যা এবং সেরা student বের করা হয়েছে৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "এটি একটি ছোট capstone-এর মতো file persistence flow: data থাকে JSON file-এ, প্রোগ্রাম চালু হলে data load হয়, কাজ শেষে data save হয়৤ Student Management System-এর দিকে এগোলে এই pattern খুব কাজে লাগবে৤"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "নিজে হাতে লিখুন: অনুশীলন",
+      "blocks": [
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ১ · Missing file হলে default list",
+          "description": "notes.json পড়ার চেষ্টা করুন৤ file না থাকলে notes = [] ধরুন৤ তারপর notes-এর দৈর্ঘ্য প্রিন্ট করুন৤",
+          "difficulty": "basic",
+          "starterCode": "import json\n\ntry:\n    with open(\"notes.json\", \"r\", encoding=\"utf-8\") as file:\n        notes = json.load(file)\nexcept FileNotFoundError:\n    notes = []\n\nprint(len(notes))",
+          "hints": [
+            "read mode-এ না থাকা file খুললে FileNotFoundError হতে পারে৤",
+            "except FileNotFoundError ব্লকে notes = [] দিন৤",
+            "শেষে len(notes) প্রিন্ট করুন৤"
+          ],
+          "checklist": [
+            "file না থাকলেও প্রোগ্রাম crash করেনি",
+            "0 প্রিন্ট হয়েছে",
+            "FileNotFoundError সামলানো হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ২ · Safe load এবং একটি item যোগ",
+          "description": "items.json load করুন; না থাকলে খালি list নিন৤ তারপর \"Python\" যোগ করে আবার save করুন এবং file পড়ে প্রিন্ট করুন৤",
+          "difficulty": "basic",
+          "starterCode": "import json\n\nfilename = \"items.json\"\ntry:\n    with open(filename, \"r\", encoding=\"utf-8\") as file:\n        items = json.load(file)\nexcept FileNotFoundError:\n    items = []\n\nitems.append(\"Python\")\n\nwith open(filename, \"w\", encoding=\"utf-8\") as file:\n    json.dump(items, file, ensure_ascii=False)\n\nwith open(filename, \"r\", encoding=\"utf-8\") as file:\n    print(json.load(file))",
+          "hints": [
+            "আগে load করুন, তারপর list পরিবর্তন করুন, তারপর save করুন৤",
+            "default হিসেবে [] ব্যবহার করুন৤",
+            "save করার পর আবার পড়ে দেখুন৤"
+          ],
+          "checklist": [
+            "['Python'] বা সমতুল্য JSON list দেখা গেছে",
+            "missing file থাকলেও কোড চলেছে",
+            "data save করা হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৩ · Text file থেকে মোট বের করা",
+          "description": "marks.txt-এ 10, 20, 30 তিনটি line লিখুন৤ তারপর file পড়ে মোট বের করে total.txt-এ লিখুন এবং total.txt পড়ে প্রিন্ট করুন৤",
+          "difficulty": "intermediate",
+          "starterCode": "with open(\"marks.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"10\\n20\\n30\\n\")\n\ntotal = 0\nwith open(\"marks.txt\", \"r\", encoding=\"utf-8\") as file:\n    for line in file:\n        text = line.strip()\n        if text != \"\":\n            total += int(text)\n\nwith open(\"total.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"মোট: \" + str(total) + \"\\n\")\n\nwith open(\"total.txt\", \"r\", encoding=\"utf-8\") as file:\n    print(file.read().strip())",
+          "hints": [
+            "প্রতিটি line strip() করে int()-এ নিন৤",
+            "total হিসাব শেষে string বানিয়ে লিখুন৤",
+            "লেখার পর total.txt পড়ে যাচাই করুন৤"
+          ],
+          "checklist": [
+            "মোট: 60 প্রিন্ট হয়েছে",
+            "file থেকে সংখ্যা পড়া হয়েছে",
+            "ফল অন্য file-এ লেখা হয়েছে"
+          ]
+        },
+        {
+          "type": "exercise",
+          "title": "অনুশীলন ৪ · Student Records JSON চ্যালেঞ্জ",
+          "description": "students.json file না থাকলে খালি list নিন৤ তারপর নাদিয়া 87, রহিম 91, করিম 54 যোগ করুন এবং save করুন৤ পরে file পড়ে করিম-এর score 65 করুন, আবার save করুন৤ শেষে মোট শিক্ষার্থী, মোট নম্বর, গড়, ৮০ বা তার বেশি সংখ্যা এবং সেরা student প্রিন্ট করুন৤",
+          "difficulty": "advanced",
+          "starterCode": "import json\n\nfilename = \"students.json\"\n\ntry:\n    with open(filename, \"r\", encoding=\"utf-8\") as file:\n        students = json.load(file)\nexcept FileNotFoundError:\n    students = []\n\nstudents.append({\"name\": \"নাদিয়া\", \"score\": 87})\nstudents.append({\"name\": \"রহিম\", \"score\": 91})\nstudents.append({\"name\": \"করিম\", \"score\": 54})\n\nwith open(filename, \"w\", encoding=\"utf-8\") as file:\n    json.dump(students, file, ensure_ascii=False, indent=2)\n\nwith open(filename, \"r\", encoding=\"utf-8\") as file:\n    students = json.load(file)\n\nfor student in students:\n    if student[\"name\"] == \"করিম\":\n        student[\"score\"] = 65\n\nwith open(filename, \"w\", encoding=\"utf-8\") as file:\n    json.dump(students, file, ensure_ascii=False, indent=2)\n\nwith open(filename, \"r\", encoding=\"utf-8\") as file:\n    final_students = json.load(file)\n\ntotal = 0\npassed_count = 0\ntop_student = final_students[0]\n\nfor student in final_students:\n    score = student[\"score\"]\n    total += score\n    if score >= 80:\n        passed_count += 1\n    if score > top_student[\"score\"]:\n        top_student = student\n\naverage = total / len(final_students)\n\nprint(\"মোট শিক্ষার্থী:\", len(final_students))\nprint(\"মোট নম্বর:\", total)\nprint(\"গড়:\", average)\nprint(\"৮০ বা তার বেশি:\", passed_count)\nprint(\"সেরা:\", top_student[\"name\"], top_student[\"score\"])",
+          "hints": [
+            "missing file হলে students = [] দিয়ে শুরু করুন৤",
+            "যোগ করার পর save করুন, তারপর আবার load করে update করুন৤",
+            "summary বের করতে total, count, passed_count এবং top_student আলাদা করে হিসাব করুন৤"
+          ],
+          "checklist": [
+            "মোট শিক্ষার্থী: 3 দেখাচ্ছে",
+            "মোট নম্বর: 243 এবং গড়: 81.0 দেখাচ্ছে",
+            "৮০ বা তার বেশি: 2 এবং সেরা: রহিম 91 দেখাচ্ছে",
+            "করিম-এর score আপডেট হয়ে 65 হয়েছে"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "অধ্যায় শেষ: এরপর কী",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "আপনি এখন file থেকে data পড়তে, file-এ লিখতে, JSON দিয়ে structured data সংরক্ষণ করতে এবং missing file-এর সহজ ক্ষেত্রে নিরাপদ default ব্যবহার করতে পারেন৤ এগুলো ছোট প্রোগ্রামকে বাস্তব data-এর সাথে যুক্ত করার গুরুত্বপূর্ণ দক্ষতা৤"
+        },
+        {
+          "type": "paragraph",
+          "text": "পরের অধ্যায়ে আমরা ভুল বার্তা, traceback, এবং try/except দিয়ে error বোঝা ও সামলানোর সাধারণ debugging কৌশল শিখব৤ সেখানে FileNotFoundError-সহ আরও সাধারণ runtime error কীভাবে পড়তে হয় এবং কীভাবে নিরাপদভাবে সমাধান করতে হয় তা দেখব৤"
+        },
+        {
+          "type": "callout",
+          "variant": "tip",
+          "title": "নিজে চেষ্টা করুন",
+          "text": "Student Records প্রোগ্রামটি পরিবর্তন করে দেখুন: নতুন student যোগ করুন, ৮০-এর বদলে অন্য pass mark দিন, বা নাম দিয়ে search করুন৤ file persistence বুঝলে এই ধরনের ছোট পরিবর্তন সহজ হয়ে যায়৤"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    "read mode-এ না থাকা file খুলতে গেলে FileNotFoundError হয়৤",
+    "Missing file স্বাভাবিক হলে FileNotFoundError ধরে নিরাপদ default data (যেমন [] বা {}) নেওয়া যায়৤",
+    "Load → update → save pattern ছোট file-based প্রোগ্রামের জন্য খুব কার্যকর৤",
+    "JSON persistence দিয়ে dict/list সহজে সংরক্ষণ ও পুনরায় load করা যায়৤",
+    "File কাজের সময় mode, encoding, newline, data type, এবং save-এর পরে যাচাই — এই বিষয়গুলো গুরুত্বপূর্ণ৤",
+    "এই অধ্যায়ে file handling-এর সীমিত error case দেখা হয়েছে; traceback ও সাধারণ debugging পরের অধ্যায়ে হবে৤"
+  ],
+  "tasks": [
+    "একটি missing JSON file safely load করে default list ব্যবহার করুন",
+    "একটি note list-এ নতুন item যোগ করে আবার JSON file-এ save করুন",
+    "text file থেকে সংখ্যা পড়ে মোট বের করে report file বানান",
+    "Student Records challenge নিজে চালিয়ে নতুন একটি student যোগ করুন",
+    "save করার পরে file আবার পড়ে যাচাই করার অভ্যাস করুন"
+  ],
+  "quiz": [
+    {
+      "type": "quiz",
+      "question": "read mode-এ না থাকা file খুললে কোন error হয়?",
+      "options": [
+        "ValueError",
+        "FileNotFoundError",
+        "TypeError",
+        "IndexError"
+      ],
+      "correctIndex": 1,
+      "explanation": "file না পেলে Python FileNotFoundError দেয়৤"
+    },
+    {
+      "type": "quiz",
+      "question": "missing students.json file-এর ক্ষেত্রে কোন default মানটি সাধারণভাবে উপযোগী?",
+      "options": [
+        "0",
+        "[]",
+        "True",
+        "\"error\""
+      ],
+      "correctIndex": 1,
+      "explanation": "student record-এর তালিকা রাখার জন্য খালি list একটি নিরাপদ default৤"
+    },
+    {
+      "type": "quiz",
+      "question": "load → update → save pattern-এর সঠিক ভাবনা কোনটি?",
+      "options": [
+        "আগে save, পরে load, পরে update",
+        "load করে data নাও, update করো, তারপর আবার save করো",
+        "শুধু update করলেই file নিজে বদলে যায়",
+        "file না পড়েই সবসময় নতুন list বানাও"
+      ],
+      "correctIndex": 1,
+      "explanation": "file থেকে data load করে memory-তে আপডেট করা হয়, তারপর সেই আপডেট করা data আবার file-এ save করা হয়৤"
+    }
+  ],
+  "status": "published"
+}

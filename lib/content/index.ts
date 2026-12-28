@@ -40,6 +40,11 @@ import recursionTracingLesson from "@/content/lessons/variables-and-data/recursi
 import recursiveThinkingLesson from "@/content/lessons/variables-and-data/recursion/recursive-thinking.json";
 import recursionCommonMistakesLesson from "@/content/lessons/variables-and-data/recursion/recursion-common-mistakes.json";
 import recursionPracticeLesson from "@/content/lessons/variables-and-data/recursion/recursion-practice.json";
+import fileBasicsLesson from "@/content/lessons/variables-and-data/files/file-basics.json";
+import writingAndAppendingLesson from "@/content/lessons/variables-and-data/files/writing-and-appending.json";
+import readingAndParsingLesson from "@/content/lessons/variables-and-data/files/reading-and-parsing.json";
+import jsonPersistenceLesson from "@/content/lessons/variables-and-data/files/json-persistence.json";
+import filesPracticeLesson from "@/content/lessons/variables-and-data/files/files-practice.json";
 import studentManagementProject from "@/content/projects/student-management.json";
 
 import type {
@@ -81,69 +86,79 @@ const LESSONS: Record<string, LessonDocument> = {
     workingWithNumbersLesson as LessonDocument,
   "variables-and-data/variables/common-mistakes-and-practice":
     commonMistakesAndPracticeLesson as LessonDocument,
-  "variables-and-data/operators/arithmetic-operators":
+  "operators/operators/arithmetic-operators":
     arithmeticOperatorsLesson as LessonDocument,
-  "variables-and-data/operators/comparison-operators":
+  "operators/operators/comparison-operators":
     comparisonOperatorsLesson as LessonDocument,
-  "variables-and-data/operators/logical-and-assignment":
+  "operators/operators/logical-and-assignment":
     logicalAndAssignmentLesson as LessonDocument,
-  "variables-and-data/operators/precedence-and-practice":
+  "operators/operators/precedence-and-practice":
     precedenceAndPracticeLesson as LessonDocument,
-  "variables-and-data/conditions/if-and-indentation":
+  "conditions/conditions/if-and-indentation":
     ifAndIndentationLesson as LessonDocument,
-  "variables-and-data/conditions/else-and-elif":
+  "conditions/conditions/else-and-elif":
     elseAndElifLesson as LessonDocument,
-  "variables-and-data/conditions/logical-and-nested":
+  "conditions/conditions/logical-and-nested":
     logicalAndNestedLesson as LessonDocument,
-  "variables-and-data/conditions/conditions-practice":
+  "conditions/conditions/conditions-practice":
     conditionsPracticeLesson as LessonDocument,
-  "variables-and-data/loops/while-loops":
+  "loops/loops/while-loops":
     whileLoopsLesson as LessonDocument,
-  "variables-and-data/loops/for-range":
+  "loops/loops/for-range":
     forRangeLesson as LessonDocument,
-  "variables-and-data/loops/break-continue":
+  "loops/loops/break-continue":
     breakContinueLesson as LessonDocument,
-  "variables-and-data/loops/nested-loops-tracing":
+  "loops/loops/nested-loops-tracing":
     nestedLoopsTracingLesson as LessonDocument,
-  "variables-and-data/loops/loops-practice":
+  "loops/loops/loops-practice":
     loopsPracticeLesson as LessonDocument,
-  "variables-and-data/collections/lists-indexing-slicing":
+  "collections/collections/lists-indexing-slicing":
     listsIndexingSlicingLesson as LessonDocument,
-  "variables-and-data/collections/list-mutation-methods":
+  "collections/collections/list-mutation-methods":
     listMutationMethodsLesson as LessonDocument,
-  "variables-and-data/collections/tuples-and-sets":
+  "collections/collections/tuples-and-sets":
     tuplesAndSetsLesson as LessonDocument,
-  "variables-and-data/collections/dictionaries": dictionariesLesson as LessonDocument,
-  "variables-and-data/collections/collections-practice":
+  "collections/collections/dictionaries": dictionariesLesson as LessonDocument,
+  "collections/collections/collections-practice":
     collectionsPracticeLesson as LessonDocument,
-  "variables-and-data/strings/string-basics": stringBasicsLesson as LessonDocument,
-  "variables-and-data/strings/string-formatting":
+  "strings/strings/string-basics": stringBasicsLesson as LessonDocument,
+  "strings/strings/string-formatting":
     stringFormattingLesson as LessonDocument,
-  "variables-and-data/strings/string-methods": stringMethodsLesson as LessonDocument,
-  "variables-and-data/strings/string-search-and-parse":
+  "strings/strings/string-methods": stringMethodsLesson as LessonDocument,
+  "strings/strings/string-search-and-parse":
     stringSearchAndParseLesson as LessonDocument,
-  "variables-and-data/strings/strings-practice":
+  "strings/strings/strings-practice":
     stringsPracticeLesson as LessonDocument,
-  "variables-and-data/functions/function-basics":
+  "functions/functions/function-basics":
     functionBasicsLesson as LessonDocument,
-  "variables-and-data/functions/parameters-and-arguments":
+  "functions/functions/parameters-and-arguments":
     parametersAndArgumentsLesson as LessonDocument,
-  "variables-and-data/functions/return-values":
+  "functions/functions/return-values":
     returnValuesLesson as LessonDocument,
-  "variables-and-data/functions/scope-and-function-design":
+  "functions/functions/scope-and-function-design":
     scopeAndFunctionDesignLesson as LessonDocument,
-  "variables-and-data/functions/functions-practice":
+  "functions/functions/functions-practice":
     functionsPracticeLesson as LessonDocument,
-  "variables-and-data/recursion/recursion-basics":
+  "recursion/recursion/recursion-basics":
     recursionBasicsLesson as LessonDocument,
-  "variables-and-data/recursion/recursion-tracing":
+  "recursion/recursion/recursion-tracing":
     recursionTracingLesson as LessonDocument,
-  "variables-and-data/recursion/recursive-thinking":
+  "recursion/recursion/recursive-thinking":
     recursiveThinkingLesson as LessonDocument,
-  "variables-and-data/recursion/recursion-common-mistakes":
+  "recursion/recursion/recursion-common-mistakes":
     recursionCommonMistakesLesson as LessonDocument,
-  "variables-and-data/recursion/recursion-practice":
+  "recursion/recursion/recursion-practice":
     recursionPracticeLesson as LessonDocument,
+  "files/files/file-basics":
+    fileBasicsLesson as LessonDocument,
+  "files/files/writing-and-appending":
+    writingAndAppendingLesson as LessonDocument,
+  "files/files/reading-and-parsing":
+    readingAndParsingLesson as LessonDocument,
+  "files/files/json-persistence":
+    jsonPersistenceLesson as LessonDocument,
+  "files/files/files-practice":
+    filesPracticeLesson as LessonDocument,
 };
 
 const PROJECTS: Record<string, ProjectDocument> = {

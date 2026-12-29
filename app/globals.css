@@ -42,7 +42,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-code-bg: var(--code-bg);
   --color-code-fg: var(--code-fg);
-  --font-sans: var(--font-bengali), system-ui, sans-serif;
+  --font-sans: var(--font-bengali), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 

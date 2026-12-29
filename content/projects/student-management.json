@@ -2,27 +2,134 @@
   "schemaVersion": 1,
   "slug": "student-management-system",
   "title": "Student Management System",
-  "summary": "কনসোল-ভিত্তিক চূড়ান্ত প্রজেক্টের কাঠামোগত নমুনা। প্রকৃত নির্দেশনা ও সমাধান পরবর্তী পর্যায়ে যোগ করা হবে।",
+  "summary": "অধ্যায় ১–১১ এ শেখা Python দক্ষতা দিয়ে ধাপে ধাপে একটি কনসোল-ভিত্তিক Student Management System বানানোর guided capstone project। এখানে আপনি student record যোগ, দেখা, খোঁজা, আপডেট, মুছা, sort করা এবং JSON file-এ data সংরক্ষণ করা শিখবেন।",
   "objectives": [
-    "ডেটা মডেল তৈরি",
-    "CRUD অপারেশন",
-    "ফাইলে তথ্য সংরক্ষণ"
+    "list ও dictionary দিয়ে student record-এর একটি সহজ data model তৈরি করা",
+    "function ব্যবহার করে add, view, search, update, delete workflow আলাদা করা",
+    "input validation ও try/except দিয়ে ভুল input-এ প্রোগ্রাম crash হওয়া আটকানো",
+    "JSON file দিয়ে student data save/load করে persistent storage তৈরি করা",
+    "ছোট test, state inspection এবং traceback পড়ে debugging অভ্যাস প্রয়োগ করা"
   ],
-  "prerequisites": ["ভিত্তি", "ভ্যারিয়েবল ও ডেটা"],
+  "prerequisites": [
+    "অধ্যায় ১–২: variable, data type, input(), type conversion",
+    "অধ্যায় ৩–৫: operators, conditions, loops",
+    "অধ্যায় ৬–৭: list, dictionary, string methods",
+    "অধ্যায় ৮: function, parameter, return, scope",
+    "অধ্যায় ৯: সমস্যা ভেঙে সমাধান করার অভ্যাস (recursion chapter-এর problem-solving mindset)",
+    "অধ্যায় ১০–১১: with open(), JSON, exception handling, validation, debugging"
+  ],
   "milestones": [
     {
-      "id": "design",
-      "title": "মাইলস্টোন ১ · নকশা (নমুনা)",
-      "description": "প্রয়োজনীয়তা ও ডেটা মডেল পরিকল্পনা।",
-      "checklist": ["প্রয়োজনীয়তা তালিকাভুক্ত করুন", "ডেটা মডেল নির্ধারণ করুন"]
+      "id": "setup-data-model",
+      "title": "মাইলস্টোন ১ · প্রজেক্ট setup ও data model",
+      "description": "এই ধাপে আপনি পুরো প্রোগ্রামের কাঠামো ঠিক করবেন। একটি student record কীভাবে রাখবেন তা আগে ঠিক না করলে পরে add/search/update/delete সব জায়গায় সমস্যা হবে। সহজ data model হিসেবে list of dictionaries ব্যবহার করুন — যেখানে প্রতিটি dictionary একটি student।\n\nপ্রস্তাবিত record কাঠামো: {\"id\": \"S001\", \"name\": \"Nadia\", \"age\": 20, \"department\": \"CSE\"}। এখানে id string রাখা সহজ, কারণ এতে শূন্য দিয়ে শুরু হওয়া ID-ও ঠিক থাকে; age integer হিসেবে রাখা ভালো যাতে পরে তুলনা/validation করা যায়।\n\nএই milestone-এ শুধু কাঠামো বানান, পুরো feature নয়। একটি menu loop তৈরি করুন যা ব্যবহারকারীকে option দেখাবে এবং exit করা পর্যন্ত চলবে। এখনই JSON বা সব function সম্পূর্ণ করবেন না; আগে program skeleton ঠিক করুন।",
+      "checklist": [
+        "একটি students list তৈরি করুন (শুরুতে খালি বা ২টি sample record দিয়ে পরীক্ষা করুন)",
+        "একটি student dictionary-এর field ঠিক করুন: id, name, age, department",
+        "show_menu() বা সমতুল্য function তৈরি করুন যা menu option প্রিন্ট করবে",
+        "main() function-এ while loop দিয়ে menu চালু রাখুন",
+        "exit option কাজ করে কিনা পরীক্ষা করুন",
+        "ভুল menu choice দিলে program crash না করে বার্তা দেখান",
+        "ছোট test: program চালু করে menu দেখুন, ভুল option দিন, তারপর exit করুন"
+      ],
+      "starterCode": "# Student Management System - starter skeleton\n# লক্ষ্য: এই milestone-এ শুধু program structure এবং data model ঠিক করুন।\n\ndef show_menu():\n    print(\"\\n=== Student Management System ===\")\n    print(\"1. Add student\")\n    print(\"2. Show students\")\n    print(\"3. Search student\")\n    print(\"4. Update student\")\n    print(\"5. Delete student\")\n    print(\"6. Save and exit\")\n\n\ndef main():\n    students = []  # প্রতিটি student হবে একটি dictionary\n\n    while True:\n        show_menu()\n        choice = input(\"Choose an option: \").strip()\n\n        if choice == \"1\":\n            print(\"Add student - next milestone\")\n        elif choice == \"2\":\n            print(\"Show students - next milestone\")\n        elif choice == \"6\":\n            print(\"Goodbye!\")\n            break\n        else:\n            print(\"Invalid choice. Please try again.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
     },
     {
-      "id": "crud",
-      "title": "মাইলস্টোন ২ · CRUD (নমুনা)",
-      "description": "যোগ, দেখা, সম্পাদনা ও মুছে ফেলা।",
-      "checklist": ["প্রতিটি অপারেশন আলাদা ফাংশনে রাখুন", "ইনপুট যাচাই করুন"],
-      "starterCode": "# প্রজেক্টের শুরুর কোড পরবর্তী পর্যায়ে যোগ হবে\n"
+      "id": "add-and-view",
+      "title": "মাইলস্টোন ২ · Student যোগ করা ও তালিকা দেখানো",
+      "description": "এখন program-এ প্রথম দরকারি কাজ দুইটি যোগ করুন: নতুন student যোগ করা এবং সব student দেখানো। add করার সময় user থেকে id, name, age, department নিন। input নেওয়ার পর validation করুন — খালি name/department গ্রহণ করবেন না, age অবশ্যই সংখ্যা হতে হবে, এবং একই id আগে থেকে থাকলে duplicate যোগ করবেন না।\n\nView feature-এ খালি list হলে পরিষ্কার বার্তা দেখান। তালিকা দেখানোর সময় প্রতিটি student-এর field একসাথে দেখান যাতে data structure ঠিক আছে কিনা বোঝা যায়।\n\nএই milestone-এ function আলাদা করুন: একটি কাজের জন্য একটি function। এতে পরের milestone-এ search/update/delete যোগ করা সহজ হবে।",
+      "checklist": [
+        "add_student(students) function তৈরি করুন",
+        "input নেওয়ার আগে/পরে strip() ব্যবহার করুন",
+        "age কে int-এ রূপান্তর করতে try/except ValueError ব্যবহার করুন",
+        "খালি id/name/department হলে record যোগ না করে বার্তা দিন",
+        "duplicate student id থাকলে যোগ না করুন",
+        "show_students(students) function তৈরি করুন",
+        "students list খালি হলে 'No students found' ধরনের বার্তা দিন",
+        "ছোট test: ২টি student যোগ করুন, তালিকা দেখুন, duplicate id দিয়ে চেষ্টা করুন, ভুল age দিয়ে চেষ্টা করুন"
+      ],
+      "starterCode": "def add_student(students):\n    student_id = input(\"Student ID: \").strip()\n    name = input(\"Name: \").strip()\n    age_text = input(\"Age: \").strip()\n    department = input(\"Department: \").strip()\n\n    # TODO: খালি input যাচাই করুন\n    # TODO: age কে নিরাপদভাবে int-এ রূপান্তর করুন\n    # TODO: duplicate ID আছে কিনা দেখুন\n\n    student = {\n        \"id\": student_id,\n        \"name\": name,\n        \"age\": 0,  # TODO: সঠিক age বসান\n        \"department\": department,\n    }\n    students.append(student)\n    print(\"Student added.\")\n\n\ndef show_students(students):\n    if not students:\n        print(\"No students found.\")\n        return\n\n    for student in students:\n        # TODO: সুন্দরভাবে student তথ্য দেখান\n        print(student)\n"
+    },
+    {
+      "id": "search-update-delete",
+      "title": "মাইলস্টোন ৩ · Search, Update ও Delete",
+      "description": "এই ধাপে আপনার data model সত্যিকারের CRUD workflow পাবে। search, update, delete করার আগে প্রথম কাজ হলো নির্দিষ্ট student খুঁজে বের করা। তাই find_student_by_id() মত একটি helper function বানালে কোড duplication কমে।\n\nSearch-এ id দিয়ে খোঁজা সহজ এবং নির্ভরযোগ্য। চাইলে name দিয়েও খোঁজার option রাখতে পারেন, কিন্তু অন্তত id search অবশ্যই কাজ করবে। Update করার সময় ব্যবহারকারী কোন field বদলাবে তা জিজ্ঞেস করুন; খালি input দিলে পুরনো মান রেখে দিতে পারেন। Delete করার আগে record আছে কিনা নিশ্চিত করুন এবং চাইলে confirmation জিজ্ঞেস করতে পারেন।\n\nসব ক্ষেত্রে 'student not found' পরিস্থিতি gracefully handle করুন — program crash করবে না।",
+      "checklist": [
+        "find_student_by_id(students, student_id) helper function তৈরি করুন",
+        "student না পেলে None বা পরিষ্কার বার্তা ফেরত দিন",
+        "search_student() function দিয়ে পাওয়া student দেখান",
+        "update_student() function-এ name/age/department আপডেট করার option দিন",
+        "update-এর সময়ও age validation ও খালি input নিয়ম রাখুন",
+        "delete_student() function দিয়ে সঠিক record সরান",
+        "delete করার আগে student আছে কিনা দেখুন; না থাকলে বার্তা দিন",
+        "ছোট test: একটি student search করুন, update করুন, delete করুন, না থাকা id দিয়ে তিনটি কাজ পরীক্ষা করুন"
+      ],
+      "starterCode": "def find_student_by_id(students, student_id):\n    for student in students:\n        if student[\"id\"] == student_id:\n            return student\n    return None\n\n\ndef search_student(students):\n    student_id = input(\"Enter ID to search: \").strip()\n    student = find_student_by_id(students, student_id)\n    if student is None:\n        print(\"Student not found.\")\n        return\n\n    print(student)  # TODO: সুন্দরভাবে দেখান\n\n\ndef update_student(students):\n    student_id = input(\"Enter ID to update: \").strip()\n    student = find_student_by_id(students, student_id)\n    if student is None:\n        print(\"Student not found.\")\n        return\n\n    # TODO: নতুন name/age/department নিন\n    # TODO: খালি input দিলে পুরনো মান রাখতে পারেন\n    # TODO: age বদলালে validation করুন\n    print(\"Student updated.\")\n\n\ndef delete_student(students):\n    student_id = input(\"Enter ID to delete: \").strip()\n    student = find_student_by_id(students, student_id)\n    if student is None:\n        print(\"Student not found.\")\n        return\n\n    students.remove(student)\n    print(\"Student deleted.\")\n"
+    },
+    {
+      "id": "json-persistence",
+      "title": "মাইলস্টোন ৪ · JSON file-এ data save/load",
+      "description": "এখন project-কে persistent করুন। program বন্ধ হলেও data যেন থাকে, তার জন্য student list JSON file-এ save করুন এবং program শুরু হলে load করুন। Chapter 10-এ শেখা with open() এবং json module এখানে ব্যবহার করুন।\n\nLoad করার সময় দুটি সাধারণ সমস্যা বিবেচনা করুন: file হয়তো এখনো নেই (প্রথমবার program চালানো), অথবা file আছে কিন্তু JSON ভাঙা। FileNotFoundError হলে খালি list ফেরত দেওয়া reasonable default। JSONDecodeError হলে program crash না করে warning দিয়ে খালি list বা নিরাপদ fallback ব্যবহার করুন এবং কী হয়েছে তা user-কে জানান।\n\nSave করার সময় ensure_ascii=False ব্যবহার করতে পারেন যাতে বাংলাসহ readable JSON থাকে। indentation দিলে file পড়া সহজ হয়।",
+      "checklist": [
+        "load_students(filename) function তৈরি করুন",
+        "file না থাকলে FileNotFoundError ধরে খালি list ফেরত দিন",
+        "ভাঙা JSON হলে json.JSONDecodeError ধরে নিরাপদ fallback দিন",
+        "save_students(filename, students) function তৈরি করুন",
+        "with open(..., encoding=\"utf-8\") ব্যবহার করুন",
+        "json.dump()/json.load() ব্যবহার করুন",
+        "main() শুরুতে load করুন এবং exit/save option-এ save করুন",
+        "ছোট test: student যোগ করে save করুন, program বন্ধ করে আবার চালু করুন, data আছে কিনা দেখুন"
+      ],
+      "starterCode": "import json\n\n\ndef load_students(filename):\n    try:\n        with open(filename, \"r\", encoding=\"utf-8\") as file:\n            data = json.load(file)\n            if isinstance(data, list):\n                return data\n            return []\n    except FileNotFoundError:\n        return []\n    except json.JSONDecodeError:\n        print(\"Data file is broken. Starting with an empty list.\")\n        return []\n\n\ndef save_students(filename, students):\n    with open(filename, \"w\", encoding=\"utf-8\") as file:\n        json.dump(students, file, ensure_ascii=False, indent=2)\n    print(\"Data saved.\")\n"
+    },
+    {
+      "id": "validation-error-handling",
+      "title": "মাইলস্টোন ৫ · Validation ও error handling শক্ত করা",
+      "description": "এই ধাপে আপনার program-কে robust করুন। একটি capstone project শুধু কাজ করলেই হয় না; ভুল input পেলেও সে ভেঙে পড়বে না। Chapter 11-এর defensive programming ধারণা এখানে ব্যবহার করুন।\n\nসব জায়গায় একই validation বারবার না লিখে ছোট helper function বানাতে পারেন, যেমন get_non_empty_input() বা parse_age()। numeric conversion-এ ValueError ধরুন। age-এর জন্য reasonable range ঠিক করুন (যেমন 1 থেকে 120)। menu choice ভুল হলেও loop চলতে থাকবে।\n\nException handling নির্দিষ্ট রাখুন। bare except ব্যবহার করবেন না। error হলে user-friendly বার্তা দিন এবং program যেন পরের menu option-এ ফিরে যেতে পারে।",
+      "checklist": [
+        "সব string input-এ strip() ব্যবহার করুন",
+        "খালি ID/name/department reject করুন",
+        "age parse করতে আলাদা helper বা পরিষ্কার try/except ব্যবহার করুন",
+        "age-এর range check যোগ করুন",
+        "duplicate ID check add/update flow-এ বিবেচনা করুন",
+        "ValueError, FileNotFoundError, json.JSONDecodeError নির্দিষ্টভাবে handle করুন",
+        "bare except বা except: pass ব্যবহার করবেন না",
+        "ছোট test: খালি নাম, age হিসেবে abc, negative age, missing file, invalid JSON — এগুলো আলাদা করে পরীক্ষা করুন"
+      ],
+      "starterCode": "def get_non_empty_input(prompt):\n    while True:\n        value = input(prompt).strip()\n        if value:\n            return value\n        print(\"This field cannot be empty.\")\n\n\ndef parse_age(text):\n    try:\n        age = int(text)\n    except ValueError:\n        return None\n\n    if age < 1 or age > 120:\n        return None\n    return age\n\n\n# ব্যবহার উদাহরণ:\n# age = parse_age(input(\"Age: \").strip())\n# if age is None:\n#     print(\"Please enter a valid age between 1 and 120.\")\n"
+    },
+    {
+      "id": "search-sort-cleanup",
+      "title": "মাইলস্টোন ৬ · Search/Sort, cleanup ও debugging",
+      "description": "এখন program-এর usability বাড়ান। শুধু id দিয়ে একটি record বের করা যথেষ্ট নয়; name দিয়ে search দিলে user experience ভালো হয়। একইভাবে student list sort করে দেখালে data পড়া সহজ হয়।\n\nSearch করার সময় case-insensitive comparison ব্যবহার করতে পারেন (lower() দিয়ে)। Sort করার সময় list-এর copy বা original list কীভাবে বদলাবে তা বুঝে কাজ করুন; simple হলে original students list sort করাই যথেষ্ট।\n\nএ ছাড়া code cleanup করুন: duplicated validation এক জায়গায় আনুন, function নাম পরিষ্কার করুন, menu flow পড়তে সহজ করুন। Chapter 11-এর debugging অভ্যাস ব্যবহার করুন — একবারে এক feature test করুন, state print করে দেখুন, ছোট sample data দিয়ে bug reproduce করুন।",
+      "checklist": [
+        "নাম দিয়ে search যোগ করুন (partial বা exact match, যেটা সহজ সেটি বেছে নিন)",
+        "search result না পেলে পরিষ্কার বার্তা দিন",
+        "student list name বা id অনুযায়ী sort করার option যোগ করুন",
+        "sort করার আগে list খালি কিনা দেখুন",
+        "duplicated code কমিয়ে helper function ব্যবহার করুন",
+        "menu option এবং function নাম গুছিয়ে নিন",
+        "debug checklist: add, list, search, update, delete, save, reload আলাদাভাবে test করুন",
+        "ছোট test: ৩টি student যোগ করুন, নাম search করুন, sort করুন, তারপর save/reload করে দেখুন"
+      ],
+      "starterCode": "def search_by_name(students, query):\n    query = query.strip().lower()\n    results = []\n    for student in students:\n        if query in student[\"name\"].lower():\n            results.append(student)\n    return results\n\n\ndef sort_students(students, key):\n    if key == \"name\":\n        students.sort(key=lambda student: student[\"name\"].lower())\n    elif key == \"id\":\n        students.sort(key=lambda student: student[\"id\"].lower())\n    return students\n\n\n# নোট: lambda এখানে খুব ছোট একটি sort key নির্বাচনের জন্য ব্যবহার করা হয়েছে।\n# চাইলে lambda না লিখে আলাদা helper function দিয়েও একই কাজ করা যায়।\n"
+    },
+    {
+      "id": "final-capstone",
+      "title": "মাইলস্টোন ৭ · Complete Student Management System",
+      "description": "শেষ ধাপে সব feature একসাথে জোড়া দিন। program চালু হলে JSON থেকে data load করবে, তারপর menu দেখাবে। ব্যবহারকারী add/list/search/update/delete/sort/save/exit option ব্যবহার করতে পারবে। প্রতিটি কাজ শেষে menu আবার আসবে। invalid input বা missing file program থামাবে না।\n\nএটি final capstone, তাই completeness গুরুত্বপূর্ণ। সব feature থাকা যথেষ্ট নয়; featureগুলো একসাথে কাজ করতে হবে। add করার পর list-এ দেখা যাবে, update/save করার পর reload করলেও নতুন data থাকবে, delete করার পর search-এ পাওয়া যাবে না।\n\nনিজের মতো করে ছোট improvement করতে পারেন, যেমন confirmation message, record count, বা সুন্দর table-like output। তবে project-এর scope বাড়িয়ে database, class-heavy design, GUI, বা external package যোগ করবেন না।",
+      "checklist": [
+        "main() থেকে load_students() দিয়ে শুরু করুন",
+        "menu loop-এ সব option যুক্ত করুন: add, list, search, update, delete, sort, save, exit",
+        "প্রতিটি option আলাদা function-এ delegate করুন",
+        "search menu-তে id/name দুই ধরনের option দিতে পারেন",
+        "sort menu-তে id/name অনুযায়ী বাছাই দিতে পারেন",
+        "exit করার আগে save করুন অথবা save option আলাদা রাখুন (কিন্তু data হারানো যাবে না)",
+        "সব workflow end-to-end test করুন: load -> add -> list -> search -> update -> delete -> sort -> save -> restart -> list",
+        "final checklist পূরণ করুন এবং অপ্রয়োজনীয় debug print সরিয়ে নিন"
+      ],
+      "starterCode": "import json\n\nDATA_FILE = \"students.json\"\n\n\ndef load_students(filename):\n    try:\n        with open(filename, \"r\", encoding=\"utf-8\") as file:\n            data = json.load(file)\n            if isinstance(data, list):\n                return data\n            print(\"Invalid data format. Starting empty.\")\n            return []\n    except FileNotFoundError:\n        return []\n    except json.JSONDecodeError:\n        print(\"Data file is broken. Starting empty.\")\n        return []\n\n\ndef save_students(filename, students):\n    with open(filename, \"w\", encoding=\"utf-8\") as file:\n        json.dump(students, file, ensure_ascii=False, indent=2)\n    print(\"Data saved.\")\n\n\ndef show_menu():\n    print(\"\\n=== Student Management System ===\")\n    print(\"1. Add student\")\n    print(\"2. Show students\")\n    print(\"3. Search student\")\n    print(\"4. Update student\")\n    print(\"5. Delete student\")\n    print(\"6. Sort students\")\n    print(\"7. Save data\")\n    print(\"8. Exit\")\n\n\ndef main():\n    students = load_students(DATA_FILE)\n\n    while True:\n        show_menu()\n        choice = input(\"Choose an option: \").strip()\n\n        if choice == \"1\":\n            add_student(students)\n        elif choice == \"2\":\n            show_students(students)\n        elif choice == \"3\":\n            search_student(students)\n        elif choice == \"4\":\n            update_student(students)\n        elif choice == \"5\":\n            delete_student(students)\n        elif choice == \"6\":\n            sort_students_menu(students)\n        elif choice == \"7\":\n            save_students(DATA_FILE, students)\n        elif choice == \"8\":\n            save_students(DATA_FILE, students)\n            print(\"Goodbye!\")\n            break\n        else:\n            print(\"Invalid choice. Please try again.\")\n\n\n# TODO: উপরের helper functions সম্পূর্ণ করুন\n# add_student, show_students, search_student, update_student,\n# delete_student, sort_students_menu\n\nif __name__ == \"__main__\":\n    main()\n"
     }
   ],
-  "status": "placeholder"
+  "status": "published"
 }

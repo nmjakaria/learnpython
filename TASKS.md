@@ -107,11 +107,12 @@
 - [ ] Remove `/progress` placeholder notice and `ProgressSummary` placeholder notice.
 - [ ] Global content search and practice-problem catalog.
 
-## Phase 6 — Projects `[ ]`
+## Phase 6 — Projects `[~]`
 
-- [ ] Replace `content/projects/student-management.json` placeholder with real guided milestones.
-- [ ] Implement full Student Management System capstone: data model, CRUD, validation, search/sort, `with open()` persistence, decomposition, polish/testing checklist.
-- [ ] Verify all project Python snippets and published status.
+- [x] Replace `content/projects/student-management.json` placeholder with real guided milestones (7 milestones, published).
+- [x] Implement full Student Management System capstone content: data model, CRUD, validation, search/sort, JSON file persistence (`with open()` + `json`), function decomposition, debugging/polish checklist.
+- [x] Verify project JSON/schema/registry/route render, compile all starter Python snippets, and run lint/typecheck/build/content-integrity checks.
+- [ ] Git checkpoint (commit/push) — pending explicit approval.
 
 ## Phase 7 — QA / Content Review `[ ]`
 

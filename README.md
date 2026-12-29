@@ -23,11 +23,11 @@ A Bengali-language, beginner-friendly Python learning platform built with Next.j
 | Chapter 9 — রিকার্সন ও সমস্যা সমাধান (Recursion & Problem Solving) (`recursion/recursion`) | ✅ Complete |
 | Chapter 10 — ফাইল ও ডেটা সংরক্ষণ (Files & Data Persistence) (`files/files`) | ✅ Complete |
 | Chapter 11 — ত্রুটি ও ডিবাগিং (Errors & Debugging) (`debugging/debugging`) | ✅ Complete |
-| Chapter 12+ | ⛔ Not yet implemented |
+| Final capstone project — Student Management System (`/projects/student-management-system`) | ✅ Guided project content complete (7 milestones) |
 
-**Current learning content:** 11 completed chapters, 51 published lessons, 186 exercises (including challenges), 203 quizzes with explanations, and 285 Python code blocks (249 runnable examples verified by output + 36 static error/behavior demonstrations, plus verified starter snippets). Chapter 1 is the golden/reference chapter for future content quality and structure. Curriculum hierarchy has been corrected so Chapters 2–11 are separate pedagogical modules (one module per chapter) while preserving Chapter 1–10 lesson content and backward-compatible old deep-link redirects.
+**Current learning content:** 11 completed chapters, 51 published lessons, 186 exercises (including challenges), 203 quizzes with explanations, and 285 Python code blocks (249 runnable examples verified by output + 36 static error/behavior demonstrations, plus verified starter snippets). The final guided capstone project (Student Management System) is implemented as project content with 7 milestones and validated starter scaffolds. Chapter 1 is the golden/reference chapter for future content quality and structure. Curriculum hierarchy has been corrected so Chapters 2–11 are separate pedagogical modules (one module per chapter) while preserving Chapter 1–10 lesson content and backward-compatible old deep-link redirects.
 
-Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, remaining chapters, and the final capstone project are **not implemented yet**.
+Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, and additional curriculum beyond the current scope are **not implemented yet**.
 
 ## Implemented chapters
 
@@ -153,8 +153,7 @@ These are planned directions, not current features:
 - Auto-grading for exercises/challenges and quiz score persistence
 - Richer progress dashboard (streaks, notes, saved snippets, resume details)
 - Search and practice-problem catalog
-- Additional curriculum chapters (File I/O, Debugging & Error Handling, etc.)
-- Final capstone project: Student Management System
+- Additional curriculum/advanced content beyond the current Chapter 1–11 + capstone scope (only with explicit approval)
 - Full QA/content audit and production-readiness hardening
 
 ## Development philosophy

@@ -48,8 +48,9 @@ These are the standing instructions for every AI agent working in this repositor
 - **Phase 0 — Source Analysis:** completed
 - **Phase 1 — Foundation Architecture:** completed
 - **Phase 2 — First Complete Chapter:** completed (`foundation/getting-started`, reference implementation)
-- **Phase 3 — Curriculum Expansion:** **in progress** (Chapters 2–11 completed: Ch2 `variables-and-data/variables`, Ch3 `operators/operators`, Ch4 `conditions/conditions`, Ch5 `loops/loops`, Ch6 `collections/collections`, Ch7 `strings/strings`, Ch8 `functions/functions`, Ch9 `recursion/recursion`, Ch10 `files/files`, Ch11 `debugging/debugging`; Chapter 12+ not started). Curriculum hierarchy was restructured into separate modules per chapter (backward-compatible redirects added for old deep links); Chapter 1–10 lesson content unchanged.
-- Phases 4–8: not started
+- **Phase 3 — Curriculum Expansion:** **in progress** (Chapters 2–11 completed: Ch2 `variables-and-data/variables`, Ch3 `operators/operators`, Ch4 `conditions/conditions`, Ch5 `loops/loops`, Ch6 `collections/collections`, Ch7 `strings/strings`, Ch8 `functions/functions`, Ch9 `recursion/recursion`, Ch10 `files/files`, Ch11 `debugging/debugging`; Chapter 12 normal lesson content not started/not planned as lesson chapter). Curriculum hierarchy was restructured into separate modules per chapter (backward-compatible redirects added for old deep links); Chapter 1–10 lesson content unchanged.
+- **Phase 6 — Student Management System Capstone (content):** implemented as guided project content (`content/projects/student-management.json`, 7 milestones, published) and validated; git checkpoint pending explicit approval. No interactive runtime/auto-grading/project UI changes.
+- Phases 4, 5, 7, 8: not started
 
 **STOP RULE:** The agent MUST stop at every phase/chapter boundary and wait for explicit approval from the project owner before starting the next phase or next chapter. Do not infer approval from a general request to "continue", and never start the next chapter automatically.
 
@@ -63,7 +64,7 @@ These are the standing instructions for every AI agent working in this repositor
 | 3 | Curriculum Expansion | 🚧 In progress | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on (Chapters 2–11 completed; Chapter 12+ pending approval) |
 | 4 | Interactive Python Runtime | ⛔ Not started | Safe client-side Python execution wired into `CodeBlock.runnerSlot` |
 | 5 | Practice / Quiz / Progress | ⛔ Not started | Auto-grading, challenge evaluation, full progress dashboard, notes, saved snippets |
-| 6 | Projects | ⛔ Not started | Guided projects culminating in the Student Management System |
+| 6 | Projects | 🚧 Content implemented (checkpoint pending) | Guided Student Management System capstone project content implemented/validated; no interactive runtime/auto-grading |
 | 7 | QA / Content Review | ⛔ Not started | Full curriculum audit, pedagogical review, accessibility/responsive audit |
 | 8 | Production Readiness | ⛔ Not started | SEO/metadata, deployment verification, performance, final polish |
 

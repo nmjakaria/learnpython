@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Hind_Siliguri } from "next/font/google";
+import { Geist_Mono, Noto_Serif_Bengali } from "next/font/google";
 import { AppShell } from "@/components/layout/app-shell";
 import { ProgressProvider } from "@/components/progress/progress-provider";
 import { getCurriculum } from "@/lib/content";
 import "./globals.css";
 
-const bengaliSans = Hind_Siliguri({
+const bengaliSerif = Noto_Serif_Bengali({
   variable: "--font-bengali",
   subsets: ["bengali"],
   weight: ["400", "500", "600", "700"],
@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="bn"
-      className={`${bengaliSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bengaliSerif.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

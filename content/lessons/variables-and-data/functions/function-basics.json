@@ -150,6 +150,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ৮.১ · একটি function definition-এর অংশগুলো",
           "content": "① def show_header():\n②     print(\"=== Python শিখি ===\")\n③     print(\"আজকের পাঠ: Functions\")\n④     print(\"=\" * 20)\n⑤ show_header()\n\n① def + নাম + () + :\n②–④ indented body (৪টি space)\n⑤ function call (indentation ছাড়া)"
         },

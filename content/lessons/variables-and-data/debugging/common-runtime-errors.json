@@ -171,6 +171,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ১১.২ · Error নাম থেকে প্রথম প্রশ্ন",
           "content": "IndexError        → index কি সীমার মধ্যে?\nKeyError          → dict-এ key আছে কি?\nFileNotFoundError → file/path ঠিক আছে কি?\nValueError        → মানটা এই কাজের জন্য সঠিক কি?"
         }

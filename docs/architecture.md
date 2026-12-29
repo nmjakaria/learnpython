@@ -1,7 +1,7 @@
 # docs/architecture.md — Actual architecture and planned direction
 
-> **CURRENT STATE:** Phases 0–2 completed. Everything described in sections 1–6 exists in the repository today.
-> **TARGET STATE:** Section 7 describes planned architecture for Phases 3–8; those features are **not implemented**.
+> **CURRENT STATE:** Phases 0–2 completed; Chapters 1–11 and the final guided capstone project content (Phase 6 content) are implemented. Everything described in sections 1–6 exists in the repository today unless noted.
+> **TARGET STATE:** Section 7 describes planned architecture for remaining work (interactive runtime, auto-grading/full progress, QA, production hardening, and any future approved scope); those features are **not implemented**.
 
 ---
 
@@ -10,8 +10,8 @@
 - **Framework:** Next.js 16.5.3 App Router, React 19.3.1, TypeScript strict, ESLint 10 with `eslint-config-next` 16.5.3.
 - **Styling:** Tailwind CSS 4.3.3 compiled by Turbopack via `@tailwindcss/turbopack` 4.3.3 (configured in `next.config.ts`).
 - **Config (`next.config.ts`):** `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, Turbopack `*.css` rule. Agent rules and feedback blocks in `AGENTS.md` are auto-maintained by `next dev`.
-- **Fonts (`app/layout.tsx`):** `Hind_Siliguri` (Bengali, `--font-bengali`) + `Geist_Mono` (`--font-geist-mono`), `lang="bn"`, root metadata derived from `content/curriculum.json`, no-flash theme init script in `<head>`.
-- **Rendering model:** All routes are statically prerenderable at build time. Content JSON is imported statically in `lib/content/index.ts` (no runtime filesystem reads or database), and each dynamic route exports `generateStaticParams()` from the registry. Verified production build: 27 prerendered pages.
+- **Fonts (`app/layout.tsx`):** `Noto_Serif_Bengali` (Bengali, `--font-bengali`) + `Geist_Mono` (`--font-geist-mono`), `lang="bn"`, root metadata derived from `content/curriculum.json`, no-flash theme init script in `<head>`.
+- **Rendering model:** All routes are statically prerenderable at build time. Content JSON is imported statically in `lib/content/index.ts` (no runtime filesystem reads or database), and each dynamic route exports `generateStaticParams()` from the registry. Verified production build: 119 prerendered pages (current scope).
 - **Directory layout:**
 
 ```text
@@ -71,8 +71,8 @@ All routes are generic and data-driven — there is **one page implementation pe
 - **Data-only content:** All educational prose, examples, outputs, exercises, hints, quizzes and summaries live in `content/` JSON documents, never in React components.
 - **Schema:** `lib/content/types.ts`, `schemaVersion: 1`. See `docs/content-architecture.md` for the exact interfaces and block types.
 - **Registry (`lib/content/index.ts`):**
-  - Static imports of `curriculum.json`, 4 lesson documents (3 published + 1 placeholder), and 1 project document (placeholder).
-  - `LESSONS: Record<string, LessonDocument>` keyed by `"<moduleSlug>/<chapterSlug>/<lessonSlug>"`; `PROJECTS: Record<string, ProjectDocument>` keyed by project slug.
+  - Static imports of `curriculum.json`, all registered lesson documents (currently 51 published lessons across Chapters 1–11), and project document(s) (currently 1 published capstone project: `student-management-system`).
+  - `LESSONS: Record<string, LessonDocument>` keyed by `"<moduleSlug>/<chapterSlug>/<lessonSlug>"` (manifest route key); `PROJECTS: Record<string, ProjectDocument>` keyed by project slug.
   - `assertContentIntegrity()` runs at module load: for every manifest lesson it requires a registered document, matching `document.slug`, and every block type in `KNOWN_BLOCK_TYPES` = `{paragraph, heading, list, callout, code, exercise, quiz, trace, diagram}`; for every manifest project it requires a registered project document. Throws on violation.
   - Helpers: `getCurriculum`, `getModules`, `getModule`, `getChapters`, `getChapter`, `getLessonLocation`, `getLessonDocument`, `getProjects`, `getProject`, `getTotalLessonCount`, `getAllLessonLocations`, `moduleHref`, `chapterHref`, `lessonHref`, `projectHref`, `get*Params`, `getLessonId`, `getLessonBreadcrumbs`.
 - **Adding content (current process):** create JSON under `content/`, import and register it in `lib/content/index.ts`, add its metadata entry to `content/curriculum.json`, and set `status: "published"` only when complete. No new page component is needed.

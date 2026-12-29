@@ -117,6 +117,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ১০.৪ · Missing file সহ load-update-save প্রবাহ",
           "content": "┌──────────────┐    না থাকলে     ┌──────────────┐\n│ data file    │ ───────────────→│ default data │\n│ আছে?         │                 │ যেমন []      │\n└──────┬───────┘                 └──────┬───────┘\n       │ আছে                            │\n       v                                v\n  json.load()                    memory-তে data\n       └──────────────┬─────────────────┘\n                      v\n               data আপডেট করুন\n                      v\n               json.dump() দিয়ে save"
         },

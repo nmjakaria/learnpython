@@ -1,8 +1,8 @@
 # docs/decisions.md — Decision log & implementation status
 
-> **Current authoritative status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · **Phase 3 ⛔ Not started** · Phases 4–8 ⛔ Not started.
+> **Current authoritative status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 🚧 (Chapters 1–11 published) · Phase 4 ⛔ · Phase 5 ⛔ · Phase 6 🚧 (capstone content published; checkpoint complete) · Phase 7 ⛔ · Phase 8 ⛔.
 >
-> This log records decisions made so far and the actual state of the implementation. Planned features are never described as completed.
+> This log records decisions made so far and the actual state of the implementation. Historical entries are kept for context; "Current..." notes below should be read against the latest checkpoint. Planned features are never described as completed.
 
 ---
 
@@ -21,7 +21,7 @@
 ### D-03 — Bengali educational content with standard English terminology ✅ Implemented (Phase 2)
 - **Decision:** Write natural Bengali prose while retaining standard English programming terms (`statement`, `string`, `function`, `argument`, `interpreter`, `variable`, `output`, etc.).
 - **Reason:** Matches the source book's successful pedagogical voice and the vocabulary Bengali learners encounter in documentation and tooling.
-- **Implementation:** `lang="bn"`, Hind Siliguri font, `dir="auto"` for prose and `dir="ltr"` for code, Bengali line-height 1.8.
+- **Implementation:** `lang="bn"`, Bengali typography (`Hind Siliguri` initially; later updated to `Noto Serif Bengali` for normal text), `dir="auto"` for prose and `dir="ltr"` for code, Bengali line-height 1.8.
 
 ### D-04 — Source C book as pedagogical reference, not translation source ✅ Implemented (Phase 0/2)
 - **Decision:** Use `source/বাংলায়_C_Programming_শিখি_by_Md_Shahriar_Alam.pdf` for sequencing, analogies, callout hierarchy and beginner pacing only.
@@ -65,7 +65,7 @@
 ### D-12 — Strict phase gating ✅ Permanent rule (`AGENTS.md`)
 - **Decision:** Nine phases (0–8), with a mandatory STOP at every boundary pending explicit project-owner approval.
 - **Reason:** Prevents uncontrolled scope creep and ensures each phase is inspected, verified and accepted before the next begins.
-- **Current boundary:** Phase 3 (Curriculum Expansion) is **not started**.
+- **Current boundary (latest):** Chapters 1–11 and the final guided capstone project content are complete/published. Next work requires explicit approval (e.g., Phase 4 runtime, Phase 5 progress/grading, QA/production hardening, or other approved scope). No normal Chapter 12 lesson chapter is planned.
 
 ---
 
@@ -78,10 +78,10 @@
 | Registry & integrity guard | ✅ Implemented (`assertContentIntegrity()`, static imports) |
 | Generic routes | ✅ Implemented (home, curriculum, learn 3 levels, projects 2 levels, progress, 404) |
 | Reusable components | ✅ Implemented (content, layout, progress) |
-| Theme, Bengali typography, responsive shell | ✅ Implemented (foundation; no real-browser audit yet) |
+| Theme, Bengali typography, responsive shell | ✅ Implemented (Noto Serif Bengali for normal text, Geist Mono for code; no real-browser audit yet) |
 | Local progress | ✅ Foundation (completion toggle + percent); full dashboard ⛔ not implemented |
-| Chapter 1 `foundation/getting-started` | ✅ Published reference implementation |
-| Chapter 2+ and real projects | ⛔ Placeholder only (`variables-intro.json`, `student-management.json`) |
+| Chapters 1–11 | ✅ Published (51 lessons, 11 modules/chapters) |
+| Final capstone project | ✅ Published guided project content (`student-management-system`, 7 milestones) |
 | Interactive Python runner / auto-grading | ⛔ Not implemented (`CodeBlock.runnerSlot` reserved) |
 | Full-text search / practice catalog / notes / snippets | ⛔ Not implemented (sidebar title filter only) |
 

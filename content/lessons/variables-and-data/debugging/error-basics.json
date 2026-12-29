@@ -72,6 +72,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ১১.১ · Bug থেকে সমাধানের সহজ পথ",
           "content": "কোড চালালাম\n    │\n    ├── সঠিক output এলো → ভালো\n    │\n    └── সমস্যা হলো\n          ├── ভুল output → logic পরীক্ষা করুন\n          └── traceback/error → error নাম, বার্তা, line দেখুন"
         }

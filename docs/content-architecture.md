@@ -1,6 +1,6 @@
 # docs/content-architecture.md — Actual content schema & registry rules
 
-> **CURRENT STATE:** This documents the schema implemented in `lib/content/types.ts` (`schemaVersion: 1`), the manifest `content/curriculum.json`, and the static registry `lib/content/index.ts`. No schema changes are planned for Phase 3.
+> **CURRENT STATE:** This documents the schema implemented in `lib/content/types.ts` (`schemaVersion: 1`), the manifest `content/curriculum.json`, and the static registry `lib/content/index.ts`. Schema remains `schemaVersion: 1`; no schema change was required for Chapters 1–11 or the capstone content.
 
 ---
 
@@ -70,7 +70,7 @@ export interface ProjectRef {
 export type ContentStatus = "placeholder" | "draft" | "published";
 ```
 
-**Current manifest contents:** 2 modules (`foundation`, `variables-and-data`), 2 chapters (`getting-started`, `variables`), 4 lessons (3 `published`, 1 `placeholder`), 1 project (`student-management-system`, `placeholder`).
+**Current manifest contents (source of truth):** 11 modules, 11 chapters, 51 lessons (all `published`, Chapters 1–11), and 1 project (`student-management-system`, `published`, guided capstone). Chapter/module route slugs are manifest-defined (e.g. `operators/operators`), while some lesson JSON files remain in historical physical folders under `content/lessons/variables-and-data/<chapter>/...` and are mapped by `lib/content/index.ts`.
 
 ---
 
@@ -160,7 +160,7 @@ export interface ProjectDocument {
 }
 ```
 
-Current `content/projects/student-management.json` is `status: "placeholder"` with sample milestones and a placeholder starter comment; Phase 6 will replace it with real content.
+Current `content/projects/student-management.json` is `status: "published"` and contains the guided Student Management System capstone (7 milestones, checklist-driven, starter scaffolds). It remains a project document (not a lesson chapter).
 
 ---
 

@@ -214,6 +214,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ৮.২ · ছোট function-এর ধারা: সিদ্ধান্ত → সাজানো → output",
           "content": "[ score ]\n    |\n    v\n[ get_grade(score) ] ──▶ \"A\" / \"B\" / \"C\" / \"F\"\n    |\n    v\n[ format_summary(name, score) ] ──▶ \"রহিম: 85 নম্বর, ফলাফল A (উত্তীর্ণ)\"\n    |\n    v\n[ print(...) ] ──▶ পর্দায় output"
         },

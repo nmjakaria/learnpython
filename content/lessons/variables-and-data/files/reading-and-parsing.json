@@ -115,6 +115,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ১০.৩ · File থেকে Data পড়ে Process করার ধাপ",
           "content": "┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐\n│  File    │──→│  Line    │──→│  Parse   │──→│  Process │\n│  read()  │   │  strip() │   │  split() │   │  int()   │\n└──────────┘   └──────────┘   └──────────┘   └──────────┘"
         },

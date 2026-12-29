@@ -1,6 +1,6 @@
 # docs/curriculum.md — Intended Python-first curriculum
 
-> **Status:** Target curriculum definition. Only **Module 1 · Chapter 1 (`foundation/getting-started`)** is authored and published today (Phase 2 completed). Everything else in this document is **planned / not started** (Phase 3+).
+> **Status:** Curriculum definition + current progress record. Chapters 1–11 are authored and published (Phase 3 content through Chapter 11 complete). The final guided capstone project (`student-management-system`) is implemented as a published project (Phase 6 content complete). No normal Chapter 12 lesson chapter exists.
 >
 > The source C book's chapter order is used only as a pedagogical compass — **the C chapter structure is not blindly copied**.
 
@@ -16,38 +16,28 @@
 
 ---
 
-## 2. Intended module & chapter map
+## 2. Current curriculum map (manifest-aligned)
 
-Legend: ✅ published · ⛔ placeholder / not started
+Legend: ✅ published · ⛔ not started
 
-### মডিউল ১ · ভিত্তি (Foundation)
+> **Manifest structure note:** The live manifest uses **one module per chapter** (Chapters 1–11) for clean hierarchy. This is the current source of truth for routing/registry. The older grouped-module draft above/below in project history was superseded by the approved restructure; backward-compatible redirects preserve old deep links.
 
-| Chapter | Lessons / topics | Status |
-|---|---|---|
-| অধ্যায় ১ · শুরুর পথ (`getting-started`) | Programming কী/কেন; Python কেন; Setup; `print()`, strings, comments, errors | ✅ **Published — 3 lessons, 6 exercises, 12 quizzes** |
-| অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা (`variables-and-data`) | `variable`, assignment, `int`/`float`/`str`/`bool`, `type()`, `input()`, `int()`/`float()` conversion, f-strings, naming conventions | ⛔ Not started (placeholder `variables-intro.json`) |
-| অধ্যায় ৩ · অপারেটর (`operators`) | Arithmetic (`+ - * / // % **`), assignment & augmented assignment, comparison, logical (`and or not`), operator precedence, truthiness | ⛔ Not started |
-| অধ্যায় ৪ · শর্ত (`conditions`) | `if / elif / else`, nested conditions, compound conditions, simple validation patterns | ⛔ Not started |
-| অধ্যায় ৫ · লুপ (`loops`) | `while`, `for ... in range()`, `break`/`continue`, nested loops, loop patterns (sum, count, menu) | ⛔ Not started |
+| Module (manifest) | Chapter (manifest) | Lessons / topics | Status |
+|---|---|---|---|
+| `foundation` | `foundation/getting-started` (অধ্যায় ১) | Programming কী/কেন; Python কেন; setup; `print()`, strings, comments, errors | ✅ Published (3 lessons) |
+| `variables-and-data` | `variables-and-data/variables` (অধ্যায় ২) | `variable`, assignment, `int`/`float`/`str`/`bool`, `type()`, `input()`, conversion, numbers, common mistakes | ✅ Published (5 lessons) |
+| `operators` | `operators/operators` (অধ্যায় ৩) | Arithmetic, comparison, logical, assignment, precedence, practice | ✅ Published (4 lessons) |
+| `conditions` | `conditions/conditions` (অধ্যায় ৪) | `if/else/elif`, indentation, logical/nested conditions, practice | ✅ Published (4 lessons) |
+| `loops` | `loops/loops` (অধ্যায় ৫) | `while`, `for`/`range()`, `break`/`continue`, nested loops/tracing, practice | ✅ Published (5 lessons) |
+| `collections` | `collections/collections` (অধ্যায় ৬) | Lists, mutation/methods, tuples/sets, dictionaries, practice | ✅ Published (5 lessons) |
+| `strings` | `strings/strings` (অধ্যায় ৭) | String basics, formatting, methods, search/parse, practice | ✅ Published (5 lessons) |
+| `functions` | `functions/functions` (অধ্যায় ৮) | `def`, parameters/arguments, return values, scope/design, practice | ✅ Published (5 lessons) |
+| `recursion` | `recursion/recursion` (অধ্যায় ৯) | Recursion basics, tracing, recursive thinking, mistakes, practice | ✅ Published (5 lessons) |
+| `files` | `files/files` (অধ্যায় ১০) | File basics, write/append, read/parse, JSON persistence, practice | ✅ Published (5 lessons) |
+| `debugging` | `debugging/debugging` (অধ্যায় ১১) | Error basics, common runtime errors, `try/except`, defensive validation, debugging practice | ✅ Published (5 lessons) |
+| Project (not lesson chapter) | `student-management-system` | Student Management System (CRUD, validation, search/sort, JSON file persistence, function decomposition, debugging) | ✅ Published project (7 milestones) |
 
-### মডিউল ২ · ডেটা স্ট্রাকচার ও ফাংশন (Data Structures & Functions)
-
-| Chapter | Lessons / topics | Status |
-|---|---|---|
-| অধ্যায় ৬ · তালিকা (`lists`) | `list`, indexing/slicing, mutability, `append`/`remove`/`pop`, iteration, nested lists, simple 2D tables | ⛔ Not started |
-| অধ্যায় ৭ · স্ট্রিং ও ডিকশনারি (`strings-and-dicts`) | String indexing/slicing, methods (`strip`, `split`, `join`, `replace`), `dict` key/value operations, `get`, iteration | ⛔ Not started |
-| অধ্যায় ৮ · ফাংশন (`functions`) | `def`, parameters, `return`, scope, default arguments, docstrings, decomposition, passing lists/dicts | ⛔ Not started |
-| অধ্যায় ৯ · রিকার্সন ও অ্যালগরিদমিক চিন্তা (`recursion-and-thinking`) | Recursive thinking, base case, factorial/Fibonacci, simple search & sort ideas, memoization intuition (gentle, no heavy DP terminology) | ⛔ Not started |
-
-### মডিউল ৩ · বাস্তব প্রোগ্রাম (Real-world Python)
-
-| Chapter | Lessons / topics | Status |
-|---|---|---|
-| অধ্যায় ১০ · ফাইল ও ডেটা সংরক্ষণ (`files`) | `with open()`, read/write/append, text & JSON persistence, handling missing files | ⛔ Not started |
-| অধ্যায় ১১ · ত্রুটি ও ডিবাগিং (`debugging`) | Reading tracebacks, common runtime errors (`ValueError`, `IndexError`, `KeyError`, `FileNotFoundError`), `try/except`, defensive input validation, testing habits | ⛔ Not started |
-| অধ্যায় ১২ · চূড়ান্ত প্রজেক্ট (`capstone`) | Student Management System (CRUD, validation, search/sort, file persistence, clean structure) | ⛔ Placeholder (`student-management.json`) |
-
-> **Note on current manifest numbering:** today `content/curriculum.json` has only two modules (`foundation`, `variables-and-data`) and two chapters, with the second chapter titled `অধ্যায় ১ · ভ্যারিয়েবল` (numbering restarts within a module). Numbering consistency is tracked in `TASKS.md` and `docs/decisions.md` for cleanup in a later approved phase; no manifest restructuring is permitted without approval.
+> **Note:** There is no normal Chapter 12 lesson in the curriculum. The final capstone is represented by the project document/route (`/projects/student-management-system`). Any future curriculum expansion requires explicit approval.
 
 ---
 
@@ -99,7 +89,7 @@ Target skills, all taught before Phase 6:
 - File I/O (`with open()`, `json`) → persistent storage across runs.
 - Debugging & error handling → graceful handling of invalid input and missing files.
 
-Target features: add student, view all, search by ID/name, update, delete, save/load to file, input validation, clean modular code, final polish and test checklist. Current `content/projects/student-management.json` is a **placeholder** only.
+Target features: add student, view all, search by ID/name, update, delete, save/load to file, input validation, clean modular code, final polish and test checklist. Current `content/projects/student-management.json` is implemented as a **published** guided capstone project (7 milestones) using concepts taught in Chapters 1–11.
 
 ---
 

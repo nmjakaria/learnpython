@@ -63,6 +63,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ৯.১ · Recursion-এর দুই অংশ: থামার শর্ত ও ছোট করার ধাপ",
           "content": "[ countdown(3) ]\n       |\n       v\n  number == 0 ? ---- হ্যাঁ ----> base case: থামো\n       |\n      না\n       v\n  number প্রিন্ট করো\n  countdown(number - 1)  <-- recursive case: সমস্যা ছোট করো"
         },

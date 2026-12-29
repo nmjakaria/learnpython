@@ -206,6 +206,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ৯.৬ · Nested dictionary দিয়ে ফোল্ডার tree",
           "content": "project  (children আছে)\n├── main.py        (leaf, size 20)\n└── docs           (children আছে)\n    ├── guide.md   (leaf, size 15)\n    └── notes.md   (leaf, size 10)"
         },

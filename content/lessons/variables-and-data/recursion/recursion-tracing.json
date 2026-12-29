@@ -63,6 +63,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ৯.২ · sum_to(4)-এর call stack: উপরে নতুন call, নিচে অপেক্ষমাণ call",
           "content": "┌──────────────────────┐\n│ sum_to(0) → return 0 │  <-- সবার উপরে: এখন চলছে\n├──────────────────────┤\n│ sum_to(1) → 1 + ?    │\n├──────────────────────┤\n│ sum_to(2) → 2 + ?    │\n├──────────────────────┤\n│ sum_to(3) → 3 + ?    │\n├──────────────────────┤\n│ sum_to(4) → 4 + ?    │  <-- সবার নিচে: সবচেয়ে আগে শুরু\n└──────────────────────┘"
         },
@@ -328,6 +329,7 @@
         },
         {
           "type": "diagram",
+          "format": "ascii",
           "caption": "চিত্র ৯.৩ · text_length(\"abc\")-এর call ও return",
           "content": "নামার পথ:\n  text_length(\"abc\")  →  1 + text_length(\"bc\")\n  text_length(\"bc\")   →  1 + text_length(\"c\")\n  text_length(\"c\")    →  1 + text_length(\"\")\n  text_length(\"\")     →  return 0        (base case)\n\nফেরার পথ:\n  text_length(\"c\")    →  1 + 0 = 1\n  text_length(\"bc\")   →  1 + 1 = 2\n  text_length(\"abc\")  →  1 + 2 = 3"
         },

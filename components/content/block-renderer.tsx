@@ -5,7 +5,13 @@ import { Exercise } from "./exercise";
 import { Quiz } from "./quiz";
 import { StepTrace } from "./step-trace";
 
-export function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
+export function BlockRenderer({
+  blocks,
+  quizKeyPrefix,
+}: {
+  blocks: ContentBlock[];
+  quizKeyPrefix?: string;
+}) {
   return (
     <div className="space-y-4">
       {blocks.map((block, index) => {
@@ -77,6 +83,7 @@ export function BlockRenderer({ blocks }: { blocks: ContentBlock[] }) {
                 options={block.options}
                 correctIndex={block.correctIndex}
                 explanation={block.explanation}
+                quizKey={quizKeyPrefix ? `${quizKeyPrefix}::b${index}` : undefined}
               />
             );
           case "trace":

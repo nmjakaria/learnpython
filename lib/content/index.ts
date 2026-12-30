@@ -421,6 +421,31 @@ export function getLessonBreadcrumbs(location: LessonLocation) {
   ];
 }
 
+export function getLessonQuizCount(
+  moduleSlug: string,
+  chapterSlug: string,
+  lessonSlug: string,
+): number {
+  const doc = getLessonDocument(moduleSlug, chapterSlug, lessonSlug);
+  if (!doc) return 0;
+  let count = doc.quiz.length;
+  for (const block of doc.intro) {
+    if (block.type === "quiz") count += 1;
+  }
+  for (const section of doc.sections) {
+    for (const block of section.blocks) {
+      if (block.type === "quiz") count += 1;
+    }
+  }
+  return count;
+}
+
+export function getTotalQuizCount(): number {
+  return getAllLessonLocations().reduce((sum, loc) => {
+    return sum + getLessonQuizCount(loc.module.slug, loc.chapter.slug, loc.lesson.slug);
+  }, 0);
+}
+
 export type {
   BreadcrumbItem,
   ChapterMeta,

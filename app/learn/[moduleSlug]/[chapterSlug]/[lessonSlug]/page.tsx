@@ -72,14 +72,14 @@ export default async function LessonPage({ params }: Props) {
         </section>
       )}
 
-      <BlockRenderer blocks={document.intro} />
+      <BlockRenderer blocks={document.intro} quizKeyPrefix={`${lessonId}::intro`} />
 
       {document.sections.map((section) => (
         <section key={section.id} className="mt-8">
           <h2 className="mb-4 border-b border-border pb-2 text-2xl font-bold">
             {section.title}
           </h2>
-          <BlockRenderer blocks={section.blocks} />
+          <BlockRenderer blocks={section.blocks} quizKeyPrefix={`${lessonId}::section::${section.id}`} />
         </section>
       ))}
 
@@ -96,6 +96,7 @@ export default async function LessonPage({ params }: Props) {
           options={question.options}
           correctIndex={question.correctIndex}
           explanation={question.explanation}
+          quizKey={`${lessonId}::q::${index}`}
         />
       ))}
 

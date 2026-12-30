@@ -10,6 +10,11 @@ import {
 } from "react";
 import { getTotalLessonCount } from "@/lib/content";
 import { progressStore } from "@/lib/progress/store";
+import {
+  quizProgressStore,
+  type QuizAttemptRecord,
+  type QuizProgressState,
+} from "@/lib/progress/quiz-store";
 
 interface ProgressContextValue {
   completedLessonIds: readonly string[];
@@ -20,6 +25,10 @@ interface ProgressContextValue {
   completedCount: number;
   totalLessons: number;
   percent: number;
+  quizProgress: QuizProgressState;
+  getQuizRecord: (quizKey: string) => QuizAttemptRecord | undefined;
+  recordQuizAttempt: (quizKey: string, correct: number, total: number) => void;
+  resetQuizProgress: () => void;
   hydrated: boolean;
 }
 
@@ -30,6 +39,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     progressStore.subscribe,
     progressStore.getSnapshot,
     progressStore.getServerSnapshot,
+  );
+  const quizProgress = useSyncExternalStore(
+    quizProgressStore.subscribe,
+    quizProgressStore.getSnapshot,
+    quizProgressStore.getServerSnapshot,
   );
   const totalLessons = getTotalLessonCount();
 
@@ -49,6 +63,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   );
 
   const resetProgress = useCallback(() => progressStore.reset(), []);
+  const resetQuizProgress = useCallback(() => quizProgressStore.reset(), []);
+  const getQuizRecord = useCallback(
+    (quizKey: string) => quizProgress[quizKey],
+    [quizProgress],
+  );
+  const recordQuizAttempt = useCallback(
+    (quizKey: string, correct: number, total: number) =>
+      quizProgressStore.recordAttempt({ quizKey, correct, total }),
+    [],
+  );
 
   const completedCount = completedLessonIds.length;
   const percent =
@@ -64,6 +88,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       completedCount,
       totalLessons,
       percent,
+      quizProgress,
+      getQuizRecord,
+      recordQuizAttempt,
+      resetQuizProgress,
       hydrated: true,
     }),
     [
@@ -75,6 +103,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       completedCount,
       totalLessons,
       percent,
+      quizProgress,
+      getQuizRecord,
+      recordQuizAttempt,
+      resetQuizProgress,
     ],
   );
 

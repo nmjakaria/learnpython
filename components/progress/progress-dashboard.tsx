@@ -2,7 +2,14 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { getChapters, getLessonId, getModules, lessonHref } from "@/lib/content";
+import {
+  getChapters,
+  getLessonId,
+  getLessonQuizCount,
+  getModules,
+  getTotalQuizCount,
+  lessonHref,
+} from "@/lib/content";
 import { useProgress } from "./progress-provider";
 
 function ProgressBar({
@@ -31,9 +38,17 @@ function ProgressBar({
 }
 
 export function ProgressDashboard() {
-  const { completedLessonIds, completedCount, totalLessons, percent, resetProgress } =
-    useProgress();
+  const {
+    completedLessonIds,
+    completedCount,
+    totalLessons,
+    percent,
+    resetProgress,
+    quizProgress,
+    resetQuizProgress,
+  } = useProgress();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmQuizReset, setConfirmQuizReset] = useState(false);
 
   const modules = useMemo(() => getModules(), []);
   const completedSet = useMemo(() => new Set(completedLessonIds), [completedLessonIds]);
@@ -83,6 +98,86 @@ export function ProgressDashboard() {
     }
     if (nextLesson) break;
   }
+
+  const quizSummary = useMemo(() => {
+    const totalQuestions = getTotalQuizCount();
+    const records = Object.entries(quizProgress);
+    let attemptedQuestions = 0;
+    let totalAttempts = 0;
+    let latestCorrect = 0;
+    let latestTotal = 0;
+    let bestCorrect = 0;
+    let bestTotal = 0;
+
+    for (const [, record] of records) {
+      attemptedQuestions += 1;
+      totalAttempts += record.attempts;
+      latestCorrect += record.latestCorrect;
+      latestTotal += record.latestTotal;
+      bestCorrect += record.bestCorrect;
+      bestTotal += record.bestTotal;
+    }
+
+    const latestPercent = latestTotal > 0 ? Math.round((latestCorrect / latestTotal) * 100) : 0;
+    const bestPercent = bestTotal > 0 ? Math.round((bestCorrect / bestTotal) * 100) : 0;
+
+    const byLesson = new Map<string, { attempted: number; attempts: number; bestCorrect: number; bestTotal: number }>();
+    for (const [key, record] of records) {
+      const lessonId = key.split("::")[0];
+      const prev = byLesson.get(lessonId) ?? { attempted: 0, attempts: 0, bestCorrect: 0, bestTotal: 0 };
+      prev.attempted += 1;
+      prev.attempts += record.attempts;
+      prev.bestCorrect += record.bestCorrect;
+      prev.bestTotal += record.bestTotal;
+      byLesson.set(lessonId, prev);
+    }
+
+    const chapterRows = moduleRows.map((row) => {
+      const chapters = row.chapters.map((ch) => {
+        let total = 0;
+        let attempted = 0;
+        let attempts = 0;
+        let chapterBestCorrect = 0;
+        let chapterBestTotal = 0;
+        for (const lesson of ch.lessons) {
+          const lessonId = getLessonId(row.module.slug, ch.chapter.slug, lesson.slug);
+          total += getLessonQuizCount(row.module.slug, ch.chapter.slug, lesson.slug);
+          const lessonAgg = byLesson.get(lessonId);
+          if (lessonAgg) {
+            attempted += lessonAgg.attempted;
+            attempts += lessonAgg.attempts;
+            chapterBestCorrect += lessonAgg.bestCorrect;
+            chapterBestTotal += lessonAgg.bestTotal;
+          }
+        }
+        return {
+          moduleTitle: row.module.title,
+          chapterTitle: ch.chapter.title,
+          href: `/learn/${row.module.slug}/${ch.chapter.slug}`,
+          total,
+          attempted,
+          attempts,
+          bestCorrect: chapterBestCorrect,
+          bestTotal: chapterBestTotal,
+          bestPercent: chapterBestTotal > 0 ? Math.round((chapterBestCorrect / chapterBestTotal) * 100) : 0,
+        };
+      });
+      return chapters;
+    }).flat();
+
+    return {
+      totalQuestions,
+      attemptedQuestions,
+      totalAttempts,
+      latestCorrect,
+      latestTotal,
+      latestPercent,
+      bestCorrect,
+      bestTotal,
+      bestPercent,
+      chapterRows,
+    };
+  }, [quizProgress, moduleRows]);
 
   const hasProgress = completedCount > 0;
   const allComplete = totalLessons > 0 && completedCount >= totalLessons;
@@ -234,21 +329,86 @@ export function ProgressDashboard() {
       </section>
 
       <section className="rounded-xl border border-border bg-surface-elevated p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold">কুইজ অগ্রগতি</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {quizSummary.attemptedQuestions} / {quizSummary.totalQuestions} কুইজ প্রশ্নে চেষ্টা করেছেন
+            </p>
+          </div>
+          <span className="text-2xl font-bold text-accent">{quizSummary.bestPercent}%</span>
+        </div>
+        <div className="mt-4">
+          <ProgressBar value={quizSummary.totalQuestions > 0 ? Math.round((quizSummary.attemptedQuestions / quizSummary.totalQuestions) * 100) : 0} label="কুইজ প্রশ্ন কভারেজ" />
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg bg-surface p-3">
+            <p className="text-xs text-muted-foreground">চেষ্টা করা প্রশ্ন</p>
+            <p className="mt-1 text-lg font-semibold">{quizSummary.attemptedQuestions}</p>
+          </div>
+          <div className="rounded-lg bg-surface p-3">
+            <p className="text-xs text-muted-foreground">মোট চেষ্টা</p>
+            <p className="mt-1 text-lg font-semibold">{quizSummary.totalAttempts}</p>
+          </div>
+          <div className="rounded-lg bg-surface p-3">
+            <p className="text-xs text-muted-foreground">সেরা স্কোর</p>
+            <p className="mt-1 text-lg font-semibold">
+              {quizSummary.bestTotal > 0 ? `${quizSummary.bestCorrect}/${quizSummary.bestTotal}` : "—"}
+            </p>
+          </div>
+        </div>
+
+        {quizSummary.attemptedQuestions === 0 ? (
+          <p className="mt-4 text-sm text-muted-foreground">
+            এখনো কোনো কুইজের চেষ্টা সংরক্ষিত নেই। যেকোনো lesson-এর কুইজে উত্তর দিলেই এখানে অগ্রগতি দেখা যাবে।
+          </p>
+        ) : (
+          <div className="mt-5 space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <h3 className="text-sm font-semibold">অধ্যায় অনুযায়ী কুইজ সারাংশ</h3>
+              <span className="text-xs text-muted-foreground">শেষ স্কোর: {quizSummary.latestTotal > 0 ? `${quizSummary.latestCorrect}/${quizSummary.latestTotal} (${quizSummary.latestPercent}%)` : "—"}</span>
+            </div>
+            <div className="space-y-2">
+              {quizSummary.chapterRows.filter((row) => row.total > 0).map((row) => (
+                <div key={`${row.moduleTitle}-${row.chapterTitle}`} className="rounded-lg border border-border bg-surface p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Link href={row.href} className="text-sm font-medium hover:text-accent hover:underline">
+                      {row.chapterTitle}
+                    </Link>
+                    <span className="text-xs text-muted-foreground">
+                      {row.attempted}/{row.total} প্রশ্ন চেষ্টা · সেরা {row.bestTotal > 0 ? `${row.bestCorrect}/${row.bestTotal}` : "—"}
+                    </span>
+                  </div>
+                  <div className="mt-2">
+                    <ProgressBar
+                      value={row.total > 0 ? Math.round((row.attempted / row.total) * 100) : 0}
+                      label={`${row.chapterTitle} কুইজ কভারেজ`}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface-elevated p-5">
         <h2 className="text-base font-semibold">অগ্রগতি রিসেট</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          আপনার পাঠ সম্পন্নের তথ্য এই ব্রাউজারের local storage-এ সংরক্ষিত থাকে। চাইলে এটি মুছে ফেলা যাবে।
+          আপনার পাঠ সম্পন্ন এবং কুইজ অগ্রগতির তথ্য এই ব্রাউজারের local storage-এ সংরক্ষিত থাকে। চাইলে আলাদাভাবে মুছে ফেলা যাবে।
         </p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        <div className="mt-4 flex flex-wrap gap-3">
           {!confirmReset ? (
             <button
               type="button"
-              onClick={() => setConfirmReset(true)}
+              onClick={() => { setConfirmReset(true); setConfirmQuizReset(false); }}
               className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-red-300 hover:text-red-700 dark:hover:border-red-700 dark:hover:text-red-300"
             >
-              অগ্রগতি রিসেট করুন
+              পাঠের অগ্রগতি রিসেট করুন
             </button>
           ) : (
-            <>
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50/50 p-3 dark:border-red-900/50 dark:bg-red-950/20">
+              <span className="text-sm text-muted-foreground">পাঠের সম্পন্ন-চিহ্ন মুছে যাবে।</span>
               <button
                 type="button"
                 onClick={() => {
@@ -257,7 +417,7 @@ export function ProgressDashboard() {
                 }}
                 className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
               >
-                হ্যাঁ, রিসেট করুন
+                হ্যাঁ, পাঠ রিসেট করুন
               </button>
               <button
                 type="button"
@@ -266,8 +426,38 @@ export function ProgressDashboard() {
               >
                 বাতিল
               </button>
-              <span className="text-sm text-muted-foreground">এটি শুধু এই ব্রাউজারের সংরক্ষিত অগ্রগতি মুছবে।</span>
-            </>
+            </div>
+          )}
+
+          {!confirmQuizReset ? (
+            <button
+              type="button"
+              onClick={() => { setConfirmQuizReset(true); setConfirmReset(false); }}
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-red-300 hover:text-red-700 dark:hover:border-red-700 dark:hover:text-red-300"
+            >
+              কুইজ অগ্রগতি রিসেট করুন
+            </button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50/50 p-3 dark:border-red-900/50 dark:bg-red-950/20">
+              <span className="text-sm text-muted-foreground">কুইজের চেষ্টা/স্কোর মুছে যাবে।</span>
+              <button
+                type="button"
+                onClick={() => {
+                  resetQuizProgress();
+                  setConfirmQuizReset(false);
+                }}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              >
+                হ্যাঁ, কুইজ রিসেট করুন
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmQuizReset(false)}
+                className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-accent"
+              >
+                বাতিল
+              </button>
+            </div>
           )}
         </div>
       </section>

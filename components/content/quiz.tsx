@@ -2,21 +2,34 @@
 
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
+import { useProgress } from "@/components/progress/progress-provider";
 
 export function Quiz({
   question,
   options,
   correctIndex,
   explanation,
+  quizKey,
 }: {
   question: string;
   options: string[];
   correctIndex: number;
   explanation?: string;
+  quizKey?: string;
 }) {
+  const { getQuizRecord, recordQuizAttempt } = useProgress();
   const [selected, setSelected] = useState<number | null>(null);
   const answered = selected !== null;
   const correct = selected === correctIndex;
+  const record = quizKey ? getQuizRecord(quizKey) : undefined;
+
+  function handleSelect(index: number) {
+    if (answered) return;
+    setSelected(index);
+    if (quizKey) {
+      recordQuizAttempt(quizKey, index === correctIndex ? 1 : 0, 1);
+    }
+  }
 
   return (
     <section className="my-6 rounded-xl border border-border bg-surface-elevated p-5">
@@ -34,7 +47,7 @@ export function Quiz({
               key={index}
               type="button"
               disabled={answered}
-              onClick={() => setSelected(index)}
+              onClick={() => handleSelect(index)}
               className={cn(
                 "flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors",
                 isRight
@@ -79,6 +92,12 @@ export function Quiz({
       {answered && explanation && (
         <p className="mt-3 rounded-lg bg-surface-muted px-3 py-2 text-sm text-muted-foreground">
           {explanation}
+        </p>
+      )}
+
+      {record && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          চেষ্টা: {record.attempts} · শেষ স্কোর: {record.latestCorrect}/{record.latestTotal} ({record.latestPercent}%) · সেরা: {record.bestCorrect}/{record.bestTotal} ({record.bestPercent}%)
         </p>
       )}
     </section>

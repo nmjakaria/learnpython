@@ -12,8 +12,8 @@ export default function Home() {
 
   return (
     <div className="space-y-10">
-      <section className="rounded-2xl border border-border bg-surface p-7 sm:p-10">
-        <p className="text-sm font-semibold text-accent">ইন্টারঅ্যাক্টিভ শিক্ষা প্ল্যাটফর্ম</p>
+      <section className="rounded-2xl border border-accent/15 bg-gradient-to-br from-accent-soft/70 via-surface-elevated to-warning-soft/40 p-7 shadow-[var(--shadow-sm)] sm:p-10">
+        <p className="inline-flex rounded-full bg-surface-elevated/80 px-3 py-1 text-sm font-semibold text-accent shadow-[var(--shadow-sm)]">ইন্টারঅ্যাক্টিভ শিক্ষা প্ল্যাটফর্ম</p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
           {curriculum.title}
         </h1>
@@ -23,13 +23,13 @@ export default function Home() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/curriculum"
-            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+            className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-accent-foreground shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:opacity-95"
           >
             পাঠক্রম দেখুন
           </Link>
           <Link
             href="/learn"
-            className="rounded-lg border border-border bg-surface-elevated px-5 py-2.5 text-sm font-semibold transition-colors hover:border-accent"
+            className="rounded-lg border border-border bg-surface-elevated px-5 py-2.5 text-sm font-semibold shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:bg-accent-soft/40"
           >
             মডিউল শুরু করুন
           </Link>

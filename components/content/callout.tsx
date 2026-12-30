@@ -9,31 +9,31 @@ const CONFIG: Record<
     icon: "💡",
     label: "টিপ",
     className:
-      "border-emerald-300 bg-emerald-50/70 dark:border-emerald-800 dark:bg-emerald-950/30",
+      "border-success/25 bg-success-soft/70",
   },
   warning: {
     icon: "⚠️",
     label: "সতর্কতা",
     className:
-      "border-amber-300 bg-amber-50/70 dark:border-amber-800 dark:bg-amber-950/30",
+      "border-warning/30 bg-warning-soft/80",
   },
   "key-point": {
     icon: "📌",
     label: "মনে রাখুন",
     className:
-      "border-blue-300 bg-blue-50/70 dark:border-blue-800 dark:bg-blue-950/30",
+      "border-info/25 bg-info-soft/80",
   },
   "deep-dive": {
     icon: "◆",
     label: "গভীর ব্যাখ্যা",
     className:
-      "border-violet-300 bg-violet-50/70 dark:border-violet-800 dark:bg-violet-950/30",
+      "border-accent/20 bg-accent-soft/60",
   },
   note: {
     icon: "ℹ️",
     label: "নোট",
     className:
-      "border-border bg-surface dark:border-border dark:bg-surface-elevated",
+      "border-border bg-surface-muted/60",
   },
 };
 

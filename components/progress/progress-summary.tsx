@@ -15,7 +15,7 @@ export function ProgressSummary({
   return (
     <section
       aria-label="অগ্রগতি"
-      className="rounded-xl border border-border bg-surface-elevated p-5"
+      className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
@@ -36,7 +36,7 @@ export function ProgressSummary({
         aria-label="সামগ্রিক অগ্রগতি"
       >
         <div
-          className="h-full rounded-full bg-accent transition-all duration-300"
+          className="h-full rounded-full bg-gradient-to-r from-accent to-info transition-all duration-500"
           style={{ width: `${percent}%` }}
         />
       </div>

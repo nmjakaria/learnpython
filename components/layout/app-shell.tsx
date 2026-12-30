@@ -29,7 +29,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <SiteHeader title={title} onOpenSidebar={() => setSidebarOpen(true)} />
 
       <div className="mx-auto flex w-full max-w-[1600px] flex-1">
-        <aside className="hidden w-72 shrink-0 border-r border-border bg-surface lg:block">
+        <aside className="hidden w-72 shrink-0 border-r border-border/80 bg-surface/80 backdrop-blur-sm lg:block">
           <div className="sticky top-16 h-[calc(100vh-4rem)]">
             <CurriculumSidebar
               modules={modules}
@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={() => setSidebarOpen(false)}
               className="absolute inset-0 bg-black/50"
             />
-            <aside className="absolute inset-y-0 left-0 w-80 max-w-[88vw] overflow-hidden border-r border-border bg-background shadow-xl">
+            <aside className="absolute inset-y-0 left-0 w-80 max-w-[88vw] overflow-hidden border-r border-border bg-background shadow-[var(--shadow-md)] animate-soft-fade">
               <div className="flex h-full flex-col">
                 <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
                   <span className="font-semibold">মেনু</span>
@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                     type="button"
                     onClick={() => setSidebarOpen(false)}
                     aria-label="বন্ধ করুন"
-                    className="rounded-lg border border-border px-2.5 py-1"
+                    className="rounded-lg border border-border bg-surface-elevated px-2.5 py-1 hover:bg-surface-muted"
                   >
                     ✕
                   </button>
@@ -78,10 +78,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                               onClick={() => setSidebarOpen(false)}
                               aria-current={active ? "page" : undefined}
                               className={cn(
-                                "block rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                                "block rounded-lg px-2.5 py-2 text-sm font-medium transition-all",
                                 active
-                                  ? "bg-surface-muted text-accent"
-                                  : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                                  ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_18%,transparent)]"
+                                  : "text-muted-foreground hover:bg-surface-muted hover:text-foreground",
                               )}
                             >
                               {link.label}
@@ -103,7 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
 
         <main className="min-w-0 flex-1 px-4 py-8 sm:px-8 lg:px-10">
-          <div className="mx-auto max-w-4xl">{children}</div>
+          <div className="mx-auto max-w-4xl animate-fade-up">{children}</div>
         </main>
       </div>
     </div>

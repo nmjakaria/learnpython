@@ -8,7 +8,7 @@ export function StepTrace({
   rows: string[][];
 }) {
   return (
-    <div className="my-5 overflow-x-auto rounded-xl border border-border bg-surface-elevated">
+    <div className="my-5 overflow-x-auto rounded-xl border border-border bg-surface-elevated shadow-[var(--shadow-sm)]">
       {title && (
         <p className="border-b border-border px-4 py-2 text-sm font-semibold">
           {title}

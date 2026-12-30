@@ -20,11 +20,11 @@ export function ContentCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-xl border border-border bg-surface-elevated p-5 transition-colors hover:border-accent"
+      className="group flex flex-col rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[var(--shadow-md)]"
     >
       <div className="flex items-start justify-between gap-3">
         {eyebrow && (
-          <span className="text-xs font-semibold uppercase tracking-wide text-accent">
+          <span className="inline-flex rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-accent">
             {eyebrow}
           </span>
         )}

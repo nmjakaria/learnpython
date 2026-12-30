@@ -68,9 +68,9 @@ export function CodeBlock({
   }
 
   return (
-    <div className="my-5 overflow-hidden rounded-xl border border-border bg-code-bg text-code-fg">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2 text-xs">
-        <span className="min-w-0 break-all font-mono text-slate-300">
+    <div className="my-5 overflow-hidden rounded-xl border border-[#24324a] bg-code-bg text-code-fg shadow-[var(--shadow-sm)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs">
+        <span className="min-w-0 break-all rounded-md bg-white/5 px-2 py-1 font-mono text-slate-200">
           {filename ?? `snippet.${language === "python" ? "py" : "txt"}`}
         </span>
         <div className="flex flex-wrap items-center gap-2">
@@ -78,7 +78,7 @@ export function CodeBlock({
             <button
               type="button"
               onClick={() => setEditing((prev) => !prev)}
-              className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="rounded-md px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               {editing ? "দেখুন" : "সম্পাদনা"}
             </button>
@@ -87,7 +87,7 @@ export function CodeBlock({
             <button
               type="button"
               onClick={() => setValue(code)}
-              className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="rounded-md px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               রিসেট
             </button>
@@ -96,7 +96,7 @@ export function CodeBlock({
             <button
               type="button"
               onClick={handleSaveSnippet}
-              className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="rounded-md px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
               aria-pressed={saved}
               title={saved ? "সংরক্ষিত স্নিপেট সরান" : "স্নিপেট সংরক্ষণ করুন"}
             >

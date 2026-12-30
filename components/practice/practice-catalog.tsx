@@ -63,7 +63,7 @@ export function PracticeCatalog() {
 
   return (
     <div className="space-y-5">
-      <section className="rounded-xl border border-border bg-surface-elevated p-4 sm:p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-4 sm:p-5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">Practice Catalog</h2>
@@ -149,7 +149,7 @@ export function PracticeCatalog() {
       </p>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-border bg-surface-elevated p-6 text-sm text-muted-foreground">
+        <div className="rounded-xl border border-dashed border-border bg-surface-muted/40 p-6 text-sm text-muted-foreground">
           এই ফিল্টারে কোনো exercise পাওয়া যায়নি।
         </div>
       ) : (
@@ -160,7 +160,7 @@ export function PracticeCatalog() {
               <li key={item.key}>
                 <Link
                   href={item.href}
-                  className="block rounded-xl border border-border bg-surface-elevated p-4 transition-colors hover:border-accent"
+                  className="block rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[var(--shadow-md)]"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">

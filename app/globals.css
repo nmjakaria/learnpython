@@ -3,31 +3,55 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
-  --surface: #f8fafc;
+  --background: #fbfaf7;
+  --foreground: #172033;
+  --surface: #f6f7fb;
   --surface-elevated: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #e2e8f0;
-  --accent: #2563eb;
+  --surface-muted: #eef2f8;
+  --border: #dbe3ee;
+  --accent: #3f5bd9;
   --accent-foreground: #ffffff;
-  --muted-foreground: #526071;
-  --code-bg: #0f172a;
-  --code-fg: #e2e8f0;
+  --accent-soft: #e9efff;
+  --muted-foreground: #5f6f82;
+  --code-bg: #121a2b;
+  --code-fg: #e6edf7;
+  --success: #1f9d6a;
+  --success-soft: #eaf8f1;
+  --warning: #d39a2a;
+  --warning-soft: #fff8e7;
+  --info: #4f7df0;
+  --info-soft: #edf3ff;
+  --danger: #dc5b5b;
+  --danger-soft: #fdeeee;
+  --ring: #8aa2ff;
+  --shadow-sm: 0 1px 2px rgba(23, 32, 51, 0.04), 0 2px 8px rgba(23, 32, 51, 0.03);
+  --shadow-md: 0 8px 24px rgba(23, 32, 51, 0.08), 0 2px 6px rgba(23, 32, 51, 0.04);
 }
 
 .dark {
-  --background: #0b1120;
-  --foreground: #e5e7eb;
-  --surface: #111a2e;
-  --surface-elevated: #162136;
+  --background: #0d1422;
+  --foreground: #e7edf7;
+  --surface: #131c2d;
+  --surface-elevated: #182235;
   --surface-muted: #1d2940;
-  --border: #273449;
-  --accent: #60a5fa;
-  --accent-foreground: #0b1120;
-  --muted-foreground: #9aa8bd;
-  --code-bg: #070c17;
-  --code-fg: #e2e8f0;
+  --border: #2a3850;
+  --accent: #8aa2ff;
+  --accent-foreground: #0d1422;
+  --accent-soft: #1b2a4d;
+  --muted-foreground: #a4b3c8;
+  --code-bg: #090f1b;
+  --code-fg: #e6edf7;
+  --success: #5fd0a1;
+  --success-soft: #132a22;
+  --warning: #f0c86a;
+  --warning-soft: #2b2414;
+  --info: #8fb0ff;
+  --info-soft: #17243f;
+  --danger: #f08b8b;
+  --danger-soft: #331a1d;
+  --ring: #8aa2ff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 
 @theme inline {
@@ -39,9 +63,18 @@
   --color-border: var(--border);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
   --color-muted-foreground: var(--muted-foreground);
   --color-code-bg: var(--code-bg);
   --color-code-fg: var(--code-fg);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
   --font-sans: var(--font-bengali), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
@@ -55,6 +88,15 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.8;
+  background-image:
+    radial-gradient(1200px 500px at 10% -10%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, color-mix(in oklab, var(--warning) 8%, transparent), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  color: var(--foreground);
 }
 
 code,
@@ -65,6 +107,49 @@ kbd {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+a, button, input, select, textarea {
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease, opacity 160ms ease;
+}
+
+.surface-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.hover-lift {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes soft-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-up {
+  animation: fade-up 420ms ease-out both;
+}
+.animate-soft-fade {
+  animation: soft-fade 260ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

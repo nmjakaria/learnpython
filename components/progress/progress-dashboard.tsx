@@ -24,7 +24,7 @@ function ProgressBar({
   const safe = Math.max(0, Math.min(100, value));
   return (
     <div
-      className="h-2 w-full overflow-hidden rounded-full bg-surface-muted"
+      className="h-2.5 w-full overflow-hidden rounded-full bg-surface-muted/90"
       role="progressbar"
       aria-valuenow={safe}
       aria-valuemin={0}
@@ -32,7 +32,7 @@ function ProgressBar({
       aria-label={label}
     >
       <div
-        className="h-full rounded-full bg-accent transition-all duration-300"
+        className="h-full rounded-full bg-gradient-to-r from-accent to-info transition-all duration-500"
         style={{ width: `${safe}%` }}
       />
     </div>
@@ -267,7 +267,7 @@ export function ProgressDashboard() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="text-base font-semibold">সামগ্রিক অগ্রগতি</h2>
@@ -296,7 +296,7 @@ export function ProgressDashboard() {
         </div>
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <h2 className="text-base font-semibold">
           {allComplete ? "আপনি সব পাঠ সম্পন্ন করেছেন" : hasProgress ? "পরবর্তী পাঠ" : "শেখা শুরু করুন"}
         </h2>
@@ -311,7 +311,7 @@ export function ProgressDashboard() {
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Link
               href={nextLesson.href}
-              className="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+              className="inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:opacity-95"
             >
               {hasProgress ? "চালিয়ে যান" : "শুরু করুন"} →
             </Link>
@@ -333,7 +333,7 @@ export function ProgressDashboard() {
         )}
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">Learning Streak</h2>
@@ -362,7 +362,7 @@ export function ProgressDashboard() {
         </p>
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">Badges / Achievements</h2>
@@ -393,7 +393,7 @@ export function ProgressDashboard() {
         </div>
 
         {moduleRows.map((row) => (
-          <article key={row.module.slug} className="rounded-xl border border-border bg-surface-elevated p-5">
+          <article key={row.module.slug} className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-accent">মডিউল {row.module.order}</p>
@@ -464,7 +464,7 @@ export function ProgressDashboard() {
         ))}
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">কুইজ অগ্রগতি</h2>
@@ -528,7 +528,7 @@ export function ProgressDashboard() {
         )}
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">আমার নোট</h2>
@@ -566,7 +566,7 @@ export function ProgressDashboard() {
         )}
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">সংরক্ষিত কোড স্নিপেট</h2>
@@ -605,13 +605,13 @@ export function ProgressDashboard() {
         )}
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <h2 className="text-base font-semibold">Export / Import Progress</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           আপনার local progress data (lesson completion, quiz progress, notes, snippets, learning streak activity) JSON ফাইল হিসেবে export বা import করতে পারেন। Import করলে নির্বাচিত validated backup data দিয়ে এই local progress section গুলো <span className="font-medium text-foreground">replace</span> হবে (অন্য browser data স্পর্শ করবে না)।
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={handleExport} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90">Export Progress</button>
+          <button type="button" onClick={handleExport} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:opacity-95">Export Progress</button>
           <label className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-accent cursor-pointer">
             Import Progress
             <input
@@ -648,7 +648,7 @@ export function ProgressDashboard() {
         {importError && <p className="mt-3 text-sm text-red-700 dark:text-red-300">{importError}</p>}
       </section>
 
-      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+      <section className="rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
         <h2 className="text-base font-semibold">অগ্রগতি রিসেট</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           আপনার পাঠ সম্পন্ন এবং কুইজ অগ্রগতির তথ্য এই ব্রাউজারের local storage-এ সংরক্ষিত থাকে। চাইলে আলাদাভাবে মুছে ফেলা যাবে।

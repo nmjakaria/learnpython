@@ -32,8 +32,8 @@ export function Quiz({
   }
 
   return (
-    <section className="my-6 rounded-xl border border-border bg-surface-elevated p-5">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-accent">
+    <section className="my-6 rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
+      <p className="mb-2 inline-flex rounded-full bg-accent-soft px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-accent">
         দ্রুত কুইজ
       </p>
       <h3 className="text-base font-semibold">{question}</h3>
@@ -51,10 +51,10 @@ export function Quiz({
               className={cn(
                 "flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-left text-sm transition-colors",
                 isRight
-                  ? "border-emerald-500 bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200"
+                  ? "border-success/40 bg-success-soft text-foreground"
                   : isWrong
-                    ? "border-red-500 bg-red-50 text-red-900 dark:bg-red-950/40 dark:text-red-200"
-                    : "border-border hover:border-accent hover:bg-surface",
+                    ? "border-danger/40 bg-danger-soft text-foreground"
+                    : "border-border bg-background/40 hover:border-accent/40 hover:bg-accent-soft/40",
                 answered && !isRight && !isWrong && "opacity-60",
               )}
             >
@@ -72,7 +72,7 @@ export function Quiz({
           <span
             className={cn(
               "text-sm font-semibold",
-              correct ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400",
+              correct ? "text-success" : "text-danger",
             )}
           >
             {correct ? "✅ সঠিক উত্তর!" : "❌ আবার চেষ্টা করুন"}
@@ -90,13 +90,13 @@ export function Quiz({
       )}
 
       {answered && explanation && (
-        <p className="mt-3 rounded-lg bg-surface-muted px-3 py-2 text-sm text-muted-foreground">
+        <p className="mt-3 rounded-lg border border-border bg-surface-muted/70 px-3 py-2 text-sm text-muted-foreground">
           {explanation}
         </p>
       )}
 
       {record && (
-        <p className="mt-3 text-xs text-muted-foreground">
+        <p className="mt-3 rounded-md bg-surface-muted/60 px-2.5 py-2 text-xs text-muted-foreground">
           চেষ্টা: {record.attempts} · শেষ স্কোর: {record.latestCorrect}/{record.latestTotal} ({record.latestPercent}%) · সেরা: {record.bestCorrect}/{record.bestTotal} ({record.bestPercent}%)
         </p>
       )}

@@ -29,7 +29,7 @@ export function Exercise({
   const [checked, setChecked] = useState<boolean[]>(() => checklist.map(() => false));
 
   return (
-    <section className="my-6 rounded-xl border border-border bg-surface-elevated p-5">
+    <section className="my-6 rounded-xl border border-border bg-surface-elevated p-5 shadow-[var(--shadow-sm)]">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-lg font-semibold">✎ {title}</h3>
         {difficulty && (

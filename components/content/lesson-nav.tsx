@@ -15,7 +15,7 @@ export function LessonNav({
       {previous ? (
         <Link
           href={previous.href}
-          className="rounded-xl border border-border bg-surface-elevated p-4 transition-colors hover:border-accent"
+          className="rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[var(--shadow-md)]"
         >
           <span className="block text-xs text-muted-foreground">← পূর্ববর্তী পাঠ</span>
           <span className="mt-1 block font-semibold">{previous.title}</span>

@@ -84,7 +84,7 @@ export function CurriculumSidebar({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="পাঠ খুঁজুন…"
-          className="w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm placeholder:text-muted-foreground"
+          className="w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm placeholder:text-muted-foreground shadow-[var(--shadow-sm)] focus:border-accent/40"
         />
       </div>
 
@@ -106,10 +106,10 @@ export function CurriculumSidebar({
                     href={moduleHref(module.slug)}
                     onClick={onNavigate}
                     className={cn(
-                      "flex-1 rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors",
+                      "flex-1 rounded-lg px-2.5 py-2 text-sm font-semibold transition-all",
                       moduleActive
-                        ? "bg-surface-muted text-accent"
-                        : "hover:bg-surface",
+                        ? "bg-accent-soft text-accent shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--accent)_16%,transparent)]"
+                        : "hover:bg-surface-muted/70",
                     )}
                   >
                     {module.title}
@@ -143,10 +143,10 @@ export function CurriculumSidebar({
                               href={chapterHref(module.slug, chapter.slug)}
                               onClick={onNavigate}
                               className={cn(
-                                "flex-1 rounded-md px-2 py-1.5 text-sm font-medium transition-colors",
+                                "flex-1 rounded-md px-2 py-1.5 text-sm font-medium transition-all",
                                 chapterActive
                                   ? "text-accent"
-                                  : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                                  : "text-muted-foreground hover:bg-surface-muted/70 hover:text-foreground",
                               )}
                             >
                               {chapter.title}
@@ -178,10 +178,10 @@ export function CurriculumSidebar({
                                       onClick={onNavigate}
                                       aria-current={active ? "page" : undefined}
                                       className={cn(
-                                        "block rounded-md px-2 py-1 text-sm transition-colors",
+                                        "block rounded-md px-2 py-1.5 text-sm transition-all",
                                         active
-                                          ? "bg-accent/10 font-semibold text-accent"
-                                          : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                                          ? "bg-accent-soft font-semibold text-accent shadow-[inset_2px_0_0_var(--accent)]"
+                                          : "text-muted-foreground hover:bg-surface-muted/70 hover:text-foreground",
                                       )}
                                     >
                                       {lesson.title}

@@ -15,7 +15,7 @@ export function SearchPageClient() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-border bg-surface-elevated p-4 sm:p-5">
+      <div className="rounded-xl border border-border bg-surface-elevated p-4 sm:p-5 shadow-[var(--shadow-sm)]">
         <label htmlFor="global-search" className="block text-sm font-medium">
           পাঠ, টপিক বা কীওয়ার্ড খুঁজুন
         </label>
@@ -45,7 +45,7 @@ export function SearchPageClient() {
       </div>
 
       {!trimmed && (
-        <div className="rounded-xl border border-dashed border-border bg-surface p-6 text-sm text-muted-foreground">
+        <div className="rounded-xl border border-dashed border-border bg-surface-muted/40 p-6 text-sm text-muted-foreground">
           একটি কীওয়ার্ড লিখুন। উদাহরণ: <span className="font-mono text-foreground">for</span>, <span className="font-mono text-foreground">string</span>, <span className="text-foreground">ফাংশন</span>, <span className="text-foreground">ত্রুটি</span>।
         </div>
       )}
@@ -59,7 +59,7 @@ export function SearchPageClient() {
           </p>
 
           {results.length === 0 ? (
-            <div className="rounded-xl border border-border bg-surface-elevated p-6 text-sm text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-border bg-surface-muted/40 p-6 text-sm text-muted-foreground">
               <p className="font-medium text-foreground">কোনো মিল পাওয়া যায়নি</p>
               <p className="mt-1">অন্য কীওয়ার্ড চেষ্টা করুন, বা ছোট/সহজ শব্দ ব্যবহার করুন।</p>
             </div>
@@ -69,7 +69,7 @@ export function SearchPageClient() {
                 <li key={`${r.kind}-${r.href}`}>
                   <Link
                     href={r.href}
-                    className="block rounded-xl border border-border bg-surface-elevated p-4 transition-colors hover:border-accent"
+                    className="block rounded-xl border border-border bg-surface-elevated p-4 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[var(--shadow-md)]"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0">

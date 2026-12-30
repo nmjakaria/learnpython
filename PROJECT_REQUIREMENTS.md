@@ -2,7 +2,7 @@
 
 > **Document status:** Complete product vision. This document describes both the **CURRENT STATE** (already implemented and verified) and the **TARGET STATE** (planned, not yet implemented). Every planned feature is explicitly marked **[PLANNED — NOT IMPLEMENTED]**.
 >
-> **Authoritative phase status:** Phase 0, Phase 1 and Phase 2 are completed. Phase 3 is in progress (Chapters 1–11 published). Phase 6 capstone project content is implemented/published and checkpointed; Phases 4, 5, 7, 8 remain not started. See `AGENTS.md` for the strict phase-gating rules.
+> **Authoritative phase status:** Phase 0, Phase 1 and Phase 2 are completed. Phase 3 curriculum content is implemented through Chapter 11 (51 published lessons). Phase 5 learner-facing local-first features are implemented (progress dashboard, quiz persistence, notes, saved snippets, export/import, search, practice catalog, responsive/mobile polish, streaks, badges). Phase 6 capstone project content is implemented/published and checkpointed. Phase 4 runtime/auto-grading remains not started. Phases 7 and 8 remain not started. See `AGENTS.md` for the strict phase-gating rules.
 
 ---
 
@@ -32,7 +32,7 @@ The learner should be able to go from "what is programming?" to writing and runn
 
 - **Next.js 16.5.3 App Router** with React 19.3.1, TypeScript (strict), ESLint 10 / `eslint-config-next` 16.5.3, Tailwind CSS 4.3.3 via `@tailwindcss/turbopack` 4.3.3.
 - `next.config.ts` uses `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, and a Turbopack CSS rule for Tailwind.
-- Static build-time JSON imports plus `generateStaticParams()` on all dynamic routes. Current verified build: **119 prerendered pages**; `npm run lint`, `npx tsc --noEmit`, `npm run build` pass.
+- Static build-time JSON imports plus `generateStaticParams()` on all dynamic routes. Current verified build: **121 prerendered pages** (includes `/search` and `/practice`); `npm run lint`, `npx tsc --noEmit`, `npm run build` pass.
 
 ### 3.2 Structured curriculum (implemented)
 
@@ -60,13 +60,15 @@ The learner should be able to go from "what is programming?" to writing and runn
 | `/learn/[moduleSlug]/[chapterSlug]/[lessonSlug]` | ✅ Implemented | Generic lesson reader: prerequisites, `BlockRenderer`, summary, tasks, quizzes, prev/next navigation, completion button |
 | `/projects` | ✅ Implemented | Project list |
 | `/projects/[projectSlug]` | ✅ Implemented | Project guide with objectives, prerequisites, milestones, starter code/checklists |
-| `/progress` | ⚠️ Partial | Real completion count/percent via `ProgressSummary`; rest explicitly labelled placeholder |
+| `/progress` | ✅ Implemented (local-first) | Progress dashboard: completion/percent, module/chapter breakdown, resume/continue, quiz summary, notes, saved snippets, export/import, streaks, badges, reset controls |
+| `/search` | ✅ Implemented | Global registry-derived client-side content search |
+| `/practice` | ✅ Implemented | Practice/exercise catalog derived from existing lesson exercise blocks |
 | `/not-found` | ✅ Implemented | Custom 404 |
 
 Reusable components:
 - **Content:** `BlockRenderer`, `Callout`, `CodeBlock` (copy, editable textarea, reset, line numbers, `expectedOutput`, reserved `runnerSlot`), `Exercise` (hints reveal, self-check checklist, editable starter code), `Quiz` (instant correct/incorrect feedback + explanation + retry), `StepTrace`, `SummaryCard`, `LessonNav`.
 - **Layout:** `AppShell` (desktop sidebar + mobile drawer with Escape-to-close), `SiteHeader`, `CurriculumSidebar` (expandable modules/chapters + title filter), `Breadcrumbs`, `PageHeader`, `StatusBadge`, `ThemeToggle`, `ContentCard`.
-- **Progress:** `ProgressProvider`, `ProgressSummary`, `LessonCompleteButton`.
+- **Progress:** `ProgressProvider`, `ProgressSummary`, `LessonCompleteButton`, `ProgressDashboard`, notes/snippet UI, streak/badge/export-import UI.
 
 ### 3.5 Styling, accessibility & responsiveness (implemented foundation)
 
@@ -74,16 +76,23 @@ Reusable components:
 - Responsive classes (`sm:`, `md:`, `lg:`) across shell, header, sidebar drawer and grids; `role="progressbar"` with ARIA values; `aria-label`, `aria-current`, `aria-expanded`, `aria-pressed`, `sr-only` labels; `dir="auto"` for Bengali prose and `dir="ltr"` for code.
 - **Not yet audited** in a real browser across devices; responsive classes verified in prerendered HTML only.
 
-### 3.6 Progress foundation (implemented)
+### 3.6 Progress, learner state & personalization (implemented local-first foundation)
 
-- `lib/progress/store.ts` — `useSyncExternalStore`-based store persisted in `localStorage` under `learnpython:progress:v1`, validated against known lesson IDs from the manifest, with server snapshot for hydration safety.
-- `ProgressProvider` exposes `completedLessonIds`, `isComplete`, `toggleComplete`, `markComplete`, `completedCount`, `totalLessons`, `percent`.
-- `LessonCompleteButton` toggles completion on any lesson page.
+- `lib/progress/store.ts` — `useSyncExternalStore`-based lesson completion store (`learnpython:progress:v1`), validated against manifest lesson IDs, hydration-safe server snapshot.
+- `lib/progress/quiz-store.ts` — per-question quiz progress (`learnpython:quiz-progress:v1`) with attempts/latest/best/timestamps.
+- `lib/progress/notes-store.ts` — lesson notes (`learnpython:notes:v1`), local-first and sanitized.
+- `lib/progress/snippets-store.ts` — saved code snippets (`learnpython:snippets:v1`), local-first and sanitized.
+- `lib/progress/activity-store.ts` + `streak.ts` + `badges.ts` — lesson-completion activity (`learnpython:activity:v1`), deterministic streaks, and deterministic derived badges.
+- `lib/progress/transfer.ts` — versioned JSON export/import (v2 current, accepts v1) with validation/sanitization before replace.
+- `ProgressProvider` exposes completion, quiz, notes, snippets, activity/streak/badge state and reset actions.
+- `/progress` dashboard renders current learner progress locally (no backend/auth/cloud sync).
 
-### 3.7 Navigation & search (implemented foundation)
+### 3.7 Navigation, search & practice (implemented)
 
-- Global header navigation, persistent curriculum sidebar, breadcrumbs, and previous/next lesson links computed from the flattened manifest order.
-- Sidebar has a **title substring filter** (`পাঠ খুঁজুন…`) over module/chapter/lesson titles. This is **not** full-text content search.
+- Global header navigation, persistent curriculum sidebar, breadcrumbs, and previous/next lesson links computed from flattened manifest order.
+- Sidebar has a title filter (`পাঠ খুঁজুন…`) over module/chapter/lesson titles.
+- Global content search (`/search`) is implemented as a registry-derived client-side search over learner-facing lesson/project content.
+- Practice/exercise catalog (`/practice`) is implemented from existing lesson exercise blocks (no duplicate exercise definitions).
 
 ---
 
@@ -91,11 +100,12 @@ Reusable components:
 
 All items below are **[PLANNED — NOT IMPLEMENTED]** unless the CURRENT STATE section says otherwise.
 
-### 4.1 Structured curriculum & lessons [PLANNED — NOT IMPLEMENTED]
+### 4.1 Structured curriculum & lessons [IMPLEMENTED THROUGH CURRENT SCOPE]
 
-- Complete Python-first curriculum spanning foundational programming through the capstone project (see `docs/curriculum.md` for the intended module/chapter map and C-to-Python concept decisions).
-- Chapters authored **one at a time** following `docs/chapter-template.md`, each with Bengali explanations, verified Python examples, expected outputs, line-by-line explanations, common mistakes, practice exercises, hints, at least one challenge, quizzes with answer explanations, summary, and navigation.
-- Smooth progression from `print()` → variables/types/input → operators → conditions → loops → lists/tuples/dicts → strings → functions → recursion & algorithmic thinking → file I/O → error handling & debugging → final Student Management System.
+- Python-first curriculum is implemented through the current approved scope: Chapters 1–11 (51 published lessons) plus the final Student Management System capstone project (see `docs/curriculum.md`).
+- Chapters were authored one at a time following `docs/chapter-template.md`, with Bengali explanations, verified Python examples, expected outputs, line-by-line explanations, common mistakes, practice exercises, hints, challenges, quizzes with answer explanations, summaries, and navigation.
+- Current progression covers `print()` → variables/types/input → operators → conditions → loops → lists/tuples/dicts → strings → functions → recursion & algorithmic thinking → file I/O → error handling & debugging → final Student Management System project.
+- No normal Chapter 12 lesson chapter is planned; further curriculum expansion requires explicit approval.
 
 ### 4.2 Interactive runnable Python [PLANNED — NOT IMPLEMENTED]
 
@@ -109,31 +119,32 @@ All items below are **[PLANNED — NOT IMPLEMENTED]** unless the CURRENT STATE s
 - Progressive hint disclosure (UI already exists; grading does not).
 - Challenge problems that combine concepts from a chapter without introducing untaught concepts.
 
-### 4.4 Quizzes [PARTIAL → PLANNED EXPANSION]
+### 4.4 Quizzes [IMPLEMENTED (local-first) / RUNTIME AUTO-GRADING DEFERRED]
 
-- **Current:** interactive per-question quiz with instant feedback, explanation and retry (`components/content/quiz.tsx`).
-- **Planned:** persisted quiz scores, chapter-level quiz results, retry analytics, and integration with progress/completion rules.
+- **Current:** interactive per-question quiz with instant feedback, explanation and retry (`components/content/quiz.tsx`), plus local persisted quiz progress (`learnpython:quiz-progress:v1`) with attempts/latest/best/timestamps and chapter-level dashboard summaries.
+- **Planned (Phase 4 dependency):** runtime-backed auto-grading/challenge evaluation and any execution-dependent assessment behavior.
 
-### 4.5 Progress & personalization [PARTIAL → PLANNED EXPANSION]
+### 4.5 Progress & personalization [IMPLEMENTED (local-first)]
 
-- **Current:** local completion tracking, count and percentage bar, basic `/progress` page.
-- **Planned:** full progress dashboard with per-module/chapter breakdown, streaks, badges/achievements, saved code snippets, personal notes on lessons, resume-learning link, and optional export/reset of local data.
+- **Current:** local lesson completion, module/chapter breakdown, resume/continue, quiz summaries, notes, saved snippets, learning streaks, deterministic badges, and JSON export/import/reset controls on `/progress`.
+- **Planned:** optional future enhancements only with explicit approval (e.g., cloud sync/accounts/multi-device) — not part of current local-first scope.
 
-### 4.6 Projects & final Student Management System [PLANNED — NOT IMPLEMENTED]
+### 4.6 Projects & final Student Management System [IMPLEMENTED (content)]
 
-- Guided projects that apply accumulated concepts.
-- Capstone **Student Management System** (console app) with: data model (dicts/lists), CRUD operations, input validation, search/sort, persistence with `with open()` (text/JSON), clean function decomposition, and a final polish/testing checklist.
-- Reuse the existing `ProjectDocument` / `ProjectMilestone` schema. The capstone project JSON has been implemented as published content (Phase 6 content); future project-scope changes require explicit approval.
+- Guided project structure exists via existing `ProjectDocument` / `ProjectMilestone` schema.
+- Capstone **Student Management System** content is published (`content/projects/student-management.json`, `/projects/student-management-system`) with data model, CRUD, validation, search/sort, JSON file persistence (`with open()` + `json`), function decomposition, and polish/testing checklist.
+- Runtime execution/auto-evaluation of project code remains deferred (Phase 4).
 
-### 4.7 Responsive design & accessibility [FOUNDATION → PLANNED AUDIT]
+### 4.7 Responsive design & accessibility [IMPLEMENTED FOUNDATION + POLISH / AUDIT DEFERRED]
 
-- Maintain mobile-first responsive layout, readable Bengali typography, light/dark theme, keyboard navigation, visible focus states, semantic landmarks, and screen-reader-friendly labels.
-- **Planned:** dedicated accessibility and responsive audit (Phase 7) including real-browser checks, contrast checks, keyboard-only walkthrough, and Bengali line-height/overflow verification.
+- Mobile-first responsive layout, readable Bengali typography (Noto Serif Bengali), Geist Mono code font, light/dark theme, keyboard/focus-visible styles, semantic landmarks, and screen-reader-friendly labels are implemented.
+- Focused responsive/mobile navigation polish has been applied for key surfaces (lesson, progress, search, practice, code blocks).
+- **Planned:** dedicated Phase 7 real-browser accessibility/responsive audit (contrast, keyboard-only walkthrough, device/browser QA).
 
-### 4.8 Search & navigation [FOUNDATION → PLANNED EXPANSION]
+### 4.8 Search & navigation [IMPLEMENTED]
 
-- **Current:** header nav, sidebar, breadcrumbs, prev/next, and sidebar title filter.
-- **Planned:** global search across lesson titles and content, practice-problem catalog filtered by concept/difficulty, and quick jump between chapters.
+- **Current:** header nav, sidebar, breadcrumbs, prev/next, sidebar title filter, global `/search`, and `/practice` catalog.
+- **Planned:** optional future refinements only with explicit approval; core search/practice catalog requirement is implemented.
 
 ### 4.9 Future extensibility [PLANNED — NOT IMPLEMENTED]
 

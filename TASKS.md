@@ -2,7 +2,7 @@
 
 > Legend: `[x]` completed · `[~]` in progress / partial · `[ ]` not started
 >
-> **Current phase:** Phase 0–2 completed; **Phase 3 in progress (Chapters 2–11 completed; Chapter 12+ not started)**. Curriculum hierarchy was safely restructured so Chapters 2–11 are separate pedagogical modules (backward-compatible redirects added for old chapter URLs). Do not start the next chapter/phase without explicit approval (`AGENTS.md`).
+> **Current phase:** Phase 0–2 completed. **Phase 3 curriculum content is implemented through Chapter 11** (51 published lessons, Chapters 1–11; no normal Chapter 12 lesson). **Phase 6 capstone project content is implemented/published** (`student-management-system`). **Phase 5 learner-facing features are implemented** (progress dashboard, quiz persistence, notes, saved snippets, export/import, search, practice catalog, responsive/mobile polish, streaks, badges). **Phase 4 runtime/auto-grading remains not started.** Next work requires explicit approval (`AGENTS.md` stop rule).
 
 ---
 
@@ -57,16 +57,16 @@
 
 ## Current state — partial / known gaps `[~]`
 
-- [~] `/progress` and `ProgressSummary`: completion count, percentage and bar work; rest of the dashboard (streaks, badges, saved code, notes) is explicitly labelled placeholder in the UI.
-- [~] Search: sidebar title substring filter works; full-text search/practice catalog not implemented.
-- [~] Responsive/accessibility: semantic markup, ARIA attributes, focus outlines and responsive classes implemented; no real-browser/device audit yet.
-- [~] `README.md` is still `create-next-app` boilerplate; not yet updated to describe this project.
+- [x] `/progress` dashboard implemented (local-first): overall lesson progress, module/chapter breakdown, resume/continue, quiz summary, notes, saved snippets, export/import (v2, accepts v1), learning streaks, deterministic badges, reset controls.
+- [x] Search and practice catalog implemented: `/search` (registry-derived client-side global search) and `/practice` (exercise catalog derived from existing lesson blocks). Sidebar title filter also remains.
+- [~] Responsive/accessibility: semantic markup, ARIA attributes, focus outlines, responsive classes, and focused mobile navigation/UI polish implemented; no real-browser/device accessibility audit yet.
+- [x] `README.md` updated to describe current project state (kept in sync with meaningful milestones).
 - [~] `package.json` version `0.1.0` vs `content/curriculum.json` version `0.2.0`; unused default `public/*.svg` assets remain.
 - [~] Module 2 chapter title restarts at `অধ্যায় ১ · ভ্যারিয়েবল` (global chapter numbering not yet established).
 
 ## Phase 3 — Curriculum Expansion `[~]`
 
-- [ ] **STOP at boundary** until explicit approval from project owner. (Chapters 2–9 done; next chapter requires explicit approval.)
+- [x] STOP-at-boundary rule followed for Chapters 2–11 authoring (each chapter completed/verified before next). Further chapters/expansion require explicit approval.
 - [x] Author Chapter 2 (`variables-and-data/variables` — "অধ্যায় ২ · ভ্যারিয়েবল ও ডেটা") using `docs/chapter-template.md`: 5 published lessons, 16 exercises (including 1 challenge), 23 quizzes with explanations, 28 verified Python code blocks with `expectedOutput` + 16 syntactically valid Python starter snippets.
 - [x] Replace `variables-intro.json` placeholder with real published lessons; update `content/curriculum.json` and `lib/content/index.ts`.
 - [x] Author Chapter 3 (`variables-and-data/operators` — "অধ্যায় ৩ · অপারেটর") using `docs/chapter-template.md`: 4 published lessons, 13 exercises (including 1 challenge), 14 quizzes with explanations, 19 verified Python code blocks with `expectedOutput` + 13 syntactically valid Python starter snippets.
@@ -79,7 +79,7 @@
 - [x] Restructure curriculum hierarchy safely: split Chapters 2–9 into separate pedagogical modules in `content/curriculum.json` (one module per chapter) while preserving Chapter 1–9 lesson JSON content and physical file locations; updated `lib/content/index.ts` lesson keys; added backward-compatible redirects in `next.config.ts` for old `/learn/variables-and-data/<chapter>/...` deep links.
 - [x] Author Chapter 10 (`files/files` — "অধ্যায় ১০ · ফাইল ও ডেটা সংরক্ষণ (Files & Data Persistence)") using `docs/chapter-template.md`: 5 published lessons, 20 exercises (including 1 integrated advanced challenge), 20 quizzes with explanations, 30 Python code blocks (26 runnable with `expectedOutput` + 4 static error/behavior demonstration blocks) + 20 syntactically valid Python starter snippets.
 - [x] Author Chapter 11 (`debugging/debugging` — "অধ্যায় ১১ · ত্রুটি ও ডিবাগিং (Errors & Debugging)") using `docs/chapter-template.md`: 5 published lessons, 20 exercises (including 1 integrated advanced challenge), 20 quizzes with explanations, 32 Python code blocks (24 runnable with `expectedOutput` + 8 static error/behavior demonstration blocks) + 20 syntactically valid Python starter snippets.
-- [ ] Continue remaining chapters in `docs/curriculum.md` order (next: Chapter 12 — Capstone project / per authoritative curriculum).
+- [ ] No normal Chapter 12 lesson chapter planned. Any further curriculum/advanced content beyond Chapter 1–11 + capstone requires explicit approval.
 - [x] Chapter 2 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified, integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
 - [x] Chapter 3 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch2 last -> Ch3 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
 - [x] Chapter 4 verification complete: Python syntax/outputs checked, exercises/quizzes/hints/challenge present, prev/next navigation verified (Ch3 last -> Ch4 first), integrity guard passes via build, `npm run lint` + `npx tsc --noEmit` + `npm run build` pass.
@@ -99,20 +99,20 @@
 - [ ] Compare output with `expectedOutput`; keep `language: "text"` terminal snippets non-executable.
 - [ ] Verify all existing chapters and full lint/typecheck/build.
 
-## Phase 5 — Practice / Quiz / Progress `[ ]`
+## Phase 5 — Practice / Quiz / Progress `[~]`
 
-- [ ] Auto-grade exercises and evaluate challenge problems using Phase 4 runtime.
-- [ ] Persist quiz attempts and scores; chapter-level quiz summaries.
-- [ ] Full `/progress` dashboard: module/chapter breakdown, streaks, badges, saved snippets, notes, resume link, reset/export.
-- [ ] Remove `/progress` placeholder notice and `ProgressSummary` placeholder notice.
-- [ ] Global content search and practice-problem catalog.
+- [ ] Auto-grade exercises and evaluate challenge problems using Phase 4 runtime. *(Phase 4 dependency)*
+- [x] Persist quiz attempts and scores (per-question); chapter-level quiz summaries on `/progress` (`learnpython:quiz-progress:v1`).
+- [x] `/progress` dashboard: module/chapter breakdown, streaks, badges, saved snippets, notes, resume link, reset/export implemented (local-first).
+- [x] Remove outdated `/progress` placeholder notice; dashboard shows implemented progress/quiz/notes/snippets/export-import/streaks/badges sections.
+- [x] Global content search (`/search`) and practice-problem catalog (`/practice`) implemented (registry-derived, no duplicate content source).
 
-## Phase 6 — Projects `[~]`
+## Phase 6 — Projects `[x]` (content)
 
 - [x] Replace `content/projects/student-management.json` placeholder with real guided milestones (7 milestones, published).
 - [x] Implement full Student Management System capstone content: data model, CRUD, validation, search/sort, JSON file persistence (`with open()` + `json`), function decomposition, debugging/polish checklist.
 - [x] Verify project JSON/schema/registry/route render, compile all starter Python snippets, and run lint/typecheck/build/content-integrity checks.
-- [ ] Git checkpoint (commit/push) — pending explicit approval.
+- [x] Capstone content checkpointed in Git history (see repository history; no pending capstone-content checkpoint).
 
 ## Phase 7 — QA / Content Review `[ ]`
 

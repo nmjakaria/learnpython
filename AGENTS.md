@@ -48,9 +48,12 @@ These are the standing instructions for every AI agent working in this repositor
 - **Phase 0 — Source Analysis:** completed
 - **Phase 1 — Foundation Architecture:** completed
 - **Phase 2 — First Complete Chapter:** completed (`foundation/getting-started`, reference implementation)
-- **Phase 3 — Curriculum Expansion:** **in progress** (Chapters 2–11 completed: Ch2 `variables-and-data/variables`, Ch3 `operators/operators`, Ch4 `conditions/conditions`, Ch5 `loops/loops`, Ch6 `collections/collections`, Ch7 `strings/strings`, Ch8 `functions/functions`, Ch9 `recursion/recursion`, Ch10 `files/files`, Ch11 `debugging/debugging`; Chapter 12 normal lesson content not started/not planned as lesson chapter). Curriculum hierarchy was restructured into separate modules per chapter (backward-compatible redirects added for old deep links); Chapter 1–10 lesson content unchanged.
-- **Phase 6 — Student Management System Capstone (content):** implemented as guided project content (`content/projects/student-management.json`, 7 milestones, published) and validated; git checkpoint pending explicit approval. No interactive runtime/auto-grading/project UI changes.
-- Phases 4, 5, 7, 8: not started
+- **Phase 3 — Curriculum Expansion:** **content implemented through Chapter 11** (Ch1–11 published, 51 lessons, 11 modules/chapters). Curriculum hierarchy was restructured into separate modules per chapter (backward-compatible redirects added for old deep links). No normal Chapter 12 lesson chapter is planned; further curriculum expansion requires explicit approval.
+- **Phase 5 — Practice / Quiz / Progress (learner-facing, local-first):** **implemented (current scope)** — progress dashboard, per-question quiz persistence, lesson notes, saved snippets, export/import (v2, accepts v1), global search, practice catalog, responsive/mobile navigation polish, learning streaks, and deterministic badges. **Runtime-dependent items remain deferred:** interactive Python runtime, auto-grading, challenge evaluation (Phase 4 dependency).
+- **Phase 6 — Student Management System Capstone (content):** implemented/published as guided project content (`content/projects/student-management.json`, 7 milestones, `/projects/student-management-system`) and checkpointed. No interactive runtime/auto-grading/project UI changes.
+- **Phase 4 — Interactive Python Runtime:** not started.
+- **Phase 7 — QA / Content Review:** not started.
+- **Phase 8 — Production Readiness:** not started.
 
 **STOP RULE:** The agent MUST stop at every phase/chapter boundary and wait for explicit approval from the project owner before starting the next phase or next chapter. Do not infer approval from a general request to "continue", and never start the next chapter automatically.
 
@@ -61,10 +64,10 @@ These are the standing instructions for every AI agent working in this repositor
 | 0 | Source Analysis | ✅ Completed | Source PDF structure analyzed; pedagogical decisions recorded in `docs/source-analysis.md` and `docs/decisions.md` |
 | 1 | Foundation Architecture | ✅ Completed | Structured content system, typed schema, manifest, loaders, generic routes, reusable components, navigation, progress foundation, styling; lint/typecheck/build pass |
 | 2 | First Complete Chapter | ✅ Completed | `foundation/getting-started` has 3 real published lessons, 6 exercises, 12 quizzes, verified Python examples; no placeholder text in that chapter |
-| 3 | Curriculum Expansion | 🚧 In progress | Additional chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on (Chapters 2–11 completed; Chapter 12+ pending approval) |
+| 3 | Curriculum Expansion | ✅ Content implemented (Ch1–11) | Chapters authored one at a time using `docs/chapter-template.md`, each verified before moving on. Ch1–11 published (51 lessons). No normal Chapter 12 lesson; further expansion requires explicit approval. |
 | 4 | Interactive Python Runtime | ⛔ Not started | Safe client-side Python execution wired into `CodeBlock.runnerSlot` |
-| 5 | Practice / Quiz / Progress | ⛔ Not started | Auto-grading, challenge evaluation, full progress dashboard, notes, saved snippets |
-| 6 | Projects | 🚧 Content implemented (checkpoint pending) | Guided Student Management System capstone project content implemented/validated; no interactive runtime/auto-grading |
+| 5 | Practice / Quiz / Progress | ✅ Learner-facing scope implemented (runtime items deferred) | Local-first progress dashboard, quiz persistence, notes, saved snippets, export/import, search, practice catalog, responsive/mobile polish, streaks, badges. Auto-grading/challenge evaluation/runtime execution remain deferred to Phase 4 dependency. |
+| 6 | Projects | ✅ Content implemented/checkpointed | Guided Student Management System capstone project content implemented/validated/published; no interactive runtime/auto-grading |
 | 7 | QA / Content Review | ⛔ Not started | Full curriculum audit, pedagogical review, accessibility/responsive audit |
 | 8 | Production Readiness | ⛔ Not started | SEO/metadata, deployment verification, performance, final polish |
 

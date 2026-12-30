@@ -1,6 +1,6 @@
 # docs/decisions.md — Decision log & implementation status
 
-> **Current authoritative status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 🚧 (Chapters 1–11 published) · Phase 4 ⛔ · Phase 5 ⛔ · Phase 6 🚧 (capstone content published; checkpoint complete) · Phase 7 ⛔ · Phase 8 ⛔.
+> **Current authoritative status:** Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ (Chapters 1–11 published; no normal Chapter 12 lesson) · Phase 4 ⛔ · Phase 5 ✅ learner-facing local-first scope (runtime auto-grading deferred) · Phase 6 ✅ capstone content published/checkpointed · Phase 7 ⛔ · Phase 8 ⛔.
 >
 > This log records decisions made so far and the actual state of the implementation. Historical entries are kept for context; "Current..." notes below should be read against the latest checkpoint. Planned features are never described as completed.
 
@@ -57,15 +57,15 @@
 - **Decision:** Reuse `schemaVersion: 1` types; extend `lib/content/types.ts` only when genuinely necessary and never break existing JSON documents.
 - **Phase 2 note:** No schema changes were needed. Fixes were content/registry-level: `"step-trace"` → `"trace"` (3 blocks), `"type": "quiz"` added to 7 document-level quiz items, and `KNOWN_BLOCK_TYPES` guard added to `assertContentIntegrity()`.
 
-### D-11 — Local-first progress foundation ✅ Implemented (foundation only)
-- **Decision:** Store completed lesson IDs in `localStorage` (`learnpython:progress:v1`) via `useSyncExternalStore`, validated against manifest lesson IDs and hydration-safe via `getServerSnapshot()`.
-- **Reason:** Works without accounts or backend infrastructure while future phases can layer on richer local progress (streaks, badges, notes, snippets) or optional sync.
-- **Status:** Completion toggle, count and percentage work; `/progress` explicitly displays a placeholder notice for the full dashboard.
+### D-11 — Local-first progress foundation ✅ Implemented (expanded)
+- **Decision:** Store learner state locally (no backend/auth/cloud sync) using `useSyncExternalStore`-based versioned stores, validated and hydration-safe.
+- **Reason:** Works without accounts or backend infrastructure; keeps architecture simple.
+- **Current status:** Implemented local stores include lesson completion (`learnpython:progress:v1`), quiz progress (`learnpython:quiz-progress:v1`), notes (`learnpython:notes:v1`), snippets (`learnpython:snippets:v1`), and activity (`learnpython:activity:v1`); export/import v2 (accepts v1) is implemented. Streaks/badges are derived from local state. Runtime execution/auto-grading remains deferred (Phase 4).
 
 ### D-12 — Strict phase gating ✅ Permanent rule (`AGENTS.md`)
 - **Decision:** Nine phases (0–8), with a mandatory STOP at every boundary pending explicit project-owner approval.
 - **Reason:** Prevents uncontrolled scope creep and ensures each phase is inspected, verified and accepted before the next begins.
-- **Current boundary (latest):** Chapters 1–11 and the final guided capstone project content are complete/published. Next work requires explicit approval (e.g., Phase 4 runtime, Phase 5 progress/grading, QA/production hardening, or other approved scope). No normal Chapter 12 lesson chapter is planned.
+- **Current boundary (latest):** Chapters 1–11, Phase 5 learner-facing local-first scope, and the final guided capstone project content are complete/published/checkpointed. Next work requires explicit approval (Phase 4 runtime/auto-grading, Phase 7 QA, Phase 8 production hardening, or other approved scope). No normal Chapter 12 lesson chapter is planned.
 
 ---
 
@@ -79,20 +79,20 @@
 | Generic routes | ✅ Implemented (home, curriculum, learn 3 levels, projects 2 levels, progress, 404) |
 | Reusable components | ✅ Implemented (content, layout, progress) |
 | Theme, Bengali typography, responsive shell | ✅ Implemented (Noto Serif Bengali for normal text, Geist Mono for code; no real-browser audit yet) |
-| Local progress | ✅ Foundation (completion toggle + percent); full dashboard ⛔ not implemented |
+| Local progress / learner state | ✅ Implemented local-first (completion, quiz persistence, notes, snippets, activity/streaks, derived badges, export/import v2 accepts v1) |
 | Chapters 1–11 | ✅ Published (51 lessons, 11 modules/chapters) |
 | Final capstone project | ✅ Published guided project content (`student-management-system`, 7 milestones) |
+| Global search / practice catalog | ✅ Implemented (`/search`, `/practice`, registry-derived) |
 | Interactive Python runner / auto-grading | ⛔ Not implemented (`CodeBlock.runnerSlot` reserved) |
-| Full-text search / practice catalog / notes / snippets | ⛔ Not implemented (sidebar title filter only) |
 
 ---
 
 ## Inconsistencies & cleanup candidates (not fixed in this documentation-only task)
 
 1. `package.json` version is `0.1.0` while `content/curriculum.json` version is `0.2.0`.
-2. `README.md` is still `create-next-app` boilerplate and does not describe this project.
+2. `README.md` was create-next-app boilerplate historically; it has since been updated to describe the project (keep in sync at meaningful milestones).
 3. Module 2's chapter title restarts at `অধ্যায় ১ · ভ্যারিয়েবল` (no global chapter numbering yet).
 4. Unused default `public/*.svg` assets from the Next.js scaffold remain.
-5. `/progress` and `ProgressSummary` contain intentional placeholder messaging for Phase 5 features (correctly labelled, not silently presented as complete).
+5. `/progress` and `ProgressSummary` previously contained placeholder messaging for Phase 5 features (historical Phase 1/2 note); current implementation now includes the local-first dashboard features. Any remaining placeholder wording should be treated as stale and audited.
 
 These are tracked in `TASKS.md` for cleanup in an approved later phase (Phase 7/8), and no application code was modified to "fix" them during this documentation task.

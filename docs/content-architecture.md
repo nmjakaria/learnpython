@@ -130,9 +130,9 @@ export type Difficulty = "basic" | "intermediate" | "advanced";
 
 ## 5. Exercises, quizzes, summaries and tasks
 
-- **Inline exercises** appear as `exercise` blocks inside a lesson section: title, optional difficulty badge (`basic`/`intermediate`/`advanced`), editable `starterCode`, progressive `hints` (revealed one at a time), and a `checklist` of self-check items. Auto-grading is **not implemented** (Phase 5); the UI states this.
+- **Inline exercises** appear as `exercise` blocks inside a lesson section: title, optional difficulty badge (`basic`/`intermediate`/`advanced`), editable `starterCode`, progressive `hints` (revealed one at a time), and a `checklist` of self-check items. Auto-grading/runtime execution is **not implemented** (Phase 4 dependency); the UI keeps self-check/hints only.
 - **Document tasks** (`document.tasks: string[]`) are rendered at the end of the lesson as a task checklist (`Exercise title="তোমার জন্য Task 📋"`).
-- **Quizzes** exist in two places: inline `quiz` blocks within sections (checked mid-lesson) and `document.quiz` (end-of-lesson). Both use the same `Quiz` component with instant feedback, `explanation`, and retry on wrong answers. Scores are **not persisted** yet (Phase 5).
+- **Quizzes** exist in two places: inline `quiz` blocks within sections (checked mid-lesson) and `document.quiz` (end-of-lesson). Both use the same `Quiz` component with instant feedback, `explanation`, and retry on wrong answers. Quiz progress is persisted locally (`learnpython:quiz-progress:v1`) as per-question attempts/latest/best/timestamps (no backend, no runtime auto-grading).
 - **Chapter-level content** is represented through the manifest chapter metadata plus its ordered lessons; the last lesson of `foundation/getting-started` (`hello-python.json`) contains the chapter closing section and challenge exercise.
 
 ---
@@ -178,7 +178,18 @@ Current `content/projects/student-management.json` is `status: "published"` and 
 
 ---
 
-## 8. Content authoring rules
+## 8. Learner state (separate from static content)
+
+Learner state is **not** stored in `content/` JSON documents. Local browser stores (versioned) are used:
+- `learnpython:progress:v1` (lesson completion)
+- `learnpython:quiz-progress:v1` (quiz attempts)
+- `learnpython:notes:v1` (notes)
+- `learnpython:snippets:v1` (saved snippets)
+- `learnpython:activity:v1` (lesson-completion activity for streaks)
+
+Export/import (`lib/progress/transfer.ts`) backs up/restores these learner-state stores (v2 current, accepts v1).
+
+## 9. Content authoring rules
 
 1. Keep all educational prose in JSON, not in React/TSX.
 2. Write natural Bengali prose; keep standard English programming terms in English.

@@ -1,7 +1,7 @@
 # docs/architecture.md — Actual architecture and planned direction
 
-> **CURRENT STATE:** Phases 0–2 completed; Chapters 1–11 and the final guided capstone project content (Phase 6 content) are implemented. Everything described in sections 1–6 exists in the repository today unless noted.
-> **TARGET STATE:** Section 7 describes planned architecture for remaining work (interactive runtime, auto-grading/full progress, QA, production hardening, and any future approved scope); those features are **not implemented**.
+> **CURRENT STATE:** Phases 0–2 completed; Chapters 1–11 and the final guided capstone project content (Phase 6 content) are implemented/published. Phase 5 learner-facing local-first features are also implemented (dashboard, quiz persistence, notes, snippets, export/import, search, practice catalog, responsive/mobile polish, streaks, badges). Everything described in sections 1–6 exists in the repository today unless noted.
+> **TARGET STATE:** Section 7 describes remaining planned architecture (interactive runtime, auto-grading/challenge evaluation, QA, production hardening, and any future approved scope); those runtime/QA/production features are **not implemented**.
 
 ---
 
@@ -11,7 +11,7 @@
 - **Styling:** Tailwind CSS 4.3.3 compiled by Turbopack via `@tailwindcss/turbopack` 4.3.3 (configured in `next.config.ts`).
 - **Config (`next.config.ts`):** `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, Turbopack `*.css` rule. Agent rules and feedback blocks in `AGENTS.md` are auto-maintained by `next dev`.
 - **Fonts (`app/layout.tsx`):** `Noto_Serif_Bengali` (Bengali, `--font-bengali`) + `Geist_Mono` (`--font-geist-mono`), `lang="bn"`, root metadata derived from `content/curriculum.json`, no-flash theme init script in `<head>`.
-- **Rendering model:** All routes are statically prerenderable at build time. Content JSON is imported statically in `lib/content/index.ts` (no runtime filesystem reads or database), and each dynamic route exports `generateStaticParams()` from the registry. Verified production build: 119 prerendered pages (current scope).
+- **Rendering model:** All routes are statically prerenderable at build time. Content JSON is imported statically in `lib/content/index.ts` (no runtime filesystem reads or database), and each dynamic route exports `generateStaticParams()` from the registry. Verified production build: 121 prerendered pages (current scope, includes `/search` and `/practice`).
 - **Directory layout:**
 
 ```text
@@ -28,7 +28,15 @@ content/              # Structured JSON content (data only, no React)
 lib/
   content/types.ts    # Typed schema (schemaVersion: 1)
   content/index.ts    # Static registry, integrity guard, loaders, nav/href helpers
-  progress/store.ts   # Local progress store
+  content/search.ts   # Registry-derived search/practice catalog helpers
+  progress/store.ts   # Lesson completion store (local-first)
+  progress/quiz-store.ts
+  progress/notes-store.ts
+  progress/snippets-store.ts
+  progress/activity-store.ts
+  progress/streak.ts
+  progress/badges.ts
+  progress/transfer.ts # Export/import (v2, accepts v1)
   utils/cn.ts
 source/               # Source C PDF (pedagogical reference only)
 docs/                 # Persistent project documentation
@@ -50,7 +58,9 @@ All routes are generic and data-driven — there is **one page implementation pe
 | `/learn/[moduleSlug]/[chapterSlug]/[lessonSlug]` | `app/learn/[moduleSlug]/[chapterSlug]/[lessonSlug]/page.tsx` | `getLessonParams()` | Generic lesson reader |
 | `/projects` | `app/projects/page.tsx` | — | Project list |
 | `/projects/[projectSlug]` | `app/projects/[projectSlug]/page.tsx` | `getProjectParams()` | Objectives, prerequisites, milestones, starter code |
-| `/progress` | `app/progress/page.tsx` | — | `ProgressSummary` + explicitly labelled placeholder notice |
+| `/progress` | `app/progress/page.tsx` | — | Local-first progress dashboard (completion, quiz, notes, snippets, export/import, streaks, badges) |
+| `/search` | `app/search/page.tsx` | — | Registry-derived client-side global content search |
+| `/practice` | `app/practice/page.tsx` | — | Practice/exercise catalog derived from lesson exercise blocks |
 | 404 | `app/not-found.tsx` | — | Custom not-found page |
 
 ### Generic lesson page flow
@@ -68,7 +78,7 @@ All routes are generic and data-driven — there is **one page implementation pe
 
 ## 3. Current content architecture
 
-- **Data-only content:** All educational prose, examples, outputs, exercises, hints, quizzes and summaries live in `content/` JSON documents, never in React components.
+- **Data-only content:** All educational prose, examples, outputs, exercises, hints, quizzes and summaries live in `content/` JSON documents, never in React components. Learner state (progress/quiz/notes/snippets/activity) is stored separately in local browser storage, not in curriculum JSON.
 - **Schema:** `lib/content/types.ts`, `schemaVersion: 1`. See `docs/content-architecture.md` for the exact interfaces and block types.
 - **Registry (`lib/content/index.ts`):**
   - Static imports of `curriculum.json`, all registered lesson documents (currently 51 published lessons across Chapters 1–11), and project document(s) (currently 1 published capstone project: `student-management-system`).
@@ -108,22 +118,23 @@ All routes are generic and data-driven — there is **one page implementation pe
 ### Progress
 | Component | File | Client? | Responsibility |
 |---|---|---|---|
-| `ProgressProvider` | `components/progress/progress-provider.tsx` | Client | Context over `progressStore` via `useSyncExternalStore`; exposes counts, percent, `isComplete`, `toggleComplete`, `markComplete` |
-| `ProgressSummary` | `components/progress/progress-summary.tsx` | Client | `completedCount / totalLessons`, percent, `role="progressbar"`; explicitly notes full persistence comes later |
+| `ProgressProvider` | `components/progress/progress-provider.tsx` | Client | Context over local stores via `useSyncExternalStore`; exposes lesson progress, quiz, notes, snippets, activity/streak/badges, and reset actions |
+| `ProgressSummary` | `components/progress/progress-summary.tsx` | Client | Compact `completedCount / totalLessons`, percent, `role="progressbar"` |
 | `LessonCompleteButton` | `components/progress/lesson-complete-button.tsx` | Client | Toggle completion on a lesson (`aria-pressed`) |
+| `ProgressDashboard` | `components/progress/progress-dashboard.tsx` | Client | Full `/progress` UI: breakdown, quiz summary, notes/snippets, export/import, streaks, badges, resets |
 
 ---
 
-## 5. Current progress foundation
+## 5. Current progress / learner-state architecture
 
-- `lib/progress/store.ts` implements a small external store:
-  - `STORAGE_KEY = "learnpython:progress:v1"`.
-  - `snapshot: readonly string[]`, `initialized`, `listeners: Set<() => void>`.
-  - `getValidLessonIds()` builds the set of all `"module/chapter/lesson"` IDs from the manifest (cached).
-  - `readStored()` parses JSON from `localStorage` and filters to valid known lesson IDs and strings; ignores malformed data safely.
-  - `getServerSnapshot()` returns an empty frozen array for SSR/hydration safety.
-  - `subscribe`, `getSnapshot`, `toggle`, `markComplete` notify listeners and write back to `localStorage`.
-- **What it does NOT do yet:** no quiz scores, exercise grading, streaks, badges, notes, saved snippets, or server sync. `/progress` explicitly labels these as future work.
+- **Lesson completion (`lib/progress/store.ts`):** `learnpython:progress:v1` stores completed lesson IDs (`readonly string[]`) validated against manifest lesson IDs. `useSyncExternalStore` + server snapshot for hydration safety.
+- **Quiz progress (`lib/progress/quiz-store.ts`):** `learnpython:quiz-progress:v1` stores per-question attempt records (attempts, latest/best, timestamps), validated/sanitized.
+- **Notes (`lib/progress/notes-store.ts`):** `learnpython:notes:v1` stores lesson-associated notes locally.
+- **Saved snippets (`lib/progress/snippets-store.ts`):** `learnpython:snippets:v1` stores lesson/code-block-associated snippets locally.
+- **Activity/streaks (`lib/progress/activity-store.ts`, `streak.ts`):** `learnpython:activity:v1` stores lesson completion day records (`lessonId -> YYYY-MM-DD` local date) for deterministic streak calculation.
+- **Badges (`lib/progress/badges.ts`):** derived deterministically from completion totals and streak state (no badge persistence store).
+- **Export/import (`lib/progress/transfer.ts`):** versioned JSON export/import (v2 current, accepts v1) with validation/sanitization before replace.
+- **What it does NOT do yet:** no backend sync/auth, no runtime execution, no auto-grading/challenge evaluation, no cloud analytics.
 
 ---
 
@@ -147,11 +158,9 @@ All routes are generic and data-driven — there is **one page implementation pe
 - Runtime must not call any server endpoint that executes learner code; no host filesystem or network access.
 - Support stdout, syntax/runtime errors, optional `stdin` for `input()`, reset, and comparison with `expectedOutput`; keep `language: "text"` snippets (Terminal examples) non-executable.
 
-### Phase 5 — Practice / Quiz / Progress
-- Extend the progress store to a versioned local state containing completed lessons, quiz attempts/scores, exercise results, saved snippets, and notes — validated against the manifest.
-- Auto-grading connects `Exercise` starter/submitted code to the Phase 4 runner and compares output (or test cases) with expected results.
-- Expand `/progress` into a full dashboard (module/chapter breakdown, streaks, badges, resume link, data export/reset) and remove the current placeholder notice.
-- Add global content search and a practice catalog, reusing the registry data without duplicating content.
+### Phase 5 — Practice / Quiz / Progress (current status)
+- **Implemented (local-first):** lesson progress dashboard, quiz progress persistence, notes, saved snippets, export/import (v2, accepts v1), global search, practice catalog, responsive/mobile polish, learning streaks, deterministic badges.
+- **Still deferred (Phase 4 dependency):** auto-grading, runtime-backed challenge evaluation, and code execution/result checking.
 
 ### Phase 6 — Projects
 - Replace the placeholder `ProjectDocument` with real milestones; render via the existing `/projects/[projectSlug]` route. Only extend `ProjectDocument`/`ProjectMilestone` if genuinely necessary, with backwards-compatible defaults.

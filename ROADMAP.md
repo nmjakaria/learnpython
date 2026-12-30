@@ -1,12 +1,12 @@
 # ROADMAP — বাংলায় Python Programming শিখি
 
-> **Current phase (authoritative):** Phase 0, 1 and 2 are **completed**. **Phase 3 has not started.**
+> **Current phase (authoritative):** Phase 0–2 completed. **Phase 3 curriculum content is implemented through Chapter 11** (51 published lessons). **Phase 5 learner-facing local-first scope is implemented** (dashboard, quiz persistence, notes, snippets, export/import, search, practice catalog, responsive/mobile polish, streaks, badges). **Phase 6 capstone content is implemented/published.** **Phase 4 runtime/auto-grading remains not started.** Phases 7–8 remain not started.
 >
 > **STOP RULE:** The agent MUST stop at every phase boundary and wait for explicit approval from the project owner before beginning the next phase. Do not infer approval from a general request to "continue". See `AGENTS.md`.
 
 ---
 
-## Completed phases
+## Completed / current phases
 
 ### Phase 0 — Source Analysis ✅
 
@@ -26,7 +26,7 @@
 - Generic data-driven routes for home, curriculum, modules, chapters, lessons, projects, progress, 404.
 - Reusable content, layout and progress components; Bengali typography, light/dark theme, responsive shell.
 - Local progress foundation (`learnpython:progress:v1`).
-- `npm run lint`, `npx tsc --noEmit`, `npm run build` pass (26 prerendered pages at Phase 1 completion).
+- `npm run lint`, `npx tsc --noEmit`, `npm run build` pass.
 
 ### Phase 2 — First Complete Chapter ✅
 
@@ -37,29 +37,61 @@
 - 6 exercises (including 1 challenge), 12 quizzes with answer explanations, 11 verified Python blocks, chapter summary, task checklists, and prev/next navigation.
 - No placeholder wording inside the completed chapter.
 - No schema changes required in Phase 2; `CodeBlock.runnerSlot` reserved for the deferred runtime.
-- `npm run lint`, `npx tsc --noEmit`, `npm run build` pass (27 prerendered pages); `assertContentIntegrity()` and prerendered HTML verified.
+- `npm run lint`, `npx tsc --noEmit`, `npm run build` pass; `assertContentIntegrity()` and prerendered HTML verified.
+
+### Phase 3 — Curriculum Expansion ✅ (content through Chapter 11)
+
+**Goal:** Author additional chapters one at a time using the Phase 2 reference implementation and `docs/chapter-template.md`.
+
+**Completed scope:**
+- Chapters 1–11 published (51 lessons total) across one-module-per-chapter manifest structure.
+- Chapter 10 (Files & Data Persistence) and Chapter 11 (Errors & Debugging) completed and verified.
+- Curriculum hierarchy restructured into separate modules per chapter; backward-compatible redirects preserved for old deep links.
+- No normal Chapter 12 lesson chapter is planned. Further curriculum expansion requires explicit approval.
+
+**Acceptance criteria met (for completed chapters):**
+- Followed `docs/chapter-template.md` and pedagogical rules in `AGENTS.md`.
+- Bengali explanations with standard English programming terminology; no mechanical C-to-Python translation.
+- Python snippets verified (syntax/expected output as applicable), exercises/hints/challenges/quizzes present.
+- Registered in manifest/registry; integrity guard passes.
+- `npm run lint`, `npx tsc --noEmit`, `npm run build` pass; no regressions in previously completed chapters.
+
+### Phase 5 — Practice / Quiz / Progress ✅ (learner-facing local-first scope; runtime deferred)
+
+**Goal (current implemented scope):** Provide local-first learner progress and practice/support features without a backend or Python runtime.
+
+**Completed scope:**
+- Local lesson progress dashboard (`/progress`): overall/module/chapter breakdown, resume/continue, reset.
+- Quiz progress persistence (`learnpython:quiz-progress:v1`): per-question attempts, latest/best scores, timestamps, chapter summaries.
+- Notes (`learnpython:notes:v1`) and saved snippets (`learnpython:snippets:v1`), local-first.
+- Progress export/import (JSON, v2; accepts v1) with validation/sanitization before replace.
+- Global search (`/search`) and practice catalog (`/practice`) derived from existing registry/content.
+- Responsive/mobile navigation and key UI polish.
+- Learning streaks (`learnpython:activity:v1`) and deterministic badges (derived).
+
+**Still deferred (Phase 4 dependency / future):**
+- Auto-grading for exercises and challenge evaluation using Phase 4 runtime.
+- Runtime-backed code execution/stdin/result checking.
+
+**Acceptance criteria met (current scope):**
+- Progress state remains local-first, validated, and hydration-safe.
+- `/progress` shows implemented dashboard sections (no placeholder notice).
+- Existing chapters remain intact; lint/typecheck/build pass.
+
+### Phase 6 — Projects ✅ (capstone content)
+
+**Goal:** Provide guided real projects culminating in the Student Management System.
+
+**Completed scope:**
+- `content/projects/student-management.json` published (`student-management-system`, 7 milestones).
+- Capstone covers data model, CRUD, validation, search/sort, JSON file persistence (`with open()` + `json`), function decomposition, and polish/testing checklist.
+- Capstone is a project (not a lesson chapter) and uses Chapters 1–11 concepts.
+
+**Deferred:** runtime execution/auto-evaluation of project code (Phase 4 dependency).
 
 ---
 
 ## Remaining phases
-
-### Phase 3 — Curriculum Expansion ⛔ NOT STARTED
-
-**Goal:** Author additional chapters one at a time using the Phase 2 reference implementation and `docs/chapter-template.md`.
-
-**Scope:**
-- Replace placeholder lesson `variables-and-data/variables/variables-intro.json` with real published content and expand the module/chapter structure per `docs/curriculum.md`.
-- Continue chapter-by-chapter in beginner progression (variables & data → operators → conditions → loops → lists/tuples/dicts → strings → functions → recursion & algorithmic thinking → file I/O → debugging & error handling).
-- Each chapter is approved, authored, verified, and reported **individually** before the next chapter begins.
-
-**Acceptance criteria (per chapter):**
-- Follows `docs/chapter-template.md` and the pedagogical rules in `AGENTS.md`.
-- All prose in natural Bengali with standard English programming terminology; no mechanical C-to-Python translation or C-only constructs.
-- All Python snippets compile and match their stated `expectedOutput`.
-- Exercises use only previously taught concepts; at least one challenge problem; quizzes include answer explanations.
-- Registered in `content/curriculum.json` and `lib/content/index.ts`; `assertContentIntegrity()` passes.
-- `npm run lint`, `npx tsc --noEmit`, `npm run build` pass; chapter/lesson routes, examples, exercises, quizzes, prev/next navigation and responsive classes verified.
-- No regressions in `foundation/getting-started` and all other previously completed lessons.
 
 ### Phase 4 — Interactive Python Runtime ⛔ NOT STARTED
 
@@ -75,35 +107,6 @@
 - Existing code blocks (including `language: "text"` terminal examples) are unaffected.
 - All existing chapters still build and render; lint/typecheck/build pass.
 - No dependencies added without explicit approval.
-
-### Phase 5 — Practice / Quiz / Progress ⛔ NOT STARTED
-
-**Goal:** Turn interactive practice into measurable learning.
-
-**Scope:**
-- Auto-grading for exercises and challenge evaluation using the Phase 4 runtime.
-- Persist quiz attempts/scores; chapter-level completion rules.
-- Full progress dashboard: per-module/chapter breakdown, streaks, badges, saved code snippets, personal notes, resume link, data reset/export.
-- Practice catalog and search across lesson titles/content (the current sidebar filter is only a title substring filter).
-
-**Acceptance criteria:**
-- Grading is deterministic and clearly explains failures.
-- Progress state remains local-first, validated against the manifest, and hydration-safe.
-- `/progress` no longer shows the "অগ্রগতি UI — প্লেসহোল্ডার" block.
-- Existing chapters remain intact; lint/typecheck/build pass.
-
-### Phase 6 — Projects ⛔ NOT STARTED
-
-**Goal:** Replace the placeholder project with guided real projects culminating in the Student Management System.
-
-**Scope:**
-- Implement the capstone `Student Management System` using the existing `ProjectDocument` / `ProjectMilestone` schema: data model, CRUD, validation, search/sort, persistence with `with open()`, tests/polish checklist.
-- Ensure every project step uses concepts already taught in completed chapters.
-
-**Acceptance criteria:**
-- `content/projects/student-management.json` has `status: "published"` and no placeholder wording.
-- All starter/snippet Python code is valid and verified.
-- Project route renders milestones, checklists, and starter code correctly; lint/typecheck/build pass.
 
 ### Phase 7 — QA / Content Review ⛔ NOT STARTED
 

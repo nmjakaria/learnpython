@@ -27,7 +27,9 @@ A Bengali-language, beginner-friendly Python learning platform built with Next.j
 
 **Current learning content:** 11 completed chapters, 51 published lessons, 186 exercises (including challenges), 203 quizzes with explanations, and 285 Python code blocks (249 runnable examples verified by output + 36 static error/behavior demonstrations, plus verified starter snippets). The final guided capstone project (Student Management System) is implemented as project content with 7 milestones and validated starter scaffolds. Chapter 1 is the golden/reference chapter for future content quality and structure. Curriculum hierarchy has been corrected so Chapters 2–11 are separate pedagogical modules (one module per chapter) while preserving Chapter 1–10 lesson content and backward-compatible old deep-link redirects.
 
-Planned platform features such as interactive Python execution, auto-grading, richer progress tracking, search/practice catalog, notes, and additional curriculum beyond the current scope are **not implemented yet**.
+**Current platform state (implemented):** local-first progress dashboard (lesson completion, module/chapter breakdown, resume/continue), quiz progress persistence, lesson notes, saved code snippets, progress export/import (JSON backup/restore, v2 with v1 import compatibility), global search, practice/exercise catalog, learning streaks and deterministic badges, responsive/mobile navigation polish, and Bengali punctuation cleanup in affected Chapter 10 content.
+
+**Not implemented yet (runtime-dependent/future):** interactive browser Python execution, stdin/runtime evaluation, auto-grading/challenge evaluation, and any Phase 4+ runtime features. Additional curriculum beyond the current Chapter 1–11 + capstone scope requires explicit approval.
 
 ## Implemented chapters
 
@@ -47,12 +49,13 @@ Planned platform features such as interactive Python execution, auto-grading, ri
 
 ## What the platform includes today
 
-- **Structured curriculum UI:** home, curriculum, module/chapter/lesson routes, project page, and progress page.
+- **Structured curriculum UI:** home, curriculum, module/chapter/lesson routes, project page, progress page, global search (`/search`), and practice/exercise catalog (`/practice`).
 - **Data-driven lesson rendering:** lesson content lives in JSON and renders through reusable components (no per-chapter React page).
 - **Learning blocks:** paragraphs, headings, lists, callouts, code blocks, step traces, diagrams, exercises, quizzes, summaries, and task checklists.
-- **Code presentation:** syntax-friendly code blocks with copy, line numbers, expected output, and editable/reset UI. (A real Python runtime is not wired yet; `runnerSlot` is reserved for a later phase.)
-- **Progress foundation:** lesson completion can be marked locally in the browser; full progress analytics are not implemented yet.
-- **Bengali-first UX:** Bengali explanations with standard English programming terminology (`variable`, `string`, `function`, `input`, `output`, etc.).
+- **Code presentation:** syntax-friendly code blocks with copy, line numbers, expected output, editable/reset UI, and saved-snippet support. (A real Python runtime is not wired yet; `runnerSlot` is reserved for a later phase.)
+- **Local-first learner progress:** lesson completion, module/chapter progress breakdown, resume/continue, per-question quiz progress persistence, lesson notes, saved snippets, learning streaks, deterministic badges, and JSON export/import (backup/restore, v1 import compatibility) — all stored locally in the browser.
+- **Search and practice:** registry-derived global content search and a practice catalog derived from existing exercise blocks (no duplicate content source).
+- **Responsive Bengali-first UX:** Bengali explanations with standard English programming terminology (`variable`, `string`, `function`, `input`, `output`, etc.), Noto Serif Bengali for normal text, Geist Mono for code, and mobile/desktop navigation support.
 
 ## Technology stack
 
@@ -150,9 +153,8 @@ npm run start
 These are planned directions, not current features:
 
 - Interactive browser Python execution (safe sandbox/WASM) and stdin support
-- Auto-grading for exercises/challenges and quiz score persistence
-- Richer progress dashboard (streaks, notes, saved snippets, resume details)
-- Search and practice-problem catalog
+- Auto-grading for exercises/challenges and runtime-based challenge evaluation
+- Cloud sync/authentication/multi-device account features (current learner state is local-first only)
 - Additional curriculum/advanced content beyond the current Chapter 1–11 + capstone scope (only with explicit approval)
 - Full QA/content audit and production-readiness hardening
 

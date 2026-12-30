@@ -1,12 +1,16 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { getProjects, getModules, type ModuleMeta, type ProjectRef } from "@/lib/content";
+import { cn } from "@/lib/utils/cn";
 import { CurriculumSidebar } from "./curriculum-sidebar";
-import { SiteHeader } from "./site-header";
+import { NAV_LINKS, SiteHeader } from "./site-header";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const pathname = usePathname();
   const title = "বাংলায় Python Programming শিখি";
   const modules: ModuleMeta[] = getModules();
   const projects: ProjectRef[] = getProjects();
@@ -43,10 +47,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={() => setSidebarOpen(false)}
               className="absolute inset-0 bg-black/50"
             />
-            <aside className="absolute inset-y-0 left-0 w-80 max-w-[85vw] border-r border-border bg-background shadow-xl">
+            <aside className="absolute inset-y-0 left-0 w-80 max-w-[88vw] overflow-hidden border-r border-border bg-background shadow-xl">
               <div className="flex h-full flex-col">
-                <div className="flex h-16 items-center justify-between border-b border-border px-4">
-                  <span className="font-semibold">পাঠক্রম</span>
+                <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-4">
+                  <span className="font-semibold">মেনু</span>
                   <button
                     type="button"
                     onClick={() => setSidebarOpen(false)}
@@ -56,7 +60,37 @@ export function AppShell({ children }: { children: ReactNode }) {
                     ✕
                   </button>
                 </div>
-                <div className="flex-1 overflow-y-auto">
+                <div className="flex-1 overflow-y-auto overscroll-contain">
+                  <div className="border-b border-border p-4">
+                    <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      প্রধান পেজ
+                    </p>
+                    <ul className="space-y-1">
+                      {NAV_LINKS.map((link) => {
+                        const active =
+                          link.href === "/"
+                            ? pathname === "/"
+                            : pathname === link.href || pathname.startsWith(`${link.href}/`);
+                        return (
+                          <li key={link.href}>
+                            <Link
+                              href={link.href}
+                              onClick={() => setSidebarOpen(false)}
+                              aria-current={active ? "page" : undefined}
+                              className={cn(
+                                "block rounded-lg px-2.5 py-2 text-sm font-medium transition-colors",
+                                active
+                                  ? "bg-surface-muted text-accent"
+                                  : "text-muted-foreground hover:bg-surface hover:text-foreground",
+                              )}
+                            >
+                              {link.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                   <CurriculumSidebar
                     modules={modules}
                     projects={projects}

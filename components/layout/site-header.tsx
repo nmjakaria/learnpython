@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils/cn";
 import { ThemeToggle } from "./theme-toggle";
 
-const NAV_LINKS = [
+export const NAV_LINKS = [
   { href: "/", label: "হোম" },
   { href: "/curriculum", label: "পাঠক্রম" },
   { href: "/learn", label: "মডিউল" },
   { href: "/projects", label: "প্রজেক্ট" },
+  { href: "/practice", label: "অনুশীলন" },
+  { href: "/search", label: "খুঁজুন" },
   { href: "/progress", label: "অগ্রগতি" },
 ];
 

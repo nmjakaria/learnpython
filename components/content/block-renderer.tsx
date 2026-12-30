@@ -20,11 +20,11 @@ export function BlockRenderer({
             return <p key={index} dir="auto">{block.text}</p>;
           case "heading":
             return block.level === 2 ? (
-              <h2 key={index} className="mt-8 text-xl font-bold">
+              <h2 key={index} className="mt-8 break-words text-xl font-bold">
                 {block.text}
               </h2>
             ) : (
-              <h3 key={index} className="mt-6 text-lg font-semibold">
+              <h3 key={index} className="mt-6 break-words text-lg font-semibold">
                 {block.text}
               </h3>
             );

@@ -12,17 +12,17 @@
   "intro": [
     {
       "type": "paragraph",
-      "text": "আগের পাঠে আমরা comma দিয়ে আলাদা করা line পড়ে তথ্য বের করেছি৤ ছোট data-তে এটি কাজ করে, কিন্তু data একটু জটিল হলে — যেমন একটি student record যেখানে name, score, passed সব আছে, বা একাধিক record-এর list — তখন সাধারণ text line পড়া ও সাজানো ঝামেলা হয়ে যায়৤ এই সমস্যা সমাধানে একটি জনপ্রিয় text format হলো JSON৤"
+      "text": "আগের পাঠে আমরা comma দিয়ে আলাদা করা line পড়ে তথ্য বের করেছি। ছোট data-তে এটি কাজ করে, কিন্তু data একটু জটিল হলে — যেমন একটি student record যেখানে name, score, passed সব আছে, বা একাধিক record-এর list — তখন সাধারণ text line পড়া ও সাজানো ঝামেলা হয়ে যায়। এই সমস্যা সমাধানে একটি জনপ্রিয় text format হলো JSON।"
     },
     {
       "type": "paragraph",
-      "text": "এই পাঠে আমরা শিখব JSON কী, Python-এর json module দিয়ে json.dump() ও json.dumps() দিয়ে data লিখতে, json.load() ও json.loads() দিয়ে পড়তে, এবং বাংলা text সুন্দরভাবে রাখতে ensure_ascii=False ব্যবহার করতে৤ শেষে দেখব ভুল JSON পড়লে বা JSON-এ সমর্থিত নয় এমন data লিখলে কী ধরনের error হতে পারে৤"
+      "text": "এই পাঠে আমরা শিখব JSON কী, Python-এর json module দিয়ে json.dump() ও json.dumps() দিয়ে data লিখতে, json.load() ও json.loads() দিয়ে পড়তে, এবং বাংলা text সুন্দরভাবে রাখতে ensure_ascii=False ব্যবহার করতে। শেষে দেখব ভুল JSON পড়লে বা JSON-এ সমর্থিত নয় এমন data লিখলে কী ধরনের error হতে পারে।"
     },
     {
       "type": "callout",
       "variant": "key-point",
       "title": "এই পাঠের মূল ধারণা",
-      "text": "JSON হলো structured data লেখার একটি text format৤ Python dict/list সহজে JSON-এ সংরক্ষণ করা যায়, আবার JSON file পড়ে একই structure-এর Python data পাওয়া যায়৤ JSON file-ও শেষ পর্যন্ত text file — তাই with open() এবং encoding=\"utf-8\" নিয়ম এখানেও প্রযোজ্য৤"
+      "text": "JSON হলো structured data লেখার একটি text format। Python dict/list সহজে JSON-এ সংরক্ষণ করা যায়, আবার JSON file পড়ে একই structure-এর Python data পাওয়া যায়। JSON file-ও শেষ পর্যন্ত text file — তাই with open() এবং encoding=\"utf-8\" নিয়ম এখানেও প্রযোজ্য।"
     }
   ],
   "sections": [
@@ -34,18 +34,18 @@
           "type": "list",
           "ordered": false,
           "items": [
-            "JSON format কেন দরকার এবং এটি কী ধরনের data রাখতে পারে তা বোঝা৤",
-            "json.dump() দিয়ে Python data file-এ লেখা এবং json.load() দিয়ে পড়া৤",
-            "json.dumps() ও json.loads() দিয়ে string আকারে JSON রূপান্তর বোঝা৤",
-            "ensure_ascii=False ও indent ব্যবহার করে readable বাংলা JSON বানানো৤",
-            "ভুল JSON বা অসমর্থিত data টাইপ থেকে হওয়া সাধারণ error চেনা৤"
+            "JSON format কেন দরকার এবং এটি কী ধরনের data রাখতে পারে তা বোঝা।",
+            "json.dump() দিয়ে Python data file-এ লেখা এবং json.load() দিয়ে পড়া।",
+            "json.dumps() ও json.loads() দিয়ে string আকারে JSON রূপান্তর বোঝা।",
+            "ensure_ascii=False ও indent ব্যবহার করে readable বাংলা JSON বানানো।",
+            "ভুল JSON বা অসমর্থিত data টাইপ থেকে হওয়া সাধারণ error চেনা।"
           ]
         },
         {
           "type": "callout",
           "variant": "tip",
           "title": "কীভাবে পড়বেন",
-          "text": "প্রতিটি উদাহরণে একই data আগে file-এ লেখা হচ্ছে, তারপর পড়ে Python object হিসেবে ব্যবহার করা হচ্ছে৤ output দেখার সময় খেয়াল করুন file থেকে ফিরে আসা data-টি dict/list কিনা এবং তার value-গুলোর type কী৤"
+          "text": "প্রতিটি উদাহরণে একই data আগে file-এ লেখা হচ্ছে, তারপর পড়ে Python object হিসেবে ব্যবহার করা হচ্ছে। output দেখার সময় খেয়াল করুন file থেকে ফিরে আসা data-টি dict/list কিনা এবং তার value-গুলোর type কী।"
         }
       ]
     },
@@ -55,27 +55,27 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "JSON মানে JavaScript Object Notation, কিন্তু এটি শুধু JavaScript-এর জন্য নয় — অনেক programming language JSON পড়তে ও লিখতে পারে৤ JSON দেখতে অনেকটা Python dict/list-এর মতো: object-এ key-value জোড়া থাকে, array-তে একাধিক মান থাকে৤ তাই Python-এর dict ও list JSON-এ সংরক্ষণ করা খুব স্বাভাবিক৤"
+          "text": "JSON মানে JavaScript Object Notation, কিন্তু এটি শুধু JavaScript-এর জন্য নয় — অনেক programming language JSON পড়তে ও লিখতে পারে। JSON দেখতে অনেকটা Python dict/list-এর মতো: object-এ key-value জোড়া থাকে, array-তে একাধিক মান থাকে। তাই Python-এর dict ও list JSON-এ সংরক্ষণ করা খুব স্বাভাবিক।"
         },
         {
           "type": "paragraph",
-          "text": "CSV বা সাধারণ line-based text-এ প্রতিটি field-এর অর্থ আলাদা করে বুঝতে হয়৤ JSON-এ key নাম দেওয়া থাকে, তাই data পড়লে বোঝা সহজ: \"name\" কোনটি, \"score\" কোনটি৤ এছাড়া nested data যেমন list-এর ভেতর dict রাখা JSON-এ সহজ৤"
+          "text": "CSV বা সাধারণ line-based text-এ প্রতিটি field-এর অর্থ আলাদা করে বুঝতে হয়। JSON-এ key নাম দেওয়া থাকে, তাই data পড়লে বোঝা সহজ: \"name\" কোনটি, \"score\" কোনটি। এছাড়া nested data যেমন list-এর ভেতর dict রাখা JSON-এ সহজ।"
         },
         {
           "type": "list",
           "ordered": false,
           "items": [
-            "JSON object: Python dict-এর মতো key-value structure৤",
-            "JSON array: Python list-এর মতো ordered মানের তালিকা৤",
-            "JSON value হতে পারে: string, number, true/false, null, object, array৤",
-            "JSON file সাধারণত .json extension ব্যবহার করে, কিন্তু ভেতরে এটি text৤"
+            "JSON object: Python dict-এর মতো key-value structure।",
+            "JSON array: Python list-এর মতো ordered মানের তালিকা।",
+            "JSON value হতে পারে: string, number, true/false, null, object, array।",
+            "JSON file সাধারণত .json extension ব্যবহার করে, কিন্তু ভেতরে এটি text।"
           ]
         },
         {
           "type": "callout",
           "variant": "note",
           "title": "Python বনাম JSON নাম",
-          "text": "Python-এ True/False/None লেখা হয়, কিন্তু JSON-এ এগুলো true/false/null৤ ভালো খবর হলো Python-এর json module এই রূপান্তর নিজে থেকেই সামলে নেয়৤"
+          "text": "Python-এ True/False/None লেখা হয়, কিন্তু JSON-এ এগুলো true/false/null। ভালো খবর হলো Python-এর json module এই রূপান্তর নিজে থেকেই সামলে নেয়।"
         }
       ]
     },
@@ -85,7 +85,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "একটি Python dict বা list file-এ JSON হিসেবে রাখতে json.dump(data, file) ব্যবহার করা হয়৤ আবার সেই file পড়ে Python data পেতে json.load(file) ব্যবহার করা হয়৤ এখানে file বলতে with open() দিয়ে খোলা text file object বোঝানো হচ্ছে৤"
+          "text": "একটি Python dict বা list file-এ JSON হিসেবে রাখতে json.dump(data, file) ব্যবহার করা হয়। আবার সেই file পড়ে Python data পেতে json.load(file) ব্যবহার করা হয়। এখানে file বলতে with open() দিয়ে খোলা text file object বোঝানো হচ্ছে।"
         },
         {
           "type": "code",
@@ -97,11 +97,11 @@
         },
         {
           "type": "paragraph",
-          "text": "প্রথম with ব্লকে student dict-টি student.json file-এ লেখা হয়েছে৤ দ্বিতীয় with ব্লকে সেই file পড়ে json.load() আবার Python dict বানিয়েছে৤ তাই loaded[\"name\"] দিয়ে নাম, loaded[\"score\"] দিয়ে সংখ্যা পাওয়া গেছে৤ type(loaded) দেখায় এটি dict৤"
+          "text": "প্রথম with ব্লকে student dict-টি student.json file-এ লেখা হয়েছে। দ্বিতীয় with ব্লকে সেই file পড়ে json.load() আবার Python dict বানিয়েছে। তাই loaded[\"name\"] দিয়ে নাম, loaded[\"score\"] দিয়ে সংখ্যা পাওয়া গেছে। type(loaded) দেখায় এটি dict।"
         },
         {
           "type": "paragraph",
-          "text": "খেয়াল করুন, json.load() শুধু string পড়ে না — এটি JSON structure বুঝে Python object তৈরি করে৤ তাই score ফিরে এসেছে int হিসেবে, passed ফিরে এসেছে bool হিসেবে৤ এটিই JSON-এর বড় সুবিধা৤"
+          "text": "খেয়াল করুন, json.load() শুধু string পড়ে না — এটি JSON structure বুঝে Python object তৈরি করে। তাই score ফিরে এসেছে int হিসেবে, passed ফিরে এসেছে bool হিসেবে। এটিই JSON-এর বড় সুবিধা।"
         },
         {
           "type": "code",
@@ -121,7 +121,7 @@
             "শুধু tuple"
           ],
           "correctIndex": 1,
-          "explanation": "json.load() JSON structure পড়ে মিলিয়ে Python object তৈরি করে৤ JSON object হলে dict, JSON array হলে list পাওয়া যায়৤"
+          "explanation": "json.load() JSON structure পড়ে মিলিয়ে Python object তৈরি করে। JSON object হলে dict, JSON array হলে list পাওয়া যায়।"
         }
       ]
     },
@@ -131,7 +131,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "কখনো file-এ না লিখে JSON data-কে string হিসেবে দরকার হয় — যেমন print করে দেখা, বা অন্য কোথাও পাঠানো৤ তখন json.dumps() ব্যবহার করা হয়৤ এটি Python data নিয়ে JSON string return করে৤ বিপরীতে json.loads() একটি JSON string নিয়ে Python data return করে৤"
+          "text": "কখনো file-এ না লিখে JSON data-কে string হিসেবে দরকার হয় — যেমন print করে দেখা, বা অন্য কোথাও পাঠানো। তখন json.dumps() ব্যবহার করা হয়। এটি Python data নিয়ে JSON string return করে। বিপরীতে json.loads() একটি JSON string নিয়ে Python data return করে।"
         },
         {
           "type": "code",
@@ -143,13 +143,13 @@
         },
         {
           "type": "paragraph",
-          "text": "dumps() এর শেষে s আছে — মনে রাখতে পারেন string৤ এটি list-কে JSON string বানিয়েছে, তাই type(text) হলো str৤ পরে loads() সেই string থেকে আবার Python list বানিয়েছে, তাই data[1] দিয়ে 95 পাওয়া গেছে৤"
+          "text": "dumps() এর শেষে s আছে — মনে রাখতে পারেন string। এটি list-কে JSON string বানিয়েছে, তাই type(text) হলো str। পরে loads() সেই string থেকে আবার Python list বানিয়েছে, তাই data[1] দিয়ে 95 পাওয়া গেছে।"
         },
         {
           "type": "callout",
           "variant": "tip",
           "title": "dump/load বনাম dumps/loads",
-          "text": "dump/load file object নিয়ে কাজ করে৤ dumps/loads string নিয়ে কাজ করে৤ নামের শেষে s থাকলে string ভাবুন৤"
+          "text": "dump/load file object নিয়ে কাজ করে। dumps/loads string নিয়ে কাজ করে। নামের শেষে s থাকলে string ভাবুন।"
         }
       ]
     },
@@ -159,7 +159,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "বাংলা text JSON-এ লেখার সময় ensure_ascii=False না দিলে Python অনেক সময় Unicode escape sequence ব্যবহার করে৤ data ঠিক থাকে, কিন্তু file মানুষের পড়ার জন্য অসুবিধাজনক হয়৤ এছাড়া indent দিলে JSON সুন্দরভাবে সাজানো থাকে৤"
+          "text": "বাংলা text JSON-এ লেখার সময় ensure_ascii=False না দিলে Python অনেক সময় Unicode escape sequence ব্যবহার করে। data ঠিক থাকে, কিন্তু file মানুষের পড়ার জন্য অসুবিধাজনক হয়। এছাড়া indent দিলে JSON সুন্দরভাবে সাজানো থাকে।"
         },
         {
           "type": "code",
@@ -171,7 +171,7 @@
         },
         {
           "type": "paragraph",
-          "text": "এখানে ensure_ascii=False দেওয়ায় বাংলা অক্ষর সরাসরি file-এ দেখা যাচ্ছে৤ indent=2 দেওয়ায় প্রতিটি স্তর দুই space করে ভিতরে গেছে৤ এটি file পড়া ও debug করা সহজ করে, যদিও data একই থাকে৤"
+          "text": "এখানে ensure_ascii=False দেওয়ায় বাংলা অক্ষর সরাসরি file-এ দেখা যাচ্ছে। indent=2 দেওয়ায় প্রতিটি স্তর দুই space করে ভিতরে গেছে। এটি file পড়া ও debug করা সহজ করে, যদিও data একই থাকে।"
         },
         {
           "type": "code",
@@ -215,7 +215,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "JSON সব Python data type সমর্থন করে না৤ যেমন set সরাসরি JSON-এ লেখা যায় না৤ আবার file-এর ভেতরের JSON ভাঙা থাকলে json.load() সেটি পড়তে পারে না এবং JSONDecodeError দেয়৤"
+          "text": "JSON সব Python data type সমর্থন করে না। যেমন set সরাসরি JSON-এ লেখা যায় না। আবার file-এর ভেতরের JSON ভাঙা থাকলে json.load() সেটি পড়তে পারে না এবং JSONDecodeError দেয়।"
         },
         {
           "type": "code",
@@ -226,7 +226,7 @@
         },
         {
           "type": "paragraph",
-          "text": "এখানে JSON object-এর শেষে } নেই, তাই JSON অসম্পূর্ণ৤ json.load() পড়ার সময় JSONDecodeError দেয়৤ এই ধরনের ভুল হলে file-এর লেখা format ঠিক আছে কিনা দেখতে হয়৤"
+          "text": "এখানে JSON object-এর শেষে } নেই, তাই JSON অসম্পূর্ণ। json.load() পড়ার সময় JSONDecodeError দেয়। এই ধরনের ভুল হলে file-এর লেখা format ঠিক আছে কিনা দেখতে হয়।"
         },
         {
           "type": "code",
@@ -237,13 +237,13 @@
         },
         {
           "type": "paragraph",
-          "text": "set হলো Python-এর একটি type, কিন্তু JSON-এ set নেই৤ তাই json.dump() TypeError দেয়৤ সমাধান হিসেবে set-কে list-এ রূপান্তর করে লেখা যায়: list(numbers)৤"
+          "text": "set হলো Python-এর একটি type, কিন্তু JSON-এ set নেই। তাই json.dump() TypeError দেয়। সমাধান হিসেবে set-কে list-এ রূপান্তর করে লেখা যায়: list(numbers)।"
         },
         {
           "type": "callout",
           "variant": "warning",
           "title": "JSON format সঠিক রাখতে হবে",
-          "text": "JSON file হাতে এডিট করলে comma, quote, bracket বা brace ভুল হলে json.load() ব্যর্থ হতে পারে৤ সম্ভব হলে Python দিয়ে JSON তৈরি করুন এবং পড়ার পর structure যাচাই করুন৤"
+          "text": "JSON file হাতে এডিট করলে comma, quote, bracket বা brace ভুল হলে json.load() ব্যর্থ হতে পারে। সম্ভব হলে Python দিয়ে JSON তৈরি করুন এবং পড়ার পর structure যাচাই করুন।"
         }
       ]
     },
@@ -255,12 +255,12 @@
           "type": "list",
           "ordered": false,
           "items": [
-            "json module import না করা: json.dump()/json.load() ব্যবহার করতে হলে শুরুতে import json লিখতে হবে৤",
-            "dump/load আর dumps/loads গুলিয়ে ফেলা: file-এর সাথে কাজ করলে dump/load, string-এর সাথে কাজ করলে dumps/loads৤",
-            "ensure_ascii=False না দেওয়া: বাংলা text file-এ escape হয়ে পড়তে অসুবিধা হতে পারে৤",
-            "ভাঙা JSON file পড়া: bracket, quote বা comma ভুল থাকলে JSONDecodeError হবে৤",
-            "অসমর্থিত type লেখা: set-এর মতো type সরাসরি JSON-এ যায় না; দরকার হলে list বা dict-এ রূপান্তর করুন৤",
-            "JSON পড়ে type যাচাই না করা: file থেকে আসা data dict/list/string কীটা, সেটা ধরে কোড লিখুন৤"
+            "json module import না করা: json.dump()/json.load() ব্যবহার করতে হলে শুরুতে import json লিখতে হবে।",
+            "dump/load আর dumps/loads গুলিয়ে ফেলা: file-এর সাথে কাজ করলে dump/load, string-এর সাথে কাজ করলে dumps/loads।",
+            "ensure_ascii=False না দেওয়া: বাংলা text file-এ escape হয়ে পড়তে অসুবিধা হতে পারে।",
+            "ভাঙা JSON file পড়া: bracket, quote বা comma ভুল থাকলে JSONDecodeError হবে।",
+            "অসমর্থিত type লেখা: set-এর মতো type সরাসরি JSON-এ যায় না; দরকার হলে list বা dict-এ রূপান্তর করুন।",
+            "JSON পড়ে type যাচাই না করা: file থেকে আসা data dict/list/string কীটা, সেটা ধরে কোড লিখুন।"
           ]
         }
       ]
@@ -272,13 +272,13 @@
         {
           "type": "exercise",
           "title": "অনুশীলন ১ · একটি dict JSON file-এ সংরক্ষণ",
-          "description": "student = {\"name\": \"সারা\", \"score\": 88} dict-টি student.json file-এ লিখুন৤ তারপর file থেকে পড়ে name ও score প্রিন্ট করুন৤",
+          "description": "student = {\"name\": \"সারা\", \"score\": 88} dict-টি student.json file-এ লিখুন। তারপর file থেকে পড়ে name ও score প্রিন্ট করুন।",
           "difficulty": "basic",
           "starterCode": "import json\n\nstudent = {\"name\": \"সারা\", \"score\": 88}\n\nwith open(\"student.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(student, file, ensure_ascii=False)\n\nwith open(\"student.json\", \"r\", encoding=\"utf-8\") as file:\n    loaded = json.load(file)\n\nprint(loaded[\"name\"])\nprint(loaded[\"score\"])",
           "hints": [
-            "লেখার জন্য json.dump() এবং পড়ার জন্য json.load() ব্যবহার করুন৤",
-            "বাংলা নাম ঠিক রাখতে ensure_ascii=False দিন৤",
-            "পড়ার পর dict থেকে key দিয়ে value নিন৤"
+            "লেখার জন্য json.dump() এবং পড়ার জন্য json.load() ব্যবহার করুন।",
+            "বাংলা নাম ঠিক রাখতে ensure_ascii=False দিন।",
+            "পড়ার পর dict থেকে key দিয়ে value নিন।"
           ],
           "checklist": [
             "student.json file তৈরি হয়েছে",
@@ -289,13 +289,13 @@
         {
           "type": "exercise",
           "title": "অনুশীলন ২ · list of dicts সংরক্ষণ",
-          "description": "দুটি student record-এর list বানান: নাদিয়া 92, রহিম 85৤ সেটি students.json-এ লিখুন, তারপর পড়ে প্রতিটি student-এর name ও score প্রিন্ট করুন৤",
+          "description": "দুটি student record-এর list বানান: নাদিয়া 92, রহিম 85। সেটি students.json-এ লিখুন, তারপর পড়ে প্রতিটি student-এর name ও score প্রিন্ট করুন।",
           "difficulty": "basic",
           "starterCode": "import json\n\nstudents = [\n    {\"name\": \"নাদিয়া\", \"score\": 92},\n    {\"name\": \"রহিম\", \"score\": 85},\n]\n\nwith open(\"students.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(students, file, ensure_ascii=False, indent=2)\n\nwith open(\"students.json\", \"r\", encoding=\"utf-8\") as file:\n    loaded = json.load(file)\n\nfor student in loaded:\n    print(student[\"name\"], student[\"score\"])",
           "hints": [
-            "list-এর ভেতরে একাধিক dict রাখা যাবে৤",
-            "json.load() দিয়ে পড়লে আবার list of dicts পাবেন৤",
-            "loop চালিয়ে প্রতিটি dict থেকে name ও score নিন৤"
+            "list-এর ভেতরে একাধিক dict রাখা যাবে।",
+            "json.load() দিয়ে পড়লে আবার list of dicts পাবেন।",
+            "loop চালিয়ে প্রতিটি dict থেকে name ও score নিন।"
           ],
           "checklist": [
             "students.json-এ দুইটি record আছে",
@@ -306,13 +306,13 @@
         {
           "type": "exercise",
           "title": "অনুশীলন ৩ · JSON string বোঝা",
-          "description": "একটি dict-কে json.dumps() দিয়ে string বানান এবং সেটি প্রিন্ট করুন৤ তারপর json.loads() দিয়ে আবার dict বানিয়ে একটি value প্রিন্ট করুন৤",
+          "description": "একটি dict-কে json.dumps() দিয়ে string বানান এবং সেটি প্রিন্ট করুন। তারপর json.loads() দিয়ে আবার dict বানিয়ে একটি value প্রিন্ট করুন।",
           "difficulty": "intermediate",
           "starterCode": "import json\n\ndata = {\"course\": \"Python\", \"lesson\": 10}\ntext = json.dumps(data, ensure_ascii=False)\nprint(text)\n\nloaded = json.loads(text)\nprint(loaded[\"lesson\"])",
           "hints": [
-            "dumps() string return করে, dump() file-এ লেখে৤",
-            "loads() string থেকে Python data বানায়৤",
-            "loaded dict থেকে lesson key পড়ুন৤"
+            "dumps() string return করে, dump() file-এ লেখে।",
+            "loads() string থেকে Python data বানায়।",
+            "loaded dict থেকে lesson key পড়ুন।"
           ],
           "checklist": [
             "JSON string প্রিন্ট হয়েছে",
@@ -323,13 +323,13 @@
         {
           "type": "exercise",
           "title": "অনুশীলন ৪ · পড়া data আপডেট করে আবার সংরক্ষণ",
-          "description": "scores.json-এ [70, 80] list সংরক্ষণ করুন৤ তারপর file পড়ে list-এ 90 যোগ করুন এবং আবার একই file-এ সংরক্ষণ করুন৤ শেষে file পড়ে দেখান৤",
+          "description": "scores.json-এ [70, 80] list সংরক্ষণ করুন। তারপর file পড়ে list-এ 90 যোগ করুন এবং আবার একই file-এ সংরক্ষণ করুন। শেষে file পড়ে দেখান।",
           "difficulty": "intermediate",
           "starterCode": "import json\n\nwith open(\"scores.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump([70, 80], file)\n\nwith open(\"scores.json\", \"r\", encoding=\"utf-8\") as file:\n    scores = json.load(file)\n\nscores.append(90)\n\nwith open(\"scores.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(scores, file)\n\nwith open(\"scores.json\", \"r\", encoding=\"utf-8\") as file:\n    print(json.load(file))",
           "hints": [
-            "প্রথমে পড়ুন, তারপর Python list আপডেট করুন, তারপর আবার dump করুন৤",
-            "list.append() দিয়ে নতুন মান যোগ করুন৤",
-            "শেষে file পড়ে নিশ্চিত করুন৤"
+            "প্রথমে পড়ুন, তারপর Python list আপডেট করুন, তারপর আবার dump করুন।",
+            "list.append() দিয়ে নতুন মান যোগ করুন।",
+            "শেষে file পড়ে নিশ্চিত করুন।"
           ],
           "checklist": [
             "[70, 80, 90] দেখা গেছে",
@@ -341,12 +341,12 @@
     }
   ],
   "summary": [
-    "JSON হলো structured data সংরক্ষণের একটি text format; Python dict/list-এর সাথে এটি স্বাভাবিকভাবে মেলে৤",
-    "json.dump() Python data file-এ লেখে, json.load() file থেকে Python data পড়ে৤",
-    "json.dumps() Python data-কে JSON string বানায়, json.loads() JSON string থেকে Python data বানায়৤",
-    "বাংলা text readable রাখতে ensure_ascii=False ব্যবহার করা ভালো; indent দিলে file সুন্দরভাবে সাজানো হয়৤",
-    "json.load() data type-ও ফিরিয়ে দেয়: JSON object → dict, array → list, number → int/float, true/false → bool৤",
-    "ভাঙা JSON পড়লে JSONDecodeError হতে পারে; set-এর মতো অসমর্থিত type লিখলে TypeError হতে পারে৤"
+    "JSON হলো structured data সংরক্ষণের একটি text format; Python dict/list-এর সাথে এটি স্বাভাবিকভাবে মেলে।",
+    "json.dump() Python data file-এ লেখে, json.load() file থেকে Python data পড়ে।",
+    "json.dumps() Python data-কে JSON string বানায়, json.loads() JSON string থেকে Python data বানায়।",
+    "বাংলা text readable রাখতে ensure_ascii=False ব্যবহার করা ভালো; indent দিলে file সুন্দরভাবে সাজানো হয়।",
+    "json.load() data type-ও ফিরিয়ে দেয়: JSON object → dict, array → list, number → int/float, true/false → bool।",
+    "ভাঙা JSON পড়লে JSONDecodeError হতে পারে; set-এর মতো অসমর্থিত type লিখলে TypeError হতে পারে।"
   ],
   "tasks": [
     "নিজের profile dict JSON file-এ সংরক্ষণ করে আবার পড়ুন",
@@ -366,7 +366,7 @@
         "json.write()"
       ],
       "correctIndex": 1,
-      "explanation": "json.dump(data, file) Python data-কে JSON আকারে file-এ লেখে৤ json.load() পড়ার জন্য ব্যবহার হয়৤"
+      "explanation": "json.dump(data, file) Python data-কে JSON আকারে file-এ লেখে। json.load() পড়ার জন্য ব্যবহার হয়।"
     },
     {
       "type": "quiz",
@@ -378,7 +378,7 @@
         "json.read()"
       ],
       "correctIndex": 1,
-      "explanation": "loads() মানে load from string৤ এটি JSON string নিয়ে Python object return করে৤"
+      "explanation": "loads() মানে load from string। এটি JSON string নিয়ে Python object return করে।"
     },
     {
       "type": "quiz",
@@ -390,7 +390,7 @@
         "bangla=True"
       ],
       "correctIndex": 0,
-      "explanation": "ensure_ascii=False দিলে বাংলা অক্ষর escape না হয়ে সরাসরি readable আকারে file-এ লেখা হয়৤"
+      "explanation": "ensure_ascii=False দিলে বাংলা অক্ষর escape না হয়ে সরাসরি readable আকারে file-এ লেখা হয়।"
     }
   ],
   "status": "published"

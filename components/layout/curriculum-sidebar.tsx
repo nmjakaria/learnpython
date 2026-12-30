@@ -73,8 +73,8 @@ export function CurriculumSidebar({
   }
 
   return (
-    <nav aria-label="পাঠক্রম নেভিগেশন" className="flex h-full flex-col gap-4 p-4">
-      <div>
+    <nav aria-label="পাঠক্রম নেভিগেশন" className="flex h-full min-h-0 flex-col gap-4 p-4">
+      <div className="shrink-0">
         <label htmlFor="sidebar-search" className="sr-only">
           পাঠ খুঁজুন
         </label>
@@ -88,7 +88,7 @@ export function CurriculumSidebar({
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto pr-1">
+      <div className="min-h-0 flex-1 overflow-y-auto pr-1">
         <p className="px-2 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           মডিউলসমূহ
         </p>

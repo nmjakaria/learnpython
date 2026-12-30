@@ -22,12 +22,12 @@ export function PageHeader({
             {eyebrow}
           </p>
         )}
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
+        <h1 className="break-words text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
         {description && (
-          <p className="mt-2 max-w-2xl text-muted-foreground">{description}</p>
+          <p className="mt-2 max-w-2xl break-words text-muted-foreground">{description}</p>
         )}
       </div>
-      {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}
+      {actions && <div className="flex w-full shrink-0 flex-wrap items-center gap-2 sm:w-auto">{actions}</div>}
     </div>
   );
 }

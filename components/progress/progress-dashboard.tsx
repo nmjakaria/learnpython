@@ -332,7 +332,7 @@ export function ProgressDashboard() {
       </section>
 
       <section className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">মডিউল ও অধ্যায় অনুযায়ী অগ্রগতি</h2>
           <p className="text-sm text-muted-foreground">{moduleRows.length} মডিউল</p>
         </div>
@@ -445,7 +445,7 @@ export function ProgressDashboard() {
           </p>
         ) : (
           <div className="mt-5 space-y-3">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-sm font-semibold">অধ্যায় অনুযায়ী কুইজ সারাংশ</h3>
               <span className="text-xs text-muted-foreground">শেষ স্কোর: {quizSummary.latestTotal > 0 ? `${quizSummary.latestCorrect}/${quizSummary.latestTotal} (${quizSummary.latestPercent}%)` : "—"}</span>
             </div>
@@ -474,7 +474,7 @@ export function ProgressDashboard() {
       </section>
 
       <section className="rounded-xl border border-border bg-surface-elevated p-5">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">আমার নোট</h2>
             <p className="mt-1 text-sm text-muted-foreground">lesson অনুযায়ী সংরক্ষিত ব্যক্তিগত নোট।</p>
@@ -512,7 +512,7 @@ export function ProgressDashboard() {
       </section>
 
       <section className="rounded-xl border border-border bg-surface-elevated p-5">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">সংরক্ষিত কোড স্নিপেট</h2>
             <p className="mt-1 text-sm text-muted-foreground">lesson থেকে সংরক্ষণ করা কোড স্নিপেট।</p>

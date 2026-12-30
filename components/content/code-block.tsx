@@ -69,11 +69,11 @@ export function CodeBlock({
 
   return (
     <div className="my-5 overflow-hidden rounded-xl border border-border bg-code-bg text-code-fg">
-      <div className="flex items-center justify-between gap-2 border-b border-white/10 px-4 py-2 text-xs">
-        <span className="font-mono text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-4 py-2 text-xs">
+        <span className="min-w-0 break-all font-mono text-slate-300">
           {filename ?? `snippet.${language === "python" ? "py" : "txt"}`}
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {editable && (
             <button
               type="button"

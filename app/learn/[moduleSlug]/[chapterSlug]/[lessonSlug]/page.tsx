@@ -53,7 +53,7 @@ export default async function LessonPage({ params }: Props) {
         title={document.title}
         description={document.subtitle}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <StatusBadge status={document.status} />
             <LessonCompleteButton lessonId={lessonId} />
           </div>

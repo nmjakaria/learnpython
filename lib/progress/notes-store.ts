@@ -89,6 +89,16 @@ function makeId(): string {
   return `note_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
 }
 
+export function sanitizeNotes(value: unknown): NotesState {
+  if (!isRecord(value)) return EMPTY;
+  const next: Record<string, LessonNote> = {};
+  for (const [key, v] of Object.entries(value)) {
+    const note = sanitizeNote(v);
+    if (note && key === note.id) next[key] = note;
+  }
+  return Object.keys(next).length === 0 ? EMPTY : next;
+}
+
 export const notesStore = {
   subscribe(listener: () => void): () => void {
     listeners.add(listener);
@@ -136,5 +146,9 @@ export const notesStore = {
   reset(): void {
     ensureInitialized();
     commit(EMPTY);
+  },
+  replaceState(value: unknown): void {
+    ensureInitialized();
+    commit(sanitizeNotes(value));
   },
 };

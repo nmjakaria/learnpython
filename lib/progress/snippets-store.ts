@@ -99,6 +99,16 @@ function commit(next: SnippetsState): void {
   listeners.forEach((listener) => listener());
 }
 
+export function sanitizeSnippets(value: unknown): SnippetsState {
+  if (!isRecord(value)) return EMPTY;
+  const next: Record<string, SavedSnippet> = {};
+  for (const [key, v] of Object.entries(value)) {
+    const snippet = sanitizeSnippet(v);
+    if (snippet && key === snippet.id) next[key] = snippet;
+  }
+  return Object.keys(next).length === 0 ? EMPTY : next;
+}
+
 export const snippetsStore = {
   subscribe(listener: () => void): () => void {
     listeners.add(listener);
@@ -146,5 +156,9 @@ export const snippetsStore = {
   reset(): void {
     ensureInitialized();
     commit(EMPTY);
+  },
+  replaceState(value: unknown): void {
+    ensureInitialized();
+    commit(sanitizeSnippets(value));
   },
 };

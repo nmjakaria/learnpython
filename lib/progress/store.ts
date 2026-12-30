@@ -1,6 +1,6 @@
 import { getCurriculum } from "@/lib/content";
 
-const STORAGE_KEY = "learnpython:progress:v1";
+export const LESSON_PROGRESS_STORAGE_KEY = "learnpython:progress:v1";
 const EMPTY: readonly string[] = [];
 
 let snapshot: readonly string[] = EMPTY;
@@ -24,16 +24,25 @@ function getValidLessonIds(): Set<string> {
   return cachedLessonIds;
 }
 
+export function sanitizeLessonProgress(value: unknown): readonly string[] {
+  if (!Array.isArray(value)) return EMPTY;
+  const valid = getValidLessonIds();
+  const seen = new Set<string>();
+  const next: string[] = [];
+  for (const id of value) {
+    if (typeof id === "string" && valid.has(id) && !seen.has(id)) {
+      seen.add(id);
+      next.push(id);
+    }
+  }
+  return next.length === 0 ? EMPTY : next;
+}
+
 function readStored(): readonly string[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw = window.localStorage.getItem(LESSON_PROGRESS_STORAGE_KEY);
     if (!raw) return EMPTY;
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return EMPTY;
-    const valid = getValidLessonIds();
-    return parsed.filter(
-      (id): id is string => typeof id === "string" && valid.has(id),
-    );
+    return sanitizeLessonProgress(JSON.parse(raw));
   } catch {
     return EMPTY;
   }
@@ -48,7 +57,7 @@ function ensureInitialized(): void {
 function commit(next: readonly string[]): void {
   snapshot = next;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    window.localStorage.setItem(LESSON_PROGRESS_STORAGE_KEY, JSON.stringify(next));
   } catch {
     // Storage may be unavailable (private mode); progress stays in memory.
   }
@@ -86,5 +95,9 @@ export const progressStore = {
   reset(): void {
     ensureInitialized();
     commit(EMPTY);
+  },
+  replaceState(value: unknown): void {
+    ensureInitialized();
+    commit(sanitizeLessonProgress(value));
   },
 };

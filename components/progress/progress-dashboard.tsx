@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { applyProgressImport, downloadProgressExport, parseAndValidateProgressImport, type ImportSummary } from "@/lib/progress/transfer";
 import {
   getAllLessonLocations,
   getChapters,
@@ -58,6 +59,11 @@ export function ProgressDashboard() {
   const [confirmQuizReset, setConfirmQuizReset] = useState(false);
   const [confirmNotesReset, setConfirmNotesReset] = useState(false);
   const [confirmSnippetsReset, setConfirmSnippetsReset] = useState(false);
+  const [exportMessage, setExportMessage] = useState<string | null>(null);
+  const [importError, setImportError] = useState<string | null>(null);
+  const [importSuccess, setImportSuccess] = useState<string | null>(null);
+  const [pendingImport, setPendingImport] = useState<{ data: Parameters<typeof applyProgressImport>[0]; summary: ImportSummary; fileName: string } | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const modules = useMemo(() => getModules(), []);
   const completedSet = useMemo(() => new Set(completedLessonIds), [completedLessonIds]);
@@ -208,6 +214,51 @@ export function ProgressDashboard() {
   const snippetsList = useMemo(() => {
     return Object.values(snippets).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }, [snippets]);
+
+  function handleExport() {
+    setImportError(null);
+    setImportSuccess(null);
+    try {
+      const payload = downloadProgressExport();
+      setExportMessage(`Export তৈরি হয়েছে (${payload.exportedAt.slice(0, 10)})।`);
+    } catch {
+      setExportMessage(null);
+      setImportError("Export করা যায়নি। ব্রাউজার permission বা storage সমস্যা হতে পারে।");
+    }
+  }
+
+  async function handleImportFile(file: File | null) {
+    setImportError(null);
+    setImportSuccess(null);
+    setExportMessage(null);
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const result = parseAndValidateProgressImport(text);
+      if (!result.ok) {
+        setPendingImport(null);
+        setImportError(result.error);
+        return;
+      }
+      setPendingImport({ data: result.data, summary: result.summary, fileName: file.name });
+    } catch {
+      setPendingImport(null);
+      setImportError("ফাইল পড়া যায়নি।");
+    }
+  }
+
+  function confirmImport() {
+    if (!pendingImport) return;
+    try {
+      applyProgressImport(pendingImport.data);
+      setImportSuccess(`Import সম্পন্ন: ${pendingImport.summary.lessons} lesson, ${pendingImport.summary.quizRecords} quiz record, ${pendingImport.summary.notes} note, ${pendingImport.summary.snippets} snippet।`);
+      setImportError(null);
+      setPendingImport(null);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    } catch {
+      setImportError("Import প্রয়োগ করা যায়নি। বর্তমান ডেটা অপরিবর্তিত রাখার চেষ্টা করা হয়েছে।");
+    }
+  }
 
   const hasProgress = completedCount > 0;
   const allComplete = totalLessons > 0 && completedCount >= totalLessons;
@@ -497,6 +548,49 @@ export function ProgressDashboard() {
             {snippetsList.length > 8 && <p className="text-xs text-muted-foreground">আরও {snippetsList.length - 8}টি স্নিপেট আছে (সাম্প্রতিক ৮টি দেখানো হয়েছে)।</p>}
           </div>
         )}
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+        <h2 className="text-base font-semibold">Export / Import Progress</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          আপনার local progress data (lesson completion, quiz progress, notes, snippets) JSON ফাইল হিসেবে export বা import করতে পারেন। Import করলে নির্বাচিত validated backup data দিয়ে এই চারটি local progress section <span className="font-medium text-foreground">replace</span> হবে (অন্য browser data স্পর্শ করবে না)।
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={handleExport} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90">Export Progress</button>
+          <label className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-accent cursor-pointer">
+            Import Progress
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              className="sr-only"
+              onChange={(e) => {
+                const file = e.target.files?.[0] ?? null;
+                void handleImportFile(file);
+              }}
+            />
+          </label>
+        </div>
+
+        {pendingImport && (
+          <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm dark:border-amber-700 dark:bg-amber-950/30">
+            <p className="font-medium text-foreground">Import নিশ্চিত করুন</p>
+            <p className="mt-1 text-muted-foreground">
+              ফাইল: {pendingImport.fileName}. এটি import করলে বর্তমান lesson/quiz/notes/snippets local data replace হবে।
+            </p>
+            <p className="mt-1 text-muted-foreground">
+              পাওয়া যাবে: {pendingImport.summary.lessons} lesson, {pendingImport.summary.quizRecords} quiz record, {pendingImport.summary.notes} note, {pendingImport.summary.snippets} snippet।
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" onClick={confirmImport} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white">হ্যাঁ, Import করুন</button>
+              <button type="button" onClick={() => { setPendingImport(null); if (fileInputRef.current) fileInputRef.current.value = ""; }} className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium">বাতিল</button>
+            </div>
+          </div>
+        )}
+
+        {exportMessage && <p className="mt-3 text-sm text-emerald-700 dark:text-emerald-300">{exportMessage}</p>}
+        {importSuccess && <p className="mt-3 text-sm text-emerald-700 dark:text-emerald-300">{importSuccess}</p>}
+        {importError && <p className="mt-3 text-sm text-red-700 dark:text-red-300">{importError}</p>}
       </section>
 
       <section className="rounded-xl border border-border bg-surface-elevated p-5">

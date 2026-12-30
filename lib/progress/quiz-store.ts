@@ -166,6 +166,20 @@ export function recordQuizAttempt(input: {
   commit({ ...snapshot, [quizKey]: nextRecord });
 }
 
+export function sanitizeQuizProgress(value: unknown): QuizProgressState {
+  if (!isRecord(value)) return EMPTY;
+  const validLessonIds = getValidLessonIds();
+  const next: Record<string, QuizAttemptRecord> = {};
+  for (const [key, v] of Object.entries(value)) {
+    if (typeof key !== "string") continue;
+    const lessonId = key.split("::")[0];
+    if (!lessonId || !validLessonIds.has(lessonId)) continue;
+    const record = sanitizeRecord(v);
+    if (record) next[key] = record;
+  }
+  return Object.keys(next).length === 0 ? EMPTY : next;
+}
+
 export const quizProgressStore = {
   subscribe(listener: () => void): () => void {
     listeners.add(listener);
@@ -184,5 +198,9 @@ export const quizProgressStore = {
   reset(): void {
     ensureInitialized();
     commit(EMPTY);
+  },
+  replaceState(value: unknown): void {
+    ensureInitialized();
+    commit(sanitizeQuizProgress(value));
   },
 };

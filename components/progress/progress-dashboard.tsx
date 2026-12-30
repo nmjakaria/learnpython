@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
+  getAllLessonLocations,
   getChapters,
   getLessonId,
   getLessonQuizCount,
@@ -46,9 +47,17 @@ export function ProgressDashboard() {
     resetProgress,
     quizProgress,
     resetQuizProgress,
+    notes,
+    snippets,
+    removeNote,
+    removeSnippet,
+    resetNotes,
+    resetSnippets,
   } = useProgress();
   const [confirmReset, setConfirmReset] = useState(false);
   const [confirmQuizReset, setConfirmQuizReset] = useState(false);
+  const [confirmNotesReset, setConfirmNotesReset] = useState(false);
+  const [confirmSnippetsReset, setConfirmSnippetsReset] = useState(false);
 
   const modules = useMemo(() => getModules(), []);
   const completedSet = useMemo(() => new Set(completedLessonIds), [completedLessonIds]);
@@ -178,6 +187,27 @@ export function ProgressDashboard() {
       chapterRows,
     };
   }, [quizProgress, moduleRows]);
+
+  const lessonTitleById = useMemo(() => {
+    const map = new Map<string, { title: string; href: string; context: string }>();
+    for (const loc of getAllLessonLocations()) {
+      const id = getLessonId(loc.module.slug, loc.chapter.slug, loc.lesson.slug);
+      map.set(id, {
+        title: loc.lesson.title,
+        href: lessonHref(loc.module.slug, loc.chapter.slug, loc.lesson.slug),
+        context: `${loc.module.title} · ${loc.chapter.title}`,
+      });
+    }
+    return map;
+  }, []);
+
+  const notesList = useMemo(() => {
+    return Object.values(notes).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }, [notes]);
+
+  const snippetsList = useMemo(() => {
+    return Object.values(snippets).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  }, [snippets]);
 
   const hasProgress = completedCount > 0;
   const allComplete = totalLessons > 0 && completedCount >= totalLessons;
@@ -393,6 +423,83 @@ export function ProgressDashboard() {
       </section>
 
       <section className="rounded-xl border border-border bg-surface-elevated p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold">আমার নোট</h2>
+            <p className="mt-1 text-sm text-muted-foreground">lesson অনুযায়ী সংরক্ষিত ব্যক্তিগত নোট।</p>
+          </div>
+          <span className="text-xs text-muted-foreground">{notesList.length} নোট</span>
+        </div>
+        {notesList.length === 0 ? (
+          <p className="mt-4 rounded-lg bg-surface p-3 text-sm text-muted-foreground">এখনো কোনো নোট সংরক্ষিত নেই। কোনো lesson খুলে &ldquo;আমার নোট&rdquo; অংশ থেকে নোট লিখতে পারেন।</p>
+        ) : (
+          <div className="mt-4 space-y-3">
+            {notesList.slice(0, 8).map((note) => {
+              const info = lessonTitleById.get(note.lessonId);
+              return (
+                <div key={note.id} className="rounded-lg border border-border bg-surface p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    {info ? (
+                      <Link href={info.href} className="text-sm font-medium text-accent hover:underline">
+                        {info.title}
+                      </Link>
+                    ) : (
+                      <span className="text-sm font-medium text-muted-foreground">অজানা lesson</span>
+                    )}
+                    <span className="text-xs text-muted-foreground">{new Date(note.updatedAt).toLocaleString("bn-BD")}</span>
+                  </div>
+                  <p className="mt-2 whitespace-pre-wrap text-sm text-muted-foreground">{note.text.length > 180 ? `${note.text.slice(0, 180)}...` : note.text}</p>
+                  <div className="mt-2">
+                    <button type="button" onClick={() => removeNote(note.id)} className="text-xs font-medium text-red-600 hover:underline dark:text-red-400">মুছুন</button>
+                  </div>
+                </div>
+              );
+            })}
+            {notesList.length > 8 && <p className="text-xs text-muted-foreground">আরও {notesList.length - 8}টি নোট আছে (সাম্প্রতিক ৮টি দেখানো হয়েছে)।</p>}
+          </div>
+        )}
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold">সংরক্ষিত কোড স্নিপেট</h2>
+            <p className="mt-1 text-sm text-muted-foreground">lesson থেকে সংরক্ষণ করা কোড স্নিপেট।</p>
+          </div>
+          <span className="text-xs text-muted-foreground">{snippetsList.length} স্নিপেট</span>
+        </div>
+        {snippetsList.length === 0 ? (
+          <p className="mt-4 rounded-lg bg-surface p-3 text-sm text-muted-foreground">এখনো কোনো স্নিপেট সংরক্ষিত নেই। কোনো lesson-এর code block থেকে &ldquo;স্নিপেট সংরক্ষণ&rdquo; ব্যবহার করুন।</p>
+        ) : (
+          <div className="mt-4 space-y-3">
+            {snippetsList.slice(0, 8).map((snippet) => {
+              const info = lessonTitleById.get(snippet.lessonId);
+              return (
+                <div key={snippet.id} className="rounded-lg border border-border bg-surface p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-sm font-medium">{snippet.label}</p>
+                      {info ? (
+                        <Link href={info.href} className="text-xs text-accent hover:underline">{info.title}</Link>
+                      ) : (
+                        <span className="text-xs text-muted-foreground">অজানা lesson</span>
+                      )}
+                    </div>
+                    <span className="text-xs text-muted-foreground">{new Date(snippet.updatedAt).toLocaleString("bn-BD")}</span>
+                  </div>
+                  <pre dir="ltr" className="mt-2 overflow-x-auto rounded bg-code-bg p-3 font-mono text-xs text-code-fg">{snippet.code.length > 300 ? `${snippet.code.slice(0, 300)}\n...` : snippet.code}</pre>
+                  <div className="mt-2">
+                    <button type="button" onClick={() => removeSnippet(snippet.id)} className="text-xs font-medium text-red-600 hover:underline dark:text-red-400">সরান</button>
+                  </div>
+                </div>
+              );
+            })}
+            {snippetsList.length > 8 && <p className="text-xs text-muted-foreground">আরও {snippetsList.length - 8}টি স্নিপেট আছে (সাম্প্রতিক ৮টি দেখানো হয়েছে)।</p>}
+          </div>
+        )}
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface-elevated p-5">
         <h2 className="text-base font-semibold">অগ্রগতি রিসেট</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           আপনার পাঠ সম্পন্ন এবং কুইজ অগ্রগতির তথ্য এই ব্রাউজারের local storage-এ সংরক্ষিত থাকে। চাইলে আলাদাভাবে মুছে ফেলা যাবে।
@@ -401,7 +508,7 @@ export function ProgressDashboard() {
           {!confirmReset ? (
             <button
               type="button"
-              onClick={() => { setConfirmReset(true); setConfirmQuizReset(false); }}
+              onClick={() => { setConfirmReset(true); setConfirmQuizReset(false); setConfirmNotesReset(false); setConfirmSnippetsReset(false); }}
               className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-red-300 hover:text-red-700 dark:hover:border-red-700 dark:hover:text-red-300"
             >
               পাঠের অগ্রগতি রিসেট করুন
@@ -432,7 +539,7 @@ export function ProgressDashboard() {
           {!confirmQuizReset ? (
             <button
               type="button"
-              onClick={() => { setConfirmQuizReset(true); setConfirmReset(false); }}
+              onClick={() => { setConfirmQuizReset(true); setConfirmReset(false); setConfirmNotesReset(false); setConfirmSnippetsReset(false); }}
               className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-red-300 hover:text-red-700 dark:hover:border-red-700 dark:hover:text-red-300"
             >
               কুইজ অগ্রগতি রিসেট করুন
@@ -457,6 +564,38 @@ export function ProgressDashboard() {
               >
                 বাতিল
               </button>
+            </div>
+          )}
+
+          {!confirmNotesReset ? (
+            <button
+              type="button"
+              onClick={() => { setConfirmNotesReset(true); setConfirmReset(false); setConfirmQuizReset(false); setConfirmSnippetsReset(false); }}
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-red-300 hover:text-red-700 dark:hover:border-red-700 dark:hover:text-red-300"
+            >
+              নোট রিসেট করুন
+            </button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50/50 p-3 dark:border-red-900/50 dark:bg-red-950/20">
+              <span className="text-sm text-muted-foreground">সব ব্যক্তিগত নোট মুছে যাবে।</span>
+              <button type="button" onClick={() => { resetNotes(); setConfirmNotesReset(false); }} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90">হ্যাঁ, নোট রিসেট করুন</button>
+              <button type="button" onClick={() => setConfirmNotesReset(false)} className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-accent">বাতিল</button>
+            </div>
+          )}
+
+          {!confirmSnippetsReset ? (
+            <button
+              type="button"
+              onClick={() => { setConfirmSnippetsReset(true); setConfirmReset(false); setConfirmQuizReset(false); setConfirmNotesReset(false); }}
+              className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-red-300 hover:text-red-700 dark:hover:border-red-700 dark:hover:text-red-300"
+            >
+              স্নিপেট রিসেট করুন
+            </button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50/50 p-3 dark:border-red-900/50 dark:bg-red-950/20">
+              <span className="text-sm text-muted-foreground">সব সংরক্ষিত স্নিপেট মুছে যাবে।</span>
+              <button type="button" onClick={() => { resetSnippets(); setConfirmSnippetsReset(false); }} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90">হ্যাঁ, স্নিপেট রিসেট করুন</button>
+              <button type="button" onClick={() => setConfirmSnippetsReset(false)} className="rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium transition-colors hover:border-accent">বাতিল</button>
             </div>
           )}
         </div>

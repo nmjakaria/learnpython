@@ -15,6 +15,8 @@ import {
   type QuizAttemptRecord,
   type QuizProgressState,
 } from "@/lib/progress/quiz-store";
+import { notesStore, type NotesState } from "@/lib/progress/notes-store";
+import { snippetsStore, type SnippetsState } from "@/lib/progress/snippets-store";
 
 interface ProgressContextValue {
   completedLessonIds: readonly string[];
@@ -29,6 +31,14 @@ interface ProgressContextValue {
   getQuizRecord: (quizKey: string) => QuizAttemptRecord | undefined;
   recordQuizAttempt: (quizKey: string, correct: number, total: number) => void;
   resetQuizProgress: () => void;
+  notes: NotesState;
+  saveNote: (input: { id?: string; lessonId: string; text: string }) => void;
+  removeNote: (id: string) => void;
+  resetNotes: () => void;
+  snippets: SnippetsState;
+  saveSnippet: (input: { id: string; lessonId: string; blockKey: string; code: string; language: "python" | "text"; label: string }) => void;
+  removeSnippet: (id: string) => void;
+  resetSnippets: () => void;
   hydrated: boolean;
 }
 
@@ -44,6 +54,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     quizProgressStore.subscribe,
     quizProgressStore.getSnapshot,
     quizProgressStore.getServerSnapshot,
+  );
+  const notes = useSyncExternalStore(
+    notesStore.subscribe,
+    notesStore.getSnapshot,
+    notesStore.getServerSnapshot,
+  );
+  const snippets = useSyncExternalStore(
+    snippetsStore.subscribe,
+    snippetsStore.getSnapshot,
+    snippetsStore.getServerSnapshot,
   );
   const totalLessons = getTotalLessonCount();
 
@@ -73,6 +93,19 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       quizProgressStore.recordAttempt({ quizKey, correct, total }),
     [],
   );
+  const saveNote = useCallback(
+    (input: { id?: string; lessonId: string; text: string }) => notesStore.save(input),
+    [],
+  );
+  const removeNote = useCallback((id: string) => notesStore.remove(id), []);
+  const resetNotes = useCallback(() => notesStore.reset(), []);
+  const saveSnippet = useCallback(
+    (input: { id: string; lessonId: string; blockKey: string; code: string; language: "python" | "text"; label: string }) =>
+      snippetsStore.save(input),
+    [],
+  );
+  const removeSnippet = useCallback((id: string) => snippetsStore.remove(id), []);
+  const resetSnippets = useCallback(() => snippetsStore.reset(), []);
 
   const completedCount = completedLessonIds.length;
   const percent =
@@ -92,6 +125,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       getQuizRecord,
       recordQuizAttempt,
       resetQuizProgress,
+      notes,
+      saveNote,
+      removeNote,
+      resetNotes,
+      snippets,
+      saveSnippet,
+      removeSnippet,
+      resetSnippets,
       hydrated: true,
     }),
     [
@@ -107,6 +148,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       getQuizRecord,
       recordQuizAttempt,
       resetQuizProgress,
+      notes,
+      saveNote,
+      removeNote,
+      resetNotes,
+      snippets,
+      saveSnippet,
+      removeSnippet,
+      resetSnippets,
     ],
   );
 

@@ -9,6 +9,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusBadge } from "@/components/layout/status-badge";
 import { LessonCompleteButton } from "@/components/progress/lesson-complete-button";
+import { LessonNotes } from "@/components/progress/lesson-notes";
 import {
   getLessonBreadcrumbs,
   getLessonDocument,
@@ -99,6 +100,8 @@ export default async function LessonPage({ params }: Props) {
           quizKey={`${lessonId}::q::${index}`}
         />
       ))}
+
+      <LessonNotes lessonId={lessonId} lessonTitle={document.title} />
 
       <LessonNav previous={location.previous} next={location.next} />
     </article>

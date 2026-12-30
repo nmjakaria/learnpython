@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { useProgress } from "@/components/progress/progress-provider";
 
 export interface CodeBlockProps {
   code: string;
@@ -11,6 +12,9 @@ export interface CodeBlockProps {
   showLineNumbers?: boolean;
   /** Reserved for the interactive runner to be wired in a later phase. */
   runnerSlot?: ReactNode;
+  snippetId?: string;
+  lessonId?: string;
+  blockKey?: string;
 }
 
 export function CodeBlock({
@@ -21,11 +25,18 @@ export function CodeBlock({
   editable = false,
   showLineNumbers = true,
   runnerSlot,
+  snippetId,
+  lessonId,
+  blockKey,
 }: CodeBlockProps) {
+  const { snippets, saveSnippet, removeSnippet } = useProgress();
   const [value, setValue] = useState(code);
   const [copied, setCopied] = useState(false);
   const [editing, setEditing] = useState(editable);
+  const [savedFeedback, setSavedFeedback] = useState<string | null>(null);
   const modified = value !== code;
+  const saved = snippetId ? Boolean(snippets[snippetId]) : false;
+  const canSaveSnippet = Boolean(snippetId && lessonId && blockKey);
 
   async function copy() {
     try {
@@ -35,6 +46,25 @@ export function CodeBlock({
     } catch {
       setCopied(false);
     }
+  }
+
+  function handleSaveSnippet() {
+    if (!snippetId || !lessonId || !blockKey) return;
+    if (saved) {
+      removeSnippet(snippetId);
+      setSavedFeedback("সরানো হয়েছে");
+    } else {
+      saveSnippet({
+        id: snippetId,
+        lessonId,
+        blockKey,
+        code: value,
+        language,
+        label: filename ?? `snippet.${language === "python" ? "py" : "txt"}`,
+      });
+      setSavedFeedback("সংরক্ষিত");
+    }
+    window.setTimeout(() => setSavedFeedback(null), 1500);
   }
 
   return (
@@ -60,6 +90,17 @@ export function CodeBlock({
               className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
             >
               রিসেট
+            </button>
+          )}
+          {canSaveSnippet && (
+            <button
+              type="button"
+              onClick={handleSaveSnippet}
+              className="rounded px-2 py-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              aria-pressed={saved}
+              title={saved ? "সংরক্ষিত স্নিপেট সরান" : "স্নিপেট সংরক্ষণ করুন"}
+            >
+              {savedFeedback ?? (saved ? "সংরক্ষিত ✓" : "স্নিপেট সংরক্ষণ")}
             </button>
           )}
           <button

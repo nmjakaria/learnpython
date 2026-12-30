@@ -61,6 +61,9 @@ export function BlockRenderer({
                 filename={block.filename}
                 expectedOutput={block.expectedOutput}
                 editable={block.editable}
+                snippetId={quizKeyPrefix ? `${quizKeyPrefix}::code::${index}` : undefined}
+                lessonId={quizKeyPrefix ? quizKeyPrefix.split("::")[0] : undefined}
+                blockKey={quizKeyPrefix ? `${quizKeyPrefix}::code::${index}` : undefined}
               />
             );
           case "exercise":

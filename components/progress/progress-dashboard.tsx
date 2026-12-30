@@ -54,6 +54,8 @@ export function ProgressDashboard() {
     removeSnippet,
     resetNotes,
     resetSnippets,
+    streak,
+    badges,
   } = useProgress();
   const [confirmReset, setConfirmReset] = useState(false);
   const [confirmQuizReset, setConfirmQuizReset] = useState(false);
@@ -251,7 +253,7 @@ export function ProgressDashboard() {
     if (!pendingImport) return;
     try {
       applyProgressImport(pendingImport.data);
-      setImportSuccess(`Import সম্পন্ন: ${pendingImport.summary.lessons} lesson, ${pendingImport.summary.quizRecords} quiz record, ${pendingImport.summary.notes} note, ${pendingImport.summary.snippets} snippet।`);
+      setImportSuccess(`Import সম্পন্ন: ${pendingImport.summary.lessons} lesson, ${pendingImport.summary.quizRecords} quiz record, ${pendingImport.summary.notes} note, ${pendingImport.summary.snippets} snippet, ${pendingImport.summary.activityDays} activity day।`);
       setImportError(null);
       setPendingImport(null);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -329,6 +331,59 @@ export function ProgressDashboard() {
             </Link>
           </div>
         )}
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold">Learning Streak</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              একটি learning day মানে: যেদিন আপনি কমপক্ষে ১টি lesson সম্পন্ন করেছেন (local calendar day)। একই দিনে একাধিক lesson করলে streak একদিনই বাড়ে।
+            </p>
+          </div>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg bg-surface p-3">
+            <p className="text-xs text-muted-foreground">Current streak</p>
+            <p className="mt-1 text-lg font-semibold">{streak.currentStreak} দিন</p>
+          </div>
+          <div className="rounded-lg bg-surface p-3">
+            <p className="text-xs text-muted-foreground">Longest streak</p>
+            <p className="mt-1 text-lg font-semibold">{streak.longestStreak} দিন</p>
+          </div>
+          <div className="rounded-lg bg-surface p-3">
+            <p className="text-xs text-muted-foreground">Learning days</p>
+            <p className="mt-1 text-lg font-semibold">{streak.totalLearningDays}</p>
+          </div>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          {streak.lastActivityDate ? `শেষ activity: ${streak.lastActivityDate}` : "এখনো কোনো lesson completion activity রেকর্ড নেই।"}
+          {" "}নোট: current streak মানে শেষ activity দিন পর্যন্ত ধারাবাহিক run (local calendar date); streak lesson completion activity থেকে গণনা হয়, quiz/notes/snippets থেকে নয়।
+        </p>
+      </section>
+
+      <section className="rounded-xl border border-border bg-surface-elevated p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 className="text-base font-semibold">Badges / Achievements</h2>
+            <p className="mt-1 text-sm text-muted-foreground">আপনার existing progress এবং streak থেকে badge গণনা করা হয়।</p>
+          </div>
+          <span className="text-sm text-muted-foreground">{badges.filter((b) => b.earned).length}/{badges.length} অর্জিত</span>
+        </div>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {badges.map((badge) => (
+            <div key={badge.id} className={`rounded-lg border p-3 ${badge.earned ? "border-accent/40 bg-accent/5" : "border-border bg-surface"}`}>
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-sm font-semibold text-foreground">{badge.title}</p>
+                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] ${badge.earned ? "bg-accent/10 text-accent" : "bg-surface-muted text-muted-foreground"}`}>
+                  {badge.earned ? "অর্জিত" : "বাকি"}
+                </span>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">{badge.description}</p>
+              <p className="mt-2 text-xs text-muted-foreground"><span className="font-medium text-foreground">শর্ত:</span> {badge.requirement}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="space-y-4">
@@ -553,7 +608,7 @@ export function ProgressDashboard() {
       <section className="rounded-xl border border-border bg-surface-elevated p-5">
         <h2 className="text-base font-semibold">Export / Import Progress</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          আপনার local progress data (lesson completion, quiz progress, notes, snippets) JSON ফাইল হিসেবে export বা import করতে পারেন। Import করলে নির্বাচিত validated backup data দিয়ে এই চারটি local progress section <span className="font-medium text-foreground">replace</span> হবে (অন্য browser data স্পর্শ করবে না)।
+          আপনার local progress data (lesson completion, quiz progress, notes, snippets, learning streak activity) JSON ফাইল হিসেবে export বা import করতে পারেন। Import করলে নির্বাচিত validated backup data দিয়ে এই local progress section গুলো <span className="font-medium text-foreground">replace</span> হবে (অন্য browser data স্পর্শ করবে না)।
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" onClick={handleExport} className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90">Export Progress</button>
@@ -576,10 +631,10 @@ export function ProgressDashboard() {
           <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm dark:border-amber-700 dark:bg-amber-950/30">
             <p className="font-medium text-foreground">Import নিশ্চিত করুন</p>
             <p className="mt-1 text-muted-foreground">
-              ফাইল: {pendingImport.fileName}. এটি import করলে বর্তমান lesson/quiz/notes/snippets local data replace হবে।
+              ফাইল: {pendingImport.fileName}. এটি import করলে বর্তমান lesson/quiz/notes/snippets/activity local data replace হবে।
             </p>
             <p className="mt-1 text-muted-foreground">
-              পাওয়া যাবে: {pendingImport.summary.lessons} lesson, {pendingImport.summary.quizRecords} quiz record, {pendingImport.summary.notes} note, {pendingImport.summary.snippets} snippet।
+              পাওয়া যাবে: {pendingImport.summary.lessons} lesson, {pendingImport.summary.quizRecords} quiz record, {pendingImport.summary.notes} note, {pendingImport.summary.snippets} snippet, {pendingImport.summary.activityDays} activity day।
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" onClick={confirmImport} className="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white">হ্যাঁ, Import করুন</button>
@@ -609,7 +664,7 @@ export function ProgressDashboard() {
             </button>
           ) : (
             <div className="flex flex-wrap items-center gap-3 rounded-lg border border-red-200 bg-red-50/50 p-3 dark:border-red-900/50 dark:bg-red-950/20">
-              <span className="text-sm text-muted-foreground">পাঠের সম্পন্ন-চিহ্ন মুছে যাবে।</span>
+              <span className="text-sm text-muted-foreground">পাঠের সম্পন্ন-চিহ্ন এবং lesson-derived streak activity মুছে যাবে।</span>
               <button
                 type="button"
                 onClick={() => {

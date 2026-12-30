@@ -10,6 +10,9 @@ import {
 } from "react";
 import { getTotalLessonCount } from "@/lib/content";
 import { progressStore } from "@/lib/progress/store";
+import { activityStore, type ActivityState } from "@/lib/progress/activity-store";
+import { calculateStreak, type StreakState } from "@/lib/progress/streak";
+import { getBadges, type BadgeStatus } from "@/lib/progress/badges";
 import {
   quizProgressStore,
   type QuizAttemptRecord,
@@ -39,6 +42,9 @@ interface ProgressContextValue {
   saveSnippet: (input: { id: string; lessonId: string; blockKey: string; code: string; language: "python" | "text"; label: string }) => void;
   removeSnippet: (id: string) => void;
   resetSnippets: () => void;
+  activity: ActivityState;
+  streak: StreakState;
+  badges: BadgeStatus[];
   hydrated: boolean;
 }
 
@@ -49,6 +55,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     progressStore.subscribe,
     progressStore.getSnapshot,
     progressStore.getServerSnapshot,
+  );
+  const activity = useSyncExternalStore(
+    activityStore.subscribe,
+    activityStore.getSnapshot,
+    activityStore.getServerSnapshot,
   );
   const quizProgress = useSyncExternalStore(
     quizProgressStore.subscribe,
@@ -73,16 +84,31 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   );
 
   const toggleComplete = useCallback(
-    (lessonId: string) => progressStore.toggle(lessonId),
+    (lessonId: string) => {
+      if (progressStore.getSnapshot().includes(lessonId)) {
+        progressStore.toggle(lessonId);
+        activityStore.removeCompletion(lessonId);
+      } else {
+        progressStore.toggle(lessonId);
+        activityStore.recordCompletion(lessonId);
+      }
+    },
     [],
   );
 
   const markComplete = useCallback(
-    (lessonId: string) => progressStore.markComplete(lessonId),
+    (lessonId: string) => {
+      const wasComplete = progressStore.getSnapshot().includes(lessonId);
+      progressStore.markComplete(lessonId);
+      if (!wasComplete) activityStore.recordCompletion(lessonId);
+    },
     [],
   );
 
-  const resetProgress = useCallback(() => progressStore.reset(), []);
+  const resetProgress = useCallback(() => {
+    progressStore.reset();
+    activityStore.reset();
+  }, []);
   const resetQuizProgress = useCallback(() => quizProgressStore.reset(), []);
   const getQuizRecord = useCallback(
     (quizKey: string) => quizProgress[quizKey],
@@ -108,8 +134,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const resetSnippets = useCallback(() => snippetsStore.reset(), []);
 
   const completedCount = completedLessonIds.length;
-  const percent =
-    totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const percent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const streak = useMemo(() => calculateStreak(activity), [activity]);
+  const badges = useMemo(() => getBadges({ completedCount, totalLessons, streak }), [completedCount, totalLessons, streak]);
 
   const value = useMemo<ProgressContextValue>(
     () => ({
@@ -133,6 +160,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       saveSnippet,
       removeSnippet,
       resetSnippets,
+      activity,
+      streak,
+      badges,
       hydrated: true,
     }),
     [
@@ -156,14 +186,13 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       saveSnippet,
       removeSnippet,
       resetSnippets,
+      activity,
+      streak,
+      badges,
     ],
   );
 
-  return (
-    <ProgressContext.Provider value={value}>
-      {children}
-    </ProgressContext.Provider>
-  );
+  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }
 
 export function useProgress(): ProgressContextValue {

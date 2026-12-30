@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { useProgress } from "./progress-provider";
 
-export function ProgressSummary({ compact = false }: { compact?: boolean }) {
+export function ProgressSummary({
+  compact = false,
+  showLink = true,
+}: {
+  compact?: boolean;
+  showLink?: boolean;
+}) {
   const { completedCount, totalLessons, percent } = useProgress();
 
   return (
@@ -27,6 +33,7 @@ export function ProgressSummary({ compact = false }: { compact?: boolean }) {
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
+        aria-label="সামগ্রিক অগ্রগতি"
       >
         <div
           className="h-full rounded-full bg-accent transition-all duration-300"
@@ -34,11 +41,8 @@ export function ProgressSummary({ compact = false }: { compact?: boolean }) {
         />
       </div>
 
-      {!compact && (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-          <span className="text-muted-foreground">
-            অগ্রগতি সংরক্ষণের পূর্ণ ব্যবস্থা পরবর্তী পর্যায়ে যোগ হবে।
-          </span>
+      {!compact && showLink && (
+        <div className="mt-4 flex justify-end text-sm">
           <Link href="/progress" className="font-medium text-accent hover:underline">
             বিস্তারিত দেখুন →
           </Link>

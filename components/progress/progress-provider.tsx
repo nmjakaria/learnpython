@@ -16,6 +16,7 @@ interface ProgressContextValue {
   isComplete: (lessonId: string) => boolean;
   toggleComplete: (lessonId: string) => void;
   markComplete: (lessonId: string) => void;
+  resetProgress: () => void;
   completedCount: number;
   totalLessons: number;
   percent: number;
@@ -47,6 +48,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const resetProgress = useCallback(() => progressStore.reset(), []);
+
   const completedCount = completedLessonIds.length;
   const percent =
     totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
@@ -57,6 +60,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       isComplete,
       toggleComplete,
       markComplete,
+      resetProgress,
       completedCount,
       totalLessons,
       percent,
@@ -67,6 +71,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       isComplete,
       toggleComplete,
       markComplete,
+      resetProgress,
       completedCount,
       totalLessons,
       percent,

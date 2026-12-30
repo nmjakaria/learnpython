@@ -83,4 +83,8 @@ export const progressStore = {
     if (!getValidLessonIds().has(lessonId) || snapshot.includes(lessonId)) return;
     commit([...snapshot, lessonId]);
   },
+  reset(): void {
+    ensureInitialized();
+    commit(EMPTY);
+  },
 };

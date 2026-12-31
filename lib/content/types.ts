@@ -44,6 +44,12 @@ export interface CodeBlockData {
   runnable?: boolean;
 }
 
+export interface ChallengeTestCase {
+  label?: string;
+  input?: string[];
+  expectedOutput: string;
+}
+
 export interface ExerciseData {
   type: "exercise";
   title: string;
@@ -56,6 +62,8 @@ export interface ExerciseData {
   expectedOutput?: string;
   /** Optional predefined stdin values for deterministic input-based grading. */
   expectedInputs?: string[];
+  /** Optional multi-case challenge metadata (Phase 4C). Visible deterministic cases only. */
+  testCases?: ChallengeTestCase[];
 }
 
 export interface QuizData {

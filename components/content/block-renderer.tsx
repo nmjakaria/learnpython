@@ -79,6 +79,7 @@ export function BlockRenderer({
                 checklist={block.checklist}
                 expectedOutput={block.expectedOutput}
                 expectedInputs={block.expectedInputs}
+                testCases={block.testCases}
               />
             );
           case "quiz":

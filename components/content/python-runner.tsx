@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PythonRuntimeClient, type PythonRunStatus } from "@/lib/python-runtime/client";
-import { gradeExercise, isAutoGradable, type ExerciseGradingMetadata, type GradingResult } from "@/lib/python-runtime/grading";
+import { gradeExercise, isAutoGradable, hasChallengeTests, evaluateChallengeCase, aggregateChallengeResult, type ExerciseGradingMetadata, type GradingResult, type ChallengeResult, type ChallengeTestCase } from "@/lib/python-runtime/grading";
 
 type RunnerProps = {
   getCode: () => string;
@@ -36,18 +36,21 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
   const [inputPrompt, setInputPrompt] = useState<string | null>(null);
   const [inputValue, setInputValue] = useState("");
   const [gradingResult, setGradingResult] = useState<GradingResult | null>(null);
+  const [challengeResult, setChallengeResult] = useState<ChallengeResult | null>(null);
+  const [challengeProgress, setChallengeProgress] = useState<{current:number; total:number} | null>(null);
   const clientRef = useRef<PythonRuntimeClient | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const outputRef = useRef<HTMLDivElement | null>(null);
   const mountedRef = useRef(true);
   const responderRef = useRef<((value: string) => void) | null>(null);
-  const modeRef = useRef<"run" | "check">("run");
+  const modeRef = useRef<"run" | "check" | "challenge">("run");
   const stdoutRef = useRef("");
   const gradingRef = useRef(grading);
   const lastErrorRef = useRef<string | undefined>(undefined);
   const terminalResolveRef = useRef<((v: { status: "completed" | "error" | "timeout" | "terminated"; errorMessage?: string }) => void) | null>(null);
   const inputIndexRef = useRef(0);
-  const [activeMode, setActiveMode] = useState<"run" | "check">("run");
+  const activeCaseInputsRef = useRef<string[] | null>(null);
+  const [activeMode, setActiveMode] = useState<"run" | "check" | "challenge">("run");
   useEffect(() => { gradingRef.current = grading; }, [grading]);
 
   useEffect(() => {
@@ -108,11 +111,20 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
       },
       onInputRequest: (prompt, respond) => {
         if (!mountedRef.current) return;
-        // Auto-feed predefined inputs only for deterministic check mode when metadata provides them.
         const meta = gradingRef.current;
+        // Auto-feed predefined inputs for deterministic check mode when metadata provides them.
         if (modeRef.current === "check" && Array.isArray(meta?.expectedInputs) && meta.expectedInputs.length > 0) {
           const idx = inputIndexRef.current++;
           const value = meta.expectedInputs[idx] ?? "";
+          setOutput((prev) => appendOutput(prev, "stdout", value + "\n"));
+          respond(value);
+          return;
+        }
+        // Challenge mode: feed declared case inputs in order (visible deterministic tests only).
+        if (modeRef.current === "challenge") {
+          const inputs = activeCaseInputsRef.current ?? [];
+          const idx = inputIndexRef.current++;
+          const value = inputs[idx] ?? "";
           setOutput((prev) => appendOutput(prev, "stdout", value + "\n"));
           respond(value);
           return;
@@ -147,6 +159,9 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
     setInputPrompt(null);
     setInputValue("");
     setGradingResult(null);
+    setChallengeResult(null);
+    setChallengeProgress(null);
+    activeCaseInputsRef.current = null;
     responderRef.current = null;
     const client = ensureClient();
     const terminal = new Promise<{ status: "completed" | "error" | "timeout" | "terminated"; errorMessage?: string }>((resolve) => {
@@ -169,8 +184,62 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
     if (mode === "check") finishGrade(result);
   }
 
+  async function runChallenge() {
+    if (status === "running" || status === "waiting-input" || status === "loading") return;
+    const meta = gradingRef.current;
+    const tests = Array.isArray(meta?.testCases) ? meta!.testCases! : [];
+    if (tests.length === 0) return;
+    modeRef.current = "challenge";
+    setActiveMode("challenge");
+    setGradingResult(null);
+    setChallengeResult(null);
+    setErrorText(null);
+    setInputPrompt(null);
+    setInputValue("");
+    responderRef.current = null;
+    const caseResults = [] as ReturnType<typeof evaluateChallengeCase>[];
+    for (let i = 0; i < tests.length; i++) {
+      if (!mountedRef.current) return;
+      const testCase = tests[i] as ChallengeTestCase;
+      setChallengeProgress({ current: i + 1, total: tests.length });
+      // Fresh worker per case for isolation.
+      try { clientRef.current?.dispose(); } catch {}
+      clientRef.current = null;
+      stdoutRef.current = "";
+      lastErrorRef.current = undefined;
+      inputIndexRef.current = 0;
+      activeCaseInputsRef.current = Array.isArray(testCase.input) ? testCase.input : [];
+      setOutput([]);
+      setErrorText(null);
+      const client = ensureClient();
+      const terminal = new Promise<{ status: "completed" | "error" | "timeout" | "terminated"; errorMessage?: string }>((resolve) => {
+        terminalResolveRef.current = resolve;
+      });
+      try {
+        await client.run(getCode());
+        const result = await terminal;
+        if (!mountedRef.current || modeRef.current !== "challenge") return;
+        caseResults.push(evaluateChallengeCase(testCase, i, { status: result.status, stdout: stdoutRef.current, stderr: "", errorMessage: result.errorMessage }));
+        if (result.status === "terminated") break;
+      } catch (err) {
+        terminalResolveRef.current = null;
+        const message = err instanceof Error ? err.message : String(err);
+        if (message === "Runtime terminated." || message === "Runtime disposed.") {
+          setChallengeProgress(null);
+          return;
+        }
+        caseResults.push(evaluateChallengeCase(testCase, i, { status: "error", stdout: stdoutRef.current, stderr: "", errorMessage: message }));
+      }
+    }
+    if (!mountedRef.current) return;
+    setChallengeProgress(null);
+    setChallengeResult(aggregateChallengeResult(caseResults));
+    setStatus("completed");
+  }
+
   function handleRun() { void runCode("run"); }
   function handleCheck() { void runCode("check"); }
+  function handleCheckChallenge() { void runChallenge(); }
 
   function handleReset() {
     terminalResolveRef.current?.({ status: "terminated" });
@@ -190,6 +259,9 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
     setInputPrompt(null);
     setInputValue("");
     setGradingResult(null);
+    setChallengeResult(null);
+    setChallengeProgress(null);
+    activeCaseInputsRef.current = null;
     onResetCode?.();
   }
 
@@ -219,7 +291,7 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
         >
           ▶ Run
         </button>
-        {isAutoGradable(grading) && (
+        {isAutoGradable(grading) && !hasChallengeTests(grading) && (
           <button
             type="button"
             onClick={handleCheck}
@@ -227,6 +299,16 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
             className="inline-flex items-center rounded-md bg-sky-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-sky-500 disabled:cursor-not-allowed disabled:opacity-50"
           >
             ✓ Check Answer
+          </button>
+        )}
+        {hasChallengeTests(grading) && (
+          <button
+            type="button"
+            onClick={handleCheckChallenge}
+            disabled={isBusy}
+            className="inline-flex items-center rounded-md bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            ✓ Check Challenge
           </button>
         )}
         <button
@@ -237,7 +319,7 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
           Reset
         </button>
         <span className="text-xs text-slate-400" aria-live="polite">
-          {activeMode === "check" && status === "running" ? "যাচাই চলছে…" : STATUS_LABEL[status]}
+          {activeMode === "challenge" && challengeProgress ? `Test ${challengeProgress.current} of ${challengeProgress.total} চলছে…` : activeMode === "check" && status === "running" ? "যাচাই চলছে…" : STATUS_LABEL[status]}
         </span>
         {typeof sabAvailable === "boolean" && sabAvailable === false && (
           <span className="text-xs text-amber-300">input() এর জন্য cross-origin isolation দরকার।</span>
@@ -257,7 +339,7 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
         </div>
         <div ref={outputRef} className="max-h-64 min-h-[72px] overflow-auto p-3 font-mono text-sm" dir="ltr">
           {output.length === 0 && !errorText && status !== "running" && status !== "loading" && status !== "waiting-input" && (
-            <p className="text-slate-500">কোড চালাতে Run চাপুন।{isAutoGradable(grading) ? " উত্তর যাচাই করতে Check Answer চাপুন।" : ""}</p>
+            <p className="text-slate-500">কোড চালাতে Run চাপুন।{hasChallengeTests(grading) ? " চ্যালেঞ্জ যাচাই করতে Check Challenge চাপুন।" : isAutoGradable(grading) ? " উত্তর যাচাই করতে Check Answer চাপুন।" : ""}</p>
           )}
           {output.length === 0 && (status === "running" || status === "loading") && !errorText && (
             <p className="text-slate-400">{activeMode === "check" ? "যাচাই চলছে…" : "চলছে…"}</p>
@@ -312,6 +394,35 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
         )}
       </div>
 
+      {challengeResult && (
+        <div className={"mt-3 rounded-lg border p-3 text-sm " + gradingStyles(challengeResult.status)} role="status" aria-live="polite">
+          <p className="font-semibold">{gradingTitle(challengeResult.status)} — Challenge</p>
+          <p className="mt-1 text-sm opacity-95">{challengeResult.message}</p>
+          <p className="mt-1 text-xs opacity-80">Passed: {challengeResult.passedCount}/{challengeResult.totalCount}</p>
+          <div className="mt-3 space-y-2">
+            {challengeResult.cases.map((c, i) => (
+              <details key={i} className="rounded-md border border-white/10 bg-black/20 p-2">
+                <summary className="cursor-pointer text-xs font-medium">
+                  {c.passed ? "✅" : "❌"} {c.label} <span className="opacity-70">({c.status})</span>
+                </summary>
+                <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                  <div>
+                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide opacity-80">Expected</p>
+                    <pre dir="ltr" className="overflow-auto whitespace-pre-wrap rounded bg-black/20 p-2 font-mono text-xs">{c.expectedOutput || "(খালি)"}</pre>
+                  </div>
+                  <div>
+                    <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide opacity-80">Actual</p>
+                    <pre dir="ltr" className="overflow-auto whitespace-pre-wrap rounded bg-black/20 p-2 font-mono text-xs">{c.actualOutput || "(খালি)"}</pre>
+                  </div>
+                </div>
+                {c.input && c.input.length > 0 && <p className="mt-2 text-[11px] opacity-80">Input: <span className="font-mono">{c.input.join(", ")}</span></p>}
+                {c.errorMessage && <p className="mt-2 text-[11px] whitespace-pre-wrap text-red-200">{c.errorMessage}</p>}
+              </details>
+            ))}
+          </div>
+          <p className="mt-2 text-[11px] opacity-70">Visible deterministic tests only (client-side). No hidden tests are claimed.</p>
+        </div>
+      )}
       {gradingResult && gradingResult.status !== "unsupported" && (
         <div
           className={"mt-3 rounded-lg border p-3 text-sm " + gradingStyles(gradingResult.status)}

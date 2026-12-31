@@ -19,6 +19,7 @@ export function Exercise({
   checklist = [],
   expectedOutput,
   expectedInputs,
+  testCases,
 }: {
   title: string;
   description?: string;
@@ -28,6 +29,7 @@ export function Exercise({
   checklist?: string[];
   expectedOutput?: string;
   expectedInputs?: string[];
+  testCases?: { label?: string; input?: string[]; expectedOutput: string }[];
 }) {
   const [revealedHints, setRevealedHints] = useState(0);
   const [checked, setChecked] = useState<boolean[]>(() => checklist.map(() => false));
@@ -48,7 +50,9 @@ export function Exercise({
       {starterCode && (
         <div className="mt-3">
           <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
-            {expectedOutput ? (
+            {Array.isArray(testCases) && testCases.length > 0 ? (
+              <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-1 font-medium text-violet-700 dark:text-violet-300">Challenge · Visible tests</span>
+            ) : expectedOutput ? (
               <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-700 dark:text-emerald-300">Auto-check available</span>
             ) : (
               <span className="rounded-full border border-border bg-surface-muted px-2.5 py-1 font-medium text-muted-foreground">Run only · Self-check</span>
@@ -59,7 +63,7 @@ export function Exercise({
             editable
             runnable
             filename="exercise.py"
-            grading={expectedOutput ? { expectedOutput, expectedInputs } : undefined}
+            grading={(expectedOutput || (Array.isArray(testCases) && testCases.length > 0)) ? { expectedOutput, expectedInputs, testCases } : undefined}
           />
         </div>
       )}

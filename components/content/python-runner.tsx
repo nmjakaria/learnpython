@@ -120,16 +120,16 @@ export function PythonRunner({ getCode, onResetCode, grading }: RunnerProps) {
           respond(value);
           return;
         }
-        // Challenge mode: feed declared case inputs in order (visible deterministic tests only).
+                // Challenge mode: feed declared case inputs in order (visible deterministic tests only).
         if (modeRef.current === "challenge") {
           const inputs = activeCaseInputsRef.current ?? [];
           const idx = inputIndexRef.current++;
           const value = inputs[idx] ?? "";
-          setOutput((prev) => appendOutput(prev, "stdout", value + "\n"));
+          // Do not echo auto-fed test input; expectedOutput should match program output.
           respond(value);
           return;
         }
-        setInputPrompt(prompt);
+setInputPrompt(prompt);
         setInputValue("");
         responderRef.current = respond;
       },

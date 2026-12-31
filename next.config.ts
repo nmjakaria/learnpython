@@ -7,6 +7,19 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  async headers() {
+    // Required for SharedArrayBuffer (used by the Python worker for synchronous input()).
+    // Keeps execution isolated to same-origin.
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+          { key: "Cross-Origin-Embedder-Policy", value: "credentialless" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     // Backward-compat redirects: Chapters 3–9 were previously grouped under the
     // `variables-and-data` module slug. The curriculum hierarchy was corrected to

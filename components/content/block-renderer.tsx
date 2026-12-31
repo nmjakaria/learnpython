@@ -61,6 +61,7 @@ export function BlockRenderer({
                 filename={block.filename}
                 expectedOutput={block.expectedOutput}
                 editable={block.editable}
+                runnable={block.runnable}
                 snippetId={quizKeyPrefix ? `${quizKeyPrefix}::code::${index}` : undefined}
                 lessonId={quizKeyPrefix ? quizKeyPrefix.split("::")[0] : undefined}
                 blockKey={quizKeyPrefix ? `${quizKeyPrefix}::code::${index}` : undefined}

@@ -42,7 +42,7 @@ export function Exercise({
       {description && <p className="mt-2 text-muted-foreground">{description}</p>}
 
       {starterCode && (
-        <CodeBlock code={starterCode} editable filename="exercise.py" />
+        <CodeBlock code={starterCode} editable runnable filename="exercise.py" />
       )}
 
       {checklist.length > 0 && (

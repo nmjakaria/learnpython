@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useProgress } from "@/components/progress/progress-provider";
+import { PythonRunner } from "./python-runner";
 
 export interface CodeBlockProps {
   code: string;
@@ -9,6 +10,7 @@ export interface CodeBlockProps {
   filename?: string;
   expectedOutput?: string;
   editable?: boolean;
+  runnable?: boolean;
   showLineNumbers?: boolean;
   /** Reserved for the interactive runner to be wired in a later phase. */
   runnerSlot?: ReactNode;
@@ -23,6 +25,7 @@ export function CodeBlock({
   filename,
   expectedOutput,
   editable = false,
+  runnable = false,
   showLineNumbers = true,
   runnerSlot,
   snippetId,
@@ -34,9 +37,14 @@ export function CodeBlock({
   const [copied, setCopied] = useState(false);
   const [editing, setEditing] = useState(editable);
   const [savedFeedback, setSavedFeedback] = useState<string | null>(null);
+  const valueRef = useRef(value);
+  useEffect(() => {
+    valueRef.current = value;
+  }, [value]);
   const modified = value !== code;
   const saved = snippetId ? Boolean(snippets[snippetId]) : false;
   const canSaveSnippet = Boolean(snippetId && lessonId && blockKey);
+  const canRun = runnable && language === "python";
 
   async function copy() {
     try {
@@ -153,7 +161,14 @@ export function CodeBlock({
         </div>
       )}
 
-      {runnerSlot}
+      {canRun ? (
+        <PythonRunner
+          getCode={() => valueRef.current}
+          onResetCode={() => setValue(code)}
+        />
+      ) : (
+        runnerSlot
+      )}
     </div>
   );
 }

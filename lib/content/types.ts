@@ -40,6 +40,8 @@ export interface CodeBlockData {
   filename?: string;
   expectedOutput?: string;
   editable?: boolean;
+  /** When true, the Python runner UI is shown (Phase 4A). Defaults to false. */
+  runnable?: boolean;
 }
 
 export interface ExerciseData {

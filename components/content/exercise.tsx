@@ -17,6 +17,8 @@ export function Exercise({
   starterCode,
   hints = [],
   checklist = [],
+  expectedOutput,
+  expectedInputs,
 }: {
   title: string;
   description?: string;
@@ -24,6 +26,8 @@ export function Exercise({
   starterCode?: string;
   hints?: string[];
   checklist?: string[];
+  expectedOutput?: string;
+  expectedInputs?: string[];
 }) {
   const [revealedHints, setRevealedHints] = useState(0);
   const [checked, setChecked] = useState<boolean[]>(() => checklist.map(() => false));
@@ -42,7 +46,22 @@ export function Exercise({
       {description && <p className="mt-2 text-muted-foreground">{description}</p>}
 
       {starterCode && (
-        <CodeBlock code={starterCode} editable runnable filename="exercise.py" />
+        <div className="mt-3">
+          <div className="mb-2 flex flex-wrap items-center gap-2 text-xs">
+            {expectedOutput ? (
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-medium text-emerald-700 dark:text-emerald-300">Auto-check available</span>
+            ) : (
+              <span className="rounded-full border border-border bg-surface-muted px-2.5 py-1 font-medium text-muted-foreground">Run only · Self-check</span>
+            )}
+          </div>
+          <CodeBlock
+            code={starterCode}
+            editable
+            runnable
+            filename="exercise.py"
+            grading={expectedOutput ? { expectedOutput, expectedInputs } : undefined}
+          />
+        </div>
       )}
 
       {checklist.length > 0 && (
@@ -79,9 +98,11 @@ export function Exercise({
                 ইঙ্গিত দেখুন ({revealedHints}/{hints.length})
               </button>
             )}
-            <span className="text-xs text-muted-foreground">
-              স্বয়ংক্রিয় মূল্যায়ন পরবর্তী পর্যায়ে যোগ হবে।
-            </span>
+            {!starterCode && (
+              <span className="text-xs text-muted-foreground">
+                স্বয়ংক্রিয় মূল্যায়ন পরবর্তী পর্যায়ে যোগ হবে।
+              </span>
+            )}
           </div>
           {revealedHints > 0 && (
             <ul className="mt-3 space-y-1.5 text-sm">

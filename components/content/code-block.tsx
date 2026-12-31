@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, type ReactNode } from "react";
 import { useProgress } from "@/components/progress/progress-provider";
 import { PythonRunner } from "./python-runner";
+import type { ExerciseGradingMetadata } from "@/lib/python-runtime/grading";
 
 export interface CodeBlockProps {
   code: string;
@@ -17,6 +18,7 @@ export interface CodeBlockProps {
   snippetId?: string;
   lessonId?: string;
   blockKey?: string;
+  grading?: ExerciseGradingMetadata;
 }
 
 export function CodeBlock({
@@ -31,6 +33,7 @@ export function CodeBlock({
   snippetId,
   lessonId,
   blockKey,
+  grading,
 }: CodeBlockProps) {
   const { snippets, saveSnippet, removeSnippet } = useProgress();
   const [value, setValue] = useState(code);
@@ -165,6 +168,7 @@ export function CodeBlock({
         <PythonRunner
           getCode={() => valueRef.current}
           onResetCode={() => setValue(code)}
+          grading={grading}
         />
       ) : (
         runnerSlot

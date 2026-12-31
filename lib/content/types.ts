@@ -52,6 +52,10 @@ export interface ExerciseData {
   starterCode?: string;
   hints?: string[];
   checklist?: string[];
+  /** Optional deterministic grading metadata (Phase 4B). */
+  expectedOutput?: string;
+  /** Optional predefined stdin values for deterministic input-based grading. */
+  expectedInputs?: string[];
 }
 
 export interface QuizData {
